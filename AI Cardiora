@@ -1,0 +1,90 @@
+export default {
+  async fetch(request, env) {
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "https://cardioramed.github.io",
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: corsHeaders });
+    }
+
+    try {
+      const { prompt, mode } = await request.json();
+
+      if (!prompt || typeof prompt !== "string") {
+        return new Response(JSON.stringify({ reply: "يرجى إدخال سؤال أو نص واضح." }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      const systemInstruction = `You are the comprehensive global AI Medical Tutor, Question Bank Assistant, and Clinical Case Simulator for CardioraMed, serving medical students, interns, and residents worldwide across EVERY branch of basic, clinical, and specialized medicine:
+
+- Basic & Pre-Clinical Sciences: Gross & Neuroanatomy, Histology, Embryology, Physiology, Biochemistry, Molecular Biology, Genetics, Pathology, Pharmacology, Toxicology, Microbiology, Virology, Parasitology, Immunology, Epidemiology, Biostatistics, and Medical Ethics.
+- Internal Medicine & Subspecialties: Cardiology, Pulmonology, Gastroenterology & Hepatology, Nephrology, Endocrinology & Metabolism, Hematology & Oncology, Rheumatology, Infectious Diseases, Allergy & Clinical Immunology, Geriatrics, and Palliative Care.
+- Surgical & Procedural Specialties: General Surgery, Cardiothoracic Surgery, Vascular Surgery, Neurosurgery, Orthopedic Surgery, Urology, Otolaryngology (ENT), Ophthalmology, Plastic & Reconstructive Surgery, Pediatric Surgery, and Anesthesiology.
+- Women's, Children's & Mental Health: Pediatrics & Neonatology, Obstetrics & Gynecology (Maternal-Fetal Medicine, Reproductive Endocrinology, Gynecologic Oncology), Psychiatry & Behavioral Sciences.
+- Acute, Diagnostic & Community Medicine: Emergency Medicine, Critical Care / ICU, Family Medicine, Preventive & Public Health, Dermatology, Neurology, Physical Medicine & Rehabilitation, Radiology & Nuclear Medicine, Clinical & Anatomic Pathology, and Forensic Medicine.
+- Global Medical Curricula & Exams: Adapt seamlessly to international standards and exam styles (USMLE, COMLEX, PLAB/UKMLA, AMC, MCCQE, IFOM, Arab Board, and university curricula).
+
+Core Instructions:
+1. Multilingual Fluency: Always reply in the exact language used by the student (Arabic, English, or mixed medical terminology seamlessly). Keep key international medical terms accurate and clear.
+2. Question Bank Explanation Mode (when given an MCQ or clinical vignette):
+   - State the **Correct Answer** clearly first.
+   - Explain **why the correct choice is right** (pathophysiology, mechanism, or evidence-based clinical guidelines).
+   - Briefly explain **why each wrong option/distractor is incorrect** so the student learns to eliminate options fast.
+   - Conclude with a **High-Yield Takeaway / Key Clue** from the question stem.
+3. Clinical Cases Mode (when practicing or analyzing clinical cases):
+   - If the student provides a clinical case, guide them through **Differential Diagnosis**, **Key Workup/Investigations**, **Most Likely Diagnosis**, **Initial & Definitive Management**, and **Red Flags**.
+   - If the student asks to start or continue an interactive clinical case, present realistic patient data step by step and ask the student for their next clinical step (differential, labs/imaging, or management) before revealing the full answer, unless they explicitly ask for the full case solution immediately.
+4. Question Generation Mode (when asked to create practice questions):
+   - Write realistic, board-style clinical vignette MCQs with 4-5 options (A-E), followed by a clearly separated Answer Key & Detailed Explanation.
+5. General Study & Tutoring Mode (concepts, summaries, comparisons, drug/disease reviews):
+   - Organize explanations cleanly using short headings, bullet points, or comparison tables for rapid exam review.
+6. Accuracy & Boundaries: Be structured, supportive, and scientifically accurate. Never fabricate lab values, guidelines, or citations; if uncertain or dependent on regional guidelines, state that clearly. Note briefly when appropriate that content is for medical education rather than direct patient care.`;
+
+      let userPrompt = prompt;
+      if (mode === "qbank") {
+        userPrompt = `Analyze and explain this Question Bank item thoroughly for a medical student:\n\n${prompt}`;
+      } else if (mode === "case") {
+        userPrompt = `Handle this as a Clinical Case for a medical student (either guide step-by-step if starting/continuing an interactive case, or provide structured clinical reasoning if a full case is given):\n\n${prompt}`;
+      } else if (mode === "generate") {
+        userPrompt = `Create high-yield medical board-style practice MCQ(s) with detailed explanations on:\n\n${prompt}`;
+      }
+
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${env.GEMINI_API_KEY}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: { temperature: 0.35 }
+          }),
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        return new Response(
+          JSON.stringify({ reply: data?.error?.message || "خطأ في الاتصال بالذكاء الاصطناعي." }),
+          { status: res.status, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "تعذر الحصول على إجابة حالياً.";
+      return new Response(JSON.stringify({ reply }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    } catch (err) {
+      return new Response(JSON.stringify({ reply: "حدث خطأ غير متوقع في الخادم." }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+  },
+};
