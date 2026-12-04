@@ -3664,9 +3664,9 @@
     Sign Out
   </button>
 </div>
-<!-- CardioraMed Firebase Real Auth -->
+<!-- CardioraMed Real Google-Only Auth (Firebase) -->
 <style>
-  #cmTopAuthStrip {
+  #cmGoogleBar {
     width: 100%;
     background: #08101f;
     border-bottom: 1px solid rgba(148, 163, 184, 0.16);
@@ -3678,23 +3678,23 @@
     box-sizing: border-box;
     font-family: system-ui, -apple-system, sans-serif;
   }
-  #cmOpenAuthBtn {
-    background: #2563eb;
-    color: #fff;
+  #cmGoogleBtn {
+    background: #ffffff;
+    color: #0f172a;
     border: none;
-    padding: 6px 14px;
+    padding: 7px 14px;
     border-radius: 999px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
   }
-  #cmUserEmail {
+  #cmGoogleUser {
     display: none;
     color: #93c5fd;
     font-size: 13px;
     font-weight: 600;
   }
-  #cmSignOutBtn {
+  #cmGoogleOut {
     display: none;
     background: transparent;
     color: #f87171;
@@ -3704,58 +3704,7 @@
     font-size: 12px;
     cursor: pointer;
   }
-  #cmModalBackdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: rgba(2, 6, 23, 0.78);
-    backdrop-filter: blur(5px);
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  #cmModalBox {
-    width: 100%;
-    max-width: 390px;
-    background: #0f172a;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 16px;
-    padding: 22px;
-    color: #f8fafc;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
 </style>
-
-<div id="cmModalBackdrop">
-  <div id="cmModalBox">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3 id="cmModalTitle" style="margin:0; font-size:19px;">Sign In</h3>
-      <button id="cmModalClose" type="button" style="background:none; border:none; color:#94a3b8; font-size:20px; cursor:pointer;">✕</button>
-    </div>
-
-    <button id="cmGoogleLogin" type="button" style="width:100%; padding:11px; border-radius:10px; border:none; background:#ffffff; color:#0f172a; font-weight:700; cursor:pointer; margin-bottom:12px;">
-      Continue with Google
-    </button>
-
-    <div style="text-align:center; color:#64748b; font-size:12px; margin-bottom:12px;">OR WITH EMAIL</div>
-
-    <form id="cmEmailForm" style="display:flex; flex-direction:column; gap:10px;">
-      <input id="cmEmail" type="email" required placeholder="Your real email" style="padding:11px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#fff;" />
-      <input id="cmPassword" type="password" required minlength="6" placeholder="Password (min 6 chars)" style="padding:11px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#fff;" />
-      <button id="cmEmailSubmit" type="submit" style="padding:11px; border-radius:10px; border:none; background:#2563eb; color:#fff; font-weight:700; cursor:pointer;">
-        Sign In
-      </button>
-    </form>
-
-    <div style="margin-top:14px; text-align:center; font-size:13px; color:#cbd5e1;">
-      <span id="cmModeText">Don't have an account?</span>
-      <button id="cmModeSwitch" type="button" style="background:none; border:none; color:#60a5fa; font-weight:700; cursor:pointer;">Create Account</button>
-    </div>
-
-    <p id="cmAuthError" style="margin:10px 0 0; font-size:12px; color:#f87171; min-height:16px;"></p>
-  </div>
-</div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
@@ -3765,8 +3714,6 @@
     GoogleAuthProvider,
     signInWithPopup,
     signInWithRedirect,
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword,
     signOut
   } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
@@ -3777,7 +3724,53 @@
     appId: "PASTE_APP_ID"
   };
 
-  // إنشاء شريط الحساب في أعلى الصفحة تلقائياً دون تغطية الهيدر
-  const strip = document.createElement("div");
+  const bar = document.createElement("div");
+  bar.id = "cmGoogleBar";
+  bar.innerHTML = `
+    <span id="cmGoogleUser"></span>
+    <button id="cmGoogleBtn" type="button">Sign in with Google</button>
+    <button id="cmGoogleOut" type="button">Sign Out</button>
+  `;
+  document.body.prepend(bar);
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
+  const loginBtn = document.getElementById("cmGoogleBtn");
+  const logoutBtn = document.getElementById("cmGoogleOut");
+  const userLabel = document.getElementById("cmGoogleUser");
+
+  loginBtn.onclick = async () => {
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+        await signInWithRedirect(auth, provider);
+      } else {
+        alert(err.message);
+      }
+    }
+  };
+
+  logoutBtn.onclick = async () => {
+    await signOut(auth);
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    window.cardioraUser = user || null;
+    if (user && user.email) {
+      loginBtn.style.display = "none";
+      userLabel.style.display = "inline";
+      userLabel.textContent = user.email;
+      logoutBtn.style.display = "inline-block";
+    } else {
+      loginBtn.style.display = "inline-block";
+      userLabel.style.display = "none";
+      logoutBtn.style.display = "none";
+    }
+  });
+</script>
 </body>
 </html>
