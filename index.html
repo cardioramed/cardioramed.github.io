@@ -3058,5 +3058,115 @@
             recalcLab();
         })();
     </script>
+    <!-- ================= REAL GEMINI WORKER CONNECTION ================= -->
+<script>
+    window.CARDIORAMED_API_URL = "https://cardioramed-github-io.abulawiahmad2.workers.dev";
+
+    (function connectCardioraAI() {
+        const API_URL = window.CARDIORAMED_API_URL;
+
+        // 1. Connect AI Medical Tutor to Real Gemini API
+        const oldTutorForm = document.getElementById('tutorForm');
+        if (oldTutorForm) {
+            const newTutorForm = oldTutorForm.cloneNode(true);
+            oldTutorForm.parentNode.replaceChild(newTutorForm, oldTutorForm);
+
+            newTutorForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const inp = document.getElementById('tutorInput');
+                const box = document.getElementById('tutorChatBox');
+                const sendBtn = newTutorForm.querySelector('button[type="submit"]');
+                const q = inp ? inp.value.trim() : '';
+                if (!q) return;
+
+                const plan = localStorage.getItem('cm_plan') || 'free';
+                const used = parseInt(localStorage.getItem('cm_ai_used') || '0', 10) || 0;
+                if (plan === 'free' && used >= 4) {
+                    if (typeof window.openCheckout === 'function') window.openCheckout('pro');
+                    return;
+                }
+
+                const uDiv = document.createElement('div');
+                uDiv.className = 'p-3 rounded-2xl bg-[#2563EB]/15 ml-auto max-w-[85%] font-semibold';
+                uDiv.textContent = q;
+                box.appendChild(uDiv);
+
+                const aDiv = document.createElement('div');
+                aDiv.className = 'p-3.5 rounded-2xl bg-emerald-500/10 border border-[#10B981]/30 max-w-[90%] whitespace-pre-line';
+                aDiv.textContent = '⏳ Thinking...';
+                box.appendChild(aDiv);
+                box.scrollTop = box.scrollHeight;
+
+                inp.value = '';
+                if (sendBtn) sendBtn.disabled = true;
+
+                try {
+                    const lang = localStorage.getItem('cm_lang') || 'en';
+                    const res = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ prompt: q, mode: 'tutor', lang })
+                    });
+                    const data = await res.json();
+                    aDiv.textContent = data.reply || 'No response received.';
+
+                    if (plan === 'free') {
+                        const nextUsed = used + 1;
+                        localStorage.setItem('cm_ai_used', String(nextUsed));
+                        const rem = Math.max(0, 4 - nextUsed);
+                        const pill = document.getElementById('tutorQuotaPill');
+                        const topBadge = document.getElementById('topTutorBadge');
+                        if (pill) pill.textContent = `${rem} / 4 Free Messages Left`;
+                        if (topBadge) topBadge.textContent = `${rem}/4 Free AI`;
+                    }
+                } catch (err) {
+                    aDiv.textContent = '⚠️ تعذر الاتصال بالخادم حالياً، يرجى المحاولة مرة أخرى.';
+                } finally {
+                    if (sendBtn) sendBtn.disabled = false;
+                    box.scrollTop = box.scrollHeight;
+                }
+            });
+        }
+                    // 2. Connect AI Clinical Cases Custom Search to Real Gemini API
+        const oldCaseForm = document.getElementById('customCaseForm');
+        if (oldCaseForm) {
+            oldCaseForm.addEventListener('submit', async () => {
+                const topicInp = document.getElementById('customCaseTopic');
+                const topic = topicInp ? topicInp.value.trim() : '';
+                if (!topic) return;
+
+                const notice = document.getElementById('caseSourceNotice');
+                if (notice) notice.textContent = '⏳ Generating real AI clinical case from CardioraMed AI...';
+
+                try {
+                    const lang = localStorage.getItem('cm_lang') || 'en';
+                    const res = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ mode: 'case_json', topic, lang })
+                    });
+                    const aiCase = await res.json();
+                    if (aiCase && aiCase.title && Array.isArray(aiCase.diags)) {
+                        document.getElementById('caseSystemBadge').textContent = (aiCase.system || 'AI CLINICAL CASE').toUpperCase();
+                        document.getElementById('caseTitle').textContent = aiCase.title;
+                        document.getElementById('caseGuidelineRef').textContent = aiCase.reference || 'Ref: International Clinical Guidelines';
+                        document.getElementById('caseHpi').textContent = aiCase.hpi || '';
+                        document.getElementById('caseExam').textContent = aiCase.exam || '';
+                        if (aiCase.vitals) {
+                            document.getElementById('caseVitals').innerHTML = Object.entries(aiCase.vitals)
+                                .map(([k, v]) => `<div class="p-2 rounded-xl bg-blue-500/10"><div class="text-slate-400">${k}</div><div class="font-bold">${v}</div></div>`)
+                                .join('');
+                        }
+                        if (notice) {
+                            notice.textContent = '✓ Live AI Clinical Case generated via Gemini API. Verify decisions against official guidelines.';
+                        }
+                    }
+                } catch (_) {
+                    // Keeps local fallback case seamlessly
+                }
+            });
+        }
+    })();
+</script>
 </body>
 </html>
