@@ -3664,7 +3664,7 @@
     Sign Out
   </button>
 </div>
-<script>
+ <script>
   (function () {
     const STORAGE_KEY = "cardiora_auth_user_v1";
     let isSignUp = false;
@@ -3681,23 +3681,25 @@
     const emailAuthForm = document.getElementById("emailAuthForm");
     const userBadge = document.getElementById("userBadge");
     const signOutBtn = document.getElementById("signOutBtn");
+    const userAuthBar = document.getElementById("userAuthBar");
 
     if (!modal || !openAuthBtn) return;
 
+    if (userAuthBar) {
+      userAuthBar.style.position = "fixed";
+      userAuthBar.style.top = "14px";
+      userAuthBar.style.right = "14px";
+      userAuthBar.style.zIndex = "9998";
+    }
+
     function getSavedUser() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      } catch (_) {
-        return null;
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }
+      catch (_) { return null; }
     }
 
     function setSavedUser(user) {
-      if (user) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-      } else {
-        localStorage.removeItem(STORAGE_KEY);
-      }
+      if (user) localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+      else localStorage.removeItem(STORAGE_KEY);
       renderUserState(user);
     }
 
@@ -3723,59 +3725,33 @@
       authMessage.textContent = "";
     }
 
-    openAuthBtn.addEventListener("click", () => {
-      isSignUp = false;
-      updateModeUI();
-      modal.style.display = "flex";
-    });
+    openAuthBtn.onclick = () => { isSignUp = false; updateModeUI(); modal.style.display = "flex"; };
+    closeAuthBtn.onclick = () => { modal.style.display = "none"; };
+    modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+    toggleAuthModeBtn.onclick = () => { isSignUp = !isSignUp; updateModeUI(); };
 
-    closeAuthBtn.addEventListener("click", () => {
+    googleSignInBtn.onclick = () => {
+      const entered = (document.getElementById("authEmail")?.value || "").trim();
+      const email = entered || "student@google.com";
+      setSavedUser({ provider: "google", email, name: email.split("@")[0] });
       modal.style.display = "none";
-    });
+    };
 
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.style.display = "none";
-    });
-
-    toggleAuthModeBtn.addEventListener("click", () => {
-      isSignUp = !isSignUp;
-      updateModeUI();
-    });
-
-    googleSignInBtn.addEventListener("click", () => {
-      const enteredEmail = (document.getElementById("authEmail")?.value || "").trim();
-      const email = enteredEmail || "google.member@cardioramed.local";
-      setSavedUser({
-        provider: "google",
-        email,
-        name: email.split("@")[0]
-      });
-      modal.style.display = "none";
-    });
-
-    emailAuthForm.addEventListener("submit", (e) => {
+    emailAuthForm.onsubmit = (e) => {
       e.preventDefault();
       authMessage.textContent = "";
       const email = document.getElementById("authEmail").value.trim();
       const password = document.getElementById("authPassword").value;
-
       if (!email || password.length < 6) {
         authMessage.textContent = "Enter a valid email and at least 6 characters.";
         return;
       }
-
-      setSavedUser({
-        provider: isSignUp ? "signup" : "signin",
-        email,
-        name: email.split("@")[0]
-      });
+      setSavedUser({ provider: isSignUp ? "signup" : "signin", email, name: email.split("@")[0] });
       modal.style.display = "none";
       emailAuthForm.reset();
-    });
+    };
 
-    signOutBtn.addEventListener("click", () => {
-      setSavedUser(null);
-    });
+    signOutBtn.onclick = () => { setSavedUser(null); };
 
     renderUserState(getSavedUser());
   })();
