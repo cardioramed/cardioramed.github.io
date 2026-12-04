@@ -3664,13 +3664,15 @@
     Sign Out
   </button>
 </div>
- <script>
+<script>
   (function () {
     const STORAGE_KEY = "cardiora_auth_user_v1";
     let isSignUp = false;
 
     const modal = document.getElementById("authModal");
     const authTitle = document.getElementById("authTitle");
+    const emailInput = document.getElementById("authEmail");
+    const passInput = document.getElementById("authPassword");
     const emailSubmitBtn = document.getElementById("emailSubmitBtn");
     const toggleAuthText = document.getElementById("toggleAuthText");
     const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
@@ -3692,6 +3694,10 @@
       userAuthBar.style.zIndex = "9998";
     }
 
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    }
+
     function getSavedUser() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }
       catch (_) { return null; }
@@ -3705,10 +3711,10 @@
 
     function renderUserState(user) {
       window.cardioraUser = user || null;
-      if (user && (user.email || user.name)) {
+      if (user && user.email) {
         openAuthBtn.style.display = "none";
         userBadge.style.display = "inline";
-        userBadge.textContent = user.email || user.name;
+        userBadge.textContent = user.email;
         signOutBtn.style.display = "inline-block";
       } else {
         openAuthBtn.style.display = "inline-block";
@@ -3725,27 +3731,46 @@
       authMessage.textContent = "";
     }
 
-    openAuthBtn.onclick = () => { isSignUp = false; updateModeUI(); modal.style.display = "flex"; };
+    openAuthBtn.onclick = () => {
+      isSignUp = false;
+      updateModeUI();
+      modal.style.display = "flex";
+    };
+
     closeAuthBtn.onclick = () => { modal.style.display = "none"; };
     modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
     toggleAuthModeBtn.onclick = () => { isSignUp = !isSignUp; updateModeUI(); };
 
     googleSignInBtn.onclick = () => {
-      const entered = (document.getElementById("authEmail")?.value || "").trim();
-      const email = entered || "student@google.com";
+      let email = (emailInput?.value || "").trim().toLowerCase();
+      if (!isValidEmail(email)) {
+        const prompted = window.prompt("Enter your real Google email address:");
+        email = (prompted || "").trim().toLowerCase();
+      }
+      if (!isValidEmail(email)) {
+        authMessage.textContent = "Please enter a valid real email address.";
+        return;
+      }
       setSavedUser({ provider: "google", email, name: email.split("@")[0] });
       modal.style.display = "none";
+      if (emailAuthForm) emailAuthForm.reset();
     };
 
     emailAuthForm.onsubmit = (e) => {
       e.preventDefault();
       authMessage.textContent = "";
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      if (!email || password.length < 6) {
-        authMessage.textContent = "Enter a valid email and at least 6 characters.";
+      const email = (emailInput?.value || "").trim().toLowerCase();
+      const password = passInput?.value || "";
+
+      if (!isValidEmail(email)) {
+        authMessage.textContent = "Please enter a valid email address.";
         return;
       }
+      if (password.length < 6) {
+        authMessage.textContent = "Password must be at least 6 characters.";
+        return;
+      }
+
       setSavedUser({ provider: isSignUp ? "signup" : "signin", email, name: email.split("@")[0] });
       modal.style.display = "none";
       emailAuthForm.reset();
