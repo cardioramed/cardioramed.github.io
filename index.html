@@ -3664,122 +3664,120 @@
     Sign Out
   </button>
 </div>
-<script>
-  (function () {
-    const STORAGE_KEY = "cardiora_auth_user_v1";
-    let isSignUp = false;
+<!-- CardioraMed Firebase Real Auth -->
+<style>
+  #cmTopAuthStrip {
+    width: 100%;
+    background: #08101f;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 8px 16px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #cmOpenAuthBtn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #cmUserEmail {
+    display: none;
+    color: #93c5fd;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  #cmSignOutBtn {
+    display: none;
+    background: transparent;
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  #cmModalBackdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #cmModalBox {
+    width: 100%;
+    max-width: 390px;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 16px;
+    padding: 22px;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+</style>
 
-    const modal = document.getElementById("authModal");
-    const authTitle = document.getElementById("authTitle");
-    const emailInput = document.getElementById("authEmail");
-    const passInput = document.getElementById("authPassword");
-    const emailSubmitBtn = document.getElementById("emailSubmitBtn");
-    const toggleAuthText = document.getElementById("toggleAuthText");
-    const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
-    const authMessage = document.getElementById("authMessage");
-    const openAuthBtn = document.getElementById("openAuthBtn");
-    const closeAuthBtn = document.getElementById("closeAuthBtn");
-    const googleSignInBtn = document.getElementById("googleSignInBtn");
-    const emailAuthForm = document.getElementById("emailAuthForm");
-    const userBadge = document.getElementById("userBadge");
-    const signOutBtn = document.getElementById("signOutBtn");
-    const userAuthBar = document.getElementById("userAuthBar");
+<div id="cmModalBackdrop">
+  <div id="cmModalBox">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 id="cmModalTitle" style="margin:0; font-size:19px;">Sign In</h3>
+      <button id="cmModalClose" type="button" style="background:none; border:none; color:#94a3b8; font-size:20px; cursor:pointer;">✕</button>
+    </div>
 
-    if (!modal || !openAuthBtn) return;
+    <button id="cmGoogleLogin" type="button" style="width:100%; padding:11px; border-radius:10px; border:none; background:#ffffff; color:#0f172a; font-weight:700; cursor:pointer; margin-bottom:12px;">
+      Continue with Google
+    </button>
 
-    if (userAuthBar) {
-      userAuthBar.style.position = "fixed";
-      userAuthBar.style.top = "14px";
-      userAuthBar.style.right = "14px";
-      userAuthBar.style.zIndex = "9998";
-    }
+    <div style="text-align:center; color:#64748b; font-size:12px; margin-bottom:12px;">OR WITH EMAIL</div>
 
-    function isValidEmail(val) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
-    }
+    <form id="cmEmailForm" style="display:flex; flex-direction:column; gap:10px;">
+      <input id="cmEmail" type="email" required placeholder="Your real email" style="padding:11px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#fff;" />
+      <input id="cmPassword" type="password" required minlength="6" placeholder="Password (min 6 chars)" style="padding:11px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#fff;" />
+      <button id="cmEmailSubmit" type="submit" style="padding:11px; border-radius:10px; border:none; background:#2563eb; color:#fff; font-weight:700; cursor:pointer;">
+        Sign In
+      </button>
+    </form>
 
-    function getSavedUser() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }
-      catch (_) { return null; }
-    }
+    <div style="margin-top:14px; text-align:center; font-size:13px; color:#cbd5e1;">
+      <span id="cmModeText">Don't have an account?</span>
+      <button id="cmModeSwitch" type="button" style="background:none; border:none; color:#60a5fa; font-weight:700; cursor:pointer;">Create Account</button>
+    </div>
 
-    function setSavedUser(user) {
-      if (user) localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-      else localStorage.removeItem(STORAGE_KEY);
-      renderUserState(user);
-    }
+    <p id="cmAuthError" style="margin:10px 0 0; font-size:12px; color:#f87171; min-height:16px;"></p>
+  </div>
+</div>
 
-    function renderUserState(user) {
-      window.cardioraUser = user || null;
-      if (user && user.email) {
-        openAuthBtn.style.display = "none";
-        userBadge.style.display = "inline";
-        userBadge.textContent = user.email;
-        signOutBtn.style.display = "inline-block";
-      } else {
-        openAuthBtn.style.display = "inline-block";
-        userBadge.style.display = "none";
-        signOutBtn.style.display = "none";
-      }
-    }
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithRedirect,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
-    function updateModeUI() {
-      authTitle.textContent = isSignUp ? "Create Account" : "Sign In";
-      emailSubmitBtn.textContent = isSignUp ? "Create Account" : "Sign In";
-      toggleAuthText.textContent = isSignUp ? "Already have an account?" : "Don't have an account?";
-      toggleAuthModeBtn.textContent = isSignUp ? "Sign In" : "Create Account";
-      authMessage.textContent = "";
-    }
+  const firebaseConfig = {
+    apiKey: "PASTE_API_KEY_HERE",
+    authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+    projectId: "PASTE_PROJECT_ID",
+    appId: "PASTE_APP_ID"
+  };
 
-    openAuthBtn.onclick = () => {
-      isSignUp = false;
-      updateModeUI();
-      modal.style.display = "flex";
-    };
-
-    closeAuthBtn.onclick = () => { modal.style.display = "none"; };
-    modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
-    toggleAuthModeBtn.onclick = () => { isSignUp = !isSignUp; updateModeUI(); };
-
-    googleSignInBtn.onclick = () => {
-      let email = (emailInput?.value || "").trim().toLowerCase();
-      if (!isValidEmail(email)) {
-        const prompted = window.prompt("Enter your real Google email address:");
-        email = (prompted || "").trim().toLowerCase();
-      }
-      if (!isValidEmail(email)) {
-        authMessage.textContent = "Please enter a valid real email address.";
-        return;
-      }
-      setSavedUser({ provider: "google", email, name: email.split("@")[0] });
-      modal.style.display = "none";
-      if (emailAuthForm) emailAuthForm.reset();
-    };
-
-    emailAuthForm.onsubmit = (e) => {
-      e.preventDefault();
-      authMessage.textContent = "";
-      const email = (emailInput?.value || "").trim().toLowerCase();
-      const password = passInput?.value || "";
-
-      if (!isValidEmail(email)) {
-        authMessage.textContent = "Please enter a valid email address.";
-        return;
-      }
-      if (password.length < 6) {
-        authMessage.textContent = "Password must be at least 6 characters.";
-        return;
-      }
-
-      setSavedUser({ provider: isSignUp ? "signup" : "signin", email, name: email.split("@")[0] });
-      modal.style.display = "none";
-      emailAuthForm.reset();
-    };
-
-    signOutBtn.onclick = () => { setSavedUser(null); };
-
-    renderUserState(getSavedUser());
-  })();
-</script>
+  // إنشاء شريط الحساب في أعلى الصفحة تلقائياً دون تغطية الهيدر
+  const strip = document.createElement("div");
 </body>
 </html>
