@@ -3057,13 +3057,31 @@
             applyLang(state.lang);
             recalcLab();
         })();
-    </script>
-    <!-- ================= REAL GEMINI WORKER CONNECTION ================= -->
+ <!-- ================= REAL GEMINI WORKER CONNECTION ================= -->
 <script>
     window.CARDIORAMED_API_URL = "https://cardioramed-github-io.abulawiahmad2.workers.dev";
 
     (function connectCardioraAI() {
         const API_URL = window.CARDIORAMED_API_URL;
+
+        function extractReplyText(data) {
+            if (!data || typeof data !== 'object') return '';
+            if (typeof data.reply === 'string' && data.reply.trim()) return data.reply.trim();
+            if (typeof data.text === 'string' && data.text.trim()) return data.text.trim();
+            if (typeof data.answer === 'string' && data.answer.trim()) return data.answer.trim();
+            if (typeof data.message === 'string' && data.message.trim()) return data.message.trim();
+
+            const geminiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (typeof geminiText === 'string' && geminiText.trim()) return geminiText.trim();
+
+            if (data.error) {
+                return typeof data.error === 'string'
+                    ? `⚠️ ${data.error}`
+                    : `⚠️ ${data.error.message || JSON.stringify(data.error)}`;
+            }
+
+            return '';
+        }
 
         // 1. Connect AI Medical Tutor to Real Gemini API
         const oldTutorForm = document.getElementById('tutorForm');
@@ -3077,7 +3095,7 @@
                 const box = document.getElementById('tutorChatBox');
                 const sendBtn = newTutorForm.querySelector('button[type="submit"]');
                 const q = inp ? inp.value.trim() : '';
-                if (!q) return;
+                if (!q || !box) return;
 
                 const plan = localStorage.getItem('cm_plan') || 'free';
                 const used = parseInt(localStorage.getItem('cm_ai_used') || '0', 10) || 0;
@@ -3097,7 +3115,7 @@
                 box.appendChild(aDiv);
                 box.scrollTop = box.scrollHeight;
 
-                inp.value = '';
+                if (inp) inp.value = '';
                 if (sendBtn) sendBtn.disabled = true;
 
                 try {
@@ -3107,8 +3125,22 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ prompt: q, mode: 'tutor', lang })
                     });
-                    const data = await res.json();
-                    aDiv.textContent = data.reply || 'No response received.';
+
+                    const rawBody = await res.text();
+                    let data = null;
+                    try {
+                        data = JSON.parse(rawBody);
+                    } catch (_) {
+                        data = { text: rawBody };
+                    }
+
+                    const replyText = extractReplyText(data);
+                    if (!res.ok) {
+                        aDiv.textContent = replyText || `⚠️ HTTP ${res.status}: تعذر إكمال الطلب.`;
+                        return;
+                    }
+
+                    aDiv.textContent = replyText || 'No response received.';
 
                     if (plan === 'free') {
                         const nextUsed = used + 1;
@@ -3120,14 +3152,15 @@
                         if (topBadge) topBadge.textContent = `${rem}/4 Free AI`;
                     }
                 } catch (err) {
-                    aDiv.textContent = '⚠️ تعذر الاتصال بالخادم حالياً، يرجى المحاولة مرة أخرى.';
+                    aDiv.textContent = `⚠️ تعذر الاتصال بالخادم حالياً: ${err?.message || 'Network error'}`;
                 } finally {
                     if (sendBtn) sendBtn.disabled = false;
                     box.scrollTop = box.scrollHeight;
                 }
             });
         }
-        <script>
+    })();
+</script>
 (function () {
   const WORKER_URL = "https://cardioramed-github-io.abulawiahmad2.workers.dev";
 
