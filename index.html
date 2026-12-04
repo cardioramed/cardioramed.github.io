@@ -216,15 +216,11 @@
                 <div class="hidden lg:flex items-center px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                     <span id="xpBadge">0 XP</span>
                 </div>
-<div id="userAuthBar" style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
-  <button id="openAuthBtn" type="button" style="padding:6px 11px; border-radius:12px; border:1px solid rgba(0,210,255,0.35); background:#13224A; color:#fff; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">
-    Sign In / Sign Up
-  </button>
-  <span id="userBadge" style="display:none; font-size:11px; font-weight:700; color:#00D2FF; background:rgba(0,210,255,0.12); border:1px solid rgba(0,210,255,0.3); padding:5px 9px; border-radius:10px; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
-  <button id="signOutBtn" type="button" style="display:none; padding:6px 10px; border-radius:10px; border:1px solid rgba(255,77,109,0.45); background:rgba(255,77,109,0.12); color:#fda4af; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">
-    Sign Out
-  </button>
-</div>
+                const authBar = document.getElementById("userAuthBar");
+const langSelectEl = document.getElementById("langSelect");
+if (authBar && langSelectEl && langSelectEl.parentElement) {
+  langSelectEl.parentElement.insertBefore(authBar, langSelectEl);
+}
                 <!-- Full-Site Language & Dialect Switcher -->
                                 <select id="langSelect" aria-label="Language" class="px-2 py-1.5 rounded-xl bg-blue-50 dark:bg-[#13224A] border border-blue-200 dark:border-cyan-400/25 font-bold text-xs cursor-pointer focus:outline-none">
                     <option value="en">EN • English</option>
