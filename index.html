@@ -3168,5 +3168,49 @@
         }
     })();
 </script>
+    <script>
+(function () {
+  const WORKER_URL = window.CARDIORAMED_API_URL || "https://cardioramed-github-io.abulawiahmad2.workers.dev";
+
+  async function callCardioraAI(mode, promptText) {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, prompt: promptText })
+    });
+    const data = await res.json();
+    return data.reply || data.text || data.error || "No response";
+  }
+
+  document.addEventListener("submit", async function (e) {
+    const form = e.target;
+    const input = form.querySelector("input, textarea");
+    if (!input || !input.value.trim()) return;
+
+    e.preventDefault();
+    const text = input.value.trim();
+    const isCase = /case|clinical/i.test(form.id + " " + form.className + " " + (form.closest("[id],[class]")?.id || "") + " " + (form.closest("[id],[class]")?.className || ""));
+    const container =
+      form.closest("section, article, .card, .panel, .box, div")?.querySelector("[id*='chat'], [id*='result'], [id*='output'], [id*='case'], [class*='chat'], [class*='result'], [class*='output'], [class*='response']") ||
+      input.parentElement;
+
+    const replyBox = document.createElement("div");
+    replyBox.style.marginTop = "10px";
+    replyBox.style.padding = "10px";
+    replyBox.style.borderRadius = "8px";
+    replyBox.style.background = "rgba(255,255,255,0.08)";
+    replyBox.style.whiteSpace = "pre-wrap";
+    replyBox.textContent = "Thinking...";
+    container.appendChild(replyBox);
+
+    try {
+      const reply = await callCardioraAI(isCase ? "case_json" : "tutor", text);
+      replyBox.textContent = reply;
+    } catch (err) {
+      replyBox.textContent = "Connection error: " + err.message;
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
