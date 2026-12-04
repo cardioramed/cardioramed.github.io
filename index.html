@@ -3127,66 +3127,96 @@
                 }
             });
         }
-                    // 2. Connect AI Clinical Cases Custom Search to Real Gemini API
-        const oldCaseForm = document.getElementById('customCaseForm');
-        if (oldCaseForm) {
-    oldCaseForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const topicInp = document.getElementById('customCaseTopic');
-      const topic = topicInp ? topicInp.value.trim() : '';
-      if (!topic) return;
+        <script>
+(function () {
+  const WORKER_URL = "https://cardioramed-github-io.abulawiahmad2.workers.dev";
 
-      const notice = document.getElementById('caseSourceNotice');
-      if (notice) notice.textContent = '⏳ Generating real AI clinical case from CardioraMed AI...';
+  async function askWorker(mode, promptText) {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, prompt: promptText })
+    });
+    const data = await res.json();
+    if (!res.ok || data.ok === false) {
+      throw new Error(data.error || data.reply || "Worker request failed");
+    }
+    return data.reply || data.text || "";
+  }
 
-      const targetUrl = (typeof API_URL !== 'undefined' && API_URL) || window.CARDIORAMED_API_URL || 'https://cardioramed-github-io.abulawiahmad2.workers.dev';
+  function renderCaseOutput(topic, replyText) {
+    const notice = document.getElementById("caseSourceNotice");
+    const titleEl = document.getElementById("caseTitle");
+    const hpiEl = document.getElementById("caseHpi");
+    const examEl = document.getElementById("caseExam");
 
-      try {
-        const lang = localStorage.getItem('cm_lang') || 'en';
-        const res = await fetch(targetUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ mode: 'case_json', prompt: topic, topic, lang })
-        });
-        const data = await res.json();
-        const rawText = data.reply || data.text || '';
+    let parsed = null;
+    try {
+      const cleaned = replyText.replace(/```json|```/gi, "").trim();
+      const match = cleaned.match(/\{[\s\S]*\}/);
+      if (match) parsed = JSON.parse(match[0]);
+    } catch (_) {}
 
-        let aiCase = null;
-        try {
-          const clean = rawText.replace(/```json|```/gi, '').trim();
-          const match = clean.match(/\{[\s\S]*\}/);
-          if (match) aiCase = JSON.parse(match[0]);
-        } catch (_) {}
+    if (titleEl) titleEl.textContent = (parsed && parsed.title) || topic;
+    if (hpiEl) hpiEl.textContent = (parsed && parsed.hpi) || replyText;
+    if (examEl) examEl.textContent = (parsed && parsed.exam) || "See full AI clinical response above.";
+    if (notice) notice.textContent = "Live AI Clinical Case generated via Gemini API.";
+  }
 
-        if (!aiCase && rawText) {
-          aiCase = {
-            title: topic,
-            system: 'AI CLINICAL CASE',
-            reference: 'Ref: Gemini AI (CardioraMed)',
-            hpi: rawText,
-            exam: 'See clinical findings in AI response above.',
-            vitals: { HR: '—', BP: '—', RR: '—', SpO2: '—', Temp: '—' },
-            diags: [topic]
-          };
-        }
+  document.addEventListener("submit", async function (event) {
+    const form = event.target;
+    if (!form) return;
 
-        if (aiCase && aiCase.title) {
-          const badge = document.getElementById('caseSystemBadge');
-          const titleEl = document.getElementById('caseTitle');
-          const refEl = document.getElementById('caseGuidelineRef');
-          const hpiEl = document.getElementById('caseHpi');
-          const examEl = document.getElementById('caseExam');
-          const vitalsEl = document.getElementById('caseVitals');
+    const topicInput =
+      form.querySelector("#customCaseTopic") ||
+      form.querySelector("input, textarea");
 
-          if (badge) badge.textContent = (aiCase.system || 'AI CLINICAL CASE').toUpperCase();
-          if (titleEl) titleEl.textContent = aiCase.title;
-          if (refEl) refEl.textContent = aiCase.reference || 'Ref: Live Gemini AI';
-          if (hpiEl) hpiEl.textContent = aiCase.hpi || rawText || '';
-          if (examEl) examEl.textContent = aiCase.exam || '';
-          if (vitalsEl && aiCase.vitals && typeof aiCase.vitals === 'object') {
-            vitalsEl.innerHTML = Object.entries(aiCase.vitals)
-              .map(([k, v]) => `<div class="p-2 rounded-xl bg-blue-500/10"><div class="text-slate-400">${k}</div><div class="font-semibold">${v}</div></div>`)
-              .join('');
+    if (!topicInput || !topicInput.value.trim()) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const promptText = topicInput.value.trim();
+    const isClinicalCase =
+      form.id === "customCaseForm" ||
+      Boolean(document.getElementById("customCaseTopic")) ||
+      /case|clinical/i.test(form.id + " " + form.className);
+
+    const notice = document.getElementById("caseSourceNotice");
+    if (isClinicalCase && notice) {
+      notice.textContent = "Generating real AI clinical case from CardioraMed AI...";
+    }
+
+    let box = document.getElementById("cardioramed-final-output");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "cardioramed-final-output";
+      box.style.cssText =
+        "margin-top:14px;padding:14px;border-radius:10px;border:1px solid #38bdf8;background:#0f172a;color:#f8fafc;white-space:pre-wrap;line-height:1.6;";
+      form.insertAdjacentElement("afterend", box);
+    }
+    box.textContent = "Loading response from CardioraMed AI...";
+
+    try {
+      const replyText = await askWorker(
+        isClinicalCase ? "case_json" : "tutor",
+        promptText
+      );
+      box.textContent = replyText;
+      if (isClinicalCase) {
+        renderCaseOutput(promptText, replyText);
+      }
+    } catch (err) {
+      const msg = "Error: " + (err && err.message ? err.message : "Unknown error");
+      box.textContent = msg;
+      if (isClinicalCase && notice) {
+        notice.textContent = msg;
+      }
+    }
+  }, true);
+})();
+</script>
+                    
           }
           if (notice) {
             notice.textContent = '✓ Live AI Clinical Case generated via Gemini API.';
