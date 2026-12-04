@@ -3430,129 +3430,135 @@
         })();
     </script>
     <script>
-const LANG_PACKS_7 = {
-  en: {
-    dir: 'ltr', htmlLang: 'en',
-    badge: 'CardioraMed by Ahmed Abulawi • Global Medical Education',
-    title: 'Master Medicine Clearly Across Every Stage of Training',
-    desc: 'Practice AI Q-Bank sessions (1–40), convert PDFs into study packs, build clinical cases, and track weaknesses.',
-    ctaQbank: 'Start AI Q-Bank (5 Free/Day)',
-    ctaCases: 'Search / Build Clinical Case',
-    ctaFreePdfs: '14 Free Medical PDFs',
-    qbTopicPh: 'e.g., Asthma, Stroke, STEMI, DKA...',
-    casePh: 'Search or type any disease/topic...',
-    tutorPh: 'Ask about CNS, pathophysiology, ECGs, pharmacology...',
-    sendBtn: 'Send'
-  },
-  ar: {
-    dir: 'rtl', htmlLang: 'ar',
-    badge: 'CardioraMed by Ahmed Abulawi • منصة التعليم الطبي العالمية',
-    title: 'أتقن الطب بوضوح في كل مرحلة من مراحل دراستك',
-    desc: 'تدرّب على بنك الأسئلة (1–40)، وحوّل ملفات PDF إلى ملخصات واختبارات، وأنشئ حالات سريرية وتابع نقاط ضعفك.',
-    ctaQbank: 'ابدأ بنك الأسئلة (5 مجانية/يوم)',
-    ctaCases: 'ابحث / أنشئ حالة سريرية',
-    ctaFreePdfs: '14 ملف PDF طبي مجاني',
-    qbTopicPh: 'مثال: الأزمة، السكتة الدماغية، DKA، إنتان...',
-    casePh: 'ابحث أو اكتب أي مرض أو موضوع طبي...',
-    tutorPh: 'اسأل عن الجهاز العصبي، تخطيط القلب، الأدوية...',
-    sendBtn: 'إرسال'
-  },
-  es: {
-    dir: 'ltr', htmlLang: 'es',
-    badge: 'CardioraMed by Ahmed Abulawi • Educación Médica Global',
-    title: 'Domina la medicina con claridad en cada etapa de tu formación',
-    desc: 'Practica sesiones del banco de preguntas (1–40), convierte PDFs en guías de estudio, crea casos clínicos y analiza tus debilidades.',
-    ctaQbank: 'Iniciar Banco de Preguntas (5 gratis/día)',
-    ctaCases: 'Buscar / Crear Caso Clínico',
-    ctaFreePdfs: '14 PDFs Médicos Gratis',
-    qbTopicPh: 'Ej.: Asma, Ictus, IAMCEST, CAD...',
-    casePh: 'Busca o escribe cualquier enfermedad o tema...',
-    tutorPh: 'Pregunta sobre SNC, fisiopatología, ECG, farmacología...',
-    sendBtn: 'Enviar'
-  },
-  fr: {
-    dir: 'ltr', htmlLang: 'fr',
-    badge: 'CardioraMed by Ahmed Abulawi • Éducation Médicale Mondiale',
-    title: 'Maîtrisez la médecine clairement à chaque étape de votre parcours',
-    desc: 'Entraînez-vous avec la banque de QCM (1–40), convertissez des PDF en fiches, créez des cas cliniques et suivez vos points faibles.',
-    ctaQbank: 'Lancer la Banque QCM (5 gratuits/jour)',
-    ctaCases: 'Rechercher / Créer un Cas Clinique',
-    ctaFreePdfs: '14 PDF Médicaux Gratuits',
-    qbTopicPh: 'Ex. : Asthme, AVC, STEMI, ACD...',
-    casePh: 'Recherchez ou saisissez une pathologie ou un sujet...',
-    tutorPh: 'Posez une question sur le SNC, l’ECG, la pharmacologie...',
-    sendBtn: 'Envoyer'
-  },
-  ru: {
-    dir: 'ltr', htmlLang: 'ru',
-    badge: 'CardioraMed by Ahmed Abulawi • Глобальное медицинское образование',
-    title: 'Осваивайте медицину чётко на каждом этапе обучения',
-    desc: 'Решайте вопросы (1–40), превращайте PDF в учебные наборы, создавайте клинические кейсы и отслеживайте слабые темы.',
-    ctaQbank: 'Начать банк вопросов (5 беспл./день)',
-    ctaCases: 'Найти / создать клинический кейс',
-    ctaFreePdfs: '14 бесплатных PDF',
-    qbTopicPh: 'Напр.: Астма, Инсульт, ИМ, ДКА...',
-    casePh: 'Введите болезнь или медицинскую тему...',
-    tutorPh: 'Спросите о ЦНС, патофизиологии, ЭКГ, фармакологии...',
-    sendBtn: 'Отправить'
-  },
-  tr: {
-    dir: 'ltr', htmlLang: 'tr',
-    badge: 'CardioraMed by Ahmed Abulawi • Küresel Tıp Eğitimi',
-    title: 'Tıp eğitiminin her aşamasında konuları net şekilde kavrayın',
-    desc: 'Soru bankasında pratik yapın (1–40), PDF notlarını çalışma paketine dönüştürün, klinik vakalar oluşturun ve eksikleri görün.',
-    ctaQbank: 'Soru Bankasına Başla (Günde 5 Ücretsiz)',
-    ctaCases: 'Klinik Vaka Ara / Oluştur',
-    ctaFreePdfs: '14 Ücretsiz Tıbbi PDF',
-    qbTopicPh: 'Örn.: Astım, İnme, STEMI, DKA...',
-    casePh: 'Herhangi bir hastalık veya konu yazın...',
-    tutorPh: 'SSS, patofizyoloji, EKG, farmakoloji hakkında sorun...',
-    sendBtn: 'Gönder'
-  },
-  zh: {
-    dir: 'ltr', htmlLang: 'zh-CN',
-    badge: 'CardioraMed by Ahmed Abulawi • 全球医学教育平台',
-    title: '在医学学习的每个阶段清晰掌握核心知识',
-    desc: '练习题库（1–40题）、将 PDF 转为学习资料、构建临床病例并追踪薄弱环节。',
-    ctaQbank: '开始题库练习（每天5题免费）',
-    ctaCases: '搜索 / 生成临床病例',
-    ctaFreePdfs: '14 份免费医学 PDF',
-    qbTopicPh: '例如：哮喘、脑卒中、STEMI、酮症酸中毒...',
-    casePh: '搜索或输入任意疾病或医学主题...',
-    tutorPh: '咨询中枢神经、病理生理、心电图、药理学...',
-    sendBtn: '发送'
+<script>
+(function () {
+  const LANG_PACKS_7 = {
+    en: {
+      dir: 'ltr', htmlLang: 'en',
+      badge: 'CardioraMed by Ahmed Abulawi • Global Medical Education',
+      title: 'Master Medicine Clearly Across Every Stage of Training',
+      desc: 'Practice AI Q-Bank sessions (1–40), convert PDFs into study packs, build clinical cases, and track weaknesses.',
+      ctaQbank: 'Start AI Q-Bank (5 Free/Day)',
+      ctaCases: 'Search / Build Clinical Case',
+      ctaFreePdfs: '14 Free Medical PDFs',
+      qbTopicPh: 'e.g., Asthma, Stroke, STEMI, DKA...',
+      casePh: 'Search or type any disease/topic...',
+      tutorPh: 'Ask about CNS, pathophysiology, ECGs, pharmacology...',
+      sendBtn: 'Send'
+    },
+    ar: {
+      dir: 'rtl', htmlLang: 'ar',
+      badge: 'CardioraMed by Ahmed Abulawi • منصة التعليم الطبي العالمية',
+      title: 'أتقن الطب بوضوح في كل مرحلة من مراحل دراستك',
+      desc: 'تدرّب على بنك الأسئلة (1–40)، وحوّل ملفات PDF إلى ملخصات واختبارات، وأنشئ حالات سريرية وتابع نقاط ضعفك.',
+      ctaQbank: 'ابدأ بنك الأسئلة (5 مجانية/يوم)',
+      ctaCases: 'ابحث / أنشئ حالة سريرية',
+      ctaFreePdfs: '14 ملف PDF طبي مجاني',
+      qbTopicPh: 'مثال: الأزمة، السكتة الدماغية، DKA، إنتان...',
+      casePh: 'ابحث أو اكتب أي مرض أو موضوع طبي...',
+      tutorPh: 'اسأل عن الجهاز العصبي، تخطيط القلب، الأدوية...',
+      sendBtn: 'إرسال'
+    },
+    es: {
+      dir: 'ltr', htmlLang: 'es',
+      badge: 'CardioraMed by Ahmed Abulawi • Educación Médica Global',
+      title: 'Domina la medicina con claridad en cada etapa de tu formación',
+      desc: 'Practica sesiones del banco de preguntas (1–40), convierte PDFs en guías de estudio, crea casos clínicos y analiza tus debilidades.',
+      ctaQbank: 'Iniciar Banco de Preguntas (5 gratis/día)',
+      ctaCases: 'Buscar / Crear Caso Clínico',
+      ctaFreePdfs: '14 PDFs Médicos Gratis',
+      qbTopicPh: 'Ej.: Asma, Ictus, IAMCEST, CAD...',
+      casePh: 'Busca o escribe cualquier enfermedad o tema...',
+      tutorPh: 'Pregunta sobre SNC, fisiopatología, ECG, farmacología...',
+      sendBtn: 'Enviar'
+    },
+    fr: {
+      dir: 'ltr', htmlLang: 'fr',
+      badge: 'CardioraMed by Ahmed Abulawi • Éducation Médicale Mondiale',
+      title: 'Maîtrisez la médecine clairement à chaque étape de votre parcours',
+      desc: 'Entraînez-vous avec la banque de QCM (1–40), convertissez des PDF en fiches, créez des cas cliniques et suivez vos points faibles.',
+      ctaQbank: 'Lancer la Banque QCM (5 gratuits/jour)',
+      ctaCases: 'Rechercher / Créer un Cas Clinique',
+      ctaFreePdfs: '14 PDF Médicaux Gratuits',
+      qbTopicPh: 'Ex. : Asthme, AVC, STEMI, ACD...',
+      casePh: 'Recherchez ou saisissez une pathologie ou un sujet...',
+      tutorPh: 'Posez une question sur le SNC, l’ECG, la pharmacologie...',
+      sendBtn: 'Envoyer'
+    },
+    ru: {
+      dir: 'ltr', htmlLang: 'ru',
+      badge: 'CardioraMed by Ahmed Abulawi • Глобальное медицинское образование',
+      title: 'Осваивайте медицину чётко на каждом этапе обучения',
+      desc: 'Решайте вопросы (1–40), превращайте PDF в учебные наборы, создавайте клинические кейсы и отслеживайте слабые темы.',
+      ctaQbank: 'Начать банк вопросов (5 беспл./день)',
+      ctaCases: 'Найти / создать клинический кейс',
+      ctaFreePdfs: '14 бесплатных PDF',
+      qbTopicPh: 'Напр.: Астма, Инсульт, ИМ, ДКА...',
+      casePh: 'Введите болезнь или медицинскую тему...',
+      tutorPh: 'Спросите о ЦНС, патофизиологии, ЭКГ, фармакологии...',
+      sendBtn: 'Отправить'
+    },
+    tr: {
+      dir: 'ltr', htmlLang: 'tr',
+      badge: 'CardioraMed by Ahmed Abulawi • Küresel Tıp Eğitimi',
+      title: 'Tıp eğitiminin her aşamasında konuları net şekilde kavrayın',
+      desc: 'Soru bankasında pratik yapın (1–40), PDF notlarını çalışma paketine dönüştürün, klinik vakalar oluşturun ve eksikleri görün.',
+      ctaQbank: 'Soru Bankasına Başla (Günde 5 Ücretsiz)',
+      ctaCases: 'Klinik Vaka Ara / Oluştur',
+      ctaFreePdfs: '14 Ücretsiz Tıbbi PDF',
+      qbTopicPh: 'Örn.: Astım, İnme, STEMI, DKA...',
+      casePh: 'Herhangi bir hastalık veya konu yazın...',
+      tutorPh: 'SSS, patofizyoloji, EKG, farmakoloji hakkında sorun...',
+      sendBtn: 'Gönder'
+    },
+    zh: {
+      dir: 'ltr', htmlLang: 'zh-CN',
+      badge: 'CardioraMed by Ahmed Abulawi • 全球医学教育平台',
+      title: '在医学学习的每个阶段清晰掌握核心知识',
+      desc: '练习题库（1–40题）、将 PDF 转为学习资料、构建临床病例并追踪薄弱环节。',
+      ctaQbank: '开始题库练习（每天5题免费）',
+      ctaCases: '搜索 / 生成临床病例',
+      ctaFreePdfs: '14 份免费医学 PDF',
+      qbTopicPh: '例如：哮喘、脑卒中、STEMI、酮症酸中毒...',
+      casePh: '搜索或输入任意疾病或医学主题...',
+      tutorPh: '咨询中枢神经、病理生理、心电图、药理学...',
+      sendBtn: '发送'
+    }
+  };
+
+  function applySevenLanguages(code) {
+    const pack = LANG_PACKS_7[code] || LANG_PACKS_7.en;
+    try { localStorage.setItem('cm_lang', code); } catch (_) {}
+    document.documentElement.setAttribute('dir', pack.dir);
+    document.documentElement.setAttribute('lang', pack.htmlLang);
+
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+    setText('heroBadgeText', pack.badge);
+    setText('heroTitleText', pack.title);
+    setText('heroDescText', pack.desc);
+    setPh('qbTopic', pack.qbTopicPh);
+    setPh('customCaseTopic', pack.casePh);
+    setPh('tutorInput', pack.tutorPh);
+
+    document.querySelectorAll('[data-i18n="ctaQbank"]').forEach((el) => (el.textContent = pack.ctaQbank));
+    document.querySelectorAll('[data-i18n="ctaCases"]').forEach((el) => (el.textContent = pack.ctaCases));
+    document.querySelectorAll('[data-i18n="ctaFreePdfs"]').forEach((el) => (el.textContent = pack.ctaFreePdfs));
+    document.querySelectorAll('[data-i18n="sendBtn"]').forEach((el) => (el.textContent = pack.sendBtn));
   }
-};
 
-function applySevenLanguages(code) {
-  const pack = LANG_PACKS_7[code] || LANG_PACKS_7.en;
-  localStorage.setItem('cm_lang', code);
-  document.documentElement.setAttribute('dir', pack.dir);
-  document.documentElement.setAttribute('lang', pack.htmlLang);
-
-  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
-
-  setText('heroBadgeText', pack.badge);
-  setText('heroTitleText', pack.title);
-  setText('heroDescText', pack.desc);
-  setPh('qbTopic', pack.qbTopicPh);
-  setPh('customCaseTopic', pack.casePh);
-  setPh('tutorInput', pack.tutorPh);
-
-  document.querySelectorAll('[data-i18n="ctaQbank"]').forEach((el) => (el.textContent = pack.ctaQbank));
-  document.querySelectorAll('[data-i18n="ctaCases"]').forEach((el) => (el.textContent = pack.ctaCases));
-  document.querySelectorAll('[data-i18n="ctaFreePdfs"]').forEach((el) => (el.textContent = pack.ctaFreePdfs));
-  document.querySelectorAll('[data-i18n="sendBtn"]').forEach((el) => (el.textContent = pack.sendBtn));
-}
-
-const langSelEl = document.getElementById('langSelect');
-if (langSelEl) {
-  langSelEl.addEventListener('change', () => {
-    applySevenLanguages(langSelEl.value);
+  document.addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'langSelect') {
+      applySevenLanguages(e.target.value);
+    }
   });
-  applySevenLanguages(langSelEl.value || localStorage.getItem('cm_lang') || 'en');
-}
+
+  const sel = document.getElementById('langSelect');
+  const initialLang = (sel && sel.value) || localStorage.getItem('cm_lang') || 'en';
+  if (sel) sel.value = initialLang;
+  applySevenLanguages(initialLang);
+})();
 </script>
 </body>
 </html>
