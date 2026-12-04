@@ -1,3 +1,5 @@
+const MODEL_NAME = "gemini-3.5-flash-lite";
+
 export default {
   async fetch(request, env) {
     const corsHeaders = {
@@ -10,10 +12,24 @@ export default {
       return new Response(null, { headers: corsHeaders });
     }
 
+    if (request.method !== "POST") {
+      return new Response(JSON.stringify({ reply: "Method not allowed." }), {
+        status: 405,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     try {
+      if (!env.GEMINI_API_KEY) {
+        return new Response(
+          JSON.stringify({ reply: "مفتاح GEMINI_API_KEY غير مضبوط في إعدادات Worker." }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
       const { prompt, mode } = await request.json();
 
-      if (!prompt || typeof prompt !== "string") {
+      if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
         return new Response(JSON.stringify({ reply: "يرجى إدخال سؤال أو نص واضح." }), {
           status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -45,24 +61,24 @@ Core Instructions:
    - Organize explanations cleanly using short headings, bullet points, or comparison tables for rapid exam review.
 6. Accuracy & Boundaries: Be structured, supportive, and scientifically accurate. Never fabricate lab values, guidelines, or citations; if uncertain or dependent on regional guidelines, state that clearly. Note briefly when appropriate that content is for medical education rather than direct patient care.`;
 
-      let userPrompt = prompt;
+      let userPrompt = prompt.trim();
       if (mode === "qbank") {
-        userPrompt = `Analyze and explain this Question Bank item thoroughly for a medical student:\n\n${prompt}`;
+        userPrompt = `Analyze and explain this Question Bank item thoroughly for a medical student:\n\n${userPrompt}`;
       } else if (mode === "case") {
-        userPrompt = `Handle this as a Clinical Case for a medical student (either guide step-by-step if starting/continuing an interactive case, or provide structured clinical reasoning if a full case is given):\n\n${prompt}`;
+        userPrompt = `Handle this as a Clinical Case for a medical student (either guide step-by-step if starting/continuing an interactive case, or provide structured clinical reasoning if a full case is given):\n\n${userPrompt}`;
       } else if (mode === "generate") {
-        userPrompt = `Create high-yield medical board-style practice MCQ(s) with detailed explanations on:\n\n${prompt}`;
+        userPrompt = `Create high-yield medical board-style practice MCQ(s) with detailed explanations on:\n\n${userPrompt}`;
       }
 
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${env.GEMINI_API_KEY}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${env.GEMINI_API_KEY}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             system_instruction: { parts: [{ text: systemInstruction }] },
             contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-            generationConfig: { temperature: 0.35 }
+            generationConfig: { temperature: 0.35 },
           }),
         }
       );
@@ -76,15 +92,17 @@ Core Instructions:
         );
       }
 
-      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "تعذر الحصول على إجابة حالياً.";
+      const reply =
+        data?.candidates?.[0]?.content?.parts?.[0]?.text || "تعذر الحصول على إجابة حالياً.";
+
       return new Response(JSON.stringify({ reply }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     } catch (err) {
-      return new Response(JSON.stringify({ reply: "حدث خطأ غير متوقع في الخادم." }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({ reply: "حدث خطأ غير متوقع في الخادم." }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
     }
   },
 };
