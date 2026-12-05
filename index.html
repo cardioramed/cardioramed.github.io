@@ -4012,4 +4012,132 @@
       }, 20000);
     </script>
 </body>
+<script>
+(() => {
+  if (window.__CARDIORA_AI_BOUND__) return;
+  window.__CARDIORA_AI_BOUND__ = true;
+
+  const WORKER_ENDPOINT =
+    window.CARDIORA_WORKER_URL ||
+    window.WORKER_URL ||
+    "https://cardioramed-github-io.abulawiahmad2.workers.dev";
+
+  async function sendToCardioraWorker({ prompt, systemInstruction = "" }) {
+    const cleanPrompt = String(prompt || "").trim();
+    if (!cleanPrompt) {
+      throw new Error("Please enter a prompt first.");
+    }
+
+    const res = await fetch(WORKER_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt: cleanPrompt,
+        message: cleanPrompt,
+        systemInstruction: String(systemInstruction || "").trim(),
+      }),
+    });
+
+    const rawText = await res.text();
+    let data = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      data = { reply: rawText };
+    }
+
+    if (!res.ok) {
+      throw new Error(data?.error || data?.message || `HTTP ${res.status}`);
+    }
+
+    const answer =
+      data?.reply ??
+      data?.text ??
+      data?.answer ??
+      data?.output ??
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ??
+      "";
+
+    return String(answer).trim() || "No response returned.";
+  }
+
+  function findTutorElements(form) {
+    const scope = form || document;
+    const input =
+      scope.querySelector("#tutorInput, #aiTutorInput, textarea, input[type='text']") ||
+      document.querySelector("#tutorInput, #aiTutorInput");
+
+    const output =
+      scope.querySelector("#tutorOutput, #aiTutorOutput, #tutorResponse, [data-ai-output]") ||
+      document.querySelector("#tutorOutput, #aiTutorOutput, #tutorResponse, [data-ai-output]");
+
+    const submitBtn =
+      scope.querySelector("button[type='submit'], input[type='submit']") ||
+      scope.querySelector("button");
+
+    return { input, output, submitBtn };
+  }
+
+  function renderOutput(outputEl, content, isError = false) {
+    if (!outputEl) return;
+    outputEl.textContent = content;
+    outputEl.style.color = isError ? "#f87171" : "";
+    outputEl.style.whiteSpace = "pre-wrap";
+  }
+
+  async function handleTutorSubmit(event) {
+    if (event) event.preventDefault();
+
+    const form = event?.currentTarget?.tagName === "FORM" ? event.currentTarget : document.getElementById("tutorForm");
+    const { input, output, submitBtn } = findTutorElements(form);
+
+    const question = input?.value?.trim() || "";
+    if (!question) {
+      renderOutput(output, "Please type your question first.", true);
+      return;
+    }
+
+    const langSelect = document.getElementById("langSelect");
+    const lang = langSelect?.value || document.documentElement.lang || "en";
+    const systemInstruction = `You are CardioraMed AI Medical Tutor for medical students. Reply clearly, accurately, and concisely in language code "${lang}". Include a brief educational-use note when relevant.`;
+
+    if (submitBtn) submitBtn.disabled = true;
+    renderOutput(output, "Thinking...", false);
+
+    try {
+      const reply = await sendToCardioraWorker({
+        prompt: question,
+        systemInstruction,
+      });
+      renderOutput(output, reply, false);
+    } catch (err) {
+      renderOutput(output, `Error: ${err?.message || "Failed to connect to AI service."}`, true);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
+  window.sendToCardioraWorker = sendToCardioraWorker;
+  window.handleTutorSubmit = handleTutorSubmit;
+
+  function bindTutorForm() {
+    const form =
+      document.getElementById("tutorForm") ||
+      document.getElementById("aiTutorForm") ||
+      document.querySelector("form[data-ai-tutor]");
+
+    if (form && !form.dataset.cardioraBound) {
+      form.dataset.cardioraBound = "1";
+      form.addEventListener("submit", handleTutorSubmit);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindTutorForm);
+  } else {
+    bindTutorForm();
+  }
+})();
+</script>
+</body>
 </html>
