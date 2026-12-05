@@ -4171,11 +4171,7 @@
   Paddle.Environment.set("sandbox");
   Paddle.Initialize({
     token: PADDLE_CLIENT_TOKEN,
-    eventCallback: function(event) {
-      console.log("Paddle Event:", event);
-      if (event.name === "checkout.error") {
-        alert("سبب الخطأ من Paddle هو:\n" + JSON.stringify(event.data, null, 2));
-      }
+
     }
   });
 
