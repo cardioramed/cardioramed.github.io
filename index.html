@@ -4138,51 +4138,55 @@
     bindTutorForm();
   }
 })();
-</script>
-</body>
-<!-- 1. ضع هذا السكربت داخل وسم <head> في ملف index.html -->
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-<script>
-  // إذا كنت تجرب في وضع Sandbox فعّل السطر التالي، واحذفه عند الإطلاق الحقيقي:
-  // Paddle.Environment.set("sandbox");
 
-  Paddle.Initialize({
-    token: "ضع_هنا_CLIENT_SIDE_TOKEN" // مثل live_xxxxxxxxx
-  });
+<!-- أزرار الاشتراك + كود الخصم Shahem100 + Paddle Sandbox -->
+<div id="cardiora-pricing-box" style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:24px auto; max-width:650px;">
+  <button type="button" onclick="openCardioraCheckout(PRICE_MONTHLY)" style="padding:12px 20px; border-radius:10px; border:1px solid #2563eb; background:#fff; color:#2563eb; font-weight:bold; cursor:pointer;">
+    اشتراك شهري ($14.99 / شهر) — pri_01m92x6c7rcjsyx3ygt95s9zmh
+  </button>
 
-  function openCheckout(priceId) {
-    // جلب إيميل الطالب المسجل حالياً في Firebase (إن وجد)
-    const userEmail = (typeof firebase !== "undefined" && firebase.auth().currentUser)
-      ? firebase.auth().currentUser.email
-      : "";
+  <button type="button" onclick="openCardioraCheckout(PRICE_YEARLY)" style="padding:12px 20px; border-radius:10px; border:none; background:#2563eb; color:#fff; font-weight:bold; cursor:pointer;">
+    اشتراك سنوي ($99 / سنة) — pri_01m92x89azrq7ebwc4xrac3jna
+  </button>
 
-    Paddle.Checkout.open({
-      items: [{ priceId: priceId, quantity: 1 }],
-      customer: userEmail ? { email: userEmail } : undefined
-    });
-  }
-</script>
+  <button type="button" onclick="openCardioraCheckout(PRICE_MONTHLY, '', DISCOUNT_SHAHEM100)" style="padding:12px 20px; border-radius:10px; border:none; background:#16a34a; color:#fff; font-weight:bold; cursor:pointer;">
+    أول شهر مجاناً (كود Shahem100)
+  </button>
+</div>
+
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   const PADDLE_CLIENT_TOKEN = "test_176e137df7eff9b782958dcc2fe";
   const PRICE_MONTHLY = "pri_01m92x6c7rcjsyx3ygt95s9zmh";
   const PRICE_YEARLY  = "pri_01m92x89azrq7ebwc4xrac3jna";
+  const DISCOUNT_SHAHEM100 = "Shahem100";
 
   Paddle.Environment.set("sandbox");
   Paddle.Initialize({
-    token: PADDLE_CLIENT_TOKEN,
-
-    }
+    token: PADDLE_CLIENT_TOKEN
   });
 
   function openCardioraCheckout(priceId, userEmail = "", discountCode = "") {
     const checkoutOptions = {
       items: [{ priceId: priceId, quantity: 1 }]
     };
-    if (userEmail) checkoutOptions.customer = { email: userEmail };
-    if (discountCode) checkoutOptions.discountCode = discountCode;
+
+    if (userEmail) {
+      checkoutOptions.customer = { email: userEmail };
+    }
+
+    if (discountCode) {
+      checkoutOptions.discountCode = discountCode;
+    }
 
     Paddle.Checkout.open(checkoutOptions);
+  }
+
+  function openCheckout(priceId, discountCode = "") {
+    const userEmail = (typeof firebase !== "undefined" && firebase.auth && firebase.auth().currentUser)
+      ? (firebase.auth().currentUser.email || "")
+      : "";
+    openCardioraCheckout(priceId, userEmail, discountCode);
   }
 </script>
 </html>
