@@ -4140,4 +4140,31 @@
 })();
 </script>
 </body>
+<!-- 1. ضع هذا السكربت داخل وسم <head> في ملف index.html -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  // إذا كنت تجرب في وضع Sandbox فعّل السطر التالي، واحذفه عند الإطلاق الحقيقي:
+  // Paddle.Environment.set("sandbox");
+
+  Paddle.Initialize({
+    token: "ضع_هنا_CLIENT_SIDE_TOKEN" // مثل live_xxxxxxxxx
+  });
+
+  function openCheckout(priceId) {
+    // جلب إيميل الطالب المسجل حالياً في Firebase (إن وجد)
+    const userEmail = (typeof firebase !== "undefined" && firebase.auth().currentUser)
+      ? firebase.auth().currentUser.email
+      : "";
+
+    Paddle.Checkout.open({
+      items: [{ priceId: priceId, quantity: 1 }],
+      customer: userEmail ? { email: userEmail } : undefined
+    });
+  }
+</script>
+
+<!-- 2. أزرار الاشتراك ضعها في قسم الباقات في موقعك -->
+<button onclick="openCheckout('pri_شهري_هنا')">اشتراك شهري</button>
+<button onclick="openCheckout('pri_سنوي_هنا')">اشتراك سنوي</button>
+<\body>
 </html>
