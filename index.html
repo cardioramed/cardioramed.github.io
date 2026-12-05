@@ -4162,26 +4162,6 @@
     });
   }
 </script>
-
-<!-- 2. أزرار الاشتراك ضعها في قسم الباقات في موقعك -->
-<button onclick="openCheckout('pri_شهري_هنا')">اشتراك شهري</button>
-<button onclick="openCheckout('pri_سنوي_هنا')">اشتراك سنوي</button>
-<\body>
-<!-- قسم أزرار الاشتراك + سكربت Paddle المدموج بالكامل -->
-<div id="cardiora-pricing-box" style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin:24px auto; max-width:600px;">
-  <button type="button" onclick="openCardioraCheckout(PRICE_MONTHLY)" style="padding:12px 20px; border-radius:10px; border:1px solid #2563eb; background:#fff; color:#2563eb; font-weight:bold; cursor:pointer;">
-    اشتراك شهري
-  </button>
-
-  <button type="button" onclick="openCardioraCheckout(PRICE_YEARLY)" style="padding:12px 20px; border-radius:10px; border:none; background:#2563eb; color:#fff; font-weight:bold; cursor:pointer;">
-    اشتراك سنوي
-  </button>
-
-  <button type="button" onclick="openCardioraCheckout(PRICE_MONTHLY, '', 'Shahem100')" style="padding:12px 20px; border-radius:10px; border:none; background:#16a34a; color:#fff; font-weight:bold; cursor:pointer;">
-    جرّب أول شهر مجاناً (Shahem100)
-  </button>
-</div>
-
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   const PADDLE_CLIENT_TOKEN = "test_176e137df7eff9b782958dcc2fe";
@@ -4190,21 +4170,21 @@
 
   Paddle.Environment.set("sandbox");
   Paddle.Initialize({
-    token: PADDLE_CLIENT_TOKEN
+    token: PADDLE_CLIENT_TOKEN,
+    eventCallback: function(event) {
+      console.log("Paddle Event:", event);
+      if (event.name === "checkout.error") {
+        alert("سبب الخطأ من Paddle هو:\n" + JSON.stringify(event.data, null, 2));
+      }
+    }
   });
 
   function openCardioraCheckout(priceId, userEmail = "", discountCode = "") {
     const checkoutOptions = {
       items: [{ priceId: priceId, quantity: 1 }]
     };
-
-    if (userEmail) {
-      checkoutOptions.customer = { email: userEmail };
-    }
-
-    if (discountCode) {
-      checkoutOptions.discountCode = discountCode;
-    }
+    if (userEmail) checkoutOptions.customer = { email: userEmail };
+    if (discountCode) checkoutOptions.discountCode = discountCode;
 
     Paddle.Checkout.open(checkoutOptions);
   }
