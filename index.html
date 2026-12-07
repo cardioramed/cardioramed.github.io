@@ -3325,7 +3325,7 @@
 
             async function askWorkerWithFallback(mode, promptText, extra = {}) {
                 const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timeoutId = controller ? setTimeout(() => controller.abort(), 8000) : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 45000) : null;
                 const lang = extra.lang || localStorage.getItem('cm_lang') || 'en';
 
                 try {
