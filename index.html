@@ -2697,4 +2697,181 @@
         });
     </script>
 </body>
+<!-- Firebase SDK (Compat) & Paddle Billing v2 -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+
+<script>
+  (function () {
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      appId: "YOUR_FIREBASE_APP_ID"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const PADDLE_PRICES = {
+      monthly: "pri_01m92x6c7rcjsyx3ygt95s9zmh",
+      yearly: "pri_01m92x89azrq7ebwc4xrac3jna"
+    };
+
+    Paddle.Environment.set("sandbox");
+    Paddle.Initialize({
+      token: "test_176e137df7eff9b782958dcc2fe"
+    });
+
+    let pendingCheckout = null;
+    window.cardioraUserPaid = false;
+
+    function openAuthModal() {
+      let modal = document.getElementById("cardioraAuthModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "cardioraAuthModal";
+        modal.style.cssText =
+          "position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;";
+        modal.innerHTML = `
+          <div style="background:#fff;color:#111;padding:24px;border-radius:12px;width:92%;max-width:380px;position:relative;direction:rtl;">
+            <button id="closeCardioraAuth" style="position:absolute;top:10px;left:12px;border:none;background:none;font-size:20px;cursor:pointer;">×</button>
+            <h3 style="margin:0 0 8px;">تسجيل الدخول أولاً</h3>
+            <p style="margin:0 0 14px;font-size:13px;color:#555;">سجّل دخولك حتى يُربط الدفع بحسابك ويبقى محفوظاً.</p>
+            <input id="cardioraAuthEmail" type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;" />
+            <input id="cardioraAuthPass" type="password" placeholder="كلمة المرور" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;" />
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:14px;cursor:pointer;">
+              <input id="cardioraRememberMe" type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+            <button id="cardioraEmailAuthBtn" style="width:100%;padding:10px;border:none;border-radius:8px;background:#0f766e;color:#fff;font-weight:bold;cursor:pointer;margin-bottom:8px;">دخول / إنشاء حساب</button>
+            <button id="cardioraGoogleAuthBtn" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;background:#f8fafc;color:#111;font-weight:bold;cursor:pointer;">متابعة عبر Google</button>
+            <div id="cardioraAuthMsg" style="margin-top:10px;font-size:12px;color:#b91c1c;"></div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+
+        document.getElementById("closeCardioraAuth").onclick = () => {
+          modal.style.display = "none";
+        };
+
+        document.getElementById("cardioraEmailAuthBtn").onclick = async () => {
+          const email = document.getElementById("cardioraAuthEmail").value.trim();
+          const pass = document.getElementById("cardioraAuthPass").value;
+          const remember = document.getElementById("cardioraRememberMe").checked;
+          const msg = document.getElementById("cardioraAuthMsg");
+          msg.textContent = "";
+
+          try {
+            await auth.setPersistence(
+              remember
+                ? firebase.auth.Auth.Persistence.LOCAL
+                : firebase.auth.Auth.Persistence.SESSION
+            );
+            try {
+              await auth.signInWithEmailAndPassword(email, pass);
+            } catch (err) {
+              if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+                await auth.createUserWithEmailAndPassword(email, pass);
+              } else {
+                throw err;
+              }
+            }
+          } catch (e) {
+            msg.textContent = e.message || "حدث خطأ أثناء تسجيل الدخول";
+          }
+        };
+
+        document.getElementById("cardioraGoogleAuthBtn").onclick = async () => {
+          const remember = document.getElementById("cardioraRememberMe").checked;
+          const msg = document.getElementById("cardioraAuthMsg");
+          msg.textContent = "";
+          try {
+            await auth.setPersistence(
+              remember
+                ? firebase.auth.Auth.Persistence.LOCAL
+                : firebase.auth.Auth.Persistence.SESSION
+            );
+            const provider = new firebase.auth.GoogleAuthProvider();
+            await auth.signInWithPopup(provider);
+          } catch (e) {
+            msg.textContent = e.message || "تعذر الدخول عبر Google";
+          }
+        };
+      }
+      modal.style.display = "flex";
+    }
+
+    function launchPaddleCheckout(user, planKey, priceId) {
+      Paddle.Checkout.open({
+        items: [{ priceId, quantity: 1 }],
+        customer: {
+          email: user.email || undefined
+        },
+        customData: {
+          userId: user.uid,
+          plan: planKey
+        }
+      });
+    }
+
+    // استدعِ هذه الدالة من أزرار الدفع: startPaidCheckout('monthly') أو startPaidCheckout('yearly')
+    window.startPaidCheckout = function (planOrPriceId = "monthly") {
+      const planKey = PADDLE_PRICES[planOrPriceId] ? planOrPriceId : "custom";
+      const priceId = PADDLE_PRICES[planOrPriceId] || planOrPriceId;
+      const user = auth.currentUser;
+
+      if (!user) {
+        pendingCheckout = { planKey, priceId };
+        openAuthModal();
+        return;
+      }
+
+      launchPaddleCheckout(user, planKey, priceId);
+    };
+
+    async function loadUserSubscription(user) {
+      const topBtn = document.querySelector("[data-auth-btn]") || document.getElementById("signInUpBtn");
+
+      if (!user) {
+        window.cardioraUserPaid = false;
+        if (topBtn) topBtn.textContent = "Sign In - Up";
+        return;
+      }
+
+      const modal = document.getElementById("cardioraAuthModal");
+      if (modal) modal.style.display = "none";
+
+      const userRef = db.collection("users").doc(user.uid);
+      const docSnap = await userRef.get();
+
+      if (!docSnap.exists) {
+        await userRef.set({ email: user.email || "", hasPaid: false }, { merge: true });
+        window.cardioraUserPaid = false;
+      } else {
+        window.cardioraUserPaid = Boolean(docSnap.data().hasPaid);
+      }
+
+      if (topBtn) {
+        topBtn.textContent = window.cardioraUserPaid ? "Paid / Pro" : (user.email || "Account");
+      }
+
+      if (pendingCheckout) {
+        const next = pendingCheckout;
+        pendingCheckout = null;
+        launchPaddleCheckout(user, next.planKey, next.priceId);
+      }
+    }
+
+    auth.onAuthStateChanged((user) => {
+      loadUserSubscription(user).catch(console.error);
+    });
+  })();
+</script>
 </html>
