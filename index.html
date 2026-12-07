@@ -4193,5 +4193,79 @@
     Paddle.Checkout.open(options);
   }
 </script>
+<button id="authTopBtn" type="button" onclick="window.cardioraGoogleSignIn()">
+  Sign In / Sign Up
+</button>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithRedirect,
+    getRedirectResult,
+    onAuthStateChanged,
+    signOut,
+  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    appId: "YOUR_APP_ID",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
+  function updateAuthButton(user) {
+    const btn = document.getElementById("authTopBtn");
+    if (!btn) return;
+
+    if (user) {
+      btn.textContent = user.displayName || user.email || "Signed In";
+      btn.onclick = () => window.cardioraGoogleSignOut();
+    } else {
+      btn.textContent = "Sign In / Sign Up";
+      btn.onclick = () => window.cardioraGoogleSignIn();
+    }
+  }
+
+  getRedirectResult(auth).catch((err) => {
+    console.error("Firebase redirect error:", err.code, err.message);
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    updateAuthButton(user);
+    window.cardioraUser = user || null;
+  });
+
+  window.cardioraGoogleSignIn = async function () {
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      console.error("Firebase popup error:", err.code, err.message);
+      if (
+        err.code === "auth/popup-blocked" ||
+        err.code === "auth/operation-not-supported-in-this-environment" ||
+        err.code === "auth/cancelled-popup-request"
+      ) {
+        await signInWithRedirect(auth, provider);
+      } else {
+        console.error("Sign-in failed:", err.message);
+      }
+    }
+  };
+
+  window.cardioraGoogleSignOut = async function () {
+    try {
+      await signOut(auth);
+    } catch (err) {
+      console.error("Sign-out error:", err.message);
+    }
+  };
+</script>
 </html>
