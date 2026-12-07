@@ -3824,41 +3824,15 @@
           </button>
         </div>
 
-    <script type="module">
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-      import {
-        getAuth,
-        onAuthStateChanged,
-        GoogleAuthProvider,
-        signInWithPopup,
-        createUserWithEmailAndPassword,
-        signInWithEmailAndPassword,
-        signOut
-      } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-      // Replace with your real Firebase Web App config from Firebase Console
-      const FIREBASE_CONFIG = {
-        apiKey: "YOUR_FIREBASE_API_KEY",
-        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-        projectId: "YOUR_PROJECT_ID",
-        appId: "YOUR_FIREBASE_APP_ID"
-      };
-
-      const hasRealConfig =
-        FIREBASE_CONFIG.apiKey &&
-        !FIREBASE_CONFIG.apiKey.startsWith("YOUR_") &&
-        FIREBASE_CONFIG.projectId &&
-        !FIREBASE_CONFIG.projectId.startsWith("YOUR_");
-
-      let auth = null;
-      let googleProvider = null;
-
-      if (hasRealConfig) {
-        const app = initializeApp(FIREBASE_CONFIG);
-        auth = getAuth(app);
-        googleProvider = new GoogleAuthProvider();
-        googleProvider.setCustomParameters({ prompt: "select_account" });
-      }
+   const firebaseConfig = {
+  apiKey: "AIzaSyCGQ4nixcgscibTFfwHoQMHS6jmZic68D8",
+  authDomain: "cardioramed.firebaseapp.com",
+  projectId: "cardioramed",
+  storageBucket: "cardioramed.firebasestorage.app",
+  messagingSenderId: "637086377479",
+  appId: "1:637086377479:web:6cb2d989f426c240c16ca2",
+  measurementId: "G-BT2BN06YSS"
+};
 
       // Mount #userAuthBar cleanly inside the top header controls container
       const authBar = document.getElementById("userAuthBar");
