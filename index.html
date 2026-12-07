@@ -4141,36 +4141,57 @@
 
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
-  const PADDLE_CLIENT_TOKEN = "test_176e137df7eff9b782958dcc2fe";
-  const PRICE_MONTHLY = "pri_01m92x6c7rcjsyx3ygt95s9zmh";
-  const PRICE_YEARLY  = "pri_01m92x89azrq7ebwc4xrac3jna";
-  const DISCOUNT_SHAHEM100 = "Shahem100";
+  const PADDLE_SANDBOX_TOKEN = "test_176e137df7eff9b782958dcc2fe";
+  const PADDLE_PRICES = {
+    monthly: "pri_01m92x6c7rcjsyx3ygt95s9zmh",
+    yearly: "pri_01m92x89azrq7ebwc4xrac3jna",
+  };
 
-  Paddle.Environment.set("sandbox");
-  Paddle.Initialize({
-    token: PADDLE_CLIENT_TOKEN
-  });
+  let isPaddleInitialized = false;
 
-  function startPaddlePay(priceId, promoCode) {
-    if (!window.Paddle || !Paddle.Checkout) return;
+  function ensurePaddleReady() {
+    if (isPaddleInitialized) return true;
+    if (!window.Paddle || typeof window.Paddle.Initialize !== "function") {
+      console.error("Paddle.js لم يتم تحميله بعد.");
+      return false;
+    }
+
+    Paddle.Environment.set("sandbox");
+    Paddle.Initialize({
+      token: PADDLE_SANDBOX_TOKEN,
+      eventCallback: function (event) {
+        if (event.name === "checkout.completed") {
+          console.log("تم إتمام الدفع بنجاح:", event.data);
+          window.dispatchEvent(new CustomEvent("cardiora:checkoutCompleted", { detail: event.data }));
+        }
+      },
+    });
+
+    isPaddleInitialized = true;
+    return true;
+  }
+
+  window.addEventListener("load", ensurePaddleReady);
+
+  function openCardioraCheckout(plan, discountCode = "") {
+    if (!ensurePaddleReady()) return;
+
+    const priceId = PADDLE_PRICES[plan];
+    if (!priceId) {
+      console.error("خطة الاشتراك غير معروفة:", plan);
+      return;
+    }
 
     const options = {
-      items: [{ priceId: priceId, quantity: 1 }]
+      items: [{ priceId, quantity: 1 }],
     };
 
-    if (promoCode) {
-      options.discountCode = promoCode;
+    if (discountCode && discountCode.trim()) {
+      options.discountCode = discountCode.trim();
     }
 
     Paddle.Checkout.open(options);
   }
-
-  function openCheckout(priceId, promoCode) {
-    startPaddlePay(priceId, promoCode);
-  }
-
-  function openCardioraCheckout(priceId, userEmail, promoCode) {
-    startPaddlePay(priceId, promoCode);
-  }
 </script>
+
 </html>
