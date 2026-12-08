@@ -2780,7 +2780,7 @@ googleSignInBtn?.addEventListener("click", async () => {
       token: "test_176e137df7eff9b782958dcc2fe"
     });
 
-    const PENDING_KEY = "cardioraPendingCheckout";
+        const PENDING_KEY = "cardioraPendingCheckout";
     window.cardioraUserPaid = false;
     let isLaunchingCheckout = false;
 
@@ -2799,8 +2799,37 @@ googleSignInBtn?.addEventListener("click", async () => {
       }
     }
 
+    function renderAccountPaidStatus(user, isPaid) {
+      const displayName = (user && (user.displayName || user.email)) || "User";
+      const topBtn = document.querySelector("[data-auth-btn]") || document.getElementById("signInUpBtn");
+
+      if (topBtn) {
+        topBtn.textContent = isPaid ? `Paid (${displayName})` : displayName;
+      }
+
+      let statusBox = document.getElementById("cardioraPaidAccountNote");
+      if (!statusBox && user) {
+        statusBox = document.createElement("div");
+        statusBox.id = "cardioraPaidAccountNote";
+        statusBox.style.cssText = "font-size:12px;font-weight:600;color:#0f766e;margin:6px 0;";
+        const target = document.querySelector("header") || document.body;
+        target.appendChild(statusBox);
+      }
+
+      if (statusBox) {
+        statusBox.textContent = isPaid
+          ? `${displayName} paid for this account (1 time)`
+          : "";
+      }
+    }
+
     function launchPaddleCheckout(user, planKey, priceId) {
       if (!user || !priceId) return;
+      if (window.cardioraUserPaid) {
+        const displayName = user.displayName || user.email || "This account";
+        alert(`${displayName} has already paid for this account.`);
+        return;
+      }
       if (!window.Paddle || !Paddle.Checkout) {
         console.error("Paddle is not initialized yet.");
         return;
@@ -2901,7 +2930,6 @@ googleSignInBtn?.addEventListener("click", async () => {
       modal.style.display = "flex";
     }
 
-    // Call from payment buttons: startPaidCheckout('monthly') or startPaidCheckout('yearly')
     window.startPaidCheckout = function (planOrPriceId = "monthly") {
       const planKey = PADDLE_PRICES[planOrPriceId] ? planOrPriceId : "custom";
       const priceId = PADDLE_PRICES[planOrPriceId] || planOrPriceId;
@@ -2910,6 +2938,13 @@ googleSignInBtn?.addEventListener("click", async () => {
       if (!user) {
         savePendingCheckout(planKey, priceId);
         openAuthModal();
+        return;
+      }
+
+      if (window.cardioraUserPaid) {
+        sessionStorage.removeItem(PENDING_KEY);
+        renderAccountPaidStatus(user, true);
+        alert(`${user.displayName || user.email} has already paid for this account.`);
         return;
       }
 
@@ -2925,6 +2960,8 @@ googleSignInBtn?.addEventListener("click", async () => {
       if (!user) {
         window.cardioraUserPaid = false;
         if (topBtn) topBtn.textContent = "Sign In - Up";
+        const statusBox = document.getElementById("cardioraPaidAccountNote");
+        if (statusBox) statusBox.textContent = "";
         return;
       }
 
@@ -2938,7 +2975,11 @@ googleSignInBtn?.addEventListener("click", async () => {
         const docSnap = await userRef.get();
 
         if (!docSnap.exists) {
-          await userRef.set({ email: user.email || "", hasPaid: false }, { merge: true });
+          await userRef.set({
+            email: user.email || "",
+            name: user.displayName || "",
+            hasPaid: false
+          }, { merge: true });
           window.cardioraUserPaid = false;
         } else {
           window.cardioraUserPaid = Boolean(docSnap.data().hasPaid);
@@ -2947,12 +2988,16 @@ googleSignInBtn?.addEventListener("click", async () => {
         console.error("Firestore profile check error:", err);
       }
 
-      if (topBtn) {
-        topBtn.textContent = window.cardioraUserPaid ? "Paid / Pro" : (user.email || "Account");
-      }
+      renderAccountPaidStatus(user, window.cardioraUserPaid);
 
-      if (nextCheckout) {
+      if (nextCheckout && !window.cardioraUserPaid) {
         launchPaddleCheckout(user, nextCheckout.planKey, nextCheckout.priceId);
+      }
+    }
+
+    auth.onAuthStateChanged((user) => {
+      loadUserSubscription(user);
+    });
       }
     }
 
