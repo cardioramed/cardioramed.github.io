@@ -2780,8 +2780,49 @@ googleSignInBtn?.addEventListener("click", async () => {
       token: "test_176e137df7eff9b782958dcc2fe"
     });
 
-    let pendingCheckout = null;
+    const PENDING_KEY = "cardioraPendingCheckout";
     window.cardioraUserPaid = false;
+    let isLaunchingCheckout = false;
+
+    function savePendingCheckout(planKey, priceId) {
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify({ planKey, priceId }));
+    }
+
+    function readAndClearPendingCheckout() {
+      const raw = sessionStorage.getItem(PENDING_KEY);
+      sessionStorage.removeItem(PENDING_KEY);
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function launchPaddleCheckout(user, planKey, priceId) {
+      if (!user || !priceId) return;
+      if (!window.Paddle || !Paddle.Checkout) {
+        console.error("Paddle is not initialized yet.");
+        return;
+      }
+      if (isLaunchingCheckout) return;
+
+      isLaunchingCheckout = true;
+      setTimeout(() => {
+        isLaunchingCheckout = false;
+      }, 1500);
+
+      Paddle.Checkout.open({
+        items: [{ priceId, quantity: 1 }],
+        customer: {
+          email: user.email || undefined
+        },
+        customData: {
+          userId: user.uid,
+          plan: planKey
+        }
+      });
+    }
 
     function openAuthModal() {
       let modal = document.getElementById("cardioraAuthModal");
@@ -2810,6 +2851,7 @@ googleSignInBtn?.addEventListener("click", async () => {
 
         document.getElementById("closeCardioraAuth").onclick = () => {
           modal.style.display = "none";
+          sessionStorage.removeItem(PENDING_KEY);
         };
 
         document.getElementById("cardioraEmailAuthBtn").onclick = async () => {
@@ -2859,108 +2901,65 @@ googleSignInBtn?.addEventListener("click", async () => {
       modal.style.display = "flex";
     }
 
-    function launchPaddleCheckout(user, planKey, priceId) {
-  if (!window.Paddle || !Paddle.Checkout) {
-    console.error("Paddle is not initialized yet.");
-    return;
-  }
+    // Call from payment buttons: startPaidCheckout('monthly') or startPaidCheckout('yearly')
+    window.startPaidCheckout = function (planOrPriceId = "monthly") {
+      const planKey = PADDLE_PRICES[planOrPriceId] ? planOrPriceId : "custom";
+      const priceId = PADDLE_PRICES[planOrPriceId] || planOrPriceId;
+      const user = auth.currentUser;
 
-  Paddle.Checkout.open({
-    items: [{ priceId, quantity: 1 }],
-    customer: {
-      email: user.email || undefined
-    },
-    customData: {
-      userId: user.uid,
-      plan: planKey
+      if (!user) {
+        savePendingCheckout(planKey, priceId);
+        openAuthModal();
+        return;
+      }
+
+      sessionStorage.removeItem(PENDING_KEY);
+      launchPaddleCheckout(user, planKey, priceId);
+    };
+
+    window.openCardioraAuthModal = openAuthModal;
+
+    async function loadUserSubscription(user) {
+      const topBtn = document.querySelector("[data-auth-btn]") || document.getElementById("signInUpBtn");
+
+      if (!user) {
+        window.cardioraUserPaid = false;
+        if (topBtn) topBtn.textContent = "Sign In - Up";
+        return;
+      }
+
+      const modal = document.getElementById("cardioraAuthModal");
+      if (modal) modal.style.display = "none";
+
+      const nextCheckout = readAndClearPendingCheckout();
+
+      try {
+        const userRef = db.collection("users").doc(user.uid);
+        const docSnap = await userRef.get();
+
+        if (!docSnap.exists) {
+          await userRef.set({ email: user.email || "", hasPaid: false }, { merge: true });
+          window.cardioraUserPaid = false;
+        } else {
+          window.cardioraUserPaid = Boolean(docSnap.data().hasPaid);
+        }
+      } catch (err) {
+        console.error("Firestore profile check error:", err);
+      }
+
+      if (topBtn) {
+        topBtn.textContent = window.cardioraUserPaid ? "Paid / Pro" : (user.email || "Account");
+      }
+
+      if (nextCheckout) {
+        launchPaddleCheckout(user, nextCheckout.planKey, nextCheckout.priceId);
+      }
     }
-  });
-}
 
-function readPendingCheckout() {
-  if (typeof pendingCheckout !== "undefined" && pendingCheckout) {
-    const item = pendingCheckout;
-    pendingCheckout = null;
-    sessionStorage.removeItem("cardioraPendingCheckout");
-    return item;
-  }
-
-  const raw = sessionStorage.getItem("cardioraPendingCheckout");
-  if (!raw) return null;
-
-  sessionStorage.removeItem("cardioraPendingCheckout");
-  try {
-    return JSON.parse(raw);
-  } catch (e) {
-    return null;
-  }
-}
-
-function savePendingCheckout(planKey, priceId) {
-  const payload = { planKey, priceId };
-  if (typeof pendingCheckout !== "undefined") {
-    pendingCheckout = payload;
-  }
-  sessionStorage.setItem("cardioraPendingCheckout", JSON.stringify(payload));
-}
-
-// Call from payment buttons: startPaidCheckout('monthly') or startPaidCheckout('yearly')
-window.startPaidCheckout = function (planOrPriceId = "monthly") {
-  const planKey = PADDLE_PRICES[planOrPriceId] ? planOrPriceId : "custom";
-  const priceId = PADDLE_PRICES[planOrPriceId] || planOrPriceId;
-  const user = auth.currentUser;
-
-  if (!user) {
-    savePendingCheckout(planKey, priceId);
-    if (typeof openAuthModal === "function") {
-      openAuthModal();
-    }
-    return;
-  }
-
-  launchPaddleCheckout(user, planKey, priceId);
-};
-
-async function loadUserSubscription(user) {
-  const topBtn = document.querySelector("[data-auth-btn]") || document.getElementById("signInUpBtn");
-
-  if (!user) {
-    window.cardioraUserPaid = false;
-    if (topBtn) topBtn.textContent = "Sign In - Up";
-    return;
-  }
-
-  const modal = document.getElementById("cardioraAuthModal");
-  if (modal) modal.style.display = "none";
-
-  const nextCheckout = readPendingCheckout();
-
-  try {
-    const firestoreDb = typeof db !== "undefined" ? db : firebase.firestore();
-    const userRef = firestoreDb.collection("users").doc(user.uid);
-    const docSnap = await userRef.get();
-
-    if (!docSnap.exists) {
-      await userRef.set({ email: user.email || "", hasPaid: false }, { merge: true });
-      window.cardioraUserPaid = false;
-    } else {
-      window.cardioraUserPaid = Boolean(docSnap.data().hasPaid);
-    }
-  } catch (err) {
-    console.error("Firestore profile check error:", err);
-  }
-
-  if (topBtn) {
-    topBtn.textContent = window.cardioraUserPaid ? "Paid / Pro" : (user.email || "Account");
-  }
-
-  if (nextCheckout) {
-    launchPaddleCheckout(user, nextCheckout.planKey, nextCheckout.priceId);
-  }
-}
-
-auth.onAuthStateChanged((user) => {
-  loadUserSubscription(user).catch(console.error);
-});
+    auth.onAuthStateChanged((user) => {
+      loadUserSubscription(user).catch(console.error);
+    });
+  })();
+</script>
 </script>
 </html>
