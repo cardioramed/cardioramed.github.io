@@ -2688,21 +2688,31 @@
             toggleAuthModeBtn.textContent = isSignUpMode ? "Sign In" : "Create Account";
             authMessage.textContent = "";
         });
+googleSignInBtn?.addEventListener("click", async () => {
+  try {
+    setAuthMsg("Connecting to Google...", false);
+    await signInWithPopup(auth, googleProvider);
+    setAuthMsg("", false);
+    authModal.classList.add("hidden");
+    authModal.classList.remove("flex");
 
-        googleSignInBtn?.addEventListener("click", async () => {
-            try {
-                setAuthMsg("Connecting to Google...", false);
-                await signInWithPopup(auth, googleProvider);
-                authModal.classList.add("hidden");
-                authModal.classList.remove("flex");
-            } catch (err) {
-                if (isInEmbeddedIframe() && err && (err.code === "auth/popup-blocked" || err.code === "auth/unauthorized-domain" || err.code === "auth/operation-not-supported-in-this-environment")) {
-                    setAuthMsg("Embedded Preview blocks Google OAuth popups. Open https://cardioramed.github.io directly in Safari/Chrome to sign in with Google — نافذة المعاينة تمنع تسجيل الدخول بـ Google، افتح موقعك مباشرة في المتصفح.");
-                } else {
-                    setAuthMsg(err && err.message ? err.message : "Google Sign-In failed.");
-                }
-            }
-        });
+    // Resume pending Paddle checkout immediately after sign-in
+    const rawPending = sessionStorage.getItem("cardioraPendingCheckout");
+    if (rawPending) {
+      sessionStorage.removeItem("cardioraPendingCheckout");
+      const nextCheckout = JSON.parse(rawPending);
+      if (typeof launchPaddleCheckout === "function" && auth.currentUser) {
+        launchPaddleCheckout(auth.currentUser, nextCheckout.planKey, nextCheckout.priceId);
+      }
+    }
+  } catch (err) {
+    if (isInEmbeddedIframe() && err && (err.code === "auth/popup-blocked" || err.code === "auth/unauthorized-domain" || err.code === "auth/operation-not-supported-in-this-environment")) {
+      setAuthMsg("Embedded Preview blocks Google OAuth popups. Open https://cardioramed.github.io directly in Safari/Chrome to sign in with Google.", true);
+    } else {
+      setAuthMsg(err && err.message ? err.message : "Google Sign-In failed.", true);
+    }
+  }
+});
 
         emailAuthForm?.addEventListener("submit", async (e) => {
             e.preventDefault();
