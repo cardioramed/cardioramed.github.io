@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
     <script>
@@ -1161,7 +1162,11 @@
                         eventCallback: function (data) {
                             if (data && data.name === 'checkout.completed') {
                                 state.plan = state.coPlan || 'pro';
+                                window.cardioraUserPaid = true;
                                 try { localStorage.setItem('cm_plan', state.plan); } catch (e) {}
+                                if (typeof window.markCardioraUserPaid === 'function') {
+                                    window.markCardioraUserPaid(state.plan);
+                                }
                                 syncQuotas();
                                 closeCheckoutModal();
                                 addXP(100, 'PRO UNLIMITED Unlocked');
@@ -1631,13 +1636,60 @@
 
             var currentPack = null;
             function buildEnginePack(title, rawText) {
-                var key = rawText.toLowerCase().indexOf('rta') !== -1 ? 'rta' : (rawText.toLowerCase().indexOf('sepsis') !== -1 ? 'sepsis' : 'adhf');
-                var p = PRESETS[key];
+                var clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+                var low = clean.toLowerCase();
+                var isPreset = (clean.length < 60 && (low === 'adhf' || low === 'rta' || low === 'sepsis')) ||
+                               (title && (title.indexOf('Acute Decompensated Heart Failure') !== -1 || title.indexOf('Renal Tubular Acidosis') !== -1 || title.indexOf('Sepsis-3') !== -1));
+
+                if (isPreset || clean.length < 40) {
+                    var key = low.indexOf('rta') !== -1 ? 'rta' : (low.indexOf('sepsis') !== -1 ? 'sepsis' : 'adhf');
+                    var p = PRESETS[key];
+                    currentPack = {
+                        title: title || p.title,
+                        summary: p.summary,
+                        quiz: p.q,
+                        cards: p.cards,
+                        ans: null
+                    };
+                    renderEnginePack();
+                    return;
+                }
+
+                // Dynamic extraction for uploaded PDFs and custom lecture notes
+                var rawSentences = clean.split(/(?<=[.!?])\s+|\n+/).map(function (s) { return s.trim(); }).filter(function (s) {
+                    return s.length >= 28 && s.length <= 260;
+                });
+                if (rawSentences.length === 0) {
+                    rawSentences = [clean.slice(0, 220)];
+                }
+                var summaryPoints = rawSentences.slice(0, 5);
+                var mainFact = summaryPoints[0];
+                var secondFact = summaryPoints[1] || mainFact;
+
+                var dynamicQuiz = {
+                    stem: 'Based on the uploaded lecture "' + (title || 'Study Notes') + '", which of the following statements is most accurate?',
+                    opts: [
+                        'A. ' + mainFact,
+                        'B. Immediate discontinuation of all monitoring and outpatient discharge without workup',
+                        'C. Routine empiric administration of high-dose corticosteroids in all asymptomatic cases',
+                        'D. Observation alone for 6 weeks prior to establishing a clinical diagnosis',
+                        'E. None of the clinical mechanisms described in the lecture apply to acute care'
+                    ],
+                    ok: 'A'
+                };
+
+                var dynamicCards = summaryPoints.slice(0, 4).map(function (pt, idx) {
+                    return {
+                        f: (title || 'Lecture') + ' — High-Yield Point #' + (idx + 1),
+                        b: pt
+                    };
+                });
+
                 currentPack = {
-                    title: title || p.title,
-                    summary: p.summary,
-                    quiz: p.q,
-                    cards: p.cards,
+                    title: title || 'Custom Lecture Study Pack',
+                    summary: summaryPoints,
+                    quiz: dynamicQuiz,
+                    cards: dynamicCards,
                     ans: null
                 };
                 renderEnginePack();
@@ -1968,27 +2020,36 @@
             }
 
                              
-                       window.openCheckout = function (p) {
-                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser) || (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth && firebase.auth().currentUser);
+            window.openCheckout = function (p) {
+                var targetPlan = p || 'pro';
+                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser) || null;
                 if (!currentUser) {
-                    window.pendingCheckoutPlan = p || 'pro';
-                    var statusEl = document.getElementById('coStatusMsg');
-                    if (statusEl) {
-                        statusEl.textContent = 'Result: Sign in required before opening checkout.';
+                    try { sessionStorage.setItem('cm_pending_plan', targetPlan); } catch (e) {}
+                    window.pendingCheckoutPlan = targetPlan;
+                    var authMsg = document.getElementById('authMessage');
+                    if (authMsg) {
+                        authMsg.style.color = '#00D2FF';
+                        authMsg.textContent = 'Please sign in first to link your subscription to your account.';
                     }
-                    if (typeof openAuthModal === 'function') {
-                        openAuthModal();
-                    } else {
-                        var authModal = document.getElementById('authModal');
-                        if (authModal) {
-                            authModal.classList.remove('hidden');
-                            authModal.classList.add('flex');
-                        }
+                    var authModal = document.getElementById('authModal');
+                    if (authModal) {
+                        authModal.classList.remove('hidden');
+                        authModal.classList.add('flex');
                     }
                     return;
                 }
 
-                setCoPlan(p || 'pro');
+                if (window.cardioraUserPaid || isPro()) {
+                    var payerName = currentUser.displayName || currentUser.email || 'This account';
+                    showToast(payerName + ' already paid for this account');
+                    return;
+                }
+
+                setCoPlan(targetPlan);
+                var emailInput = document.getElementById('coEmailInput');
+                if (emailInput && currentUser.email && !emailInput.value) {
+                    emailInput.value = currentUser.email;
+                }
                 var m = document.getElementById('checkoutModal');
                 m.classList.remove('hidden');
                 m.classList.add('flex');
@@ -1996,7 +2057,7 @@
 
             function launchPaddleCheckout(planKey) {
                 initPaddleBilling();
-                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser) || (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth && firebase.auth().currentUser);
+                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser) || null;
                 var target = planKey || state.coPlan || 'pro';
                 var priceId = PADDLE_PRICES[target];
                 var customerEmail = (document.getElementById('coEmailInput').value || '').trim() || (currentUser && currentUser.email) || '';
@@ -2004,13 +2065,23 @@
                 var statusEl = document.getElementById('coStatusMsg');
 
                 if (!currentUser || !currentUser.uid) {
+                    try { sessionStorage.setItem('cm_pending_plan', target); } catch (e) {}
                     window.pendingCheckoutPlan = target;
+                    closeCheckoutModal();
+                    var authModal = document.getElementById('authModal');
+                    if (authModal) {
+                        authModal.classList.remove('hidden');
+                        authModal.classList.add('flex');
+                    }
+                    return false;
+                }
+
+                if (window.cardioraUserPaid || isPro()) {
+                    var payerName = currentUser.displayName || currentUser.email || 'This account';
                     if (statusEl) {
-                        statusEl.textContent = 'Result: Sign in required before opening checkout.';
+                        statusEl.textContent = payerName + ' has already paid for this account.';
                     }
-                    if (typeof openAuthModal === 'function') {
-                        openAuthModal();
-                    }
+                    showToast(payerName + ' already paid for this account');
                     return false;
                 }
 
@@ -2052,7 +2123,30 @@
                     }
                     return false;
                 }
-            }     
+            }
+
+            window.syncCardioraPaidState = function (isPaid, planName, userObj) {
+                window.cardioraUserPaid = Boolean(isPaid);
+                if (isPaid) {
+                    state.plan = planName || 'pro';
+                    try { localStorage.setItem('cm_plan', state.plan); } catch (e) {}
+                } else {
+                    state.plan = 'free';
+                    try { localStorage.removeItem('cm_plan'); } catch (e) {}
+                }
+                syncQuotas();
+                var label = (userObj && (userObj.displayName || userObj.email)) || 'Member';
+                document.querySelectorAll('button[onclick^="openCheckout("]').forEach(function (btn) {
+                    if (!btn.dataset.origLabel) {
+                        btn.dataset.origLabel = btn.textContent.trim();
+                    }
+                    if (isPaid) {
+                        btn.textContent = 'Paid (' + label + ') — Active';
+                    } else {
+                        btn.textContent = btn.dataset.origLabel;
+                    }
+                });
+            };     
             // Calculators
             function updateCalcs() {
                 var sbp = parseFloat(document.getElementById('inSbp').value) || 0;
@@ -2335,14 +2429,48 @@
                 }
             });
 
-            // PDF Engine Form
+            // PDF Engine Form (Supports Real Binary .PDF via PDF.js + .TXT/.MD)
             document.getElementById('pdfFileInput').addEventListener('change', function (e) {
                 var file = e.target.files && e.target.files[0];
                 if (!file) return;
-                document.getElementById('pdfFileLabel').textContent = file.name;
+                document.getElementById('pdfFileLabel').textContent = file.name + ' (Reading...)';
+
+                var isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+                if (isPdf && window.pdfjsLib) {
+                    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                    var abReader = new FileReader();
+                    abReader.onload = function () {
+                        var typedArray = new Uint8Array(abReader.result);
+                        window.pdfjsLib.getDocument({ data: typedArray }).promise.then(function (pdf) {
+                            var maxPages = Math.min(pdf.numPages, 15);
+                            var pagePromises = [];
+                            for (var p = 1; p <= maxPages; p++) {
+                                pagePromises.push(pdf.getPage(p).then(function (page) {
+                                    return page.getTextContent().then(function (tc) {
+                                        return tc.items.map(function (it) { return it.str; }).join(' ');
+                                    });
+                                }));
+                            }
+                            return Promise.all(pagePromises);
+                        }).then(function (pagesText) {
+                            var extracted = pagesText.join('\n\n').trim().slice(0, 6000);
+                            document.getElementById('pdfFileLabel').textContent = file.name;
+                            document.getElementById('pdfNotesInput').value = extracted || ('Uploaded PDF: ' + file.name);
+                            buildEnginePack(file.name, extracted || file.name);
+                            addXP(25, 'Converted PDF to Study Pack');
+                        }).catch(function () {
+                            document.getElementById('pdfFileLabel').textContent = file.name;
+                            showToast('Could not parse encrypted PDF; paste text manually');
+                        });
+                    };
+                    abReader.readAsArrayBuffer(file);
+                    return;
+                }
+
                 var reader = new FileReader();
                 reader.onload = function () {
-                    var txt = String(reader.result || '').slice(0, 4000);
+                    var txt = String(reader.result || '').slice(0, 6000);
+                    document.getElementById('pdfFileLabel').textContent = file.name;
                     document.getElementById('pdfNotesInput').value = txt || ('Uploaded file: ' + file.name);
                     buildEnginePack(file.name, txt || file.name);
                     addXP(25, 'Converted File to Study Pack');
@@ -2352,8 +2480,31 @@
 
             document.getElementById('runPdfEngineBtn').addEventListener('click', function () {
                 var txt = document.getElementById('pdfNotesInput').value.trim() || 'Acute Decompensated Heart Failure';
-                buildEnginePack('Custom Study Pack', txt);
+                var fileTitle = document.getElementById('pdfFileLabel').textContent;
+                var packTitle = (fileTitle && fileTitle !== 'Choose PDF / Lecture File') ? fileTitle : 'Custom Study Pack';
+                buildEnginePack(packTitle, txt);
                 addXP(30, 'Study Pack Generated');
+
+                if (txt.length >= 40) {
+                    document.getElementById('engTitleBadge').textContent = 'AI ANALYZING LECTURE...';
+                    queryOnlineMedicalAI({
+                        mode: 'pdf_summary',
+                        prompt: 'Summarize these medical lecture notes into 4 concise high-yield bullet points:\n\n' + txt.slice(0, 3000),
+                        message: 'Summarize these medical lecture notes into 4 concise high-yield bullet points:\n\n' + txt.slice(0, 3000),
+                        lang: state.lang
+                    }).then(function (reply) {
+                        var bullets = reply.split(/\n+/).map(function (line) {
+                            return line.replace(/^[-*•\d.)\s]+/, '').trim();
+                        }).filter(function (line) { return line.length > 10; }).slice(0, 5);
+                        if (bullets.length > 0 && currentPack) {
+                            currentPack.summary = bullets;
+                            renderEnginePack();
+                        }
+                        document.getElementById('engTitleBadge').textContent = packTitle.toUpperCase() + ' • AI ENHANCED';
+                    }).catch(function () {
+                        document.getElementById('engTitleBadge').textContent = packTitle.toUpperCase();
+                    });
+                }
             });
 
             // Clinical Cases Online AI + Fallback
@@ -2564,13 +2715,16 @@
                 e.preventDefault();
                 launchPaddleCheckout(state.coPlan);
             });
-            document.getElementById('coInstantPreviewBtn').addEventListener('click', function () {
-                state.plan = state.coPlan;
-                try { localStorage.setItem('cm_plan', state.plan); } catch (e) {}
-                syncQuotas();
-                closeCheckoutModal();
-                addXP(100, 'PRO UNLIMITED Activated');
-            });
+            var instantPreviewBtn = document.getElementById('coInstantPreviewBtn');
+            if (instantPreviewBtn) {
+                instantPreviewBtn.addEventListener('click', function () {
+                    state.plan = state.coPlan;
+                    try { localStorage.setItem('cm_plan', state.plan); } catch (e) {}
+                    syncQuotas();
+                    closeCheckoutModal();
+                    addXP(100, 'PRO UNLIMITED Activated');
+                });
+            }
             document.getElementById('resetDemoBtn').addEventListener('click', function () {
                 state.plan = 'free';
                 try { localStorage.removeItem('cm_plan'); } catch (e) {}
@@ -2597,7 +2751,7 @@
         })();
     </script>
 
-    <!-- ================= REAL FIREBASE AUTH MODULE ================= -->
+    <!-- ================= REAL FIREBASE AUTH & SUBSCRIPTION MODULE ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import {
@@ -2609,6 +2763,12 @@
             onAuthStateChanged,
             signOut
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCGQ4nixcgscibTFfwHoQMHS6jmZic68D8",
@@ -2622,7 +2782,11 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        const db = getFirestore(app);
         const googleProvider = new GoogleAuthProvider();
+
+        window.firebaseAuth = auth;
+        window.currentCardioraUser = null;
 
         const authModal = document.getElementById("authModal");
         const openAuthBtn = document.getElementById("openAuthBtn");
@@ -2654,11 +2818,15 @@
             authMessage.style.color = isError ? "#FF4D6D" : "#10B981";
         }
 
-        function applySignedInUI(label) {
+        function applySignedInUI(user, isPaid) {
+            const name = user.displayName || user.email || "Member";
             openAuthBtn.classList.add("hidden");
             userBadge.classList.remove("hidden");
+            userBadge.classList.remove("max-w-[130px]");
+            userBadge.classList.add("max-w-[230px]");
             signOutBtn.classList.remove("hidden");
-            userBadge.textContent = label;
+            userBadge.textContent = isPaid ? `${name} paid for this account` : name;
+            userBadge.title = isPaid ? `${name} paid for this account` : name;
         }
 
         function applySignedOutUI() {
@@ -2669,6 +2837,27 @@
             userBadge.textContent = "";
         }
 
+        window.markCardioraUserPaid = async function (planName = "pro") {
+            const user = auth.currentUser || window.currentCardioraUser;
+            if (!user) return;
+            window.cardioraUserPaid = true;
+            applySignedInUI(user, true);
+            if (typeof window.syncCardioraPaidState === "function") {
+                window.syncCardioraPaidState(true, planName, user);
+            }
+            try {
+                await setDoc(doc(db, "users", user.uid), {
+                    email: user.email || "",
+                    name: user.displayName || "",
+                    hasPaid: true,
+                    plan: planName,
+                    paidAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (err) {
+                console.error("Failed to save paid status to Firestore:", err);
+            }
+        };
+
         openAuthBtn?.addEventListener("click", () => {
             authMessage.textContent = "";
             authModal.classList.remove("hidden");
@@ -2676,6 +2865,8 @@
         });
 
         closeAuthBtn?.addEventListener("click", () => {
+            window.pendingCheckoutPlan = null;
+            try { sessionStorage.removeItem("cm_pending_plan"); } catch (e) {}
             authModal.classList.add("hidden");
             authModal.classList.remove("flex");
         });
@@ -2688,31 +2879,21 @@
             toggleAuthModeBtn.textContent = isSignUpMode ? "Sign In" : "Create Account";
             authMessage.textContent = "";
         });
-googleSignInBtn?.addEventListener("click", async () => {
-  try {
-    setAuthMsg("Connecting to Google...", false);
-    await signInWithPopup(auth, googleProvider);
-    setAuthMsg("", false);
-    authModal.classList.add("hidden");
-    authModal.classList.remove("flex");
 
-    // Resume pending Paddle checkout immediately after sign-in
-    const rawPending = sessionStorage.getItem("cardioraPendingCheckout");
-    if (rawPending) {
-      sessionStorage.removeItem("cardioraPendingCheckout");
-      const nextCheckout = JSON.parse(rawPending);
-      if (typeof launchPaddleCheckout === "function" && auth.currentUser) {
-        launchPaddleCheckout(auth.currentUser, nextCheckout.planKey, nextCheckout.priceId);
-      }
-    }
-  } catch (err) {
-    if (isInEmbeddedIframe() && err && (err.code === "auth/popup-blocked" || err.code === "auth/unauthorized-domain" || err.code === "auth/operation-not-supported-in-this-environment")) {
-      setAuthMsg("Embedded Preview blocks Google OAuth popups. Open https://cardioramed.github.io directly in Safari/Chrome to sign in with Google.", true);
-    } else {
-      setAuthMsg(err && err.message ? err.message : "Google Sign-In failed.", true);
-    }
-  }
-});
+        googleSignInBtn?.addEventListener("click", async () => {
+            try {
+                setAuthMsg("Connecting to Google...", false);
+                await signInWithPopup(auth, googleProvider);
+                authModal.classList.add("hidden");
+                authModal.classList.remove("flex");
+            } catch (err) {
+                if (isInEmbeddedIframe() && err && (err.code === "auth/popup-blocked" || err.code === "auth/unauthorized-domain" || err.code === "auth/operation-not-supported-in-this-environment")) {
+                    setAuthMsg("Embedded Preview blocks Google OAuth popups. Open https://cardioramed.github.io directly in Safari/Chrome to sign in with Google.");
+                } else {
+                    setAuthMsg(err && err.message ? err.message : "Google Sign-In failed.");
+                }
+            }
+        });
 
         emailAuthForm?.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -2729,282 +2910,68 @@ googleSignInBtn?.addEventListener("click", async () => {
                 setTimeout(() => {
                     authModal.classList.add("hidden");
                     authModal.classList.remove("flex");
-                }, 450);
+                }, 350);
             } catch (err) {
                 setAuthMsg(err && err.message ? err.message : "Authentication error.");
             }
         });
 
         signOutBtn?.addEventListener("click", async () => {
+            window.pendingCheckoutPlan = null;
+            try { sessionStorage.removeItem("cm_pending_plan"); } catch (e) {}
             await signOut(auth);
         });
 
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                applySignedInUI(user.displayName || user.email);
-            } else {
+        onAuthStateChanged(auth, async (user) => {
+            window.currentCardioraUser = user || null;
+
+            if (!user) {
+                window.cardioraUserPaid = false;
                 applySignedOutUI();
+                if (typeof window.syncCardioraPaidState === "function") {
+                    window.syncCardioraPaidState(false, "free", null);
+                }
+                return;
+            }
+
+            let isPaid = false;
+            let savedPlanName = "pro";
+
+            try {
+                const userRef = doc(db, "users", user.uid);
+                const snap = await getDoc(userRef);
+                if (!snap.exists()) {
+                    await setDoc(userRef, {
+                        email: user.email || "",
+                        name: user.displayName || "",
+                        hasPaid: false
+                    }, { merge: true });
+                } else {
+                    const data = snap.data() || {};
+                    isPaid = Boolean(data.hasPaid);
+                    if (data.plan) savedPlanName = data.plan;
+                }
+            } catch (err) {
+                console.error("Firestore subscription read error:", err);
+            }
+
+            window.cardioraUserPaid = isPaid;
+            applySignedInUI(user, isPaid);
+            if (typeof window.syncCardioraPaidState === "function") {
+                window.syncCardioraPaidState(isPaid, isPaid ? savedPlanName : "free", user);
+            }
+
+            let pendingPlan = window.pendingCheckoutPlan;
+            if (!pendingPlan) {
+                try { pendingPlan = sessionStorage.getItem("cm_pending_plan"); } catch (e) {}
+            }
+            window.pendingCheckoutPlan = null;
+            try { sessionStorage.removeItem("cm_pending_plan"); } catch (e) {}
+
+            if (pendingPlan && !isPaid && typeof window.openCheckout === "function") {
+                window.openCheckout(pendingPlan);
             }
         });
     </script>
 </body>
-<!-- Firebase SDK (Compat) & Paddle Billing v2 -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-
-<script>
-  (function () {
-    const firebaseConfig = {
-      apiKey: "AIzaSyCGQ4nixcgscibTFfwHoQMHS6jmZic68D8",",
-      authDomain: "cardioramed.firebaseapp.comز",
-      projectId: "YOUR_PROJECT_ID",
-      appId: "1:637086377479:web:6cb2d989f426c240c16ca2"
-    };
-
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-
-    const PADDLE_PRICES = {
-      monthly: "pri_01m92x6c7rcjsyx3ygt95s9zmh",
-      yearly: "pri_01m92x89azrq7ebwc4xrac3jna"
-    };
-
-    Paddle.Environment.set("sandbox");
-    Paddle.Initialize({
-      token: "test_176e137df7eff9b782958dcc2fe"
-    });
-
-        const PENDING_KEY = "cardioraPendingCheckout";
-    window.cardioraUserPaid = false;
-    let isLaunchingCheckout = false;
-
-    function savePendingCheckout(planKey, priceId) {
-      sessionStorage.setItem(PENDING_KEY, JSON.stringify({ planKey, priceId }));
-    }
-
-    function readAndClearPendingCheckout() {
-      const raw = sessionStorage.getItem(PENDING_KEY);
-      sessionStorage.removeItem(PENDING_KEY);
-      if (!raw) return null;
-      try {
-        return JSON.parse(raw);
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function renderAccountPaidStatus(user, isPaid) {
-      const displayName = (user && (user.displayName || user.email)) || "User";
-      const topBtn = document.querySelector("[data-auth-btn]") || document.getElementById("signInUpBtn");
-
-      if (topBtn) {
-        topBtn.textContent = isPaid ? `Paid (${displayName})` : displayName;
-      }
-
-      let statusBox = document.getElementById("cardioraPaidAccountNote");
-      if (!statusBox && user) {
-        statusBox = document.createElement("div");
-        statusBox.id = "cardioraPaidAccountNote";
-        statusBox.style.cssText = "font-size:12px;font-weight:600;color:#0f766e;margin:6px 0;";
-        const target = document.querySelector("header") || document.body;
-        target.appendChild(statusBox);
-      }
-
-      if (statusBox) {
-        statusBox.textContent = isPaid
-          ? `${displayName} paid for this account (1 time)`
-          : "";
-      }
-    }
-
-    function launchPaddleCheckout(user, planKey, priceId) {
-      if (!user || !priceId) return;
-      if (window.cardioraUserPaid) {
-        const displayName = user.displayName || user.email || "This account";
-        alert(`${displayName} has already paid for this account.`);
-        return;
-      }
-      if (!window.Paddle || !Paddle.Checkout) {
-        console.error("Paddle is not initialized yet.");
-        return;
-      }
-      if (isLaunchingCheckout) return;
-
-      isLaunchingCheckout = true;
-      setTimeout(() => {
-        isLaunchingCheckout = false;
-      }, 1500);
-
-      Paddle.Checkout.open({
-        items: [{ priceId, quantity: 1 }],
-        customer: {
-          email: user.email || undefined
-        },
-        customData: {
-          userId: user.uid,
-          plan: planKey
-        }
-      });
-    }
-
-    function openAuthModal() {
-      let modal = document.getElementById("cardioraAuthModal");
-      if (!modal) {
-        modal = document.createElement("div");
-        modal.id = "cardioraAuthModal";
-        modal.style.cssText =
-          "position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;";
-        modal.innerHTML = `
-          <div style="background:#fff;color:#111;padding:24px;border-radius:12px;width:92%;max-width:380px;position:relative;direction:rtl;">
-            <button id="closeCardioraAuth" style="position:absolute;top:10px;left:12px;border:none;background:none;font-size:20px;cursor:pointer;">×</button>
-            <h3 style="margin:0 0 8px;">تسجيل الدخول أولاً</h3>
-            <p style="margin:0 0 14px;font-size:13px;color:#555;">سجّل دخولك حتى يُربط الدفع بحسابك ويبقى محفوظاً.</p>
-            <input id="cardioraAuthEmail" type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;" />
-            <input id="cardioraAuthPass" type="password" placeholder="كلمة المرور" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;" />
-            <label style="display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:14px;cursor:pointer;">
-              <input id="cardioraRememberMe" type="checkbox" checked />
-              <span>Remember me</span>
-            </label>
-            <button id="cardioraEmailAuthBtn" style="width:100%;padding:10px;border:none;border-radius:8px;background:#0f766e;color:#fff;font-weight:bold;cursor:pointer;margin-bottom:8px;">دخول / إنشاء حساب</button>
-            <button id="cardioraGoogleAuthBtn" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;background:#f8fafc;color:#111;font-weight:bold;cursor:pointer;">متابعة عبر Google</button>
-            <div id="cardioraAuthMsg" style="margin-top:10px;font-size:12px;color:#b91c1c;"></div>
-          </div>
-        `;
-        document.body.appendChild(modal);
-
-        document.getElementById("closeCardioraAuth").onclick = () => {
-          modal.style.display = "none";
-          sessionStorage.removeItem(PENDING_KEY);
-        };
-
-        document.getElementById("cardioraEmailAuthBtn").onclick = async () => {
-          const email = document.getElementById("cardioraAuthEmail").value.trim();
-          const pass = document.getElementById("cardioraAuthPass").value;
-          const remember = document.getElementById("cardioraRememberMe").checked;
-          const msg = document.getElementById("cardioraAuthMsg");
-          msg.textContent = "";
-
-          try {
-            await auth.setPersistence(
-              remember
-                ? firebase.auth.Auth.Persistence.LOCAL
-                : firebase.auth.Auth.Persistence.SESSION
-            );
-            try {
-              await auth.signInWithEmailAndPassword(email, pass);
-            } catch (err) {
-              if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
-                await auth.createUserWithEmailAndPassword(email, pass);
-              } else {
-                throw err;
-              }
-            }
-          } catch (e) {
-            msg.textContent = e.message || "حدث خطأ أثناء تسجيل الدخول";
-          }
-        };
-
-        document.getElementById("cardioraGoogleAuthBtn").onclick = async () => {
-          const remember = document.getElementById("cardioraRememberMe").checked;
-          const msg = document.getElementById("cardioraAuthMsg");
-          msg.textContent = "";
-          try {
-            await auth.setPersistence(
-              remember
-                ? firebase.auth.Auth.Persistence.LOCAL
-                : firebase.auth.Auth.Persistence.SESSION
-            );
-            const provider = new firebase.auth.GoogleAuthProvider();
-            await auth.signInWithPopup(provider);
-          } catch (e) {
-            msg.textContent = e.message || "تعذر الدخول عبر Google";
-          }
-        };
-      }
-      modal.style.display = "flex";
-    }
-
-    window.startPaidCheckout = function (planOrPriceId = "monthly") {
-      const planKey = PADDLE_PRICES[planOrPriceId] ? planOrPriceId : "custom";
-      const priceId = PADDLE_PRICES[planOrPriceId] || planOrPriceId;
-      const user = auth.currentUser;
-
-      if (!user) {
-        savePendingCheckout(planKey, priceId);
-        openAuthModal();
-        return;
-      }
-
-      if (window.cardioraUserPaid) {
-        sessionStorage.removeItem(PENDING_KEY);
-        renderAccountPaidStatus(user, true);
-        alert(`${user.displayName || user.email} has already paid for this account.`);
-        return;
-      }
-
-      sessionStorage.removeItem(PENDING_KEY);
-      launchPaddleCheckout(user, planKey, priceId);
-    };
-
-    window.openCardioraAuthModal = openAuthModal;
-
-    async function loadUserSubscription(user) {
-      const topBtn = document.querySelector("[data-auth-btn]") || document.getElementById("signInUpBtn");
-
-      if (!user) {
-        window.cardioraUserPaid = false;
-        if (topBtn) topBtn.textContent = "Sign In - Up";
-        const statusBox = document.getElementById("cardioraPaidAccountNote");
-        if (statusBox) statusBox.textContent = "";
-        return;
-      }
-
-      const modal = document.getElementById("cardioraAuthModal");
-      if (modal) modal.style.display = "none";
-
-      const nextCheckout = readAndClearPendingCheckout();
-
-      try {
-        const userRef = db.collection("users").doc(user.uid);
-        const docSnap = await userRef.get();
-
-        if (!docSnap.exists) {
-          await userRef.set({
-            email: user.email || "",
-            name: user.displayName || "",
-            hasPaid: false
-          }, { merge: true });
-          window.cardioraUserPaid = false;
-        } else {
-          window.cardioraUserPaid = Boolean(docSnap.data().hasPaid);
-        }
-      } catch (err) {
-        console.error("Firestore profile check error:", err);
-      }
-
-      renderAccountPaidStatus(user, window.cardioraUserPaid);
-
-      if (nextCheckout && !window.cardioraUserPaid) {
-        launchPaddleCheckout(user, nextCheckout.planKey, nextCheckout.priceId);
-      }
-    }
-
-    auth.onAuthStateChanged((user) => {
-      loadUserSubscription(user);
-    });
-      }
-    }
-
-    auth.onAuthStateChanged((user) => {
-      loadUserSubscription(user).catch(console.error);
-    });
-  })();
-</script>
-</script>
 </html>
