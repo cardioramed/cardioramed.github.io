@@ -1967,7 +1967,7 @@
                     : '';
             }
 
-                 window.openCheckout = function (p) {
+                             window.openCheckout = function (p) {
                 var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser);
                 if (!currentUser) {
                     window.pendingCheckoutPlan = p || 'pro';
@@ -2052,8 +2052,6 @@
                     return false;
                 }
             }
-            }
-
             // Calculators
             function updateCalcs() {
                 var sbp = parseFloat(document.getElementById('inSbp').value) || 0;
