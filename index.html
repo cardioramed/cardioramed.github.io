@@ -1967,7 +1967,26 @@
                     : '';
             }
 
-            window.openCheckout = function (p) {
+                 window.openCheckout = function (p) {
+                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser);
+                if (!currentUser) {
+                    window.pendingCheckoutPlan = p || 'pro';
+                    var statusEl = document.getElementById('coStatusMsg');
+                    if (statusEl) {
+                        statusEl.textContent = 'Result: Sign in required before opening checkout.';
+                    }
+                    if (typeof openAuthModal === 'function') {
+                        openAuthModal();
+                    } else {
+                        var authModal = document.getElementById('authModal');
+                        if (authModal) {
+                            authModal.classList.remove('hidden');
+                            authModal.classList.add('flex');
+                        }
+                    }
+                    return;
+                }
+
                 setCoPlan(p || 'pro');
                 var m = document.getElementById('checkoutModal');
                 m.classList.remove('hidden');
@@ -1976,14 +1995,28 @@
 
             function launchPaddleCheckout(planKey) {
                 initPaddleBilling();
+                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser);
                 var target = planKey || state.coPlan || 'pro';
                 var priceId = PADDLE_PRICES[target];
-                var customerEmail = (document.getElementById('coEmailInput').value || '').trim();
+                var customerEmail = (document.getElementById('coEmailInput').value || '').trim() || (currentUser && currentUser.email) || '';
                 var discountCode = (document.getElementById('coDiscountCode').value || '').trim();
                 var statusEl = document.getElementById('coStatusMsg');
 
+                if (!currentUser || !currentUser.uid) {
+                    window.pendingCheckoutPlan = target;
+                    if (statusEl) {
+                        statusEl.textContent = 'Result: Sign in required before opening checkout.';
+                    }
+                    if (typeof openAuthModal === 'function') {
+                        openAuthModal();
+                    }
+                    return false;
+                }
+
                 if (!window.Paddle || !paddleInitialized || !priceId) {
-                    statusEl.textContent = 'Paddle Checkout could not initialize in this embedded preview. Open https://cardioramed.github.io directly or click Instant Demo Preview below.';
+                    if (statusEl) {
+                        statusEl.textContent = 'Result: Paddle could not open in this preview. Open https://cardioramed.github.io directly.';
+                    }
                     return false;
                 }
 
@@ -1991,6 +2024,10 @@
                     var checkoutPayload = Object.assign(
                         {
                             items: [{ priceId: priceId, quantity: 1 }],
+                            customData: {
+                                userId: currentUser.uid,
+                                plan: target
+                            },
                             settings: {
                                 displayMode: 'overlay',
                                 theme: 'dark',
@@ -2000,15 +2037,21 @@
                         discountCode ? { discountCode: discountCode } : {},
                         customerEmail ? { customer: { email: customerEmail } } : {}
                     );
-                    window.Paddle.Checkout.open(checkoutPayload);
+                    var openedCheckout = window.Paddle.Checkout.open(checkoutPayload);
+                    if (statusEl) {
+                        statusEl.textContent = 'Result: Checkout opened for ' + (currentUser.email || currentUser.uid) + ' (' + target + ').';
+                    }
                     if (!isEmbeddedPreview()) {
                         closeCheckoutModal();
                     }
-                    return true;
+                    return openedCheckout || true;
                 } catch (err) {
-                    statusEl.textContent = 'Paddle Error (' + (err && err.message ? err.message : 'Blocked in iframe') + '). Open https://cardioramed.github.io directly or use Instant Demo Preview.';
+                    if (statusEl) {
+                        statusEl.textContent = 'Result: Failed to open checkout (' + (err && err.message ? err.message : 'Error') + ').';
+                    }
                     return false;
                 }
+            }
             }
 
             // Calculators
