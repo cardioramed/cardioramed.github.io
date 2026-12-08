@@ -1967,8 +1967,9 @@
                     : '';
             }
 
-                             window.openCheckout = function (p) {
-                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser);
+                             
+                       window.openCheckout = function (p) {
+                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser) || (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth && firebase.auth().currentUser);
                 if (!currentUser) {
                     window.pendingCheckoutPlan = p || 'pro';
                     var statusEl = document.getElementById('coStatusMsg');
@@ -1995,7 +1996,7 @@
 
             function launchPaddleCheckout(planKey) {
                 initPaddleBilling();
-                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser);
+                var currentUser = window.currentCardioraUser || (window.firebaseAuth && window.firebaseAuth.currentUser) || (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth && firebase.auth().currentUser);
                 var target = planKey || state.coPlan || 'pro';
                 var priceId = PADDLE_PRICES[target];
                 var customerEmail = (document.getElementById('coEmailInput').value || '').trim() || (currentUser && currentUser.email) || '';
@@ -2051,7 +2052,7 @@
                     }
                     return false;
                 }
-            }
+            }     
             // Calculators
             function updateCalcs() {
                 var sbp = parseFloat(document.getElementById('inSbp').value) || 0;
