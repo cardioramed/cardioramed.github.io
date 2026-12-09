@@ -1117,7 +1117,7 @@ document.getElementById('topTutorBadge').innerHTML = '<span class="w-1.5 h-1.5 r
 document.getElementById('qbankDailyBadge').textContent = isPro()
 ? 'PAID • 1–40 Qs/SESSION • 100 AI/DAY'
 : qLeft + ' / 5 Daily Questions Left';
-document.getElementById('tutorQuotaPill').textContent = 'AI SERVICE UNAVAILABLE';
+document.getElementById('tutorQuotaPill').textContent = isPro() ? 'PAID • 100 AI/DAY' : aiLeft + ' / 4 Free AI Left';
 document.getElementById('qbankLimitBanner').classList.toggle('hidden', isPro() || qLeft > 0);
 }
 // Navigation Switcher
