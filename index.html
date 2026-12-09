@@ -1839,16 +1839,22 @@ return '<div class="surface rounded-3xl p-5 space-y-2">' +
 }
 // Direct Checkout ($9.99/monthly and $79.99 one-time annual pass)
 function setCoPlan(p) {
-state.coPlan = p;
-var pro = p === 'pro';
-document.getElementById('coTitle').textContent = pro ? 'Upgrade to Student Pro' : 'Upgrade to Clinical Master';
-document.getElementById('coSwitchPro').className = pro ? 'py-2 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer' : 'py-2 rounded-xl font-bold text-xs cursor-pointer';
-document.getElementById('coSwitchMaster').className = !pro ? 'py-2 rounded-xl bg-[#FF4D6D] text-white font-bold text-xs cursor-pointer' : 'py-2 rounded-xl font-bold text-xs cursor-pointer';
-var payLink = document.getElementById('coPayLinkBtn');
-if (payLink) payLink.textContent = pro ? 'Ko-fi monthly checkout paused' : 'Ko-fi annual checkout paused';
-document.getElementById('coStatusMsg').textContent = pro
-? 'Monthly membership renews monthly. Checkout will reopen after secure payment verification is configured.'
-: 'Annual access is a one-time purchase for one year. Checkout will reopen after secure payment verification is configured.';
+  state.coPlan = p;
+  var pro = p === 'pro';
+  var checkoutUrl = pro ? 'YOUR_KOFI_MONTHLY_URL' : 'YOUR_KOFI_ANNUAL_URL';
+  document.getElementById('coTitle').textContent = pro ? 'Upgrade to Student Pro' : 'Upgrade to Clinical Master';
+  document.getElementById('coSwitchPro').className = pro ? 'py-2 rounded-xl bg-[#2563EB] text-white font-bold text-' : 'py-2 rounded-xl bg-[#FF4D6D] text-white font-bold te';
+  document.getElementById('coSwitchMaster').className = !pro ? 'py-2 rounded-xl bg-[#FF4D6D] text-white font-bold te' : 'py-2 rounded-xl bg-[#2563EB] text-white font-bold text-';
+  var payLink = document.getElementById('coPayLinkBtn');
+  if (payLink) {
+    payLink.textContent = pro ? 'Continue to Ko-fi Monthly ($9.99)' : 'Continue to Ko-fi Annual ($79.99)';
+    payLink.href = checkoutUrl;
+    payLink.target = '_blank';
+    payLink.rel = 'noopener noreferrer';
+  }
+  document.getElementById('coStatusMsg').textContent = pro
+    ? 'Monthly membership ($9.99/mo) opens Ko-fi checkout in a new tab.'
+    : 'Annual access ($79.99 one-time for 1 year) opens Ko-fi checkout in a new tab.';
 }
 window.openCheckout = function (p) {
 var targetPlan = p || 'pro';
