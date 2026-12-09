@@ -1841,17 +1841,30 @@ return '<div class="surface rounded-3xl p-5 space-y-2">' +
 function setCoPlan(p) {
   state.coPlan = p;
   var pro = p === 'pro';
-  var checkoutUrl = pro ? 'YOUR_KOFI_MONTHLY_URL' : 'YOUR_KOFI_ANNUAL_URL';
+  var checkoutUrl = 'https://ko-fi.com/s/8a521dd2b2';
   document.getElementById('coTitle').textContent = pro ? 'Upgrade to Student Pro' : 'Upgrade to Clinical Master';
-  document.getElementById('coSwitchPro').className = pro ? 'py-2 rounded-xl bg-[#2563EB] text-white font-bold text-' : 'py-2 rounded-xl bg-[#FF4D6D] text-white font-bold te';
-  document.getElementById('coSwitchMaster').className = !pro ? 'py-2 rounded-xl bg-[#FF4D6D] text-white font-bold te' : 'py-2 rounded-xl bg-[#2563EB] text-white font-bold text-';
+  document.getElementById('coSwitchPro').className = pro
+    ? 'py-2 rounded-xl bg-[#2563EB] text-white font-bold text-xs transition'
+    : 'py-2 rounded-xl bg-white/5 text-slate-300 font-bold text-xs transition';
+  document.getElementById('coSwitchMaster').className = !pro
+    ? 'py-2 rounded-xl bg-[#FF4D6D] text-white font-bold text-xs transition'
+    : 'py-2 rounded-xl bg-white/5 text-slate-300 font-bold text-xs transition';
   var payLink = document.getElementById('coPayLinkBtn');
   if (payLink) {
     payLink.textContent = pro ? 'Continue to Ko-fi Monthly ($9.99)' : 'Continue to Ko-fi Annual ($79.99)';
-    payLink.href = checkoutUrl;
-    payLink.target = '_blank';
-    payLink.rel = 'noopener noreferrer';
+    payLink.removeAttribute('disabled');
+    payLink.style.pointerEvents = 'auto';
+    payLink.style.opacity = '1';
+    payLink.setAttribute('href', checkoutUrl);
+    payLink.onclick = function (e) {
+      if (e) e.preventDefault();
+      window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
+    };
   }
+  document.getElementById('coStatusMsg').textContent = pro
+    ? 'Monthly membership ($9.99/mo) opens Ko-fi checkout in a new tab.'
+    : 'Annual access ($79.99 one-time for 1 year) opens Ko-fi checkout in a new tab.';
+}
   document.getElementById('coStatusMsg').textContent = pro
     ? 'Monthly membership ($9.99/mo) opens Ko-fi checkout in a new tab.'
     : 'Annual access ($79.99 one-time for 1 year) opens Ko-fi checkout in a new tab.';
