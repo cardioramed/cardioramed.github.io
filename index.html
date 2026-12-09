@@ -132,6 +132,17 @@ body * { visibility: hidden; }
 #pdfModal, #pdfModal * { visibility: visible; }
 #pdfModal { position: fixed; inset: 0; background: #fff !important; color: #000 !important; }
 }
+#introSplash {
+  animation: introSplashSafetyHide 1ms linear 2.5s forwards !important;
+}
+@keyframes introSplashSafetyHide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 </style>
 </head>
 <body class="bg-[#F4F8FF] text-slate-900 dark:bg-[#060D1F] dark:text-slate-100 font-sans selection:bg-[#00D2FF]/25 selection:text-[#00D2FF]">
