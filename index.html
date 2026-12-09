@@ -1113,7 +1113,7 @@ var aiLeft = Math.max(0, 4 - state.aiUsed);
 document.getElementById('topQbankBadge').innerHTML = isPro()
 ? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>PAID • 100 AI/DAY</span>'
 : '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>' + qLeft + '/5 Today</span>';
-document.getElementById('topTutorBadge').innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>AI PAUSED</span>';
+document.getElementById('topTutorBadge').innerHTML = isPro() ? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>100 AI/DAY</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiLeft + ' AI Left</span>';
 document.getElementById('qbankDailyBadge').textContent = isPro()
 ? 'PAID • 1–40 Qs/SESSION • 100 AI/DAY'
 : qLeft + ' / 5 Daily Questions Left';
