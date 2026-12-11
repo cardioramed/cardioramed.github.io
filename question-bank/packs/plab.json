@@ -1,0 +1,208 @@
+{
+  "examStyle": "PLAB",
+  "status": "ai-draft-accuracy-under-review",
+  "clinicalReview": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewedAt": null,
+    "reviewedCount": 0
+  },
+  "questions": [
+    {
+      "id": "3-0001",
+      "specialty": "Infectious Diseases",
+      "topic": "Urinary tract infection and pyelonephritis",
+      "stem": "A 29-year-old woman presents with two days of fever, chills, dysuria and right-sided flank pain. She is alert, haemodynamically stable and able to drink. She is not pregnant, has no significant medical history and has not vomited. Urine dipstick is positive for nitrites and leukocytes. What is the most appropriate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Send a midstream urine sample for culture, then promptly start empiric oral antibiotic treatment appropriate to local guidance and give safety-net advice.",
+          "why": "Her fever and flank pain suggest acute pyelonephritis. A urine culture can guide treatment, but in a clinically stable patient who can take oral medication, treatment should begin promptly rather than await the result."
+        },
+        {
+          "letter": "B",
+          "text": "Prescribe nitrofurantoin as sole treatment without sending a urine culture.",
+          "why": "Nitrofurantoin is used for some lower urinary tract infections but does not achieve adequate renal tissue levels for treating pyelonephritis; culture is also appropriate in suspected pyelonephritis."
+        },
+        {
+          "letter": "C",
+          "text": "Wait for the urine culture result before deciding whether to prescribe antibiotics.",
+          "why": "A delay in treating suspected pyelonephritis is inappropriate because infection may progress; obtain the sample first if feasible, then begin empiric treatment."
+        },
+        {
+          "letter": "D",
+          "text": "Arrange immediate hospital admission for intravenous antibiotics solely because she has flank pain.",
+          "why": "Flank pain supports upper urinary tract infection, but she is stable, can drink and has no stated complication or inability to take oral treatment that makes admission necessary on these facts."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange urgent renal imaging before starting treatment to exclude an obstructing stone.",
+          "why": "Imaging is not routinely the first step in an otherwise stable, uncomplicated presentation. It becomes more relevant if there is concern for obstruction or complications, or if the clinical course does not respond as expected."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In suspected pyelonephritis, send urine for culture and start appropriate empiric treatment without waiting for the result; nitrofurantoin is not suitable for renal parenchymal infection.",
+      "ref": "NICE guideline NG111, Pyelonephritis (acute): antimicrobial prescribing.",
+      "difficulty": "Easy",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0002",
+      "specialty": "Emergency & ICU",
+      "topic": "Trauma and hemorrhage control",
+      "stem": "A 34-year-old man is brought to the emergency department after a machinery injury. He is pale and confused, with brisk bleeding from a deep wound in the middle of his thigh, away from the knee and groin. Firm direct pressure has not controlled the bleeding. A commercial tourniquet is available. What is the most appropriate immediate action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Apply the tourniquet proximal to the wound, tighten it until bleeding stops, and record the application time.",
+          "why": "This is life-threatening extremity haemorrhage that has not responded to direct pressure. A correctly applied tourniquet is an appropriate immediate escalation; recording the time supports subsequent care."
+        },
+        {
+          "letter": "B",
+          "text": "Remove the existing dressing to inspect the wound fully before deciding how to control the bleeding.",
+          "why": "Further inspection would delay control of major haemorrhage and may disrupt any clot that has formed. Immediate haemorrhage control takes priority."
+        },
+        {
+          "letter": "C",
+          "text": "Give intravenous crystalloid first and reassess the wound after his circulation improves.",
+          "why": "Resuscitation is important, but fluid administration does not control the source of the bleeding. The immediate priority is mechanical haemorrhage control."
+        },
+        {
+          "letter": "D",
+          "text": "Apply a pressure dressing and observe for several minutes before taking further action.",
+          "why": "Direct pressure has already failed and the patient has signs of significant blood loss. Simply repeating pressure dressing and waiting risks continued haemorrhage."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange urgent radiography of the thigh to identify the injured structure before intervening.",
+          "why": "Imaging cannot stop the active bleeding and would inappropriately delay an immediately available life-saving intervention."
+        }
+      ],
+      "correct": "A",
+      "pearl": "For life-threatening bleeding from an extremity, escalate promptly from direct pressure to a tourniquet when pressure is ineffective; do not delay control for imaging or resuscitation measures that do not address the source.",
+      "ref": "American College of Surgeons, Advanced Trauma Life Support (ATLS) program.",
+      "difficulty": "Medium",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0003",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hodgkin lymphoma",
+      "stem": "A 24-year-old man has an excisional lymph-node biopsy confirming classical Hodgkin lymphoma. His oncology team plans curative chemotherapy that includes an alkylating agent. He is clinically stable, and treatment can be coordinated over the next few days. He says that having biological children in the future is important to him. What is the best next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arrange prompt fertility-preservation counselling and offer sperm cryopreservation before chemotherapy begins, coordinating this with the oncology team.",
+          "why": "Alkylating chemotherapy can impair spermatogenesis. Because he values future biological parenthood and treatment is not an immediate emergency, he should be offered timely counselling and sperm banking before exposure, without an unnecessary prolonged delay to cancer treatment."
+        },
+        {
+          "letter": "B",
+          "text": "Start chemotherapy immediately and discuss fertility only if he has difficulty conceiving after treatment.",
+          "why": "This would miss the opportunity to preserve sperm before potentially gonadotoxic treatment; post-treatment fertility cannot be assumed to return."
+        },
+        {
+          "letter": "C",
+          "text": "Recommend that he defer all lymphoma treatment until he has completed a course of fertility treatment.",
+          "why": "A prolonged or open-ended treatment delay is not justified. Fertility preservation should be arranged promptly and in coordination with the cancer team, not used as a reason to defer curative treatment indefinitely."
+        },
+        {
+          "letter": "D",
+          "text": "Reassure him that fertility is not affected by chemotherapy for Hodgkin lymphoma, so no discussion is needed.",
+          "why": "Fertility effects depend on treatment, but alkylating agents can cause significant gonadal toxicity. His concern merits an informed discussion and an opportunity to preserve fertility."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange a semen analysis after the first chemotherapy cycle and offer sperm banking only if the result is normal.",
+          "why": "Chemotherapy may reduce sperm production, and banking after treatment has started may be less effective or no longer feasible. Preservation should be considered before the first cycle."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Discuss fertility before gonadotoxic cancer treatment. When a patient wishes to preserve the possibility of biological children, arrange a prompt, treatment-coordinated preservation option before chemotherapy where feasible.",
+      "ref": "American Society of Clinical Oncology guideline on fertility preservation in people with cancer.",
+      "difficulty": "Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0004",
+      "specialty": "Rheumatology",
+      "topic": "Small-vessel immune-complex vasculitis",
+      "stem": "An 8-year-old develops palpable, non-blanching purpura over the buttocks and lower legs a few days after a sore throat. He also has ankle pain and intermittent crampy abdominal pain. His platelet count is normal and he is otherwise well. Which assessment is most important to perform now and during follow-up?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Measure blood pressure and test urine for blood and protein",
+          "why": "IgA vasculitis can affect the kidneys, sometimes after the skin and joint symptoms begin. Blood pressure measurement and urine testing help detect renal involvement at presentation and during follow-up."
+        },
+        {
+          "letter": "B",
+          "text": "Arrange a bone marrow biopsy to assess for platelet dysfunction",
+          "why": "A normal platelet count and palpable purpura with joint and abdominal symptoms are characteristic of a small-vessel vasculitis, not a primary bone marrow disorder. Bone marrow biopsy is not an appropriate routine assessment here."
+        },
+        {
+          "letter": "C",
+          "text": "Request coagulation studies as the sole assessment",
+          "why": "Coagulation testing may be appropriate if there is a relevant bleeding history or concern for a clotting disorder, but it does not assess the important risk of renal involvement in this presentation."
+        },
+        {
+          "letter": "D",
+          "text": "Arrange a skin biopsy before carrying out any other assessment",
+          "why": "The clinical pattern is typical of IgA vasculitis, so biopsy is not the priority in this otherwise well child. It would not replace blood pressure measurement and urine testing for renal involvement."
+        },
+        {
+          "letter": "E",
+          "text": "Order serial platelet counts as the main follow-up test",
+          "why": "The normal platelet count supports a non-thrombocytopenic cause of the purpura. Serial platelet counts do not monitor the principal potential complication, which is renal involvement."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In IgA vasculitis, check blood pressure and urine at presentation and continue renal surveillance because nephritis may become apparent after the rash.",
+      "ref": "Nelson Textbook of Pediatrics",
+      "difficulty": "Easy",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0005",
+      "specialty": "OB/GYN",
+      "topic": "Rh incompatibility and alloimmunization",
+      "stem": "A 29-year-old woman at 28 weeks of pregnancy is RhD-negative. Her antibody screen, taken before any prophylaxis at this visit, shows no anti-D antibodies. She has had no bleeding, abdominal trauma, or other sensitising event in this pregnancy. What is the most appropriate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Offer routine antenatal anti-D immunoglobulin prophylaxis",
+          "why": "She is RhD-negative and has no detectable anti-D antibodies, so she is not known to be alloimmunised. Routine antenatal prophylaxis is appropriate to reduce the risk of sensitisation to RhD-positive fetal cells."
+        },
+        {
+          "letter": "B",
+          "text": "Withhold anti-D unless she develops bleeding or has abdominal trauma",
+          "why": "Anti-D is indicated after relevant sensitising events, but those events are not the only reason for prophylaxis. An unsensitised RhD-negative woman should also be offered routine antenatal prophylaxis."
+        },
+        {
+          "letter": "C",
+          "text": "Start serial fetal middle cerebral artery Doppler scans",
+          "why": "These scans are used when there is concern that maternal red-cell antibodies may cause fetal anaemia. A negative anti-D screen does not indicate alloimmunisation or, by itself, justify this surveillance."
+        },
+        {
+          "letter": "D",
+          "text": "Defer prophylaxis because a negative antibody screen means the fetus cannot be RhD-positive",
+          "why": "The screen assesses whether maternal antibodies are detectable; it does not establish the fetal RhD type. A negative result identifies her as unsensitised and does not rule out an RhD-positive fetus."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange amniocentesis to establish fetal RhD type before deciding about prophylaxis",
+          "why": "An invasive procedure is not needed to make this decision. In the absence of information establishing that the fetus is RhD-negative, routine prophylaxis is the appropriate next step for this unsensitised woman."
+        }
+      ],
+      "correct": "A",
+      "pearl": "A negative anti-D antibody screen means the mother is not known to be sensitised; it does not mean the fetus is RhD-negative or remove the need for routine prophylaxis.",
+      "ref": "RCOG Green-top Guideline No. 22: The Use of Anti-D Immunoglobulin for Rh Prophylaxis",
+      "difficulty": "Medium",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }
+  ],
+  "questionCount": 5
+}

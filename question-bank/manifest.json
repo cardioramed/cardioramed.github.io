@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "bankName": "Cardiora Bank",
+  "status": "active-accuracy-under-review",
+  "targetTotal": 2000,
+  "targetByExamStyle": {
+    "College/MBBS": 500,
+    "USMLE": 500,
+    "PLAB": 500,
+    "MRCP": 500
+  },
+  "availableByExamStyle": {
+    "College/MBBS": 5,
+    "USMLE": 5,
+    "PLAB": 5,
+    "MRCP": 5
+  },
+  "packFiles": {
+    "College/MBBS": "./question-bank/packs/college-mbbs.json",
+    "USMLE": "./question-bank/packs/usmle.json",
+    "PLAB": "./question-bank/packs/plab.json",
+    "MRCP": "./question-bank/packs/mrcp.json"
+  },
+  "accuracyNotice": "Cardiora Bank questions are active study drafts; accuracy and references are under review.",
+  "contentPolicy": {
+    "originalContentOnly": true,
+    "noCopiedExamBankQuestions": true,
+    "requiresFiveDistinctOptions": true,
+    "requiresSubstantiveExplanationForEveryOption": true,
+    "requiresReasoningPearl": true,
+    "referencesMustBeVerifiedByReviewer": true,
+    "neverLabelDraftAsClinicianApproved": true
+  }
+}

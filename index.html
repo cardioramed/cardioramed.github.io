@@ -415,9 +415,10 @@ Search / Build Clinical Case
 <span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">5 FREE QUESTIONS / DAY • SESSION 1–40 • 14 SPECIALTIES • A–E BREAKDOWN</span>
 <h2 data-i18n="qbHeading" class="font-extrabold text-2xl sm:text-3xl mt-1">Medical Q-Bank</h2>
 </div>
-<span id="qbankDailyBadge" class="px-3.5 py-2 rounded-2xl bg-amber-500/15 border border-amber-500/40 font-mono text-xs font-bold text-amber-700 dark:text-amber-300">
-5 / 5 Daily Questions Left
-</span>
+<div class="flex flex-wrap items-center gap-2">
+<button type="button" id="editStudyProfileBtn" class="px-3 py-2 rounded-xl surface text-xs font-bold">Study profile</button>
+<span id="qbankDailyBadge" class="px-3.5 py-2 rounded-2xl bg-amber-500/15 border border-amber-500/40 font-mono text-xs font-bold text-amber-700 dark:text-amber-300">5 / 5 Daily Questions Left</span>
+</div>
 </div>
 <div id="qbankLimitBanner" class="hidden rounded-3xl bg-[#0B1530] border-2 border-[#F59E0B] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 <div>
@@ -430,8 +431,13 @@ Upgrade to Student Pro ($9.99/mo)
 </button>
 </div>
 <form id="qbankForm" class="surface rounded-3xl p-5 space-y-4">
+<div class="rounded-2xl border border-blue-200/60 dark:border-white/10 p-3 space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2"><div><p class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Question bank</p><p class="text-[11px] text-slate-500 mt-1">Choose live AI questions or the locally stored Cardiora Bank.</p></div><span id="qbBankAvailability" class="text-[10px] font-semibold text-amber-600 dark:text-amber-300">Cardiora Bank: 5 / 500 available for College/MBBS • accuracy under review</span></div>
+<div class="grid grid-cols-2 gap-2"><label class="flex items-center gap-2 p-3 rounded-xl border border-blue-200 dark:border-cyan-400/25 bg-blue-500/5 cursor-pointer"><input type="radio" name="qbBankMode" value="online" checked class="accent-blue-600"><span><span class="block text-xs font-extrabold">Online Bank</span><span class="block text-[10px] text-slate-500">AI-generated when connected</span></span></label><label class="flex items-center gap-2 p-3 rounded-xl border border-blue-200 dark:border-cyan-400/25 bg-blue-500/5 cursor-pointer"><input type="radio" name="qbBankMode" value="cardiora" class="accent-blue-600"><span><span class="block text-xs font-extrabold">Cardiora Bank</span><span class="block text-[10px] text-slate-500">Offline • fixed question packs</span></span></label></div>
+<p id="qbBankModeNote" class="text-[11px] text-slate-500" role="status">Online Bank generates original questions on demand. Accuracy and references require verification.</p>
+</div>
 <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-<div class="md:col-span-3">
+<div class="md:col-span-2">
 <label for="qbSpecialty" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Specialty (14)</label>
 <select id="qbSpecialty" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs sm:text-sm font-semibold">
 <option value="All">All 14 Specialties</option>
@@ -451,11 +457,11 @@ Upgrade to Student Pro ($9.99/mo)
 <option value="Pharmacology">Pharmacology</option>
 </select>
 </div>
-<div class="md:col-span-3">
+<div class="md:col-span-2">
 <label for="qbTopic" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Medical Topic / Disease</label>
 <input type="text" id="qbTopic" placeholder="e.g., Asthma, Stroke, STEMI, DKA..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
 </div>
-<div class="md:col-span-3">
+<div class="md:col-span-2">
 <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Difficulty</label>
 <div class="grid grid-cols-3 gap-1.5">
 <button type="button" data-diff="Easy" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Easy</button>
@@ -469,16 +475,29 @@ Upgrade to Student Pro ($9.99/mo)
 <div class="flex gap-1">
 <button type="button" data-qpreset="5" class="qpreset-btn px-1.5 py-0.5 rounded bg-blue-500/15 text-[#2563EB] dark:text-[#00D2FF] font-mono text-[10px] font-bold cursor-pointer">5</button>
 <button type="button" data-qpreset="10" class="qpreset-btn px-1.5 py-0.5 rounded bg-blue-500/15 text-[#2563EB] dark:text-[#00D2FF] font-mono text-[10px] font-bold cursor-pointer">10</button>
+<button type="button" data-qpreset="20" class="qpreset-btn px-1.5 py-0.5 rounded bg-blue-500/15 text-[#2563EB] dark:text-[#00D2FF] font-mono text-[10px] font-bold cursor-pointer">20</button>
 <button type="button" data-qpreset="40" class="qpreset-btn px-1.5 py-0.5 rounded bg-blue-500/15 text-[#2563EB] dark:text-[#00D2FF] font-mono text-[10px] font-bold cursor-pointer">40</button>
 </div>
 </div>
 <input type="number" id="qbCount" min="1" max="40" value="5" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 font-mono text-sm">
+</div>
+<div class="md:col-span-3">
+<label for="qbExamStyle" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Exam style</label>
+<select id="qbExamStyle" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs sm:text-sm font-semibold">
+<option value="College/MBBS">College / MBBS</option><option value="USMLE">USMLE</option><option value="PLAB">PLAB</option><option value="MRCP">MRCP</option>
+</select>
 </div>
 <div class="md:col-span-1 flex items-end">
 <button type="submit" id="qbGenBtn" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs hover:opacity-95 cursor-pointer">
 Generate
 </button>
 </div>
+</div>
+<div class="rounded-2xl border border-blue-200/60 dark:border-white/10 p-3 space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2"><div><label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400">High-yield topics (choose any)</label><p class="text-[11px] text-slate-500 mt-1">Expanded core syllabus across the selected specialty. Search and select one or more topics.</p></div><div class="flex items-center gap-3"><span id="qbTopicSelectionCount" class="text-[10px] text-slate-500">0 selected</span><button type="button" id="qbClearTopics" class="text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF]">Clear</button></div></div>
+<input id="qbTopicSearch" type="search" placeholder="Search topics in this section…" aria-label="Search high-yield topics" class="w-full sm:max-w-sm px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs">
+<div id="qbSelectedTopics" class="flex flex-wrap gap-1.5"></div>
+<div id="qbTopicChoices" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 max-h-56 overflow-y-auto"></div>
 </div>
 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
 <div class="flex flex-wrap items-center gap-1.5">
@@ -493,6 +512,10 @@ Generate
 <span class="font-mono text-[11px] text-[#0284C7] dark:text-[#00D2FF]">14 Specialties • A–E Explanations</span>
 </div>
 </form>
+<div class="surface rounded-3xl p-5 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-extrabold text-base">My completed blocks</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Your finished AI question sessions and scores are saved with your account.</p></div><span id="qbBlockCount" class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">0 blocks</span></div>
+<div id="qbBlockHistory" class="space-y-2 text-xs"><p class="text-slate-500">Complete a question block to see your result here.</p></div>
+</div>
 <div class="surface rounded-3xl p-6 space-y-5">
 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
 <div class="flex flex-wrap items-center gap-2">
@@ -520,7 +543,7 @@ Submit Answer & Reveal A–E Explanations
 Explain My Mistake →
 </button>
 </div>
-<div class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">Complete A–E Option-by-Option Breakdown</div>
+<div class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">Why the best option is right and why each alternative is less appropriate</div>
 <div id="qbBreakdownList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 <div id="qbPearl" class="p-4 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/25 text-xs sm:text-sm"></div>
 <div id="qbRefLine" class="font-mono text-[11px] text-slate-500 dark:text-slate-400"></div>
@@ -580,6 +603,7 @@ Generate Study Pack (+30 XP)
 <div>
 <span class="font-mono text-xs font-bold text-[#F59E0B]">INTERACTIVE BEDSIDE PATIENT SIMULATOR</span>
 <h2 class="font-extrabold text-2xl sm:text-3xl mt-1">Clinical Cases</h2>
+<p class="mt-2 text-[11px] text-amber-700 dark:text-amber-300" role="note">AI-generated clinical cases can contain mistakes. Verify answers and references against current authoritative sources.</p>
 <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">Search across major diseases in all 14 specialties, type any custom disease/topic, or select a quick clinical case.</p>
 </div>
 <form id="customCaseForm" class="surface rounded-3xl p-4 flex flex-col sm:flex-row gap-2.5">
@@ -719,6 +743,7 @@ Practice Weakest System in Q-Bank →
 </div>
 </div>
 <div class="surface rounded-3xl p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="weaknessGrid"></div>
+<div class="surface rounded-3xl p-5 space-y-3"><h3 class="font-extrabold text-base">Missed questions from your Q-Bank history</h3><div id="weaknessMissedQuestions" class="space-y-2 text-xs sm:text-sm"></div></div>
 <div class="surface rounded-3xl p-5 space-y-2 text-xs sm:text-sm border-l-4 border-l-[#00D2FF]">
 <div class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">HIGH-YIELD RAPID REVIEW • WEAKEST TOPIC FOCUS</div>
 <div id="rapidReviewTitle" class="font-extrabold text-base"></div>
@@ -1201,6 +1226,19 @@ Create Account
 </div>
 </div>
 </div>
+<!-- ================= OPTIONAL STUDY PROFILE ================= -->
+<div id="studyProfileModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/75" role="dialog" aria-modal="true" aria-labelledby="studyProfileTitle">
+<div class="w-full max-w-lg rounded-3xl bg-[#0B1530] text-white p-6 border border-[#00D2FF]/35 space-y-4 max-h-[90vh] overflow-y-auto">
+<div><h3 id="studyProfileTitle" class="font-extrabold text-xl">Set your study profile</h3><p class="text-xs text-slate-300 mt-1">Optional—helps tailor question level and exam format. You can change this any time.</p></div>
+<form id="studyProfileForm" class="space-y-3">
+<div><label for="studyYear" class="block text-xs font-bold mb-1">Current study stage</label><select id="studyYear" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm"><option value="">Choose your stage</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option><option>Year 6</option><option>Internship</option><option>Resident / postgraduate</option><option>Other</option></select></div>
+<div><label for="studyCurriculum" class="block text-xs font-bold mb-1">Country or curriculum (optional)</label><input id="studyCurriculum" maxlength="80" placeholder="e.g., Jordanian curriculum, UK, India" class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm"></div>
+<div><label for="studyExam" class="block text-xs font-bold mb-1">Main exam goal (optional)</label><select id="studyExam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm"><option value="">Not sure yet</option><option value="College/MBBS">College / MBBS</option><option value="USMLE">USMLE</option><option value="PLAB">PLAB</option><option value="MRCP">MRCP</option></select></div>
+<div class="flex flex-wrap gap-2 pt-1"><button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm">Save profile</button><button id="skipStudyProfileBtn" type="button" class="px-4 py-3 rounded-xl bg-white/10 text-slate-200 font-bold text-sm">Skip for now</button></div>
+</form>
+<p class="text-[10px] text-slate-400">Your study profile is used for educational personalization only; it does not change clinical facts or replace current references.</p>
+</div>
+</div>
 <!-- Toast Notification -->
 <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-[#0B1530] text-white text-xs font-bold border border-[#00D2FF]/45 shadow-lg">
 <span class="text-[#10B981]">✓</span>
@@ -1271,6 +1309,9 @@ xp: 0,
 plan: 'free',
 aiUsed: 0,
 qDailyUsed: 0,
+blockHistory: [],
+activeBlock: null,
+studentProfile: { year: '', curriculum: '', targetExam: '', completed: false, dismissed: false },
 diff: 'Medium',
 questions: [],
 qIdx: 0,
@@ -1498,14 +1539,30 @@ var TOPICS_DB = [
 { specialty: 'Surgery', topic: 'Acute Appendicitis', clue: 'Periumbilical pain migrating to RLQ (McBurney point), anorexia, rebound tenderness, leukocytosis', dx: 'Acute Uncomplicated Appendicitis', mgmt: 'IV fluids, preoperative broad-spectrum antibiotics, urgent laparoscopic appendectomy', ref: 'WSES Appendicitis Guidelines' },
 { specialty: 'Pharmacology', topic: 'Beta-Blocker Overdose', clue: 'Severe bradycardia, refractory hypotension, hypoglycemia, AV block after propranolol ingestion', dx: 'Beta-Adrenergic Antagonist Toxicity', mgmt: 'Atropine, IV fluids, high-dose IV glucagon (increases cAMP bypassing beta receptors)', ref: 'AHA Toxicology Resuscitation' }
 ];
-var stats = {
-'Cardiology': { ok: 7, tot: 10 },
-'Pulmonology': { ok: 6, tot: 9 },
-'Neurology': { ok: 5, tot: 9 },
-'Nephrology': { ok: 4, tot: 8 },
-'Endocrinology': { ok: 7, tot: 9 },
-'Emergency & ICU': { ok: 6, tot: 8 }
+// Broad original topic taxonomy for selection. It is a curriculum guide, not copied exam-bank content.
+var HIGH_YIELD_TOPICS = {
+'Cardiology': ['Acute coronary syndromes (STEMI/NSTEMI)','Stable angina and chronic coronary disease','Heart failure with reduced ejection fraction','Heart failure with preserved ejection fraction','Acute decompensated heart failure','Atrial fibrillation and anticoagulation','Atrial flutter','Supraventricular tachycardia','Ventricular tachycardia and fibrillation','Bradycardia and sinus node dysfunction','AV blocks and pacemakers','Aortic stenosis','Aortic regurgitation','Mitral stenosis','Mitral regurgitation and prolapse','Tricuspid and pulmonic valve disease','Hypertension and hypertensive emergencies','Secondary hypertension','Pericarditis','Pericardial effusion and tamponade','Infective endocarditis','Myocarditis and cardiomyopathy','Dilated and hypertrophic cardiomyopathy','Aortic aneurysm and dissection','Peripheral arterial disease','Venous thromboembolism and DVT','Syncope and orthostatic hypotension','Congenital heart disease','Pulmonary hypertension','Cardiac risk prevention and lipids','Cardiac murmurs and maneuvers','Cardiac complications of pregnancy'],
+'Pulmonology': ['Asthma diagnosis and stepwise control','Acute severe asthma','COPD diagnosis and exacerbations','Community-acquired pneumonia','Hospital-acquired pneumonia','Aspiration pneumonia','Pulmonary embolism','Deep-vein thrombosis','Pneumothorax','Pleural effusion and empyema','Interstitial lung disease','Idiopathic pulmonary fibrosis','Tuberculosis','Bronchiectasis','Cystic fibrosis','Lung cancer and nodules','Respiratory failure and oxygen therapy','ARDS','Obstructive sleep apnea','Obesity hypoventilation','Pulmonary hypertension','Sarcoidosis','Occupational lung disease','Hemoptysis','Solitary pulmonary nodule','Smoking cessation','Ventilator basics and complications','Acid-base interpretation in respiratory disease','Upper-airway obstruction','Pediatric wheeze and bronchiolitis'],
+'Nephrology': ['Acute kidney injury','Chronic kidney disease and staging','Prerenal azotemia','Acute tubular injury','Postrenal obstruction','Electrolyte disorders: sodium','Electrolyte disorders: potassium','Calcium and phosphate disorders','Magnesium disorders','Acid-base disorders','Metabolic acidosis and anion gap','Metabolic alkalosis','Respiratory acid-base compensation','Nephritic syndrome','Nephrotic syndrome','IgA nephropathy','Postinfectious glomerulonephritis','Rapidly progressive glomerulonephritis','Diabetic kidney disease','Hypertensive kidney disease','Polycystic kidney disease','Renal tubular acidosis','Kidney stones and nephrolithiasis','Urinary obstruction and hydronephrosis','UTI and pyelonephritis','Dialysis indications and complications','Hemodialysis access complications','Peritoneal dialysis','Renal transplant complications','Urinalysis and casts','Fluid balance and diuretics','Pregnancy and kidney disease'],
+'Neurology': ['Ischemic stroke and acute reperfusion','Hemorrhagic stroke','TIA and secondary prevention','Seizures and epilepsy','Status epilepticus','Headache and migraine','Subarachnoid hemorrhage','Meningitis and encephalitis','Parkinson disease','Essential tremor and movement disorders','Multiple sclerosis','Myasthenia gravis','Guillain-Barré syndrome','Peripheral neuropathy','Diabetic neuropathy','Dementia and Alzheimer disease','Delirium and acute confusion','Spinal cord compression','Cauda equina syndrome','Myelopathy and transverse myelitis','ALS and motor neuron disease','Bell palsy and facial weakness','Trigeminal neuralgia','Raised intracranial pressure','Brain tumors and mass lesions','Neurologic complications of HIV','Sleep disorders and narcolepsy','Cerebral venous sinus thrombosis','Syncope versus seizure','Pediatric developmental neurology'],
+'Endocrinology': ['Type 1 diabetes mellitus','Type 2 diabetes mellitus','DKA','Hyperosmolar hyperglycemic state','Hypoglycemia and insulin safety','Diabetes complications and screening','Thyroid function test interpretation','Hypothyroidism','Hyperthyroidism and Graves disease','Thyroid nodules and cancer','Thyroid storm and myxedema','Adrenal insufficiency','Adrenal crisis','Cushing syndrome','Primary hyperaldosteronism','Pheochromocytoma','Pituitary adenoma and hormone excess','Hypopituitarism','Diabetes insipidus and SIADH','Hypercalcemia','Hypocalcemia and hypoparathyroidism','Primary hyperparathyroidism','Osteoporosis and fragility fracture','Vitamin D disorders','Dyslipidemia','Obesity and metabolic syndrome','Polycystic ovary syndrome','Endocrine hypertension','MEN syndromes','Growth disorders','Puberty disorders','Endocrine disease in pregnancy'],
+'Gastroenterology': ['Upper GI bleeding','Lower GI bleeding','Peptic ulcer disease and H. pylori','GERD and Barrett esophagus','Acute pancreatitis','Chronic pancreatitis','Cirrhosis and portal hypertension','Ascites and spontaneous bacterial peritonitis','Hepatic encephalopathy','Acute liver failure','Viral hepatitis','Alcohol-associated liver disease','Metabolic fatty liver disease','Gallstones and biliary colic','Acute cholecystitis','Cholangitis and biliary obstruction','Inflammatory bowel disease: Crohn disease','Inflammatory bowel disease: ulcerative colitis','Celiac disease and malabsorption','Acute and chronic diarrhea','Constipation and bowel disorders','Irritable bowel syndrome','Bowel obstruction and ileus','Diverticular disease','Colorectal cancer and screening','Esophageal cancer and dysphagia','Gastric cancer','Mesenteric ischemia','GI manifestations of systemic disease','Nutrition and enteral support','Jaundice and liver test patterns','GI emergencies in pregnancy'],
+'Infectious Diseases': ['Sepsis and septic shock','Principles of antimicrobial selection','Antimicrobial resistance and stewardship','Bacterial meningitis','Encephalitis','HIV diagnosis and opportunistic infections','HIV antiretroviral principles','Tuberculosis and latent TB','Community respiratory infections','Influenza and viral respiratory disease','Skin and soft-tissue infection','Necrotizing fasciitis','Infectious diarrhea and dysentery','C. difficile infection','Urinary tract infection and pyelonephritis','Endocarditis','Osteomyelitis','Septic arthritis','Sexually transmitted infections','Syphilis','Viral hepatitis','Malaria and fever after travel','Dengue and arboviral illness','Infection in immunocompromised patients','Neutropenic fever','Bite wounds and rabies prevention','Vaccination and post-exposure prophylaxis','Fungal infections','Parasitic infections','Infection control and isolation','Fever of unknown origin'],
+'Emergency & ICU': ['ABCDE primary survey','Airway management and rapid sequence intubation','Shock classification and initial treatment','Sepsis and septic shock','Cardiac arrest and post-arrest care','Acute coronary syndrome in the ED','Acute respiratory failure','ARDS and ventilatory support','Anaphylaxis','Acute asthma and COPD emergencies','Pulmonary embolism with instability','Stroke and time-critical care','Status epilepticus','Altered mental status and coma','Trauma and hemorrhage control','Head injury and raised intracranial pressure','Spinal trauma','Burns and inhalation injury','Toxicology and overdose','Opioid toxicity','Acid-base and electrolyte emergencies','DKA and hyperosmolar crisis','GI hemorrhage','Acute abdomen','Acute kidney injury in critical illness','Fluid resuscitation and vasopressors','Transfusion and massive hemorrhage','Hypothermia and heat illness','Obstetric emergencies','Pediatric emergencies','Delirium and ICU complications'],
+'Hematology/Oncology': ['Microcytic anemia and iron deficiency','Macrocytic anemia and B12/folate','Hemolytic anemia','Sickle cell disease','Thalassemia','Aplastic anemia and pancytopenia','Thrombocytopenia and ITP','TTP and HUS','DIC and consumptive coagulopathy','Hemophilia and von Willebrand disease','Anticoagulation and reversal','Venous thromboembolism','Acute leukemia','Chronic leukemia','Hodgkin lymphoma','Non-Hodgkin lymphoma','Multiple myeloma','Myelodysplastic and myeloproliferative disease','Lung cancer','Breast cancer','Colorectal cancer','Prostate cancer','Cervical and ovarian cancer','Oncologic emergencies','Tumor lysis syndrome','Neutropenic fever','Transfusion medicine and reactions','Lymphadenopathy and splenomegaly','Cancer screening and prevention','Palliative and end-of-life care','Paraneoplastic syndromes'],
+'Rheumatology': ['Rheumatoid arthritis','Systemic lupus erythematosus','Antiphospholipid syndrome','Gout','Calcium pyrophosphate deposition disease','Septic arthritis versus inflammatory arthritis','Osteoarthritis','Axial spondyloarthritis and ankylosing spondylitis','Psoriatic arthritis','Reactive arthritis','Polymyalgia rheumatica','Giant-cell arteritis','ANCA-associated vasculitis','Large-vessel vasculitis','Small-vessel immune-complex vasculitis','Systemic sclerosis','Sjögren syndrome','Idiopathic inflammatory myopathies','Dermatomyositis','Mixed connective tissue disease','Sarcoidosis','Adult-onset Still disease','Raynaud phenomenon','Septic bursitis and tendinopathy','Rheumatologic kidney disease','Crystal analysis and joint aspiration','DMARD and biologic safety','Glucocorticoid complications','Rheumatology in pregnancy','Back pain red flags'],
+'OB/GYN': ['Preconception and antenatal care','Routine prenatal screening','Hypertension in pregnancy and preeclampsia','Eclampsia and HELLP syndrome','Gestational diabetes','Preterm labor and PPROM','Normal labor and delivery','Fetal monitoring and intrapartum care','Postpartum hemorrhage','Postpartum infection','Ectopic pregnancy','Early-pregnancy bleeding and miscarriage','Hyperemesis gravidarum','Placenta previa and abruption','Rh incompatibility and alloimmunization','Contraception and emergency contraception','Abnormal uterine bleeding','Amenorrhea and menstrual disorders','Polycystic ovary syndrome','Infertility assessment','Endometriosis and pelvic pain','Pelvic inflammatory disease','Vaginitis and cervicitis','Cervical cancer screening and dysplasia','Cervical cancer','Endometrial cancer','Ovarian masses and cancer','Menopause and hormone therapy','Urogynecology and prolapse','Gyn emergencies and ovarian torsion','Breast complaints in pregnancy'],
+'Pediatrics': ['Newborn assessment and resuscitation','Prematurity and neonatal complications','Neonatal jaundice','Neonatal sepsis','Fever in infants and children','Pediatric sepsis','Immunization and catch-up schedules','Growth charts and developmental milestones','Failure to thrive','Pediatric nutrition and feeding','Bronchiolitis','Croup and upper-airway emergencies','Pediatric asthma','Community-acquired pneumonia in children','Dehydration and oral rehydration','Congenital heart disease','Heart murmurs in children','Febrile seizures','Pediatric epilepsy and status','Meningitis in children','Diabetes and DKA in children','Congenital hypothyroidism','Anemia in children','Nephrotic syndrome in children','UTI and vesicoureteral reflux','Common pediatric rashes','Musculoskeletal limp and septic joint','Adolescent health and confidentiality','Child safeguarding and abuse','Pediatric poisoning','Acute abdomen in children'],
+'Surgery': ['Preoperative assessment and optimization','Postoperative fever and complications','Acute abdomen and peritonitis','Appendicitis','Biliary colic and cholecystitis','Acute cholangitis','Bowel obstruction and strangulation','Perforated viscus','Diverticulitis','Acute mesenteric ischemia','GI bleeding and surgical decisions','Hernias and complications','Trauma primary survey','Blunt abdominal trauma','Chest trauma','Head injury and neurosurgical red flags','Vascular emergencies and acute limb ischemia','Aortic aneurysm','Breast lumps and breast cancer','Thyroid and parathyroid surgery','Colorectal cancer and stoma care','Pancreatic and hepatobiliary tumors','Surgical infections and source control','Wound healing and wound infection','Burn assessment and fluid management','Acute scrotum and testicular torsion','Urologic obstruction and retention','Transplant basics and complications','Nutrition and surgical risk','Perioperative anticoagulation','Pediatric surgical emergencies'],
+'Pharmacology': ['Autonomic receptors and agonists/antagonists','Antihypertensive drugs','Antiarrhythmics','Heart failure pharmacotherapy','Antiplatelets and anticoagulants','Lipid-lowering medicines','Diuretics and electrolyte effects','Antibiotic classes and mechanisms','Antimicrobial stewardship and resistance','Antituberculous drugs','Antivirals and HIV medicines','Antifungals and antiparasitics','Diabetes medicines and insulin','Thyroid and adrenal medicines','Glucocorticoids and immunosuppressants','DMARDs and biologic medicines','Analgesics and NSAIDs','Opioids and overdose reversal','Sedatives and anesthetic agents','Antidepressants and mood stabilizers','Antipsychotics and adverse effects','Antiepileptic drugs','Parkinson disease medicines','Asthma and COPD inhalers','Gastrointestinal medicines','Chemotherapy and targeted therapy toxicities','Drug allergy and anaphylaxis','Pharmacokinetics and pharmacodynamics','Drug interactions and polypharmacy','Renal and hepatic dose adjustment','Medication safety in pregnancy','Toxicology and antidotes']
 };
+var EXAM_STYLE_GUIDANCE = {
+'College/MBBS': 'undergraduate medical curriculum style: core mechanisms, common presentations, diagnosis, and first-line management; clear single-best-answer clinical or foundational questions.',
+'USMLE': 'USMLE-like educational format: integrated basic and clinical science, mechanism-based reasoning, multistep clinical vignettes, and application of knowledge; use original scenarios and original answer choices.',
+'PLAB': 'PLAB-like UK practice format: common clinical presentations, safe initial assessment, communication-aware decisions, and appropriate next steps using broadly accepted UK practice principles; do not fabricate NICE citations.',
+'MRCP': 'MRCP-like postgraduate physician format: adult internal medicine, nuanced differentials, interpretation of investigations, and evidence-informed diagnosis or management decisions; use original cases and questions.'
+};
+var stats = {}; // Rebuilt from the student's saved question attempts; no seeded demo scores.
 function buildQuestions(topicQuery, count, diff, specialty) {
 var pool = TOPICS_DB.filter(function (item) {
 var specOk = !specialty || specialty === 'All' || item.specialty === specialty;
@@ -1557,7 +1614,12 @@ return qs;
 }
 function renderQuestion() {
 var q = state.questions[state.qIdx];
-if (!q) return;
+if (!q) {
+document.getElementById('qbStem').textContent = 'Choose a specialty, topic, and block size, then generate an online AI question block.';
+document.getElementById('qbOptions').innerHTML = '';
+document.getElementById('qbBreakdown').classList.add('hidden');
+return;
+}
 document.getElementById('qbNumBadge').textContent = 'Q' + (state.qIdx + 1) + ' / ' + state.questions.length;
 document.getElementById('qbDiffTag').textContent = q.diff.toUpperCase();
 document.getElementById('qbTopicTag').textContent = q.specialty + ' • ' + q.topic;
@@ -1603,7 +1665,7 @@ return '<div class="p-3 rounded-2xl border ' + (ok ? 'border-[#10B981]/40 bg-[#1
 '<p>' + escapeHtml(o.why) + '</p></div>';
 }).join('');
 document.getElementById('qbPearl').textContent = q.pearl;
-document.getElementById('qbRefLine').textContent = 'Guideline Reference: ' + q.ref;
+document.getElementById('qbRefLine').textContent = q.reviewStatus === 'Cardiora Bank • clinically reviewed' ? 'Reference checked during clinical review: ' + q.ref : 'Suggested source (verify independently; AI citation not validated): ' + q.ref;
 } else {
 bd.classList.add('hidden');
 }
@@ -1619,46 +1681,175 @@ start = fenced.indexOf('['); end = fenced.lastIndexOf(']');
 if (start >= 0 && end > start) { try { return JSON.parse(fenced.slice(start, end + 1)); } catch (e) {} }
 return null;
 }
-function normalizeOnlineQuestions(payload, diff) {
+function normalizeOnlineQuestions(payload, diff, reviewStatus) {
 var raw = Array.isArray(payload) ? payload : (payload && (payload.questions || payload.items));
 if (!Array.isArray(raw)) return [];
 return raw.map(function (q) {
 var rawOpts = Array.isArray(q.options) ? q.options : [];
-var options = rawOpts.slice(0, 5).map(function (o, i) {
+if (rawOpts.length !== 5) return null;
+var options = rawOpts.map(function (o, i) {
 var obj = typeof o === 'string' ? { text: o } : (o || {});
-return { letter: String.fromCharCode(65 + i), text: String(obj.text || obj.answer || ''), why: String(obj.why || obj.explanation || '') };
-}).filter(function (o) { return o.text; });
-while (options.length < 5) options.push({ letter: String.fromCharCode(65 + options.length), text: 'Not the best answer in this clinical context.', why: 'This distractor is less appropriate than the evidence-based answer.' });
-var correct = String(q.correct || q.answer || 'A').trim().toUpperCase();
+return { letter: String.fromCharCode(65 + i), text: String(obj.text || obj.answer || '').trim(), why: String(obj.why || obj.explanation || '').trim() };
+});
+var correct = String(q.correct || q.answer || '').trim().toUpperCase();
 if (/^[1-5]$/.test(correct)) correct = String.fromCharCode(64 + Number(correct));
-if (!/^[A-E]$/.test(correct)) correct = 'A';
-return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff, stem: String(q.stem || q.question || ''), options: options, correct: correct, pearl: String(q.pearl || q.explanation || ''), ref: String(q.ref || 'Online AI clinical reference') };
-}).filter(function (q) { return q.stem && q.options.length === 5; });
+var stem = String(q.stem || q.question || '').trim();
+var pearl = String(q.pearl || q.explanation || '').trim();
+var ref = String(q.ref || '').trim();
+var completeOptions = options.every(function (o) { return o.text.length >= 3 && o.why.length >= 24; });
+var distinctOptions = options.every(function (o, i) { return options.findIndex(function (other) { return other.text.toLowerCase() === o.text.toLowerCase(); }) === i; });
+if (!stem || stem.length < 30 || !/^[A-E]$/.test(correct) || !completeOptions || !distinctOptions || pearl.length < 24 || ref.length < 5) return null;
+return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, reviewStatus: reviewStatus || 'AI-generated • accuracy under review' };
+}).filter(Boolean);
 }
-function executeQbankGeneration(topicVal, reqCount, diff, specVal) {
+function renderBlockHistory() {
+var history = Array.isArray(state.blockHistory) ? state.blockHistory.slice(-30).reverse() : [];
+var countEl = document.getElementById('qbBlockCount');
+var listEl = document.getElementById('qbBlockHistory');
+if (!countEl || !listEl) return;
+countEl.textContent = history.length + (history.length === 1 ? ' block' : ' blocks');
+listEl.innerHTML = history.length ? history.map(function (b) {
+var pct = b.total ? Math.round((b.score / b.total) * 100) : 0;
+return '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-500/5 border border-blue-200/50 dark:border-white/10"><span class="font-bold">' + escapeHtml(b.specialty || 'All specialties') + ' • ' + escapeHtml(b.topic || 'Mixed topics') + ' • ' + escapeHtml(b.examStyle || 'College/MBBS') + ' • ' + escapeHtml(b.bankMode || 'Online Bank') + ' • ' + b.total + ' questions</span><span class="font-mono text-[#10B981] font-bold">' + b.score + '/' + b.total + ' (' + pct + '%)</span><span class="text-slate-500">' + new Date(b.completedAt).toLocaleDateString() + '</span></div>';
+}).join('') : '<p class="text-slate-500">Complete a question block to see your result here.</p>';
+}
+function finishCurrentBlockIfComplete() {
+var b = state.activeBlock;
+if (!b || b.completed || !Array.isArray(state.questions) || !state.questions.length) return;
+for (var i = 0; i < state.questions.length; i++) if (!state.submitted[i]) return;
+var score = state.questions.reduce(function (sum, q, i) { return sum + (state.submitted[i] === q.correct ? 1 : 0); }, 0);
+b.completed = true;
+var record = { id: b.id, specialty: b.specialty, topic: b.topic, diff: b.diff, examStyle: b.examStyle, bankMode: b.bankMode || 'Online Bank', total: state.questions.length, score: score, completedAt: new Date().toISOString() };
+if (!Array.isArray(state.blockHistory)) state.blockHistory = [];
+state.blockHistory.push(record);
+if (state.blockHistory.length > 100) state.blockHistory = state.blockHistory.slice(-100);
+renderBlockHistory();
+scheduleCloudSync();
+showToast('Block complete • Score ' + score + '/' + state.questions.length);
+}
+var selectedTopicChoices = [];
+function renderTopicChoices() {
+var holder = document.getElementById('qbTopicChoices');
+if (!holder) return;
+var spec = document.getElementById('qbSpecialty').value;
+var query = (document.getElementById('qbTopicSearch').value || '').trim().toLowerCase();
+var topics = spec === 'All' ? Object.keys(HIGH_YIELD_TOPICS).reduce(function (all, key) { return all.concat(HIGH_YIELD_TOPICS[key].map(function (t) { return { specialty: key, topic: t }; })); }, []) : (HIGH_YIELD_TOPICS[spec] || []).map(function (t) { return { specialty: spec, topic: t }; });
+topics = topics.filter(function (item) { return (!query || item.topic.toLowerCase().indexOf(query) !== -1) && selectedTopicChoices.indexOf(item.topic) === -1; });
+var countEl = document.getElementById('qbTopicSelectionCount');
+if (countEl) countEl.textContent = selectedTopicChoices.length + ' selected';
+var selectedEl = document.getElementById('qbSelectedTopics');
+if (selectedEl) selectedEl.innerHTML = selectedTopicChoices.map(function (topic) { return '<button type="button" data-remove-topic="' + escapeHtml(topic) + '" class="px-2 py-1 rounded-full bg-[#00D2FF]/15 border border-[#00D2FF]/25 text-[10px] font-semibold">' + escapeHtml(topic) + ' ×</button>'; }).join('');
+holder.innerHTML = topics.length ? topics.map(function (item, i) { var id = 'qbTopicChoice' + i; return '<label for="' + id + '" class="flex items-start gap-2 p-2 rounded-lg bg-blue-500/5 hover:bg-blue-500/10 text-[11px] cursor-pointer"><input id="' + id + '" type="checkbox" name="qbTopicChoice" value="' + escapeHtml(item.topic) + '" class="mt-0.5 accent-blue-600"><span><span class="font-semibold">' + escapeHtml(item.topic) + '</span>' + (spec === 'All' ? '<span class="block text-[10px] text-slate-500">' + escapeHtml(item.specialty) + '</span>' : '') + '</span></label>'; }).join('') : '<p class="col-span-full p-2 text-[11px] text-slate-500">No more matching topics. Clear a selection or try another search.</p>';
+}
+function selectedQbankTopics() { return selectedTopicChoices.slice(); }
+function studentLearningContext() {
+var p = state.studentProfile || {};
+return [p.year ? 'Student study stage: ' + p.year : '', p.curriculum ? 'Country/curriculum context: ' + p.curriculum : '', p.targetExam ? 'Student exam goal: ' + p.targetExam : ''].filter(Boolean).join('. ');
+}
+var CARDIORA_BANK_TARGET_PER_STYLE = 500;
+var CARDIORA_BANK_FILES = { 'College/MBBS': 'college-mbbs.json', 'USMLE': 'usmle.json', 'PLAB': 'plab.json', 'MRCP': 'mrcp.json' };
+function cardioraBankStyleKey(style) { return style === 'College/MBBS' ? 'College/MBBS' : (CARDIORA_BANK_FILES[style] ? style : 'College/MBBS'); }
+function readCardioraManifest() {
+return fetch('./question-bank/manifest.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('Cardiora Bank status is unavailable. Connect once to check for offline packs.'); return r.json(); });
+}
+function refreshQbankModeUI() {
+var modeEl = document.querySelector('input[name="qbBankMode"]:checked');
+var mode = modeEl ? modeEl.value : 'online';
+var style = document.getElementById('qbExamStyle').value;
+var note = document.getElementById('qbBankModeNote');
+var availability = document.getElementById('qbBankAvailability');
+if (mode === 'online') {
+note.textContent = 'Online Bank generates original questions on demand. Accuracy and references are under review; check the answer breakdown and sources.';
+availability.textContent = 'Cardiora Bank target: 2,000 total • 500 per exam style';
+return;
+}
+note.textContent = 'Cardiora Bank is an active offline study bank. Accuracy and references are under review; check answer explanations carefully.';
+availability.textContent = 'Checking Cardiora Bank pack…';
+readCardioraManifest().then(function (manifest) {
+var available = Number((manifest.availableByExamStyle || {})[style]) || 0;
+availability.textContent = 'Cardiora Bank: ' + available + ' / 500 available for ' + style + ' • accuracy under review';
+}).catch(function () {
+availability.textContent = 'Cardiora Bank: 0 / 500 available for ' + style + ' • accuracy under review';
+});
+}
+function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, diff, count) {
+return readCardioraManifest().then(function (manifest) {
+var style = cardioraBankStyleKey(examStyle);
+var file = (manifest.packFiles || {})[style] || ('./question-bank/packs/' + CARDIORA_BANK_FILES[style]);
+var available = Number((manifest.availableByExamStyle || {})[style]) || 0;
+if (available < 1) throw new Error('No Cardiora Bank questions are available yet for this exam style.');
+return fetch(file, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('This Cardiora Bank pack is not downloaded. Connect to the internet once to install it for offline use.'); return r.json(); });
+}).then(function (pack) {
+var review = pack.clinicalReview || {};
+var draftUnderReview = pack.status === 'ai-draft-accuracy-under-review' && review.status === 'pending';
+var clinicianApproved = review.status === 'approved' && review.reviewer && review.reviewedAt && review.reviewedCount === (pack.questions || []).length;
+if (!draftUnderReview && !clinicianApproved) throw new Error('This Cardiora Bank pack has an invalid review status and is unavailable.');
+var raw = Array.isArray(pack.questions) ? pack.questions : [];
+if (raw.length < available) throw new Error('The downloaded Cardiora Bank pack is incomplete; connect once to update it.');
+var ids = {};
+var stems = {};
+var identityValid = raw.every(function (q) { var id = String(q.id || '').trim(); var stem = String(q.stem || '').trim().toLowerCase().replace(/\s+/g, ' '); if (!id || !stem || ids[id] || stems[stem]) return false; ids[id] = true; stems[stem] = true; return true; });
+if (!identityValid) throw new Error('The Cardiora Bank pack has missing or duplicate question IDs/stems and was rejected.');
+var questions = normalizeOnlineQuestions(raw, undefined, clinicianApproved ? 'Cardiora Bank • clinically reviewed' : 'Cardiora Bank • accuracy under review');
+if (questions.length !== raw.length) throw new Error('The Cardiora Bank pack failed question/explanation validation and was rejected.');
+var terms = (selectedTopics || []).concat(topicQuery ? [topicQuery] : []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(Boolean);
+questions = questions.filter(function (q) {
+var specialtyMatch = !specialty || specialty === 'All' || q.specialty === specialty;
+var topicMatch = !terms.length || terms.some(function (term) { return (q.topic + ' ' + q.stem).toLowerCase().indexOf(term) !== -1; });
+var difficultyMatch = !diff || q.diff === diff;
+return specialtyMatch && topicMatch && difficultyMatch;
+});
+for (var i = questions.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = questions[i]; questions[i] = questions[j]; questions[j] = t; }
+if (questions.length < count) throw new Error('Only ' + questions.length + ' Cardiora Bank questions match those filters; requested ' + count + '.');
+return questions.slice(0, count);
+});
+}
+function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode) {
 var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
 if (!isPro()) {
 var rem = Math.max(0, 5 - state.qDailyUsed);
 if (rem <= 0) { syncQuotas(); showToast('Daily 5 free questions reached'); return; }
 if (n > rem) { n = rem; document.getElementById('qbCount').value = String(n); }
 }
-var localQuestions = buildQuestions(topicVal, n, diff, specVal);
-state.questions = localQuestions;
+selectedTopics = Array.isArray(selectedTopics) ? selectedTopics : [];
+examStyle = examStyle || (document.getElementById('qbExamStyle') ? document.getElementById('qbExamStyle').value : 'College/MBBS');
+bankMode = bankMode || 'online';
+var topicLabel = selectedTopics.concat(topicVal ? [topicVal] : []).join(', ') || 'Mixed high-yield topics';
+state.activeBlock = { id: 'block-' + Date.now(), topic: topicLabel, specialty: specVal || 'All', diff: diff, examStyle: examStyle, bankMode: bankMode === 'cardiora' ? 'Cardiora Bank' : 'Online Bank', requestedCount: n, startedAt: new Date().toISOString(), completed: false };
+state.questions = [];
+state.score = 0; state.attempted = 0;
 state.qIdx = 0; state.pickedOpt = null; state.submitted = {};
 renderQuestion();
-document.getElementById('qbTopicTag').textContent = 'ONLINE AI • GENERATING...';
+document.getElementById('qbTopicTag').textContent = bankMode === 'cardiora' ? 'CARDIORA BANK • LOADING OFFLINE PACK...' : 'ONLINE AI • GENERATING...';
+if (bankMode === 'cardiora') {
+showToast('Loading Cardiora Bank question pack...');
+loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, diff, n).then(function (offlineQuestions) {
+state.questions = offlineQuestions; state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
+if (!isPro()) state.qDailyUsed += state.questions.length;
+syncQuotas(); showToast('Loaded ' + state.questions.length + ' Cardiora Bank questions for offline practice');
+}).catch(function (err) {
+state.activeBlock = null; state.questions = []; renderQuestion();
+var msg = (err && err.message) || 'No reviewed offline pack is available yet.';
+document.getElementById('qbStem').textContent = msg;
+showToast(msg);
+});
+scheduleCloudSync();
+return;
+}
 showToast('Connecting to Online Medical AI...');
-var prompt = 'Create exactly ' + n + ' original medical exam questions. Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Topic filter: ' + (topicVal || 'mixed').replace(/\n/g, ' ');
+var prompt = 'Create exactly ' + n + ' ORIGINAL medical exam questions. These must be newly written and must not reproduce, quote, or closely paraphrase any copyrighted or proprietary exam-bank question. Use only the educational approach, not copied question text. Every one of the five options MUST have a substantive, case-specific explanation in why: for the correct choice explain why it is best using the decisive evidence; for every incorrect choice explain why it is wrong in this case and, where relevant, when it could be appropriate. Do not use generic filler explanations. Include a concise reasoning pearl. Give a suggested authoritative reference only if confident it exists; never invent a citation, guideline title, organization, year, DOI or URL; otherwise write \"No specific reference confidently identified — verify with current authoritative guidance\". Exam style: ' + examStyle + ' (' + (EXAM_STYLE_GUIDANCE[examStyle] || EXAM_STYLE_GUIDANCE['College/MBBS']) + '). Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Student-selected high-yield topics: ' + (selectedTopics.concat(topicVal ? [topicVal] : []).join('; ') || 'mixed high-yield topics').replace(/\n/g, ' ') + (studentLearningContext() ? '. Learner context: ' + studentLearningContext() : '') + '. Keep content educational and aligned with established current guidance; do not infer patient care advice.';
 queryOnlineMedicalAI({ mode: 'qbank', prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
 var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
-if (online.length) {
-state.questions = online.slice(0, n); state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
+if (online.length === n) {
+state.questions = online.slice(0, n); state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
 if (!isPro()) state.qDailyUsed += state.questions.length;
  syncQuotas(); showToast('Online AI generated ' + state.questions.length + ' questions');
-} else { throw new Error('Invalid question format'); }
-}).catch(function () {
-if (!isPro()) { state.qDailyUsed += n; syncQuotas(); }
-renderQuestion(); showToast('Online unavailable — local practice set loaded');
+} else { throw new Error('AI returned ' + online.length + ' of ' + n + ' valid questions'); }
+}).catch(function (err) {
+state.activeBlock = null;
+state.questions = [];
+renderQuestion(); showToast('Online generation failed: ' + ((err && err.message) || 'Please retry'));
+document.getElementById('qbStem').textContent = 'No offline demo was substituted. Sign in and retry to generate this block online.';
 });
 scheduleCloudSync();
 }
@@ -1905,7 +2096,7 @@ pickedDiag = null;
 pickedMgmt = null;
 document.getElementById('caseSystemBadge').textContent = c.system;
 document.getElementById('caseTitle').textContent = c.title;
-document.getElementById('caseGuidelineRef').textContent = 'Guideline Reference: ' + c.ref;
+document.getElementById('caseGuidelineRef').textContent = 'Reference supplied with case (verify independently): ' + c.ref;
 document.getElementById('caseSourceNotice').textContent = (isCustom ? 'Custom Case Simulator • ' : 'Curated Clinical Case • ') + c.ref + ' (Educational practice only).';
 document.getElementById('caseVitals').innerHTML = c.vitals.map(function (v) {
 return '<div class="p-2 rounded-xl bg-blue-500/10 border border-[#00D2FF]/20"><div class="text-[10px] text-slate-400">' + v[0] + '</div><div class="font-bold text-xs">' + v[1] + '</div></div>';
@@ -1948,29 +2139,45 @@ document.getElementById('caseSourceNotice').textContent = 'Curated offline case 
 });
 }
 // Weakness Tracker & Error Explainer
-function getWeakestSystem() {
-var weakest = 'Nephrology';
-var minPct = 101;
-Object.keys(stats).forEach(function (k) {
-var pct = Math.round((stats[k].ok / Math.max(1, stats[k].tot)) * 100);
-if (pct < minPct) { minPct = pct; weakest = k; }
+function rebuildQuestionStats() {
+var derived = {};
+(Array.isArray(state.qHistory) ? state.qHistory : []).forEach(function (entry) {
+if (!entry || !entry.specialty) return;
+if (!derived[entry.specialty]) derived[entry.specialty] = { ok: 0, tot: 0 };
+derived[entry.specialty].tot += 1;
+if (entry.isRight === true) derived[entry.specialty].ok += 1;
 });
-return { weakest: weakest, pct: minPct };
+stats = derived;
+return derived;
+}
+function getWeakestSystem() {
+var data = rebuildQuestionStats();
+var keys = Object.keys(data).filter(function (k) { return data[k].tot >= 3; });
+if (!keys.length) return { weakest: '', pct: 0, enoughData: false };
+keys.sort(function (a, b) { return data[a].ok / data[a].tot - data[b].ok / data[b].tot || data[b].tot - data[a].tot; });
+var weakest = keys[0];
+return { weakest: weakest, pct: Math.round(data[weakest].ok / data[weakest].tot * 100), enoughData: true };
 }
 function renderWeakness() {
 var grid = document.getElementById('weaknessGrid');
-grid.innerHTML = Object.keys(stats).map(function (sys) {
-var s = stats[sys];
-var pct = Math.round((s.ok / Math.max(1, s.tot)) * 100);
+var data = rebuildQuestionStats();
+var keys = Object.keys(data).sort(function (a, b) { return data[a].ok / data[a].tot - data[b].ok / data[b].tot; });
+grid.innerHTML = keys.length ? keys.map(function (sys) {
+var item = data[sys], pct = Math.round(item.ok / Math.max(1, item.tot) * 100);
 var color = pct < 60 ? 'bg-[#FF4D6D]' : (pct < 75 ? 'bg-[#F59E0B]' : 'bg-[#10B981]');
 return '<div class="p-4 rounded-2xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 space-y-2">' +
-'<div class="flex justify-between font-bold text-xs sm:text-sm"><span>' + escapeHtml(sys) + '</span><span class="font-mono">' + pct + '% (' + s.ok + '/' + s.tot + ')</span></div>' +
-'<div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden"><div class="h-full ' + color + '" style="width:' + pct + '%"></div></div></div>';
-}).join('');
+'<div class="flex justify-between font-bold text-xs sm:text-sm"><span>' + escapeHtml(sys) + '</span><span class="font-mono">' + pct + '% (' + item.ok + '/' + item.tot + ')</span></div>' +
+'<div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden"><div class="h-full ' + color + '" style="width:' + pct + '%"></div></div><p class="text-[10px] text-slate-500">Based on your submitted Q-Bank answers</p></div>';
+}).join('') : '<p class="col-span-full text-sm text-slate-500">Your tracker will fill in from your answered Q-Bank questions. Complete a few questions to establish a reliable baseline.</p>';
+var errors = (Array.isArray(state.qHistory) ? state.qHistory : []).filter(function (x) { return x && x.isRight === false; }).slice(-6).reverse();
+var reviewEl = document.getElementById('weaknessMissedQuestions');
+if (reviewEl) reviewEl.innerHTML = errors.length ? errors.map(function (x) { return '<div class="p-3 rounded-xl border border-[#FF4D6D]/25 bg-[#FF4D6D]/5"><div class="font-bold">' + escapeHtml(x.topic || x.specialty || 'Question') + ' • ' + escapeHtml(x.specialty || '') + '</div><p class="mt-1 text-slate-600 dark:text-slate-300 line-clamp-2">' + escapeHtml(x.stem || '') + '</p><p class="mt-1 text-[11px]">Your answer: ' + escapeHtml(x.picked || '—') + ' • Correct: ' + escapeHtml(x.correct || '—') + '</p></div>'; }).join('') : '<p class="text-slate-500">No missed Q-Bank questions yet. Incorrect answers will appear here for review.</p>';
 var w = getWeakestSystem();
-var item = TOPICS_DB.find(function (t) { return t.specialty === w.weakest; }) || TOPICS_DB[4];
-document.getElementById('rapidReviewTitle').textContent = w.weakest + ' (' + w.pct + '% Mastery) — ' + item.topic;
-document.getElementById('rapidReviewText').textContent = 'Key Clue: ' + item.clue + '. First-line Management: ' + item.mgmt + ' (' + item.ref + ').';
+var title = document.getElementById('rapidReviewTitle'), text = document.getElementById('rapidReviewText');
+if (!w.enoughData) { title.textContent = 'Not enough personal data yet'; text.textContent = 'Answer at least 3 questions in a specialty. Your weakest area will be identified from your own results, not preset demo scores.'; return; }
+var item = TOPICS_DB.find(function (t) { return t.specialty === w.weakest; });
+title.textContent = w.weakest + ' (' + w.pct + '% mastery from your answers)' + (item ? ' — ' + item.topic : '');
+text.textContent = item ? 'Key clue: ' + item.clue + '. First-line management: ' + item.mgmt + ' (' + item.ref + '). Start another focused Q-Bank block to improve this score.' : 'This specialty is based on your saved answer history. Generate a focused Q-Bank session to improve your mastery.';
 }
 function renderErrorReport(stem, wrong, right) {
 document.getElementById('errWhy').textContent = 'You selected "' + wrong + '" likely due to overlapping clinical features, missing the discriminating bedside anchor in the vignette.';
@@ -2293,8 +2500,7 @@ var caseTopicChip = e.target.closest('.case-topic-chip');
 if (caseTopicChip) {
 var topicStr = caseTopicChip.getAttribute('data-case-topic');
 document.getElementById('customCaseTopic').value = topicStr;
-renderActiveCaseObj(buildCustomCaseFromTopic(topicStr), true);
-addXP(20, 'Built Case: ' + topicStr);
+document.getElementById('customCaseForm').requestSubmit();
 return;
 }
 var caseSel = e.target.closest('.case-select-btn');
@@ -2390,17 +2596,30 @@ document.getElementById('langSelect').addEventListener('change', function (e) {
 applyLang(e.target.value);
 try { localStorage.setItem('cm_lang', e.target.value); } catch (err) {}
 });
+document.getElementById('qbSpecialty').addEventListener('change', function () { selectedTopicChoices = []; document.getElementById('qbTopicSearch').value = ''; renderTopicChoices(); });
+document.getElementById('qbTopicSearch').addEventListener('input', renderTopicChoices);
+document.getElementById('qbSelectedTopics').addEventListener('click', function (e) { var remove = e.target.closest('[data-remove-topic]'); if (!remove) return; selectedTopicChoices = selectedTopicChoices.filter(function (topic) { return topic !== remove.getAttribute('data-remove-topic'); }); renderTopicChoices(); });
+document.getElementById('qbTopicChoices').addEventListener('change', function (e) { var box = e.target.closest('input[name="qbTopicChoice"]'); if (!box) return; if (box.checked && selectedTopicChoices.indexOf(box.value) === -1) selectedTopicChoices.push(box.value); else if (!box.checked) selectedTopicChoices = selectedTopicChoices.filter(function (topic) { return topic !== box.value; }); renderTopicChoices(); });
+document.getElementById('qbClearTopics').addEventListener('click', function () { selectedTopicChoices = []; renderTopicChoices(); });
+renderTopicChoices();
+document.querySelectorAll('input[name="qbBankMode"]').forEach(function (el) { el.addEventListener('change', refreshQbankModeUI); });
+document.getElementById('qbExamStyle').addEventListener('change', refreshQbankModeUI);
+refreshQbankModeUI();
 document.getElementById('qbankForm').addEventListener('submit', function (e) {
 e.preventDefault();
 executeQbankGeneration(
 document.getElementById('qbTopic').value.trim(),
 document.getElementById('qbCount').value,
 state.diff,
-document.getElementById('qbSpecialty').value
+document.getElementById('qbSpecialty').value,
+selectedQbankTopics(),
+document.getElementById('qbExamStyle').value,
+(document.querySelector('input[name="qbBankMode"]:checked') || {}).value || 'online'
 );
 });
 document.getElementById('qbSubmitBtn').addEventListener('click', function () {
 if (!state.pickedOpt) { showToast('Select an option (A–E) first'); return; }
+if (state.submitted[state.qIdx]) { showToast('This question is already recorded in your block'); return; }
 var q = state.questions[state.qIdx];
 state.submitted[state.qIdx] = state.pickedOpt;
 state.attempted += 1;
@@ -2422,6 +2641,7 @@ isRight: right,
 answeredAt: new Date().toISOString()
 });
 if (state.qHistory.length > 200) state.qHistory = state.qHistory.slice(-200);
+finishCurrentBlockIfComplete();
 renderWeakness();
 renderQuestion();
 scheduleCloudSync();
@@ -2533,20 +2753,24 @@ if (!topic) return;
 var baseCase = buildCustomCaseFromTopic(topic);
 renderActiveCaseObj(baseCase, true);
 var notice = document.getElementById('caseSourceNotice');
-notice.textContent = 'Connecting to Online Medical AI for "' + topic + '"...';
-var casePrompt = 'Generate a concise high-yield clinical case presentation (Chief Complaint/HPI and Physical Exam) for: ' + topic;
-queryOnlineMedicalAI({
-mode: 'case',
-prompt: casePrompt,
-message: casePrompt,
-lang: state.lang
-}).then(function (reply) {
-document.getElementById('caseHpi').innerHTML = escapeHtml(reply).replace(/\n/g, '<br>');
-notice.textContent = '● LIVE ONLINE AI CASE (' + baseCase.ref + ')';
+notice.textContent = 'Generating a complete interactive case online...';
+var casePrompt = 'Create one original educational interactive clinical case for medical students about ' + topic + '. Return JSON only with keys system,title,ref,vitals (array of [label,value]),hpi,exam,workup (2-4 objects {id,label,res}),diags (exactly 3 plausible strings),okDiag (zero-based index),mgmts (exactly 3 plausible strings),okMgmt (zero-based index),pearl. Ensure the vignette, vitals, findings, workup, diagnosis and management are internally consistent and have one best answer. Avoid patient-specific advice; do not invent precise guideline citations.';
+queryOnlineMedicalAI({ mode: 'clinical_case', prompt: casePrompt, message: casePrompt, lang: state.lang }).then(function (reply) {
+var online = parseOnlineJson(reply);
+if (!online || !online.title || !Array.isArray(online.workup) || !online.workup.length || !Array.isArray(online.diags) || online.diags.length !== 3 || !Array.isArray(online.mgmts) || online.mgmts.length !== 3) throw new Error('AI returned an incomplete interactive case');
+online.vitals = Array.isArray(online.vitals) ? online.vitals : baseCase.vitals;
+online.ref = String(online.ref || 'Educational clinical reference');
+online.okDiag = Math.max(0, Math.min(2, Number(online.okDiag) || 0));
+online.okMgmt = Math.max(0, Math.min(2, Number(online.okMgmt) || 0));
+online.system = String(online.system || baseCase.system);
+online.hpi = String(online.hpi || baseCase.hpi); online.exam = String(online.exam || baseCase.exam);
+online.pearl = String(online.pearl || 'Review the findings and verify decisions against current guidance.');
+renderActiveCaseObj(online, true);
+notice.textContent = 'LIVE ONLINE AI CASE • ' + online.ref + ' • Educational practice only; verify against current guidelines.';
 }).catch(function (err) {
-notice.textContent = 'Clinical Reference Simulator (' + baseCase.ref + ') — Offline fallback (' + (err && err.message ? err.message : 'Network error') + ')';
+notice.textContent = 'Online case generation failed (' + ((err && err.message) || 'Service unavailable') + '). Sign in or retry to generate an AI case.';
 });
-addXP(20, 'Built Case: ' + topic);
+addXP(20, 'Requested AI Case: ' + topic);
 });
 document.getElementById('caseSubmitBtn').addEventListener('click', function () {
 if (pickedDiag === null || pickedMgmt === null) { showToast('Select both diagnosis and management'); return; }
@@ -2792,6 +3016,9 @@ lang: state.lang || 'en',
 quotaDate: state.quotaDate || todayKey,
 aiUsed: state.aiUsed || 0,
 qDailyUsed: state.qDailyUsed || 0,
+blockHistory: Array.isArray(state.blockHistory) ? state.blockHistory.slice(-100) : [],
+activeBlock: state.activeBlock || null,
+studentProfile: state.studentProfile || null,
 diff: state.diff || 'Medium',
 questions: Array.isArray(state.questions) ? state.questions : [],
 qIdx: state.qIdx || 0,
@@ -2831,6 +3058,11 @@ state.aiUsed = 0;
 state.qDailyUsed = 0;
 state.quotaDate = todayKey;
 }
+if (Array.isArray(saved.blockHistory)) state.blockHistory = saved.blockHistory.slice(-100);
+if (saved.activeBlock && typeof saved.activeBlock === 'object') state.activeBlock = saved.activeBlock;
+if (saved.studentProfile && typeof saved.studentProfile === 'object') state.studentProfile = Object.assign({}, state.studentProfile, saved.studentProfile);
+renderBlockHistory();
+if (state.studentProfile && state.studentProfile.targetExam && document.getElementById('qbExamStyle')) document.getElementById('qbExamStyle').value = state.studentProfile.targetExam;
 if (typeof saved.diff === 'string') state.diff = saved.diff;
 if (Array.isArray(saved.questions) && saved.questions.length > 0) {
 state.questions = saved.questions;
@@ -2876,10 +3108,15 @@ state.score = 0;
 state.attempted = 0;
 state.qHistory = [];
 state.caseHistory = [];
+state.blockHistory = [];
+state.activeBlock = null;
+state.studentProfile = { year: '', curriculum: '', targetExam: '', completed: false, dismissed: false };
+stats = {};
+renderBlockHistory();
 state.submitted = {};
 state.pickedOpt = null;
 state.qIdx = 0;
-state.questions = buildQuestions('', 5, state.diff, 'All');
+state.questions = [];
 cards = DEFAULT_CARDS.slice();
 state.fcIdx = 0;
 try { localStorage.removeItem('cm_flashcards'); } catch (e) {}
@@ -3073,9 +3310,28 @@ card.classList.toggle('hidden', !match);
 });
 }
 
+// Optional account-linked study profile. Skipping is remembered; editing remains available from Q-Bank.
+function closeStudyProfileModal() { var modal = document.getElementById('studyProfileModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
+window.openCardioraStudyProfile = function (force) {
+var profile = state.studentProfile || {};
+if (!force && (profile.completed || profile.dismissed)) return;
+document.getElementById('studyYear').value = profile.year || '';
+document.getElementById('studyCurriculum').value = profile.curriculum || '';
+document.getElementById('studyExam').value = profile.targetExam || '';
+var modal = document.getElementById('studyProfileModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+document.getElementById('studyProfileForm').addEventListener('submit', function (e) {
+e.preventDefault();
+state.studentProfile = { year: document.getElementById('studyYear').value, curriculum: document.getElementById('studyCurriculum').value.trim(), targetExam: document.getElementById('studyExam').value, completed: true, dismissed: false, updatedAt: new Date().toISOString() };
+if (state.studentProfile.targetExam && document.getElementById('qbExamStyle')) document.getElementById('qbExamStyle').value = state.studentProfile.targetExam;
+scheduleCloudSync(); closeStudyProfileModal(); showToast('Study profile saved');
+});
+document.getElementById('skipStudyProfileBtn').addEventListener('click', function () { state.studentProfile = Object.assign({}, state.studentProfile, { dismissed: true, completed: false }); scheduleCloudSync(); closeStudyProfileModal(); });
+document.getElementById('editStudyProfileBtn').addEventListener('click', function () { if (!window.currentCardioraUser) { showToast('Sign in to save a study profile'); return; } window.openCardioraStudyProfile(true); });
 // Initial Render
-state.questions = buildQuestions('', 5, 'Medium', 'All');
+state.questions = [];
 renderQuestion();
+renderBlockHistory();
 buildEnginePack(PRESETS.adhf.title, 'adhf');
 loadCase(0);
 renderWeakness();
@@ -3456,6 +3712,7 @@ if (deviceCheck.progress && typeof window.hydrateCardioraProgressSnapshot === "f
 window.hydrateCardioraProgressSnapshot(deviceCheck.progress);
 }
 cloudSyncReady = true;
+if (typeof window.openCardioraStudyProfile === "function") window.openCardioraStudyProfile(false);
 await checkPaidAccessInFirestore(user);
 // Refresh the currently selected curated case from Online AI after auth is ready.
 loadCase(0);
@@ -3476,6 +3733,11 @@ window.syncCardioraPaidState(false, "free", null);
 }
 }
 });
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+window.addEventListener('load', function () { navigator.serviceWorker.register('./service-worker.js').catch(function () {}); });
+}
 </script>
 </body>
 </html>

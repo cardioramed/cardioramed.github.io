@@ -1,0 +1,208 @@
+{
+  "examStyle": "College/MBBS",
+  "status": "ai-draft-accuracy-under-review",
+  "clinicalReview": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewedAt": null,
+    "reviewedCount": 0
+  },
+  "questions": [
+    {
+      "id": "1-0001",
+      "specialty": "Cardiology",
+      "topic": "Acute coronary syndromes (STEMI/NSTEMI)",
+      "stem": "A 59-year-old man presents 75 minutes after sudden onset of severe central chest pressure with sweating and nausea. ECG shows ST-segment elevation in leads II, III, and aVF with reciprocal ST depression in I and aVL. He is haemodynamically stable, and the hospital’s PCI team can provide primary intervention within 90 minutes. What is the best reperfusion strategy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Proceed to primary percutaneous coronary intervention",
+          "why": "This is an acute STEMI, and timely primary PCI is the preferred reperfusion strategy when it can be delivered promptly."
+        },
+        {
+          "letter": "B",
+          "text": "Give fibrinolytic therapy as the preferred strategy",
+          "why": "Fibrinolysis is generally considered when timely primary PCI is unavailable; the stated PCI capability makes primary PCI the better choice here."
+        },
+        {
+          "letter": "C",
+          "text": "Observe with serial ECGs and troponin measurements before deciding on reperfusion",
+          "why": "The diagnostic ECG and ongoing acute presentation already establish STEMI; delaying reperfusion for serial testing risks avoidable myocardial injury."
+        },
+        {
+          "letter": "D",
+          "text": "Treat with anticoagulation alone and arrange elective coronary angiography",
+          "why": "Anticoagulation alone does not provide the indicated immediate reperfusion for an acute STEMI."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange an exercise stress test to assess inducible ischaemia",
+          "why": "Stress testing is inappropriate during an acute STEMI and must not delay urgent reperfusion."
+        }
+      ],
+      "correct": "A",
+      "pearl": "For STEMI, choose prompt primary PCI when it is available within an appropriate timeframe; do not delay reperfusion for further diagnostic testing.",
+      "ref": "2023 ESC Guidelines for the management of acute coronary syndromes.",
+      "difficulty": "Easy",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0002",
+      "specialty": "Pulmonology",
+      "topic": "Asthma diagnosis and stepwise control",
+      "stem": "A 24-year-old woman reports episodic wheeze, chest tightness, and cough, often after exercise or exposure to cats, with symptom-free intervals. She has not used inhaled corticosteroids. Spirometry performed twice, including once when she had symptoms, is normal and shows no significant bronchodilator response. Which test most directly assesses airway hyperresponsiveness to help establish the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Methacholine bronchial challenge",
+          "why": "A bronchial challenge assesses airway hyperresponsiveness and can support asthma diagnosis when symptoms are suggestive but spirometry has not demonstrated variable airflow limitation."
+        },
+        {
+          "letter": "B",
+          "text": "High-resolution chest CT",
+          "why": "CT may be useful when another structural lung disorder is suspected, but it does not directly demonstrate the variable airflow limitation or airway hyperresponsiveness characteristic of asthma."
+        },
+        {
+          "letter": "C",
+          "text": "Sputum bacterial culture",
+          "why": "Culture can help investigate selected respiratory infections, but it does not establish asthma in a patient with intermittent, trigger-associated symptoms."
+        },
+        {
+          "letter": "D",
+          "text": "Measurement of diffusing capacity for carbon monoxide",
+          "why": "Diffusing capacity is more useful in evaluating disorders such as emphysema or interstitial lung disease and is not a direct test for bronchial hyperresponsiveness."
+        },
+        {
+          "letter": "E",
+          "text": "Serum total IgE concentration",
+          "why": "An elevated total IgE may occur with atopy but is neither sufficiently specific nor a direct demonstration of asthma."
+        }
+      ],
+      "correct": "A",
+      "pearl": "When typical variable symptoms persist despite normal spirometry, objective demonstration of airflow variability or airway hyperresponsiveness can support asthma diagnosis.",
+      "ref": "Global Initiative for Asthma, Global Strategy for Asthma Management and Prevention.",
+      "difficulty": "Medium",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0003",
+      "specialty": "Nephrology",
+      "topic": "Acute kidney injury",
+      "stem": "A 72-year-old man develops oliguria and a rising serum creatinine after several hours of profound hypotension from a gastrointestinal bleed. His blood pressure has been restored with resuscitation. He received a loop diuretic before urine electrolytes were collected; the reported fractional excretion of sodium is 3%. Urine microscopy shows abundant coarse granular casts and renal tubular epithelial cells. Which renal lesion is the most likely cause of his acute kidney injury?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ischaemic acute tubular injury",
+          "why": "Prolonged renal hypoperfusion can injure tubular cells; coarse granular casts and tubular epithelial cells strongly support acute tubular injury. The fractional excretion of sodium is less reliable after loop diuretic administration."
+        },
+        {
+          "letter": "B",
+          "text": "Persistent prerenal azotaemia without structural tubular injury",
+          "why": "Prerenal physiology may initiate the injury, but the tubular epithelial cells and coarse granular casts indicate established tubular damage rather than isolated functional hypoperfusion."
+        },
+        {
+          "letter": "C",
+          "text": "Acute interstitial nephritis",
+          "why": "This is commonly associated with a drug exposure and may show pyuria or white-cell casts; the history of prolonged hypotension and the described sediment instead point to tubular injury."
+        },
+        {
+          "letter": "D",
+          "text": "Rapidly progressive glomerulonephritis",
+          "why": "A glomerular process would be more likely to produce haematuria, dysmorphic erythrocytes, or red-cell casts, none of which are described."
+        },
+        {
+          "letter": "E",
+          "text": "Postrenal obstruction",
+          "why": "Obstruction can cause acute kidney injury, but there is no supporting history or imaging evidence, and it does not explain the characteristic tubular-cell and granular-cast sediment in this setting."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In a patient who has received diuretics, interpret fractional sodium excretion cautiously; urine sediment and clinical context can provide stronger evidence of tubular injury.",
+      "ref": "KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012).",
+      "difficulty": "Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0004",
+      "specialty": "Neurology",
+      "topic": "Ischemic stroke and acute reperfusion",
+      "stem": "A 68-year-old develops sudden right-sided weakness and inability to speak. The symptoms began 80 minutes ago and are disabling. Non-contrast CT of the head shows no intracranial haemorrhage, and assessment finds no contraindication to reperfusion treatment. What is the most appropriate acute treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Give intravenous thrombolytic therapy",
+          "why": "This patient has a disabling acute neurological deficit, is within the usual treatment window, and has no haemorrhage on CT or stated contraindication, making intravenous thrombolysis appropriate."
+        },
+        {
+          "letter": "B",
+          "text": "Give aspirin immediately, without considering reperfusion therapy",
+          "why": "Aspirin is used in acute ischaemic stroke when thrombolysis is not given or after the appropriate post-thrombolysis interval, but it does not replace reperfusion treatment in an eligible patient."
+        },
+        {
+          "letter": "C",
+          "text": "Start therapeutic intravenous heparin",
+          "why": "Urgent anticoagulation is not a routine reperfusion treatment for acute ischaemic stroke and can increase bleeding risk."
+        },
+        {
+          "letter": "D",
+          "text": "Wait for MRI confirmation before treating",
+          "why": "The non-contrast CT has excluded intracranial haemorrhage; in an otherwise eligible patient, delaying treatment for MRI can forfeit time-dependent benefit."
+        },
+        {
+          "letter": "E",
+          "text": "Start oral anticoagulation immediately",
+          "why": "Oral anticoagulation does not provide acute reperfusion and is not the immediate treatment for this presentation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "For an eligible patient with disabling acute ischaemic stroke, a CT that excludes haemorrhage supports prompt consideration of intravenous thrombolysis.",
+      "ref": "Powers WJ et al. Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update to the 2018 Guidelines. Stroke. 2019.",
+      "difficulty": "Easy",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0005",
+      "specialty": "Endocrinology",
+      "topic": "Type 1 diabetes mellitus",
+      "stem": "A 19-year-old with type 1 diabetes presents after omitting insulin, with vomiting, abdominal pain, deep rapid breathing, hyperglycaemia, ketonaemia and metabolic acidosis. After initial isotonic intravenous fluid has been started, blood tests show markedly low serum potassium. What is the most appropriate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start intravenous insulin immediately",
+          "why": "Insulin shifts potassium into cells and can worsen the existing hypokalaemia, risking serious cardiac complications; potassium must first be brought to a safe range."
+        },
+        {
+          "letter": "B",
+          "text": "Give intravenous potassium replacement and defer insulin until the potassium is in a safe range",
+          "why": "This addresses the immediate electrolyte danger. In diabetic ketoacidosis, insulin is temporarily withheld when potassium is markedly low, then started once potassium has been corrected sufficiently."
+        },
+        {
+          "letter": "C",
+          "text": "Give intravenous sodium bicarbonate as the next treatment",
+          "why": "Bicarbonate is not routine treatment for diabetic ketoacidosis and does not correct the dangerous potassium deficit."
+        },
+        {
+          "letter": "D",
+          "text": "Continue fluids alone and reassess the patient several hours later",
+          "why": "Fluids are an essential initial treatment, but they do not resolve the immediate need to correct marked hypokalaemia or provide definitive treatment of ketoacidosis."
+        },
+        {
+          "letter": "E",
+          "text": "Give a subcutaneous dose of rapid-acting insulin and discharge if the vomiting improves",
+          "why": "This patient has ketoacidosis requiring monitored hospital treatment; a single subcutaneous dose and discharge would not safely address the metabolic disturbance or potassium abnormality."
+        }
+      ],
+      "correct": "B",
+      "pearl": "In diabetic ketoacidosis, total-body potassium is depleted; if serum potassium is markedly low, replace potassium before starting insulin.",
+      "ref": "Umpierrez GE et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report. Diabetes Care. 2024.",
+      "difficulty": "Medium",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }
+  ],
+  "questionCount": 5
+}

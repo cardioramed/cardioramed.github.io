@@ -1,0 +1,208 @@
+{
+  "examStyle": "MRCP",
+  "status": "ai-draft-accuracy-under-review",
+  "clinicalReview": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewedAt": null,
+    "reviewedCount": 0
+  },
+  "questions": [
+    {
+      "id": "4-0001",
+      "specialty": "Rheumatology",
+      "topic": "Adult-onset Still disease",
+      "stem": "A 32-year-old woman has three weeks of daily fever spikes to 39.5°C, with temperatures near normal between episodes. A transient salmon-coloured rash appears during the fever spikes. She has a sore throat and painful wrists and knees. Blood tests show neutrophilic leukocytosis, markedly raised C-reactive protein and ferritin, and negative rheumatoid factor and antinuclear antibodies. Blood cultures and initial infection screening are unrevealing. Which diagnosis best explains this presentation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Adult-onset Still disease",
+          "why": "The characteristic combination of quotidian high fever, an evanescent salmon-coloured rash, arthralgia or arthritis, neutrophilic inflammation and raised ferritin supports this diagnosis once infection and malignancy have been considered."
+        },
+        {
+          "letter": "B",
+          "text": "Systemic lupus erythematosus",
+          "why": "Lupus can cause fever, rash and arthritis, but the fever-linked evanescent rash and marked neutrophilic leukocytosis are less typical; the negative antinuclear antibody also makes lupus less likely."
+        },
+        {
+          "letter": "C",
+          "text": "Rheumatoid arthritis",
+          "why": "Rheumatoid arthritis can cause inflammatory polyarthritis and systemic symptoms, but it does not typically produce this pattern of daily high fever with a transient rash that tracks fever spikes."
+        },
+        {
+          "letter": "D",
+          "text": "Disseminated gonococcal infection",
+          "why": "This can cause fever, rash and migratory joint symptoms, but the prolonged quotidian pattern and characteristic fever-associated rash are more suggestive of Still disease; cultures and targeted testing would still be guided by clinical risk."
+        },
+        {
+          "letter": "E",
+          "text": "Adult-onset familial Mediterranean fever",
+          "why": "Familial Mediterranean fever causes recurrent, usually self-limited attacks of fever and serositis, often beginning earlier in life; the persistent daily pattern with an evanescent rash and inflammatory arthritis is less characteristic."
+        }
+      ],
+      "correct": "A",
+      "pearl": "The fever-linked evanescent rash and neutrophilic inflammatory profile are useful clues, but adult-onset Still disease remains a diagnosis made after excluding important mimics.",
+      "ref": "Kelley and Firestein's Textbook of Rheumatology",
+      "difficulty": "Easy",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0002",
+      "specialty": "OB/GYN",
+      "topic": "Pelvic inflammatory disease",
+      "stem": "A 26-year-old woman presents with three days of lower abdominal pain and new vaginal discharge. She is sexually active with a new partner. Temperature is 37.8°C; there is cervical motion and uterine tenderness, without guarding or rebound. A urine pregnancy test is negative. Pelvic ultrasound shows no adnexal mass or tubo-ovarian abscess. Nucleic acid amplification tests for gonorrhoea and chlamydia have been collected and are pending. What is the most appropriate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Begin empiric broad-spectrum antimicrobial treatment for pelvic inflammatory disease without waiting for the NAAT results",
+          "why": "Pelvic pain with cervical motion or uterine tenderness and no better identified cause meets a low threshold for presumptive PID treatment; negative or pending pathogen tests do not exclude upper genital tract infection."
+        },
+        {
+          "letter": "B",
+          "text": "Wait for the gonorrhoea and chlamydia results before deciding whether to treat",
+          "why": "Delaying treatment risks ongoing upper genital tract inflammation and complications; PID can be polymicrobial, and negative tests for these organisms would not rule it out."
+        },
+        {
+          "letter": "C",
+          "text": "Treat only if the ultrasound later shows a tubo-ovarian abscess",
+          "why": "A normal ultrasound without an abscess does not exclude uncomplicated PID, which is primarily a clinical diagnosis."
+        },
+        {
+          "letter": "D",
+          "text": "Arrange diagnostic laparoscopy before starting treatment",
+          "why": "Laparoscopy is not routinely required in a stable patient with a compatible examination and no evidence of a surgical emergency; it would delay appropriate empiric therapy."
+        },
+        {
+          "letter": "E",
+          "text": "Treat for uncomplicated cystitis and review after the urine culture",
+          "why": "Cystitis can cause lower abdominal discomfort, but it does not explain cervical motion and uterine tenderness; the findings support upper genital tract infection."
+        }
+      ],
+      "correct": "A",
+      "pearl": "PID is a clinical diagnosis: a negative gonorrhoea or chlamydia test, or a normal ultrasound without an abscess, does not by itself exclude it.",
+      "ref": "Centers for Disease Control and Prevention, Sexually Transmitted Infections Treatment Guidelines: Pelvic Inflammatory Disease",
+      "difficulty": "Medium",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0003",
+      "specialty": "Pediatrics",
+      "topic": "Congenital hypothyroidism",
+      "stem": "A 10-day-old infant is admitted after recurrent hypoglycaemia and prolonged jaundice. Examination shows a small phallus and undescended testes. Free thyroxine is low, while TSH is within the laboratory reference range. During hypoglycaemia, cortisol and ACTH are both inappropriately low. Which is the most appropriate immediate management sequence?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start glucocorticoid replacement, then commence levothyroxine promptly and investigate for congenital hypopituitarism",
+          "why": "Low free thyroxine with a non-elevated TSH indicates central hypothyroidism; the hypoglycaemia, genital findings and low ACTH-cortisol response suggest associated pituitary hormone deficiency. Glucocorticoid replacement should precede levothyroxine when central adrenal insufficiency is suspected, to reduce the risk of precipitating adrenal crisis."
+        },
+        {
+          "letter": "B",
+          "text": "Start levothyroxine immediately and assess adrenal function only if hypoglycaemia persists",
+          "why": "Thyroid hormone can increase cortisol requirements and metabolism; in a neonate with evidence of central adrenal insufficiency, giving levothyroxine before glucocorticoid coverage can precipitate adrenal decompensation."
+        },
+        {
+          "letter": "C",
+          "text": "Repeat TSH in several weeks before treating, because the normal TSH makes congenital hypothyroidism unlikely",
+          "why": "A normal TSH does not exclude central congenital hypothyroidism, in which TSH may be normal or low despite low free thyroxine; delaying treatment risks impaired neurodevelopment."
+        },
+        {
+          "letter": "D",
+          "text": "Give iodine supplementation while awaiting thyroid imaging",
+          "why": "Iodine deficiency or excess can cause primary thyroid dysfunction, but it does not explain the low free thyroxine with non-elevated TSH alongside evidence of other pituitary hormone deficiencies; iodine is not the immediate treatment."
+        },
+        {
+          "letter": "E",
+          "text": "Perform thyroid imaging before starting any hormone replacement",
+          "why": "Imaging may help establish thyroid anatomy or the cause of primary disease, but it should not delay treatment of confirmed central hypothyroidism or glucocorticoid coverage for suspected adrenal insufficiency."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In an infant with low free thyroxine and a non-elevated TSH, consider central hypothyroidism; assess adrenal function and provide glucocorticoid coverage before levothyroxine when adrenal insufficiency is suspected.",
+      "ref": "American Academy of Pediatrics, Congenital Hypothyroidism: Screening and Management",
+      "difficulty": "Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0004",
+      "specialty": "Surgery",
+      "topic": "Pancreatic and hepatobiliary tumors",
+      "stem": "A 68-year-old man presents with progressive painless jaundice, dark urine and a 5 kg weight loss over 2 months. Examination shows a palpable, non-tender gallbladder. Contrast-enhanced CT demonstrates a 3 cm mass in the pancreatic head, with dilatation of both the common bile duct and pancreatic duct. What is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A. Pancreatic ductal adenocarcinoma",
+          "why": "A pancreatic head mass causing obstruction of both the distal bile duct and pancreatic duct, together with painless jaundice and weight loss, is characteristic of pancreatic ductal adenocarcinoma."
+        },
+        {
+          "letter": "B",
+          "text": "B. Hilar cholangiocarcinoma",
+          "why": "A hilar tumour typically obstructs the hepatic ducts proximally; it would not usually produce a pancreatic head mass with simultaneous dilatation of the pancreatic duct."
+        },
+        {
+          "letter": "C",
+          "text": "C. Gallbladder adenocarcinoma",
+          "why": "Gallbladder cancer may cause biliary obstruction, but the demonstrated pancreatic head mass and dilatation of both ducts point to a pancreatic primary."
+        },
+        {
+          "letter": "D",
+          "text": "D. Ampullary adenocarcinoma",
+          "why": "An ampullary tumour can cause distal biliary obstruction and may dilate both ducts, but imaging localises the mass to the pancreatic head rather than the ampulla."
+        },
+        {
+          "letter": "E",
+          "text": "E. Chronic pancreatitis with a benign inflammatory mass",
+          "why": "Chronic pancreatitis can form a pancreatic head mass and cause ductal obstruction, but the progressive painless jaundice and weight loss in the absence of a history or imaging features of chronic pancreatitis make malignancy more likely."
+        }
+      ],
+      "correct": "A",
+      "pearl": "A pancreatic head tumour can obstruct both the common bile duct and pancreatic duct, producing the classic double-duct pattern.",
+      "ref": "NICE guideline NG85, Pancreatic cancer in adults: diagnosis and management.",
+      "difficulty": "Easy",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0005",
+      "specialty": "Pharmacology",
+      "topic": "Antiepileptic drugs",
+      "stem": "A 34-year-old woman with focal epilepsy continues to have seizures while taking valproate. Her clinician is considering adding lamotrigine. Which interaction is most important when planning lamotrigine titration?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A. Valproate inhibits lamotrigine glucuronidation, increasing lamotrigine exposure and the risk of serious skin reactions",
+          "why": "Valproate inhibits lamotrigine metabolism by glucuronidation, raising lamotrigine concentrations and increasing the risk of rash, including severe cutaneous reactions. A slower titration is therefore required when the drugs are used together."
+        },
+        {
+          "letter": "B",
+          "text": "B. Valproate induces lamotrigine glucuronidation, lowering lamotrigine exposure and making rapid titration necessary",
+          "why": "Valproate inhibits rather than induces lamotrigine glucuronidation. The expected effect is increased, not reduced, lamotrigine exposure."
+        },
+        {
+          "letter": "C",
+          "text": "C. Lamotrigine induces valproate metabolism, causing a predictable fall in valproate concentration",
+          "why": "Lamotrigine is not a clinically important enzyme inducer that predictably accelerates valproate metabolism; this does not explain the need for cautious lamotrigine titration."
+        },
+        {
+          "letter": "D",
+          "text": "D. Valproate reduces lamotrigine absorption by binding it in the gastrointestinal tract",
+          "why": "The relevant interaction is metabolic inhibition, not impaired gastrointestinal absorption; separating administration times would not address the increased lamotrigine exposure."
+        },
+        {
+          "letter": "E",
+          "text": "E. Valproate and lamotrigine compete for renal tubular secretion, causing lamotrigine accumulation through reduced renal clearance",
+          "why": "Lamotrigine accumulation with valproate is chiefly due to inhibition of hepatic glucuronidation, not competition for renal tubular secretion."
+        }
+      ],
+      "correct": "A",
+      "pearl": "When valproate is co-prescribed, lamotrigine clearance is reduced; account for this interaction with a slower titration to limit rash risk.",
+      "ref": "Lamictal (lamotrigine) prescribing information, U.S. Food and Drug Administration.",
+      "difficulty": "Medium",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }
+  ],
+  "questionCount": 5
+}

@@ -1,0 +1,208 @@
+{
+  "examStyle": "USMLE",
+  "status": "ai-draft-accuracy-under-review",
+  "clinicalReview": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewedAt": null,
+    "reviewedCount": 0
+  },
+  "questions": [
+    {
+      "id": "2-0001",
+      "specialty": "Neurology",
+      "topic": "Meningitis and encephalitis",
+      "stem": "A 20-year-old university student is brought to the emergency department with fever, severe headache, photophobia, and neck stiffness. Several nonblanching petechiae are present on his legs. Cerebrospinal fluid (CSF) has an elevated opening pressure, 2,100 leukocytes/mm³ with 92% neutrophils, low glucose, and elevated protein. Gram stain shows gram-negative diplococci. Which organism is the most likely cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Streptococcus pneumoniae",
+          "why": "Pneumococcus is a common cause of acute bacterial meningitis, but it appears as gram-positive lancet-shaped diplococci, not gram-negative diplococci."
+        },
+        {
+          "letter": "B",
+          "text": "Haemophilus influenzae",
+          "why": "H. influenzae is a gram-negative coccobacillus; the diplococcal appearance and petechial rash better fit the organism that causes meningococcemia."
+        },
+        {
+          "letter": "C",
+          "text": "Listeria monocytogenes",
+          "why": "Listeria is a gram-positive rod and is especially associated with meningitis in neonates, older adults, and immunocompromised patients."
+        },
+        {
+          "letter": "D",
+          "text": "Neisseria meningitidis",
+          "why": "Meningococcus is a gram-negative diplococcus and can cause acute neutrophilic meningitis with petechial or purpuric lesions from bloodstream infection."
+        },
+        {
+          "letter": "E",
+          "text": "Escherichia coli",
+          "why": "E. coli is a gram-negative rod and is a more characteristic cause of meningitis in neonates than in a healthy university student."
+        }
+      ],
+      "correct": "D",
+      "pearl": "Acute neutrophilic CSF with low glucose suggests bacterial meningitis; gram-negative diplococci plus a petechial rash point to meningococcal disease.",
+      "ref": "Harrison's Principles of Internal Medicine",
+      "difficulty": "Easy",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0002",
+      "specialty": "Endocrinology",
+      "topic": "Hypothyroidism",
+      "stem": "A 46-year-old woman reports fatigue, constipation, and cold intolerance. Examination reveals a mildly enlarged, firm thyroid. Her thyroid-stimulating hormone concentration is elevated, free thyroxine is low, and anti-thyroid peroxidase antibodies are present. Her LDL cholesterol is also markedly elevated. Which mechanism best explains the increase in LDL cholesterol?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reduced thyroid hormone–dependent expression of hepatic LDL receptors, decreasing LDL clearance from plasma",
+          "why": "In primary hypothyroidism, reduced thyroid hormone signaling decreases hepatic LDL receptor expression and activity, slowing removal of LDL particles from the circulation."
+        },
+        {
+          "letter": "B",
+          "text": "Increased hepatic HMG-CoA reductase activity, driving excess cholesterol synthesis and packaging into LDL",
+          "why": "Thyroid hormone deficiency does not typically raise LDL by stimulating HMG-CoA reductase; the principal mechanism is reduced hepatic LDL clearance."
+        },
+        {
+          "letter": "C",
+          "text": "Impaired lipoprotein lipase activity, preventing hydrolysis of LDL triglycerides in peripheral capillaries",
+          "why": "Lipoprotein lipase primarily hydrolyzes triglycerides in chylomicrons and VLDL, not LDL; its impairment does not explain the characteristic LDL elevation here."
+        },
+        {
+          "letter": "D",
+          "text": "Increased intestinal cholesterol absorption as a direct consequence of elevated TSH",
+          "why": "Elevated TSH is a marker of thyroid failure and does not directly cause the LDL increase through intestinal cholesterol absorption."
+        },
+        {
+          "letter": "E",
+          "text": "Reduced conversion of LDL into VLDL by peripheral tissues, causing LDL to accumulate",
+          "why": "Peripheral tissues do not convert LDL into VLDL. LDL is cleared mainly through receptor-mediated uptake, which is reduced in thyroid hormone deficiency."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In primary hypothyroidism, reduced hepatic LDL receptor expression decreases LDL clearance and can raise serum LDL cholesterol.",
+      "ref": "Williams Textbook of Endocrinology",
+      "difficulty": "Medium",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0003",
+      "specialty": "Gastroenterology",
+      "topic": "Ascites and spontaneous bacterial peritonitis",
+      "stem": "A 63-year-old man with cirrhosis and portal-hypertensive ascites develops fever and abdominal pain. Diagnostic paracentesis is performed before antibiotics. The ascitic-fluid polymorphonuclear leukocyte count is 1,450/mm³, total protein is 2.2 g/dL, and glucose is 34 mg/dL. Ascitic-fluid lactate dehydrogenase is above the serum upper limit of normal, and cultures grow two different enteric organisms. Which interpretation best accounts for these findings?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Spontaneous bacterial peritonitis caused by translocation of a single enteric organism",
+          "why": "The elevated neutrophil count is compatible with spontaneous bacterial peritonitis, but polymicrobial growth, low fluid glucose, high protein, and elevated LDH strongly raise concern for a secondary source rather than uncomplicated spontaneous infection."
+        },
+        {
+          "letter": "B",
+          "text": "Secondary bacterial peritonitis from an intra-abdominal source, such as a perforated viscus or abscess",
+          "why": "Multiple enteric organisms and the combination of high ascitic protein, low glucose, and LDH above the serum upper limit suggest secondary peritoneal infection from a focal intra-abdominal source."
+        },
+        {
+          "letter": "C",
+          "text": "Tuberculous peritonitis with superimposed sterile neutrophilic inflammation",
+          "why": "Tuberculous ascites more often has a lymphocyte-predominant cell count and a more indolent course; it does not explain polymicrobial growth of enteric bacteria."
+        },
+        {
+          "letter": "D",
+          "text": "Pancreatic ascites from leakage of pancreatic fluid into the peritoneal cavity",
+          "why": "Pancreatic ascites is typically associated with markedly elevated ascitic amylase, which is not provided; it would not account for polymicrobial enteric cultures and the described infection pattern."
+        },
+        {
+          "letter": "E",
+          "text": "Uncomplicated portal-hypertensive ascites with a falsely elevated neutrophil count",
+          "why": "Portal-hypertensive ascites alone does not explain fever, a markedly elevated neutrophil count, or positive polymicrobial cultures."
+        }
+      ],
+      "correct": "B",
+      "pearl": "In cirrhosis, polymicrobial ascitic cultures and fluid chemistry abnormalities such as low glucose, high protein, and elevated LDH should prompt concern for secondary peritonitis rather than uncomplicated SBP.",
+      "ref": "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
+      "difficulty": "Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0004",
+      "specialty": "Infectious Diseases",
+      "topic": "Tuberculosis and latent TB",
+      "stem": "A 29-year-old woman who moved to the United States from a country with a high prevalence of tuberculosis undergoes screening before starting a new job. She received bacille Calmette-Guérin vaccination as a child. An interferon-γ release assay is positive. She has no cough, fever, night sweats, or weight loss, and a chest radiograph is normal. She has never been treated for tuberculosis. Which is the best interpretation of these findings?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "She has latent tuberculosis infection without evidence of active disease.",
+          "why": "A positive interferon-γ release assay indicates immunologic sensitization to Mycobacterium tuberculosis. In an asymptomatic person with a normal chest radiograph, the findings support latent infection rather than active pulmonary disease."
+        },
+        {
+          "letter": "B",
+          "text": "She has active pulmonary tuberculosis and is presumed contagious.",
+          "why": "A positive assay alone does not establish active disease or contagiousness. Her lack of pulmonary symptoms and normal radiograph provide no evidence of active pulmonary tuberculosis in this case."
+        },
+        {
+          "letter": "C",
+          "text": "Her positive result is most likely caused by prior bacille Calmette-Guérin vaccination.",
+          "why": "Interferon-γ release assays use antigens generally absent from bacille Calmette-Guérin strains, so childhood vaccination does not usually explain a positive result."
+        },
+        {
+          "letter": "D",
+          "text": "She has no tuberculosis infection because a normal chest radiograph excludes infection.",
+          "why": "A normal radiograph helps argue against active pulmonary disease but does not exclude latent infection, which is typically asymptomatic and has no radiographic abnormality."
+        },
+        {
+          "letter": "E",
+          "text": "She has previously treated tuberculosis because the assay remains positive after treatment.",
+          "why": "The assay can remain positive after prior treatment, but she reports no history of treatment. In this context, the result is not evidence of previously treated disease."
+        }
+      ],
+      "correct": "A",
+      "pearl": "An interferon-γ release assay supports TB infection but does not distinguish latent infection from active disease; symptoms and evaluation for active disease provide that distinction.",
+      "ref": "CDC, Clinical Overview of Latent Tuberculosis Infection.",
+      "difficulty": "Easy",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0005",
+      "specialty": "Emergency & ICU",
+      "topic": "ARDS and ventilatory support",
+      "stem": "A 61-year-old man with septic shock develops acute hypoxemic respiratory failure. Chest imaging shows bilateral diffuse opacities, and echocardiography shows preserved left ventricular function. He is intubated. His ventilator is set to a tidal volume of 8 mL/kg predicted body weight and a positive end-expiratory pressure of 10 cm H₂O. With an inspiratory hold, plateau pressure is 33 cm H₂O. His arterial pH is 7.31 and PaCO₂ is 48 mm Hg. Which ventilator adjustment is most appropriate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reduce tidal volume toward 6 mL/kg predicted body weight and accept modest hypercapnia while limiting plateau pressure.",
+          "why": "In ARDS, reducing tidal volume limits alveolar overdistension and ventilator-induced lung injury. The elevated plateau pressure strengthens the case for lowering tidal volume; a modest rise in PaCO₂ can be accepted when clinically appropriate."
+        },
+        {
+          "letter": "B",
+          "text": "Increase tidal volume to 10 mL/kg predicted body weight to lower PaCO₂.",
+          "why": "A larger tidal volume may increase alveolar stretch and worsen lung injury. The plateau pressure is already elevated, so increasing tidal volume is particularly inappropriate."
+        },
+        {
+          "letter": "C",
+          "text": "Increase tidal volume and PEEP together to recruit additional lung units.",
+          "why": "Although PEEP can help maintain recruitment in ARDS, increasing tidal volume would add potentially injurious stretch and is not an appropriate response to an already high plateau pressure."
+        },
+        {
+          "letter": "D",
+          "text": "Reduce PEEP to zero while leaving tidal volume unchanged to bring plateau pressure below 30 cm H₂O.",
+          "why": "Removing PEEP may impair alveolar recruitment and worsen oxygenation. It also leaves the excessive tidal volume unchanged, rather than directly reducing the principal source of avoidable overdistension."
+        },
+        {
+          "letter": "E",
+          "text": "Maintain the current tidal volume and decrease the respiratory rate to reduce ventilator-induced lung injury.",
+          "why": "Lowering respiratory rate does not correct the excessive tidal volume or the elevated plateau pressure, and it can further reduce minute ventilation without addressing the main lung-protective adjustment."
+        }
+      ],
+      "correct": "A",
+      "pearl": "For ARDS, use low tidal volumes based on predicted body weight and limit plateau pressure; do not pursue a normal PaCO₂ at the cost of excessive lung stretch.",
+      "ref": "ARDS Network. Ventilation with Lower Tidal Volumes as Compared with Traditional Tidal Volumes for Acute Lung Injury and the Acute Respiratory Distress Syndrome. New England Journal of Medicine. 2000.",
+      "difficulty": "Medium",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }
+  ],
+  "questionCount": 5
+}
