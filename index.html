@@ -1238,7 +1238,7 @@ var WORKER_ENDPOINT = 'https://cardioramed-ai-api.abulawiahmad2.workers.dev';
 window.CARDIORAMED_API_BASE = WORKER_ENDPOINT;
 // Monthly page and annual one-time product.
 var CHECKOUT_LINKS = {
-pro: 'https://ko-fi.com/s/5923edb66c',
+pro: 'https://ko-fi.com/s/ab947a41af',
 master: 'https://ko-fi.com/s/5923edb66c'
 };
 function closeCheckoutModal() {
@@ -2037,7 +2037,7 @@ return '<div class="surface rounded-3xl p-5 space-y-2">' +
 function setCoPlan(p) {
   state.coPlan = p;
   var pro = p === 'pro';
-  var checkoutUrl = 'https://ko-fi.com/s/5923edb66c';
+  var checkoutUrl = CHECKOUT_LINKS[pro ? 'pro' : 'master'];
   var user = window.currentCardioraUser;
   var userEmail = (user && user.email) ? user.email : '';
   document.getElementById('coTitle').textContent = pro ? 'Upgrade to Student Pro' : 'Upgrade to Clinical Master';
