@@ -1145,7 +1145,7 @@ Choose Clinical Master — $79.99/yr
 <strong class="text-slate-900 dark:text-white">CardioraMed by Ahmed Abulawi</strong> • Educational use only, not medical advice.
 </div>
 <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-<button type="button" data-legal="terms" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Terms of Use</button>
+<button type="button" data-legal="terms" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Terms and Conditions</button>
 <button type="button" data-legal="privacy" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Privacy Policy</button>
 <button type="button" data-legal="disclaimer" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Medical Disclaimer</button>
 <button type="button" data-legal="contact" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Contact Us</button>
@@ -1158,7 +1158,7 @@ Choose Clinical Master — $79.99/yr
 <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75">
 <div class="w-full max-w-lg rounded-3xl surface p-6 space-y-4 max-h-[85vh] overflow-y-auto">
 <div class="flex items-center justify-between border-b border-blue-200/60 dark:border-white/10 pb-3">
-<h3 id="legalModalTitle" class="font-extrabold text-lg">Terms of Use</h3>
+<h3 id="legalModalTitle" class="font-extrabold text-lg">Terms and Conditions</h3>
 <button type="button" id="closeLegalModal" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-white/10 font-bold cursor-pointer">✕</button>
 </div>
 <div id="legalModalBody" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2.5"></div>
@@ -3178,8 +3178,14 @@ document.getElementById('pdfModal').classList.add('hidden');
 });
 var LEGAL_CONTENT = {
 terms: {
-title: 'Terms of Use',
-body: '<p><strong>1. Educational Purpose:</strong> CardioraMed by Ahmed Abulawi provides medical study tools, Q-Banks, and clinical simulations strictly for educational and exam-preparation purposes.</p><p><strong>2. Accounts & Single-Device Policy:</strong> Each account is intended for individual personal study use and is linked to a single registered device to protect account integrity.</p><p><strong>3. Subscriptions:</strong> Paid plans (Student Pro and Clinical Master) unlock expanded daily limits for the active billing period.</p>'
+title: 'Terms and Conditions',
+body: '<p><strong>Educational purpose:</strong> CardioraMed provides study tools, practice questions, clinical simulations, summaries, and reference materials for educational and exam-preparation purposes only. It is not medical advice and must not be used to diagnose, treat, triage, or make decisions for real patients.</p>' +
+'<p><strong>Content sources and ownership:</strong> The information and educational materials presented on this website are compiled, collected, and curated from various publicly available sources, third-party publications, medical references, academic materials, and other educational resources.</p>' +
+'<p>Unless explicitly stated otherwise, the content is not claimed to be originally authored, independently developed, or exclusively owned by the website owner. The website serves as an educational information-aggregation and reference platform, intended to organize and facilitate access to existing knowledge and resources.</p>' +
+'<p>All original copyrights, trademarks, and intellectual property rights remain with their respective owners and authors. Sources and references are acknowledged wherever reasonably identifiable or available.</p>' +
+'<p>The website owner does not claim ownership of third-party materials and welcomes notifications regarding attribution errors, copyright concerns, or requests for content review or removal.</p>' +
+'<p><strong>Artificial intelligence:</strong> Certain materials and features on CardioraMed may be generated or assisted by artificial intelligence, including medical explanations, clinical cases, practice questions, summaries, and educational recommendations.</p>' +
+'<p>AI-generated content may contain inaccuracies, omissions, outdated information, or misleading interpretations. CardioraMed does not guarantee the accuracy, completeness, or clinical reliability of such content. Always verify information against current, authoritative medical references and institutional guidance.</p>'
 },
 privacy: {
 title: 'Privacy Policy',
