@@ -491,7 +491,15 @@ Upgrade to Student Pro ($9.99/mo)
 </div>
 <div class="md:col-span-2">
 <label for="qbTimeLimit" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Time per block</label>
-<select id="qbTimeLimit" disabled class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs sm:text-sm font-semibold"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select>
+<select id="qbTimeLimit" disabled class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs sm:text-sm font-semibold"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="custom">Custom</option></select>
+<div id="qbCustomTimeWrap" class="hidden mt-2">
+<label for="qbCustomTime" class="sr-only">Custom time in minutes</label>
+<div class="flex items-center gap-2">
+<input type="number" id="qbCustomTime" min="1" max="1440" step="1" value="120" placeholder="Enter minutes" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs sm:text-sm font-semibold">
+<span class="text-xs text-slate-500 whitespace-nowrap">minutes</span>
+</div>
+<p class="text-[10px] text-slate-500 mt-1">Choose any whole number from 1 to 1,440 minutes.</p>
+</div>
 </div>
 <div class="md:col-span-3">
 <label for="qbExamStyle" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Exam style</label>
@@ -1158,7 +1166,7 @@ Choose Clinical Master — $79.99/yr
 <strong class="text-slate-900 dark:text-white">CardioraMed by Ahmed Abulawi</strong> • Educational use only, not medical advice.
 </div>
 <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-<button type="button" data-legal="terms" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Terms and Conditions</button>
+<button type="button" data-legal="terms" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Terms and Conditions</button><span class="text-slate-500">© 2026 CardioraMed — Original content and branding</span>
 <button type="button" data-legal="privacy" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Privacy Policy</button>
 <button type="button" data-legal="disclaimer" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Medical Disclaimer</button>
 <button type="button" data-legal="contact" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Contact Us</button>
@@ -1345,6 +1353,8 @@ xp: 0,
 plan: 'free',
 aiUsed: 0,
 qDailyUsed: 0,
+aiQuestionWindowCount: 0,
+aiQuestionWindowStartedAt: null,
 blockHistory: [],
 activeBlock: null,
 qbankGenerating: false,
@@ -1377,16 +1387,33 @@ document.getElementById('xpBadge').textContent = state.xp + ' XP';
 if (label) showToast('+' + pts + ' XP • ' + label);
 scheduleCloudSync();
 }
+var AI_QUESTION_LIMIT = 100;
+var AI_QUESTION_WINDOW_MS = 24 * 60 * 60 * 1000;
+function refreshAiQuestionWindow() {
+var started = state.aiQuestionWindowStartedAt ? new Date(state.aiQuestionWindowStartedAt).getTime() : 0;
+if (!started || Date.now() - started >= AI_QUESTION_WINDOW_MS) {
+state.aiQuestionWindowStartedAt = new Date().toISOString();
+state.aiQuestionWindowCount = 0;
+}
+return Math.max(0, AI_QUESTION_LIMIT - Number(state.aiQuestionWindowCount || 0));
+}
+function recordAiQuestionUsage(count) {
+refreshAiQuestionWindow();
+state.aiQuestionWindowCount = Math.min(AI_QUESTION_LIMIT, Number(state.aiQuestionWindowCount || 0) + Math.max(0, Number(count) || 0));
+state.aiQuestionWindowStartedAt = state.aiQuestionWindowStartedAt || new Date().toISOString();
+scheduleCloudSync();
+}
 function syncQuotas() {
 var qLeft = Math.max(0, 5 - state.qDailyUsed);
 var aiLeft = Math.max(0, 4 - state.aiUsed);
+var aiQuestionLeft = refreshAiQuestionWindow();
 document.getElementById('topQbankBadge').innerHTML = isPro()
-? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>PAID • 100 AI/DAY</span>'
-: '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>' + qLeft + '/5 Today</span>';
+? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiQuestionLeft + '/100 AI • 24H</span>'
+: '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>' + qLeft + '/5 Free • ' + aiQuestionLeft + '/100 AI</span>';
 document.getElementById('topTutorBadge').innerHTML = isPro() ? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>100 AI/DAY</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiLeft + ' AI Left</span>';
 document.getElementById('qbankDailyBadge').textContent = isPro()
-? 'PAID • 1–40 Qs/SESSION • 100 AI/DAY'
-: qLeft + ' / 5 Daily Questions Left';
+? aiQuestionLeft + ' / 100 AI Questions Left • rolling 24h'
+: qLeft + ' / 5 Free Questions • ' + aiQuestionLeft + ' / 100 AI Questions';
 document.getElementById('tutorQuotaPill').textContent = isPro() ? 'PAID • 100 AI/DAY' : aiLeft + ' / 4 Free AI Left';
 document.getElementById('qbankLimitBanner').classList.toggle('hidden', isPro() || qLeft > 0);
 }
@@ -2110,6 +2137,11 @@ if (n > rem) { n = rem; document.getElementById('qbCount').value = String(n); }
 selectedTopics = Array.isArray(selectedTopics) ? selectedTopics : [];
 examStyle = examStyle || (document.getElementById('qbExamStyle') ? document.getElementById('qbExamStyle').value : 'College/MBBS');
 bankMode = bankMode || 'online';
+if (bankMode !== 'cardiora') {
+var aiRemaining = refreshAiQuestionWindow();
+if (aiRemaining <= 0) { syncQuotas(); showToast('100 AI questions used. Try again after your rolling 24-hour window resets.'); return; }
+if (n > aiRemaining) { n = aiRemaining; document.getElementById('qbCount').value = String(n); }
+}
 var requestedTopics = selectedTopics.concat(topicVal ? [topicVal] : []);
 var inferredSpecialty = inferQbankSpecialty(requestedTopics);
 if (inferredSpecialty && specVal && specVal !== 'All' && inferredSpecialty !== specVal) { showToast('That topic is listed under ' + inferredSpecialty + '. Select that specialty or All 14 Specialties.'); return; }
@@ -2122,7 +2154,12 @@ renderTopicChoices();
 var topicLabel = selectedTopics.concat(topicVal ? [topicVal] : []).join(', ') || 'Mixed high-yield topics';
 var sessionModeEl = document.querySelector('input[name="qbSessionMode"]:checked');
 var sessionMode = sessionModeEl ? sessionModeEl.value : 'tutor';
-var durationMinutes = Math.max(1, parseInt((document.getElementById('qbTimeLimit') || {}).value, 10) || 20);
+var durationSelect = document.getElementById('qbTimeLimit');
+var customDuration = parseInt((document.getElementById('qbCustomTime') || {}).value, 10);
+var durationMinutes = durationSelect && durationSelect.value === 'custom'
+? customDuration
+: Math.max(1, parseInt(durationSelect ? durationSelect.value : 20, 10) || 20);
+if (sessionMode === 'timed' && durationSelect && durationSelect.value === 'custom' && (!Number.isFinite(durationMinutes) || durationMinutes < 1 || durationMinutes > 1440)) { showToast('Enter a valid custom time between 1 and 1,440 minutes.'); return; }
 state.activeBlock = { id: 'block-' + Date.now(), topic: topicLabel, specialty: specVal || 'All', diff: diff, examStyle: examStyle, bankMode: bankMode === 'cardiora' ? 'Cardiora Bank' : 'Online Bank', sessionMode: sessionMode, durationMinutes: sessionMode === 'timed' ? durationMinutes : null, remainingSeconds: sessionMode === 'timed' ? durationMinutes * 60 : null, timerEndsAt: null, requestedCount: n, startedAt: new Date().toISOString(), completed: false, ended: false, paused: false };
 state.questions = [];
 state.qbankGenerating = true;
@@ -2159,6 +2196,7 @@ state.questions = relevant.slice(0, n); state.activeBlock.total = state.question
 saveCurrentBlockToHistory('In progress');
 startQbankTimer();
 if (!isPro()) state.qDailyUsed += state.questions.length;
+recordAiQuestionUsage(state.questions.length);
 syncQuotas(); scheduleCloudSync(); showToast('Online AI generated ' + state.questions.length + ' topic-matched questions');
 } else { throw new Error(requestedTopics.length ? 'AI returned no questions matching "' + requestedTopics.join(', ') + '". No off-topic questions were loaded; please retry.' : 'AI returned 0 valid questions — please retry'); }
 }).catch(function (err) {
@@ -3004,7 +3042,17 @@ document.getElementById('qbExamStyle').value,
 });
 document.getElementById('qbPauseBtn').addEventListener('click', toggleQbankPause);
 document.getElementById('qbEndBtn').addEventListener('click', function () { endQbankBlock(false); });
-document.querySelectorAll('input[name="qbSessionMode"]').forEach(function (el) { el.addEventListener('change', function () { document.getElementById('qbTimeLimit').disabled = el.value !== 'timed'; }); });
+function refreshQbankTimeUI() {
+var timed = document.querySelector('input[name="qbSessionMode"]:checked');
+var timedSelected = timed && timed.value === 'timed';
+var durationSelect = document.getElementById('qbTimeLimit');
+var customWrap = document.getElementById('qbCustomTimeWrap');
+if (durationSelect) durationSelect.disabled = !timedSelected;
+if (customWrap) customWrap.classList.toggle('hidden', !timedSelected || !durationSelect || durationSelect.value !== 'custom');
+}
+document.querySelectorAll('input[name="qbSessionMode"]').forEach(function (el) { el.addEventListener('change', refreshQbankTimeUI); });
+document.getElementById('qbTimeLimit').addEventListener('change', refreshQbankTimeUI);
+refreshQbankTimeUI();
 var qbBlockHistoryEl = document.getElementById('qbBlockHistory');
 if (qbBlockHistoryEl) qbBlockHistoryEl.addEventListener('click', function (event) {
 var reviewButton = event.target.closest('[data-review-block]');
@@ -3360,6 +3408,7 @@ body: '<p><strong>Educational purpose:</strong> CardioraMed provides study tools
 '<p>Unless explicitly stated otherwise, the content is not claimed to be originally authored, independently developed, or exclusively owned by the website owner. The website serves as an educational information-aggregation and reference platform, intended to organize and facilitate access to existing knowledge and resources.</p>' +
 '<p>All original copyrights, trademarks, and intellectual property rights remain with their respective owners and authors. Sources and references are acknowledged wherever reasonably identifiable or available.</p>' +
 '<p>The website owner does not claim ownership of third-party materials and welcomes notifications regarding attribution errors, copyright concerns, or requests for content review or removal.</p>' +
+'<p><strong>CardioraMed copyright notice:</strong> © 2026 CardioraMed. CardioraMed original branding, original interface code, original question explanations, and original educational arrangements are protected by applicable law. Third-party names, references, publications, and materials remain the property of their respective owners.</p>' +
 '<p><strong>Artificial intelligence:</strong> Certain materials and features on CardioraMed may be generated or assisted by artificial intelligence, including medical explanations, clinical cases, practice questions, summaries, and educational recommendations.</p>' +
 '<p>AI-generated content may contain inaccuracies, omissions, outdated information, or misleading interpretations. CardioraMed does not guarantee the accuracy, completeness, or clinical reliability of such content. Always verify information against current, authoritative medical references and institutional guidance.</p>'
 },
@@ -3426,6 +3475,8 @@ lang: state.lang || 'en',
 quotaDate: state.quotaDate || todayKey,
 aiUsed: state.aiUsed || 0,
 qDailyUsed: state.qDailyUsed || 0,
+aiQuestionWindowCount: state.aiQuestionWindowCount || 0,
+aiQuestionWindowStartedAt: state.aiQuestionWindowStartedAt || null,
 blockHistory: Array.isArray(state.blockHistory) ? state.blockHistory.slice(-100) : [],
 activeBlock: state.activeBlock || null,
 studentProfile: state.studentProfile || null,
@@ -3468,6 +3519,9 @@ state.aiUsed = 0;
 state.qDailyUsed = 0;
 state.quotaDate = todayKey;
 }
+if (typeof saved.aiQuestionWindowCount === 'number') state.aiQuestionWindowCount = saved.aiQuestionWindowCount;
+if (typeof saved.aiQuestionWindowStartedAt === 'string') state.aiQuestionWindowStartedAt = saved.aiQuestionWindowStartedAt;
+refreshAiQuestionWindow();
 if (Array.isArray(saved.blockHistory)) { state.blockHistory = saved.blockHistory.slice(-100); window.__cardioraBlockHistory = state.blockHistory.slice(); }
 if (saved.activeBlock && typeof saved.activeBlock === 'object') state.activeBlock = saved.activeBlock;
 if (saved.studentProfile && typeof saved.studentProfile === 'object') { state.studentProfile = Object.assign({}, state.studentProfile, saved.studentProfile); saveLocalStudyProfile(state.studentProfile); }
@@ -3523,6 +3577,8 @@ stopQbankTimer();
 state.xp = 0;
 state.aiUsed = 0;
 state.qDailyUsed = 0;
+state.aiQuestionWindowCount = 0;
+state.aiQuestionWindowStartedAt = new Date().toISOString();
 state.qbankGenerating = false;
 state.score = 0;
 state.attempted = 0;
