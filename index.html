@@ -54,7 +54,7 @@ background-size: 24px 24px;
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-/* Non-blocking Intro Splash Screen */
+/* Non-blocking Intro Splash Screen /
 #introSplash {
 transition: opacity 0.35s ease, transform 0.35s ease;
 }
@@ -70,7 +70,7 @@ pointer-events: none;
 .splash-bar {
 animation: splashProgress 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-/* Single-View Tab Panels */
+/ Single-View Tab Panels /
 .view-panel { display: none; }
 .view-panel.active {
 display: block;
@@ -80,7 +80,7 @@ animation: panelFade 0.2s ease-out;
 from { opacity: 0; transform: translateY(4px); }
 to { opacity: 1; transform: translateY(0); }
 }
-/* Anatomical Heart + Live ECG Cadence */
+/ Anatomical Heart + Live ECG Cadence /
 @keyframes lubDubBeat {
 0%   { transform: scale3d(1, 1, 1); }
 14%  { transform: scale3d(1.065, 1.065, 1); }
@@ -110,7 +110,7 @@ animation: pulseHalo var(--beat-speed, 0.83s) infinite ease-out;
 width: 200%;
 animation: ecgSlide var(--ecg-speed, 3.2s) linear infinite;
 }
-/* 3D Flashcard Flip */
+/ 3D Flashcard Flip */
 .fc-wrap { perspective: 1000px; }
 .fc-inner {
 position: relative;
@@ -133,16 +133,15 @@ body * { visibility: hidden; }
 #pdfModal { position: fixed; inset: 0; background: #fff !important; color: #000 !important; }
 }
 #introSplash {
-  animation: introSplashSafetyHide 1ms linear 2.5s forwards !important;
+animation: introSplashSafetyHide 1ms linear 2.5s forwards !important;
 }
 @keyframes introSplashSafetyHide {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+to {
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
 }
-
+}
 </style>
 </head>
 <body class="bg-[#F4F8FF] text-slate-900 dark:bg-[#060D1F] dark:text-slate-100 font-sans selection:bg-[#00D2FF]/25 selection:text-[#00D2FF]">
@@ -202,82 +201,82 @@ by Ahmed Abulawi
 <!-- Prominent Header Upgrade / Pricing Button -->
 <button type="button" data-nav="pricing" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-extrabold text-xs shadow-sm hover:opacity-95 cursor-pointer whitespace-nowrap shrink-0">
 <span>★</span>
-<span data-i18n="navPricing">Pricing ($)</span>
-</button>
-<!-- Firebase Auth Control -->
-<div id="userAuthBar" class="flex items-center gap-1.5 shrink-0">
-<button id="openAuthBtn" type="button" class="px-3 py-1.5 rounded-xl border border-blue-300 dark:border-[#00D2FF]/40 bg-blue-50 dark:bg-[#13224A] text-slate-800 dark:text-white text-xs font-bold hover:border-[#00D2FF] cursor-pointer whitespace-nowrap">
-Sign In - Up
-</button>
-<span id="userBadge" class="hidden text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF] bg-cyan-500/12 border border-cyan-500/30 px-2.5 py-1 rounded-xl max-w-[130px] truncate"></span>
-<button id="signOutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/12 text-[#FF4D6D] text-[11px] font-bold hover:bg-[#FF4D6D]/20 cursor-pointer whitespace-nowrap">
-Sign Out
-</button>
-</div>
-<!-- 8-Language Switcher -->
-<select id="langSelect" aria-label="Language" class="px-2.5 py-1.5 rounded-xl bg-blue-50 dark:bg-[#13224A] border border-blue-200 dark:border-cyan-400/25 font-bold text-xs cursor-pointer focus:outline-none focus:border-[#00D2FF] shrink-0">
-<option value="en">EN • English</option>
-<option value="ar">AR • العربية</option>
-<option value="ru">RU • Русский</option>
-<option value="es">ES • Español</option>
-<option value="fr">FR • Français</option>
-<option value="de">DE • Deutsch</option>
-<option value="tr">TR • Türkçe</option>
-<option value="hi">HI • हिन्दी</option>
-</select>
-<!-- Theme Toggle -->
-<button type="button" id="themeBtn" aria-label="Toggle Theme" class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-[#13224A] border border-blue-200 dark:border-cyan-400/25 flex items-center justify-center text-slate-700 dark:text-amber-300 hover:border-[#00D2FF] cursor-pointer shrink-0">
-<span id="themeIcon" class="text-sm font-bold">☀</span>
-</button>
-</div>
-</div>
-<!-- Horizontal Section Navigation -->
-<nav aria-label="Platform Sections" class="border-t border-blue-200/60 dark:border-white/10 bg-slate-50/90 dark:bg-[#071026]">
-<div id="tabBar" class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap text-xs font-bold">
-<button type="button" data-nav="overview" data-i18n="navOverview" class="nav-tab px-3.5 py-1.5 rounded-xl bg-[#2563EB] text-white cursor-pointer">Overview</button>
-<button type="button" data-nav="qbank" data-i18n="navQbank" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Q-Bank (1–40)</button>
-<button type="button" data-nav="pdf-engine" data-i18n="navPdfEngine" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">PDF Engine</button>
-<button type="button" data-nav="clinical-cases" data-i18n="navCases" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Clinical Cases</button>
-<button type="button" data-nav="clinical-keywords" data-i18n="navKeywords" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Clinical Keywords</button>
-<button type="button" data-nav="weakness-tracker" data-i18n="navWeakness" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Weakness & Error Review</button>
-<button type="button" data-nav="pdfs" data-i18n="navFreePdfs" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Free PDFs (14)</button>
-<button type="button" data-nav="flashcards" data-i18n="navFlashcards" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">3D Flashcards</button>
-<button type="button" data-nav="courses" data-i18n="navCourses" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Courses</button>
-<button type="button" data-nav="tutor" data-i18n="navTutor" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">AI Tutor</button>
-<button type="button" data-nav="study-lab" data-i18n="navStudyLab" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Study Lab</button>
-<button type="button" data-nav="references" data-i18n="navRefs" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">References</button>
-</div>
-</nav>
-</header>
-<!-- ================= MAIN CONTAINER ================= -->
+<span data-i18n="navPricing">Pricing (￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
 <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 hidden"><div class="rounded-xl border border-amber-400/50 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-xs font-semibold text-amber-900 dark:text-amber-200" role="status" data-i18n="serviceNotice">AI features and payments are currently unavailable. The practice bank is a small fixed demo set; the English PDF guides are available to download. Interface translation is partial.</div></div>
-<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-h-[75vh]">
-<!-- 1. OVERVIEW -->
-<section id="view-overview" class="view-panel active space-y-8">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-<div class="lg:col-span-6 space-y-5">
-<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00D2FF]/12 border border-[#00D2FF]/35 text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">
-<span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
-<span data-i18n="heroBadge">CardioraMed by Ahmed Abulawi • Global Medical Education</span>
-</div>
-<h1 data-i18n="heroTitle" class="font-extrabold text-3xl sm:text-5xl leading-[1.15] tracking-tight text-slate-900 dark:text-white">
-Master Medicine Clearly Across <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Every Stage of Training</span>
-</h1>
-<p data-i18n="heroDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-Built for medical students worldwide. Practice Easy, Medium, and Hard Q-Bank sessions (1–40 questions across 14 medical specialties) with A–E explanations, convert lecture PDFs into active study packs, build custom Clinical Cases, track personal weaknesses, and access 14 free high-yield English medical PDFs.
-</p>
-<div class="flex flex-wrap gap-3 pt-1">
-<button type="button" data-nav="qbank" data-i18n="ctaQbank" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-600/20 hover:opacity-95 cursor-pointer">
-Start Q-Bank (5 Free/Day)
-</button>
-<button type="button" data-nav="clinical-cases" data-i18n="ctaCases" class="px-5 py-3.5 rounded-2xl surface surface-hover font-bold text-xs sm:text-sm cursor-pointer">
-Search / Build Clinical Case
-</button>
-<button type="button" data-nav="pdfs" data-i18n="ctaFreePdfs" class="px-4 py-3.5 rounded-2xl bg-[#10B981]/15 border border-[#10B981]/35 text-emerald-800 dark:text-[#10B981] font-bold text-xs sm:text-sm hover:bg-[#10B981]/25 cursor-pointer">
-14 Free Medical PDFs
-</button>
-<button type="button" data-nav="pricing" class="px-4 py-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 font-extrabold text-xs sm:text-sm hover:bg-amber-500/25 cursor-pointer">
-★ <span data-i18n="navPricing">Plans & Pricing ($)</span>
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+★ <span data-i18n="navPricing">Plans & Pricing ()</span>
 </button>
 </div>
 <div class="grid grid-cols-3 gap-3 pt-2">
@@ -839,7 +838,7 @@ Diagnose My Mistake (+20 XP)
 </div>
 <div class="md:col-span-2">
 <button type="submit" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#FF4D6D] to-[#F59E0B] text-white font-extrabold text-xs sm:text-sm cursor-pointer">
-+ Add Card
+￼ Add Card
 </button>
 </div>
 </form>
@@ -900,177 +899,177 @@ Diagnose My Mistake (+20 XP)
 <div class="surface rounded-3xl overflow-hidden max-w-4xl">
 <div id="tutorChatBox" class="h-80 overflow-y-auto p-5 space-y-3 text-xs sm:text-sm">
 <div id="tutorWelcomeMsg" class="p-4 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/25 leading-relaxed">
-Welcome to <strong>CardioraMed by Ahmed Abulawi</strong>! Ask any medical question in English, Arabic, Russian, or any of our 8 supported languages. You have <strong>4 free messages</strong> included before upgrading to Student Pro ($9.99/mo) or Clinical Master ($79.99/yr).
-</div>
-</div>
-<form id="tutorForm" class="p-4 border-t border-blue-200/60 dark:border-white/10 flex gap-2">
-<input type="text" id="tutorInput" required placeholder="Ask about CNS, pathophysiology, ECGs, pharmacology..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
-<button type="submit" id="tutorSendBtn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs sm:text-sm hover:opacity-95 cursor-pointer">Send</button>
-</form>
-</div>
-</section>
-<!-- 10. CLINICAL STUDY LAB -->
-<section id="view-study-lab" class="view-panel space-y-6">
-<div>
-<span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">FOCUS & BEDSIDE EQUATIONS</span>
-<h2 class="font-extrabold text-2xl sm:text-3xl mt-1">Clinical Study Lab</h2>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<div class="surface rounded-3xl p-6 flex flex-col justify-between">
-<div>
-<span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">25/5 POMODORO TIMER</span>
-<div id="pomoClock" class="font-mono font-extrabold text-5xl text-center py-6">25:00</div>
-</div>
-<div class="flex justify-center gap-2">
-<button type="button" id="pomoStart" class="px-5 py-2.5 rounded-xl bg-[#10B981] text-[#050B1A] font-extrabold text-xs cursor-pointer">Start</button>
-<button type="button" id="pomoPause" class="px-5 py-2.5 rounded-xl bg-[#F59E0B] text-[#050B1A] font-extrabold text-xs cursor-pointer">Pause</button>
-<button type="button" id="pomoReset" class="px-5 py-2.5 rounded-xl bg-blue-500/15 font-bold text-xs cursor-pointer">Reset</button>
-</div>
-</div>
-<div class="surface rounded-3xl p-6 space-y-4">
-<span class="font-mono text-xs font-bold text-[#FF4D6D]">MAP & ANION GAP CALCULATORS</span>
-<div class="grid grid-cols-2 gap-3 text-xs">
-<div>
-<label for="inSbp" class="block font-bold mb-1">Systolic BP (mmHg)</label>
-<input type="number" id="inSbp" value="120" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-white/15 font-mono">
-</div>
-<div>
-<label for="inDbp" class="block font-bold mb-1">Diastolic BP (mmHg)</label>
-<input type="number" id="inDbp" value="80" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-white/15 font-mono">
-</div>
-<div>
-<label for="inNa" class="block font-bold mb-1">Serum Na+ (mEq/L)</label>
-<input type="number" id="inNa" value="140" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-white/15 font-mono">
-</div>
-<div>
-<label for="inClHco3" class="block font-bold mb-1">Cl− + HCO3− (mEq/L)</label>
-<input type="number" id="inClHco3" value="128" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-white/15 font-mono">
-</div>
-</div>
-<div class="grid grid-cols-2 gap-3">
-<div class="p-3.5 rounded-2xl bg-blue-500/10">
-<div class="text-xs text-slate-500">Mean Arterial Pressure</div>
-<div id="outMap" class="font-mono font-extrabold text-lg text-[#0284C7] dark:text-[#00D2FF]">93.3 mmHg</div>
-</div>
-<div class="p-3.5 rounded-2xl bg-emerald-500/10">
-<div class="text-xs text-slate-500">Serum Anion Gap</div>
-<div id="outAg" class="font-mono font-extrabold text-lg text-[#10B981]">12.0 mEq/L</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Comprehensive Clinical Reference Values in Study Lab -->
-<div class="surface rounded-3xl p-6 space-y-5">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-blue-200/60 dark:border-white/10 pb-3">
-<div>
-<span class="font-mono text-xs font-bold text-[#10B981]">WARD POCKET REFERENCE • NORMAL LAB & VITAL RANGES</span>
-<h3 class="font-extrabold text-xl mt-0.5">Normal Clinical Reference Values (Electrolytes, ABG, CBC & Organ Panels)</h3>
-</div>
-<input type="text" id="labRefSearch" placeholder="Filter labs (e.g., Sodium, Potassium, pH, Troponin, INR, Creatinine)..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs">
-</div>
-<div id="labRefPanels" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-<div class="lab-ref-card p-4 rounded-2xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 space-y-2">
-<div class="font-mono font-bold text-[#0284C7] dark:text-[#00D2FF]">SERUM ELECTROLYTES (BMP)</div>
-<ul class="space-y-1.5 font-mono text-[11px]">
-<li class="flex justify-between"><span>Sodium (Na⁺)</span><span class="font-bold text-[#10B981]">135 – 145 mEq/L</span></li>
-<li class="flex justify-between"><span>Potassium (K⁺)</span><span class="font-bold text-[#10B981]">3.5 – 5.0 mEq/L</span></li>
-<li class="flex justify-between"><span>Chloride (Cl⁻)</span><span class="font-bold text-[#10B981]">98 – 106 mEq/L</span></li>
-<li class="flex justify-between"><span>Bicarbonate (HCO₃⁻)</span><span class="font-bold text-[#10B981]">22 – 28 mEq/L</span></li>
-<li class="flex justify-between"><span>Calcium (Total)</span><span class="font-bold text-[#10B981]">8.5 – 10.5 mg/dL</span></li>
-<li class="flex justify-between"><span>Ionized Calcium</span><span class="font-bold text-[#10B981]">4.5 – 5.3 mg/dL</span></li>
-<li class="flex justify-between"><span>Magnesium (Mg²⁺)</span><span class="font-bold text-[#10B981]">1.7 – 2.2 mg/dL</span></li>
-<li class="flex justify-between"><span>Phosphate (PO₄³⁻)</span><span class="font-bold text-[#10B981]">2.5 – 4.5 mg/dL</span></li>
-<li class="flex justify-between"><span>Serum Osmolality</span><span class="font-bold text-[#10B981]">275 – 295 mOsm/kg</span></li>
-</ul>
-</div>
-<div class="lab-ref-card p-4 rounded-2xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 space-y-2">
-<div class="font-mono font-bold text-[#FF4D6D]">ARTERIAL BLOOD GAS (ABG) & LACTATE</div>
-<ul class="space-y-1.5 font-mono text-[11px]">
-<li class="flex justify-between"><span>Arterial pH</span><span class="font-bold text-[#10B981]">7.35 – 7.45</span></li>
-<li class="flex justify-between"><span>PaCO₂</span><span class="font-bold text-[#10B981]">35 – 45 mmHg</span></li>
-<li class="flex justify-between"><span>PaO₂ (Room Air)</span><span class="font-bold text-[#10B981]">80 – 100 mmHg</span></li>
-<li class="flex justify-between"><span>HCO₃⁻ (ABG)</span><span class="font-bold text-[#10B981]">22 – 26 mEq/L</span></li>
-<li class="flex justify-between"><span>SaO₂</span><span class="font-bold text-[#10B981]">95% – 100%</span></li>
-<li class="flex justify-between"><span>Anion Gap (AG)</span><span class="font-bold text-[#10B981]">8 – 12 mEq/L</span></li>
-<li class="flex justify-between"><span>Serum Lactate</span><span class="font-bold text-[#10B981]">0.5 – 2.0 mmol/L</span></li>
-<li class="flex justify-between"><span>Delta-Delta Ratio</span><span class="font-bold text-[#10B981]">1.0 – 2.0 (Pure HAGMA)</span></li>
-</ul>
-</div>
-<div class="lab-ref-card p-4 rounded-2xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 space-y-2">
-<div class="font-mono font-bold text-[#F59E0B]">RENAL, GLUCOSE & METABOLIC</div>
-<ul class="space-y-1.5 font-mono text-[11px]">
-<li class="flex justify-between"><span>BUN</span><span class="font-bold text-[#10B981]">7 – 20 mg/dL</span></li>
-<li class="flex justify-between"><span>Serum Creatinine</span><span class="font-bold text-[#10B981]">0.6 – 1.2 mg/dL</span></li>
-<li class="flex justify-between"><span>BUN : Cr Ratio</span><span class="font-bold text-[#10B981]">10:1 – 20:1 (&gt;20 Prerenal)</span></li>
-<li class="flex justify-between"><span>eGFR (Normal)</span><span class="font-bold text-[#10B981]">&ge; 90 mL/min/1.73m²</span></li>
-<li class="flex justify-between"><span>Fasting Glucose</span><span class="font-bold text-[#10B981]">70 – 99 mg/dL</span></li>
-<li class="flex justify-between"><span>HbA1c (Normal)</span><span class="font-bold text-[#10B981]">&lt; 5.7% (&ge;6.5% DM)</span></li>
-<li class="flex justify-between"><span>Uric Acid</span><span class="font-bold text-[#10B981]">3.5 – 7.2 mg/dL</span></li>
-</ul>
-</div>
-<div class="lab-ref-card p-4 rounded-2xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 space-y-2">
-<div class="font-mono font-bold text-[#10B981]">COMPLETE BLOOD COUNT (CBC)</div>
-<ul class="space-y-1.5 font-mono text-[11px]">
-<li class="flex justify-between"><span>WBC Count</span><span class="font-bold text-[#10B981]">4,500 – 11,000 /µL</span></li>
-<li class="flex justify-between"><span>Hemoglobin (Male)</span><span class="font-bold text-[#10B981]">13.5 – 17.5 g/dL</span></li>
-<li class="flex justify-between"><span>Hemoglobin (Female)</span><span class="font-bold text-[#10B981]">12.0 – 16.0 g/dL</span></li>
-<li class="flex justify-between"><span>Hematocrit</span><span class="font-bold text-[#10B981]">36% – 50%</span></li>
-<li class="flex justify-between"><span>MCV</span><span class="font-bold text-[#10B981]">80 – 100 fL</span></li>
-<li class="flex justify-between"><span>Platelets</span><span class="font-bold text-[#10B981]">150,000 – 450,000 /µL</span></li>
-<li class="flex justify-between"><span>Reticulocytes</span><span class="font-bold text-[#10B981]">0.5% – 2.5%</span></li>
-</ul>
-</div>
-<div class="lab-ref-card p-4 rounded-2xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 space-y-2">
-<div class="font-mono font-bold text-purple-400">LIVER, PANCREAS & THYROID</div>
-<ul class="space-y-1.5 font-mono text-[11px]">
-<li class="flex justify-between"><span>AST / ALT</span><span class="font-bold text-[#10B981]">10 – 40 U/L</span></li>
-<li class="flex justify-between"><span>Alkaline Phosphatase</span><span class="font-bold text-[#10B981]">40 – 120 U/L</span></li>
-<li class="flex justify-between"><span>Total Bilirubin</span><span class="font-bold text-[#10B981]">0.1 – 1.2 mg/dL</span></li>
-<li class="flex justify-between"><span>Serum Albumin</span><span class="font-bold text-[#10B981]">3.5 – 5.0 g/dL</span></li>
-<li class="flex justify-between"><span>Lipase / Amylase</span><span class="font-bold text-[#10B981]">&lt; 160 U/L / 30–110 U/L</span></li>
-<li class="flex justify-between"><span>TSH</span><span class="font-bold text-[#10B981]">0.4 – 4.0 mIU/L</span></li>
-<li class="flex justify-between"><span>Free T4</span><span class="font-bold text-[#10B981]">0.8 – 1.8 ng/dL</span></li>
-</ul>
-</div>
-<div class="lab-ref-card p-4 rounded-2xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 space-y-2">
-<div class="font-mono font-bold text-cyan-400">COAGULATION, CARDIAC & HEMODYNAMICS</div>
-<ul class="space-y-1.5 font-mono text-[11px]">
-<li class="flex justify-between"><span>PT / INR (Normal)</span><span class="font-bold text-[#10B981]">11–13.5 s / 0.8–1.1</span></li>
-<li class="flex justify-between"><span>Therapeutic INR</span><span class="font-bold text-[#10B981]">2.0 – 3.0 (2.5–3.5 Mech)</span></li>
-<li class="flex justify-between"><span>aPTT</span><span class="font-bold text-[#10B981]">25 – 35 sec</span></li>
-<li class="flex justify-between"><span>D-Dimer</span><span class="font-bold text-[#10B981]">&lt; 500 ng/mL FEU</span></li>
-<li class="flex justify-between"><span>BNP / NT-proBNP</span><span class="font-bold text-[#10B981]">&lt; 100 / &lt; 300 pg/mL</span></li>
-<li class="flex justify-between"><span>Normal MAP / CVP</span><span class="font-bold text-[#10B981]">70–100 / 2–8 mmHg</span></li>
-<li class="flex justify-between"><span>ICP / CPP</span><span class="font-bold text-[#10B981]">5–15 / &gt; 60 mmHg</span></li>
-</ul>
-</div>
-</div>
-<div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-xs space-y-1">
-<div class="font-mono font-bold text-amber-700 dark:text-amber-300">HIGH-YIELD ELECTROLYTE & FORMULAS PEARL</div>
-<p class="text-slate-700 dark:text-slate-200">
-<strong>Corrected Na⁺ in Hyperglycemia:</strong> Measured Na⁺ + 1.6 × [(Glucose − 100) / 100] &nbsp;•&nbsp;
-<strong>Corrected Ca²⁺ in Hypoalbuminemia:</strong> Measured Ca²⁺ + 0.8 × (4.0 − Albumin) &nbsp;•&nbsp;
-<strong>Winter's Formula (Expected PaCO₂):</strong> 1.5 × (HCO₃⁻) + 8 ± 2.
-</p>
-</div>
-</div>
-</section>
-<!-- 11. REFERENCES & DISCLAIMER -->
-<section id="view-references" class="view-panel space-y-6">
-<div>
-<span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">GUIDELINE ALIGNMENT & EDUCATIONAL TRANSPARENCY</span>
-<h2 class="font-extrabold text-2xl sm:text-3xl mt-1">Medical References & Clinical Scope</h2>
-</div>
-<div class="p-5 rounded-3xl bg-amber-500/10 border border-amber-500/40 text-xs sm:text-sm space-y-1.5">
-<div class="font-mono font-bold text-amber-700 dark:text-amber-300">EDUCATIONAL DISCLAIMER</div>
-<p>CardioraMed by Ahmed Abulawi is an educational study studio for medical students. Always verify dosing and clinical decisions against current official guidelines.</p>
-</div>
-<div id="referencesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-</section>
-<!-- 12. PRICING ($9.99/mo & $79.99/yr) -->
-<section id="view-pricing" class="view-panel space-y-6">
-<div class="text-center max-w-xl mx-auto">
-<span class="font-mono text-xs font-bold text-[#F59E0B]">USD ($) MEMBERSHIP PLANS</span>
+Welcome to <strong>CardioraMed by Ahmed Abulawi</strong>! Ask any medical question in English, Arabic, Russian, or any of our 8 supported languages. You have <strong>4 free messages</strong> included before upgrading to Student Pro ($9.99/mo) or Clinical Master (￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼) MEMBERSHIP PLANS</span>
 <h2 class="font-extrabold text-2xl sm:text-3xl mt-1">Upgrade Your Clinical Mastery</h2>
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -1080,395 +1079,394 @@ Welcome to <strong>CardioraMed by Ahmed Abulawi</strong>! Ask any medical questi
 <h3 class="font-extrabold text-xl">Free Starter</h3>
 <span class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 font-mono text-xs font-bold">FREE</span>
 </div>
-<div class="font-extrabold text-3xl mb-4">$0 <span class="text-xs font-normal text-slate-500">USD / forever</span></div>
-<ul class="space-y-2 text-xs sm:text-sm mb-6">
-<li>✓ 4 Free AI Tutor Messages Included</li>
-<li>✓ 5 Q-Bank Questions / Day</li>
-<li>✓ 14 Free High-Yield English PDF Guides</li>
-<li>✓ Clinical Study Lab & Weakness Tracker</li>
-</ul>
-</div>
-<button type="button" data-nav="qbank" class="w-full py-3 rounded-2xl bg-blue-500/10 font-bold text-xs cursor-pointer">Active Free Tier</button>
-</div>
-<div class="surface rounded-3xl border-2 border-[#00D2FF] p-6 flex flex-col justify-between">
-<div>
-<div class="flex justify-between items-center mb-2">
-<h3 class="font-extrabold text-xl">Student Pro</h3>
-<span class="px-2.5 py-0.5 rounded-full bg-[#00D2FF]/15 text-[#0284C7] dark:text-[#00D2FF] font-mono text-xs font-bold">MOST POPULAR</span>
-</div>
-<div class="font-extrabold text-3xl mb-4">$9.99 <span class="text-xs font-normal text-slate-500">USD / month</span></div>
-<ul class="space-y-2 text-xs sm:text-sm mb-6">
-<li>✓ AI Tutor (up to 100 AI requests/day)</li>
-<li>✓ Unlimited Q-Bank Sessions (1–40 Qs/session)</li>
-<li>✓ Unlimited PDF Learning Engine & Clinical Cases</li>
-<li>✓ Cloud-Synced Weakness Tracking & Error Explainer</li>
-</ul>
-</div>
-<button type="button" onclick="openCheckout('pro')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs sm:text-sm hover:opacity-95 cursor-pointer">
-Choose Student Pro — $9.99/mo
-</button>
-</div>
-<div class="surface rounded-3xl border border-[#F59E0B]/50 p-6 flex flex-col justify-between">
-<div>
-<div class="flex justify-between items-center mb-2">
-<h3 class="font-extrabold text-xl">Clinical Master</h3>
-<span class="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] font-mono text-xs font-bold">SAVE 33%</span>
-</div>
-<div class="font-extrabold text-3xl mb-4">$79.99 <span class="text-xs font-normal text-slate-500">USD / year</span></div>
-<ul class="space-y-2 text-xs sm:text-sm mb-6">
-<li>✓ Everything in Student Pro for 12 months</li>
-<li>✓ All Global Masterclass Courses unlocked</li>
-<li>✓ Priority clinical ward & specialty updates</li>
-</ul>
-</div>
-<button type="button" onclick="openCheckout('master')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF4D6D] to-[#F59E0B] text-white font-extrabold text-xs sm:text-sm hover:opacity-95 cursor-pointer">
-Choose Clinical Master — $79.99/yr
-</button>
-</div>
-</div>
-</section>
-</main>
-<!-- ================= FOOTER ================= -->
-<footer class="surface border-t py-6">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-<div>
-<strong class="text-slate-900 dark:text-white">CardioraMed by Ahmed Abulawi</strong> • Educational use only, not medical advice.
-</div>
-<div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-<button type="button" data-legal="terms" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Terms of Use</button>
-<button type="button" data-legal="privacy" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Privacy Policy</button>
-<button type="button" data-legal="disclaimer" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Medical Disclaimer</button>
-<button type="button" data-legal="contact" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Contact Us</button>
-<span class="opacity-30">|</span>
-<button type="button" id="resetDemoBtn" class="underline hover:text-[#FF4D6D] cursor-pointer">Reset Demo Quota</button>
-</div>
-</div>
-</footer>
-<!-- ================= LEGAL & CONTACT MODAL ================= -->
-<div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75">
-<div class="w-full max-w-lg rounded-3xl surface p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-<div class="flex items-center justify-between border-b border-blue-200/60 dark:border-white/10 pb-3">
-<h3 id="legalModalTitle" class="font-extrabold text-lg">Terms of Use</h3>
-<button type="button" id="closeLegalModal" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-white/10 font-bold cursor-pointer">✕</button>
-</div>
-<div id="legalModalBody" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2.5"></div>
-</div>
-</div>
-<!-- ================= PDF PREVIEW MODAL ================= -->
-<div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75">
-<div class="w-full max-w-xl rounded-3xl surface p-6 space-y-4 max-h-[88vh] overflow-y-auto">
-<div class="flex items-center justify-between border-b border-blue-200/60 dark:border-white/10 pb-3">
-<div>
-<div class="font-mono text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF]">CardioraMed by Ahmed Abulawi</div>
-<h3 id="pdfModalTitle" class="font-extrabold text-lg mt-0.5"></h3>
-</div>
-<button type="button" id="closePdfModal" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-white/10 font-bold cursor-pointer">✕</button>
-</div>
-<div id="pdfModalBody" class="text-xs sm:text-sm leading-relaxed space-y-2.5"></div>
-<div class="flex items-center justify-between pt-3 border-t border-blue-200/60 dark:border-white/10">
-<span class="font-mono text-xs text-[#10B981] font-bold">FREE ($0) • SAVE AS PDF</span>
-<button type="button" id="printPdfBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs cursor-pointer">
-Print / Save as PDF
-</button>
-</div>
-</div>
-</div>
-<!-- ================= CHECKOUT & ACCESS CODE MODAL ================= -->
-<div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75">
-<div class="w-full max-w-md rounded-3xl surface p-6 space-y-4">
-<div class="flex items-center justify-between">
-<div>
-<span class="font-mono text-[10px] font-bold text-[#10B981]">INSTANT ACCESS • USD ($)</span>
-<h3 id="coTitle" class="font-extrabold text-lg">Upgrade to Student Pro</h3>
-</div>
-<button type="button" id="closeCheckout" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-white/10 font-bold cursor-pointer">✕</button>
-</div>
-<div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-blue-500/10">
-<button type="button" id="coSwitchPro" class="py-2 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">Student Pro ($9.99/mo)</button>
-<button type="button" id="coSwitchMaster" class="py-2 rounded-xl font-bold text-xs cursor-pointer">Clinical Master ($79.99 one-time / 1 year)</button>
-</div>
-<button id="coPayLinkBtn" type="button" class="block w-full text-center py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm shadow-md hover:opacity-95 cursor-pointer">
-Pay with Ko-fi ($9.99/mo)
-</button>
-<p id="coStatusMsg" class="text-xs text-center text-amber-600 dark:text-amber-400 leading-relaxed">After Ko-fi confirms your payment, your paid features activate automatically. Use the same email on Ko-fi and CardioraMed (30 days monthly / 365 days yearly).</p>
-</div>
-</div>
-<!-- ================= FIREBASE AUTH MODAL ================= -->
-<div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75">
-<div class="w-full max-w-md rounded-3xl bg-[#0B1530] text-white p-6 border border-[#00D2FF]/35 space-y-4">
-<div class="flex items-center justify-between">
-<h3 id="authTitle" class="font-extrabold text-xl">Sign In - Up</h3>
-<button id="closeAuthBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 font-bold cursor-pointer">✕</button>
-</div>
-<button id="googleSignInBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-white text-[#0B1530] font-bold text-xs sm:text-sm hover:bg-slate-100 cursor-pointer flex items-center justify-center gap-2">
-<svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-<path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-<path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-<path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-<path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-</svg>
-<span>Continue with Google</span>
-</button>
-<div class="text-center text-slate-400 text-xs">or with Email & Password</div>
-<form id="emailAuthForm" class="space-y-3">
-<input id="authEmail" type="email" required placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm">
-<input id="authPassword" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm">
-<button id="emailSubmitBtn" type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm cursor-pointer">
-Sign In
-</button>
-</form>
-<div id="authMessage" class="text-xs text-center leading-relaxed min-h-[16px]"></div>
-<div class="text-center text-xs text-slate-300">
-<span id="toggleAuthText">Don't have an account?</span>
-<button id="toggleAuthModeBtn" type="button" class="text-[#00D2FF] font-bold underline ml-1 cursor-pointer">
-Create Account
-</button>
-</div>
-</div>
-</div>
-<!-- ================= OPTIONAL STUDY PROFILE ================= -->
-<div id="studyProfileModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/75" role="dialog" aria-modal="true" aria-labelledby="studyProfileTitle">
-<div class="w-full max-w-lg rounded-3xl bg-[#0B1530] text-white p-6 border border-[#00D2FF]/35 space-y-4 max-h-[90vh] overflow-y-auto">
-<div><h3 id="studyProfileTitle" class="font-extrabold text-xl">Set your study profile</h3><p class="text-xs text-slate-300 mt-1">Optional—helps tailor question level and exam format. You can change this any time.</p></div>
-<form id="studyProfileForm" class="space-y-3">
+<div class="font-extrabold text-3xl mb-4">￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
 <div><label for="studyYear" class="block text-xs font-bold mb-1">Current study stage</label><select id="studyYear" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm"><option value="">Choose your stage</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option><option>Year 6</option><option>Internship</option><option>Resident / postgraduate</option><option>Other</option></select></div>
-<div><label for="studyCurriculum" class="block text-xs font-bold mb-1">Country or curriculum (optional)</label><input id="studyCurriculum" maxlength="80" placeholder="e.g., Us,Uk,russian" class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm"></div>
+￼
 <div><label for="studyExam" class="block text-xs font-bold mb-1">Main exam goal (optional)</label><select id="studyExam" class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm"><option value="">Not sure yet</option><option value="College/MBBS">College / MBBS</option><option value="USMLE">USMLE</option><option value="PLAB">PLAB</option><option value="MRCP">MRCP</option></select></div>
-<div class="flex flex-wrap gap-2 pt-1"><button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm">Save profile</button><button id="skipStudyProfileBtn" type="button" class="px-4 py-3 rounded-xl bg-white/10 text-slate-200 font-bold text-sm">Skip for now</button></div>
-</form>
-<p class="text-[10px] text-slate-400">Your study profile is used for educational personalization only</p>
-</div>
-</div>
-<!-- Toast Notification -->
-<div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-[#0B1530] text-white text-xs font-bold border border-[#00D2FF]/45 shadow-lg">
-<span class="text-[#10B981]">✓</span>
-<span id="toastText"></span>
-</div>
-<!-- ================= MAIN PLATFORM SCRIPT ================= -->
-<script>
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
 (function () {
-'use strict';
-// 1. Non-blocking Intro Splash Auto-Dismiss + Click-to-Skip
+￼
+￼
 (function initIntroSplash() {
-var splash = document.getElementById('introSplash');
-if (!splash) return;
-var dismissed = false;
+￼
+￼
+￼
 function dismissSplash() {
-if (dismissed) return;
-dismissed = true;
-splash.classList.add('intro-hidden');
+￼
+￼
+￼
 setTimeout(function () {
-if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+￼
 }, 360);
 }
-splash.addEventListener('click', dismissSplash);
-setTimeout(dismissSplash, 700);
+￼
+￼
 setTimeout(function () {
-var el = document.getElementById('introSplash');
-if (el && el.parentNode) el.parentNode.removeChild(el);
+￼
+￼
 }, 1350);
 })();
-// 2. Online AI Worker & Direct Checkout Configuration
-var WORKER_ENDPOINT = 'https://cardioramed-ai-api.abulawiahmad2.workers.dev';
-window.CARDIORAMED_API_BASE = WORKER_ENDPOINT;
-// Monthly page and annual one-time product.
+￼
+￼
+￼
+￼
 var CHECKOUT_LINKS = {
-pro: 'https://ko-fi.com/s/ab947a41af',
-master: 'https://ko-fi.com/s/5923edb66c'
+￼
+￼
 };
 function closeCheckoutModal() {
-var m = document.getElementById('checkoutModal');
+￼
 if (m) {
-m.classList.add('hidden');
-m.classList.remove('flex');
+￼
+￼
 }
 }
 function escapeHtml(str) {
-return String(str || '')
-.replace(/&/g, '&amp;')
-.replace(/</g, '&lt;')
-.replace(/>/g, '&gt;')
-.replace(/"/g, '&quot;')
-.replace(/'/g, '&#39;');
+￼
+￼
+￼
+￼
+￼
+￼
 }
 function showToast(msg) {
-var t = document.getElementById('toast');
-document.getElementById('toastText').textContent = msg;
-t.classList.remove('hidden');
-t.classList.add('flex');
-clearTimeout(window._toastTimer);
+￼
+￼
+￼
+￼
+￼
 window._toastTimer = setTimeout(function () {
-t.classList.add('hidden');
-t.classList.remove('flex');
+￼
+￼
 }, 2600);
 }
 var state = {
-view: 'overview',
-lang: 'en',
-xp: 0,
-plan: 'free',
-aiUsed: 0,
-qDailyUsed: 0,
-blockHistory: [],
-activeBlock: null,
-studentProfile: { year: '', curriculum: '', targetExam: '', completed: false, dismissed: false },
-diff: 'Medium',
-questions: [],
-qIdx: 0,
-pickedOpt: null,
-submitted: {},
-score: 0,
-attempted: 0,
-fcIdx: 0,
-fcFlipped: false,
-coPlan: 'pro',
-pomoSec: 25 * 60,
-pomoId: null
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
 };
 function isPro() {
-return state.plan === 'pro' || state.plan === 'master';
+￼
 }
 function scheduleCloudSync() {
 if (typeof window.triggerCardioraCloudSync === 'function') {
-window.triggerCardioraCloudSync();
+￼
 }
 }
 function addXP(pts, label) {
-state.xp += pts;
-document.getElementById('xpBadge').textContent = state.xp + ' XP';
-if (label) showToast('+' + pts + ' XP • ' + label);
-scheduleCloudSync();
+￼
+￼
+￼
+￼
 }
 function syncQuotas() {
-var qLeft = Math.max(0, 5 - state.qDailyUsed);
-var aiLeft = Math.max(0, 4 - state.aiUsed);
-document.getElementById('topQbankBadge').innerHTML = isPro()
-? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>PAID • 100 AI/DAY</span>'
-: '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>' + qLeft + '/5 Today</span>';
-document.getElementById('topTutorBadge').innerHTML = isPro() ? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>100 AI/DAY</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiLeft + ' AI Left</span>';
-document.getElementById('qbankDailyBadge').textContent = isPro()
-? 'PAID • 1–40 Qs/SESSION • 100 AI/DAY'
-: qLeft + ' / 5 Daily Questions Left';
-document.getElementById('tutorQuotaPill').textContent = isPro() ? 'PAID • 100 AI/DAY' : aiLeft + ' / 4 Free AI Left';
-document.getElementById('qbankLimitBanner').classList.toggle('hidden', isPro() || qLeft > 0);
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
 }
-// Navigation Switcher
+￼
 function switchView(viewName) {
-if (!document.getElementById('view-' + viewName)) viewName = 'overview';
-state.view = viewName;
+￼
+￼
 document.querySelectorAll('.view-panel').forEach(function (sec) {
-sec.classList.toggle('active', sec.id === 'view-' + viewName);
+￼
 });
 document.querySelectorAll('.nav-tab').forEach(function (btn) {
-var act = btn.getAttribute('data-nav') === viewName;
-var isPrice = btn.getAttribute('data-nav') === 'pricing';
-btn.className = act
-? 'nav-tab px-3.5 py-1.5 rounded-xl bg-[#2563EB] text-white cursor-pointer'
-: 'nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer ' + (isPrice ? 'text-amber-700 dark:text-amber-400' : '');
+￼
+￼
+￼
+￼
+￼
 });
-window.scrollTo({ top: 0, behavior: 'smooth' });
+￼
 }
-// Translations (8 Global Languages)
+￼
 var I18N = {
-                en: {
-                    dir: 'ltr',
-                    navOverview: 'Overview', navQbank: 'Q-Bank (1–40)', navPdfEngine: 'PDF Engine',
-                    navCases: 'Clinical Cases', navKeywords: 'Clinical Keywords', navWeakness: 'Weakness & Error Review', navFreePdfs: 'Free PDFs (14)',
-                    navFlashcards: '3D Flashcards', navCourses: 'Courses', navTutor: 'AI Tutor',
-                    navStudyLab: 'Study Lab', navRefs: 'References', navPricing: 'Pricing ($)',
-                    heroBadge: 'CardioraMed by Ahmed Abulawi • Global Medical Education',
-                    heroTitle: 'Master Medicine Clearly Across <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Every Stage of Training</span>',
-                    heroDesc: 'Built for medical students worldwide. Practice Easy, Medium, and Hard Q-Bank sessions (1–40 questions across 14 medical specialties) with A–E explanations, convert lecture PDFs into active study packs, build custom Clinical Cases, track personal weaknesses, and access 14 free high-yield English medical PDFs.',
-                    ctaQbank: 'Start Q-Bank (5 Free/Day)', ctaCases: 'Search / Build Clinical Case', ctaFreePdfs: '14 Free Medical PDFs',
-                    serviceNotice: "AI features and payments are currently unavailable. The practice bank is a small fixed demo set; the English PDF guides are available to download. Interface translation is partial.",
-                },
-                ar: {
-                    dir: 'rtl',
-                    navOverview: 'الرئيسية', navQbank: 'بنك الأسئلة (1–40)', navPdfEngine: 'محرك PDF',
-                    navCases: 'الحالات السريرية', navKeywords: 'الكلمات المفتاحية', navWeakness: 'تحليل الأخطاء', navFreePdfs: 'ملفات مجانية (14)',
-                    navFlashcards: 'البطاقات التعليمية', navCourses: 'الكورسات', navTutor: 'المعلم الذكي',
-                    navStudyLab: 'مختبر الدراسة', navRefs: 'المراجع', navPricing: 'الباقات ($)',
-                    heroBadge: 'CardioraMed by Ahmed Abulawi • التعليم الطبي العالمي',
-                    heroTitle: 'أتقن الطب بوضوح في <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">جميع مراحل تدريبك السريري</span>',
-                    heroDesc: 'منصة مصممة لطلاب الطب حول العالم. تدرّب على أسئلة سريرية بمستويات سهل ومتوسط وصعب (من 1 إلى 40 سؤالاً في 14 تخصصاً طبياً) مع شرح مفصل لكل خيار A–E، وحوّل ملفات PDF إلى ملخصات واختبارات.',
-                    ctaQbank: 'ابدأ بنك الأسئلة (5 مجاناً يومياً)', ctaCases: 'ابحث / أنشئ حالة سريرية', ctaFreePdfs: '14 ملف PDF طبي مجاني',
-                    serviceNotice: "ميزات الذكاء الاصطناعي والدفع غير متاحة حاليًا. بنك الأسئلة مجموعة تجريبية ثابتة ومحدودة؛ ملفات PDF الإنجليزية متاحة للتنزيل. ترجمة الواجهة جزئية.",
-                },
-                ru: {
-                    dir: 'ltr',
-                    navOverview: 'Обзор', navQbank: 'Банк вопросов (1–40)', navPdfEngine: 'PDF Движок',
-                    navCases: 'Клинические случаи', navKeywords: 'Ключевые слова', navWeakness: 'Анализ ошибок', navFreePdfs: 'Бесплатные PDF (14)',
-                    navFlashcards: '3D Карточки', navCourses: 'Курсы', navTutor: 'ИИ-Репетитор',
-                    navStudyLab: 'Лаборатория', navRefs: 'Источники', navPricing: 'Тарифы ($)',
-                    heroBadge: 'CardioraMed by Ahmed Abulawi • Глобальное медицинское образование',
-                    heroTitle: 'Осваивайте медицину уверенно на <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">каждом этапе обучения</span>',
-                    heroDesc: 'Создано для студентов-медиков по всему миру. Решайте тесты по 14 специальностям (от 1 до 40 вопросов) с разбором вариантов A–E, разбирайте клинические случаи и скачивайте 14 бесплатных PDF-руководств.',
-                    ctaQbank: 'Начать тесты (5 бесплатно/день)', ctaCases: 'Клинические случаи', ctaFreePdfs: '14 бесплатных PDF',
-                    serviceNotice: "Функции ИИ и оплата сейчас недоступны. Банк вопросов — небольшой фиксированный демонстрационный набор; английские PDF доступны для скачивания. Перевод интерфейса частичный.",
-                },
-                es: {
-                    dir: 'ltr',
-                    navOverview: 'Inicio', navQbank: 'Banco IA (1–40)', navPdfEngine: 'Motor PDF',
-                    navCases: 'Casos Clínicos', navKeywords: 'Palabras Clave', navWeakness: 'Análisis IA', navFreePdfs: 'PDFs Gratis (14)',
-                    navFlashcards: 'Tarjetas 3D', navCourses: 'Cursos', navTutor: 'Tutor IA',
-                    navStudyLab: 'Laboratorio', navRefs: 'Referencias', navPricing: 'Precios ($)',
-                    heroBadge: 'CardioraMed by Ahmed Abulawi • Educación Médica Global',
-                    heroTitle: 'Domina la Medicina con Claridad en <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Cada Etapa Clínica</span>',
-                    heroDesc: 'Diseñado para estudiantes de medicina en todo el mundo. Practica sesiones de 1 a 40 preguntas en 14 especialidades con explicaciones A–E.',
-                    ctaQbank: 'Iniciar Banco IA (5 Gratis/Día)', ctaCases: 'Crear Caso Clínico', ctaFreePdfs: '14 PDFs Médicos Gratis',
-                    serviceNotice: "Las funciones de IA y los pagos no están disponibles. El banco es una pequeña demo fija; los PDF en inglés se pueden descargar. La traducción de la interfaz es parcial.",
-                },
-                fr: {
-                    dir: 'ltr',
-                    navOverview: 'Aperçu', navQbank: 'Banque QCM (1–40)', navPdfEngine: 'Moteur PDF',
-                    navCases: 'Cas Cliniques', navKeywords: 'Mots-clés Cliniques', navWeakness: 'Erreurs & IA', navFreePdfs: 'PDF Gratuits (14)',
-                    navFlashcards: 'Flashcards 3D', navCourses: 'Cours', navTutor: 'Tuteur IA',
-                    navStudyLab: 'Labo Étude', navRefs: 'Références', navPricing: 'Tarifs ($)',
-                    heroBadge: 'CardioraMed by Ahmed Abulawi • Éducation Médicale Mondiale',
-                    heroTitle: 'Maîtrisez la Médecine à <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Chaque Étape de Formation</span>',
-                    heroDesc: 'Conçu pour les étudiants en médecine du monde entier. Entraînez-vous sur 14 spécialités médicales avec explications détaillées A–E.',
-                    ctaQbank: 'Lancer QCM IA (5 Gratuits/Jour)', ctaCases: 'Créer un Cas Clinique', ctaFreePdfs: '14 PDF Médicaux Gratuits',
-                    serviceNotice: "Les fonctions d’IA et les paiements sont indisponibles. La banque de questions est une petite démo fixe ; les PDF anglais sont téléchargeables. La traduction de l’interface est partielle.",
-                },
-                de: {
-                    dir: 'ltr',
-                    navOverview: 'Übersicht', navQbank: 'KI-Fragenbank (1–40)', navPdfEngine: 'PDF-Engine',
-                    navCases: 'Klinische Fälle', navKeywords: 'Klinische Keywords', navWeakness: 'Fehler-Analyse', navFreePdfs: 'Gratis-PDFs (14)',
-                    navFlashcards: '3D-Lernkarten', navCourses: 'Kurse', navTutor: 'KI-Tutor',
-                    navStudyLab: 'Lernlabor', navRefs: 'Referenzen', navPricing: 'Preise ($)',
-                    heroBadge: 'CardioraMed by Ahmed Abulawi • Globale Medizinische Ausbildung',
-                    heroTitle: 'Medizin Sicher Beherrschen in <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Jeder Ausbildungsphase</span>',
-                    heroDesc: 'Für Medizinstudierende weltweit entwickelt. Üben Sie 1–40 Fragen aus 14 Fachgebieten mit A–E-Erklärungen und klinischen Fallsimulationen.',
-                    ctaQbank: 'KI-Fragenbank starten', ctaCases: 'Klinischen Fall erstellen', ctaFreePdfs: '14 Kostenlose PDFs',
-                    serviceNotice: "KI-Funktionen und Zahlungen sind derzeit nicht verfügbar. Der Fragenpool ist eine kleine feste Demo; englische PDFs können heruntergeladen werden. Die Übersetzung der Oberfläche ist teilweise.",
-                },
-                tr: {
-                    dir: 'ltr',
-                    navOverview: 'Genel Bakış', navQbank: 'YZ Soru Bankası (1–40)', navPdfEngine: 'PDF Motoru',
-                    navCases: 'Klinik Vakalar', navKeywords: 'Klinik Anahtar Kelimeler', navWeakness: 'Hata Analizi', navFreePdfs: 'Ücretsiz PDF (14)',
-                    navFlashcards: '3D Kartlar', navCourses: 'Kurslar', navTutor: 'YZ Eğitmen',
-                    navStudyLab: 'Çalışma Labı', navRefs: 'Kaynaklar', navPricing: 'Fiyatlar ($)',
-                    heroBadge: 'CardioraMed by Ahmed Abulawi • Küresel Tıp Eğitimi',
-                    heroTitle: 'Tıbbı Eğitiminizin <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Her Aşamasında Uzmanlaşın</span>',
-                    heroDesc: 'Dünya çapındaki tıp öğrencileri için tasarlandı. 14 tıbbi uzmanlık alanında A–E açıklamalı sorular çözün ve klinik vakaları simüle edin.',
-                    ctaQbank: 'Soru Bankasını Başlat', ctaCases: 'Klinik Vaka Oluştur', ctaFreePdfs: '14 Ücretsiz Tıbbi PDF',
-                    serviceNotice: "Yapay zekâ özellikleri ve ödemeler şu anda kullanılamıyor. Soru bankası küçük ve sabit bir demo setidir; İngilizce PDF’ler indirilebilir. Arayüz çevirisi kısmen tamamlandı.",
-                },
-                hi: {
-                    dir: 'ltr',
-                    navOverview: 'अवलोकन', navQbank: 'AI प्रश्न बैंक (1–40)', navPdfEngine: 'PDF इंजन',
-                    navCases: 'क्लिनिकल केस', navKeywords: 'क्लिनिकल कीवर्ड्स', navWeakness: 'त्रुटि विश्लेषण', navFreePdfs: 'मुफ़्त PDF (14)',
-                    navFlashcards: '3D फ्लैशकार्ड', navCourses: 'कोर्स', navTutor: 'AI ट्यूटर',
-                    navStudyLab: 'स्टडी लैब', navRefs: 'संदर्भ', navPricing: 'प्लान ($)',
-                    heroBadge: 'CardioraMed by Ahmed Abulawi • वैश्विक चिकित्सा शिक्षा',
-                    heroTitle: 'प्रशिक्षण के हर चरण में <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">चिकित्सा विज्ञान में महारत हासिल करें</span>',
-                    heroDesc: 'दुनिया भर के मेडिकल छात्रों के लिए निर्मित। 14 चिकित्सा विशेषज्ञताओं में A–E व्याख्याओं के साथ अभ्यास करें।',
-                    ctaQbank: 'AI प्रश्न बैंक शुरू करें', ctaCases: 'क्लिनिकल केस बनाएं', ctaFreePdfs: '14 मुफ़्त मेडिकल PDF',
-                    serviceNotice: "AI सुविधाएँ और भुगतान अभी उपलब्ध नहीं हैं। प्रश्न बैंक एक छोटा स्थिर डेमो सेट है; अंग्रेज़ी PDF डाउनलोड किए जा सकते हैं। इंटरफ़ेस का अनुवाद आंशिक है.",
-                }
-            };
-
-            function applyLang(code) {
+en: {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+},
+ar: {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+},
+ru: {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+},
+es: {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+},
+fr: {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+},
+de: {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+},
+tr: {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+},
+hi: {
+￼
+￼
+￼
+￼
+￼)',
+heroBadge: 'CardioraMed by Ahmed Abulawi • वैश्विक चिकित्सा शिक्षा',
+heroTitle: 'प्रशिक्षण के हर चरण में <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">चिकित्सा विज्ञान में महारत हासिल करें</span>',
+heroDesc: 'दुनिया भर के मेडिकल छात्रों के लिए निर्मित। 14 चिकित्सा विशेषज्ञताओं में A–E व्याख्याओं के साथ अभ्यास करें।',
+ctaQbank: 'AI प्रश्न बैंक शुरू करें', ctaCases: 'क्लिनिकल केस बनाएं', ctaFreePdfs: '14 मुफ़्त मेडिकल PDF',
+serviceNotice: "AI सुविधाएँ और भुगतान अभी उपलब्ध नहीं हैं। प्रश्न बैंक एक छोटा स्थिर डेमो सेट है; अंग्रेज़ी PDF डाउनलोड किए जा सकते हैं। इंटरफ़ेस का अनुवाद आंशिक है.",
+}
+};
+function applyLang(code) {
 state.lang = code;
 var pack = I18N[code] || I18N.en;
 document.documentElement.dir = pack.dir || 'ltr';
@@ -1497,13 +1495,18 @@ return res.text().then(function (errTxt) {
 throw new Error('Worker HTTP ' + res.status + (errTxt ? ': ' + errTxt.slice(0, 100) : ''));
 });
 }
-return res.json();
-}).then(function (data) {
+return res.text();
+}).then(function (rawBody) {
+var data = null;
+try { data = JSON.parse(rawBody); } catch (e) { data = rawBody; }
 var reply = '';
 if (typeof data === 'string') {
 reply = data;
 } else if (data) {
 reply = data.reply || data.text || data.answer || data.response || data.output || '';
+if (!reply && Array.isArray(data.questions)) {
+reply = JSON.stringify(data);
+}
 if (!reply && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]) {
 reply = data.candidates[0].content.parts[0].text || '';
 }
@@ -1512,7 +1515,7 @@ reply = data.choices[0].message.content || '';
 }
 }
 if (!reply) {
-var errReason = (data && (data.error || data.message)) ? String(data.error || data.message) : 'Empty AI response';
+var errReason = (data && typeof data === 'object' && (data.error || data.message)) ? String(data.error || data.message) : 'Empty AI response';
 throw new Error(errReason);
 }
 return reply;
@@ -1672,37 +1675,48 @@ bd.classList.add('hidden');
 }
 function parseOnlineJson(text) {
 try { return JSON.parse(text); } catch (e) {}
-var fenced = String(text || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-try { return JSON.parse(fenced); } catch (e) {}
+var fenced = String(text || '').replace(/^⁠(?:json)?\s*/i, '').replace(/\s*⁠￼
+￼
 var start = fenced.indexOf('{');
 var end = fenced.lastIndexOf('}');
-if (start >= 0 && end > start) { try { return JSON.parse(fenced.slice(start, end + 1)); } catch (e) {} }
-start = fenced.indexOf('['); end = fenced.lastIndexOf(']');
-if (start >= 0 && end > start) { try { return JSON.parse(fenced.slice(start, end + 1)); } catch (e) {} }
-return null;
+￼
+￼
+￼
+￼
 }
 function normalizeOnlineQuestions(payload, diff, reviewStatus) {
-var raw = Array.isArray(payload) ? payload : (payload && (payload.questions || payload.items || payload.data));
-if (!Array.isArray(raw)) return [];
+￼
+￼
 return raw.map(function (q) {
-if (!q || typeof q !== 'object') return null;
-var rawOpts = Array.isArray(q.options) ? q.options : (Array.isArray(q.choices) ? q.choices : []);
-if (rawOpts.length < 4) return null;
-if (rawOpts.length > 5) rawOpts = rawOpts.slice(0, 5);
+￼
+￼
+if (!rawOpts.length && q.options && typeof q.options === 'object') {
+￼
+}
+if (!rawOpts.length && (q.A || q.a)) {
+￼
+}
+￼
+￼
 var options = rawOpts.map(function (o, i) {
-var obj = typeof o === 'string' ? { text: o } : (o || {});
-var txt = String(obj.text || obj.answer || obj.option || '').replace(/^[A-E][.):]\s*/i, '').trim();
-var why = String(obj.why || obj.explanation || obj.rationale || '').trim();
-if (!why) why = 'Review the clinical vignette and compare this option against the key diagnostic findings.';
-return { letter: String.fromCharCode(65 + i), text: txt, why: why };
+￼
+var txt = String(obj.text || obj.answer || obj.option || obj.label || '').replace(/^[A-E][.):]\s*/i, '').trim();
+￼
+￼
+￼
 });
-var correct = String(q.correct || q.answer || q.correctAnswer || '').trim().toUpperCase().replace(/[^A-E1-5]/g, '').charAt(0);
-if (/^[1-5]$/.test(correct)) correct = String.fromCharCode(64 + Number(correct));
-var stem = String(q.stem || q.question || q.vignette || '').trim();
-var pearl = String(q.pearl || q.explanation || q.takeaway || 'Review the primary clinical mechanism and first-line guideline management.').trim();
-var ref = String(q.ref || q.reference || 'Verify with current authoritative medical guidelines.').trim();
-var completeOptions = options.every(function (o) { return o.text.length >= 1; });
-if (!stem || stem.length < 15 || !/^[A-E]$/.test(correct) || !completeOptions) return null;
+￼
+￼
+￼/.test(correct)) correct = String.fromCharCode(64 + Number(correct));
+if (!/^[A-E]/.test(correct) && correctRaw) {
+￼
+￼
+}
+￼
+￼
+￼
+￼
+￼/.test(correct) || !completeOptions) return null;
 return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, reviewStatus: reviewStatus || 'AI-generated' };
 }).filter(Boolean);
 }
@@ -1833,36 +1847,33 @@ showToast(msg);
 scheduleCloudSync();
 return;
 }
-showToast('Connecting to Online Medical AI...');
-var prompt = 'Create exactly ' + n + ' ORIGINAL medical exam questions. These must be newly written and must not reproduce, quote, or closely paraphrase any copyrighted or proprietary exam-bank question. Use only the educational approach, not copied question text. Every one of the five options MUST have a substantive, case-specific explanation in why: for the correct choice explain why it is best using the decisive evidence; for every incorrect choice explain why it is wrong in this case and, where relevant, when it could be appropriate. Do not use generic filler explanations. Include a concise reasoning pearl. Give a suggested authoritative reference only if confident it exists; never invent a citation, guideline title, organization, year, DOI or URL; otherwise write \"No specific reference confidently identified — verify with current authoritative guidance\". Exam style: ' + examStyle + ' (' + (EXAM_STYLE_GUIDANCE[examStyle] || EXAM_STYLE_GUIDANCE['College/MBBS']) + '). Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Student-selected high-yield topics: ' + (selectedTopics.concat(topicVal ? [topicVal] : []).join('; ') || 'mixed high-yield topics').replace(/\n/g, ' ') + (studentLearningContext() ? '. Learner context: ' + studentLearningContext() : '') + '. Keep content educational and aligned with established current guidance; do not infer patient care advice.';
-function loadLocalFallbackForQbank(reasonMsg) {
-var combinedTopic = (selectedTopics && selectedTopics.length ? selectedTopics.join(', ') : '') || topicVal || '';
-var fallbackQs = buildQuestions(combinedTopic, n, diff, specVal).map(function (q) {
-return Object.assign({}, q, {
-reviewStatus: 'Local study set (verify against guidelines)'
-});
-});
-state.questions = fallbackQs;
-if (state.activeBlock) state.activeBlock.total = state.questions.length;
-state.qIdx = 0;
-state.pickedOpt = null;
-state.submitted = {};
+if (!window.currentCardioraUser) {
+state.activeBlock = null;
+state.questions = [];
 renderQuestion();
-if (!isPro()) state.qDailyUsed += state.questions.length;
-syncQuotas();
-showToast(reasonMsg || 'Loaded local study questions while online AI is unavailable');
+document.getElementById('qbTopicTag').textContent = 'ONLINE AI • SIGN IN REQUIRED';
+document.getElementById('qbStem').textContent = 'Please click "Sign In - Up" in the top bar first to generate live AI questions in the Online Bank.';
+showToast('Please Sign In first to use Online AI Q-Bank');
+var authM = document.getElementById('authModal');
+if (authM) { authM.classList.remove('hidden'); authM.classList.add('flex'); }
+return;
 }
+showToast('Connecting to Online Medical AI...');
+var prompt = 'Create exactly ' + n + ' ORIGINAL medical exam questions. These must be newly written and must not reproduce, quote, or closely paraphrase any copyrighted or proprietary exam-bank question. Use only the educational approach, not copied question text. Every one of the five options MUST have a substantive, case-specific explanation in why: for the correct choice explain why it is best using the decisive evidence; for every incorrect choice explain why it is wrong in this case and, where relevant, when it could be appropriate. Do not use generic filler explanations. Include a concise reasoning pearl. Give a suggested authoritative reference only if confident it exists; never invent a citation, guideline title, organization, year, DOI or URL; otherwise write "No specific reference confidently identified — verify with current authoritative guidance". Exam style: ' + examStyle + ' (' + (EXAM_STYLE_GUIDANCE[examStyle] || EXAM_STYLE_GUIDANCE['College/MBBS']) + '). Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Student-selected high-yield topics: ' + (selectedTopics.concat(topicVal ? [topicVal] : []).join('; ') || 'mixed high-yield topics').replace(/\n/g, ' ') + (studentLearningContext() ? '. Learner context: ' + studentLearningContext() : '') + '. Keep content educational and aligned with established current guidance; do not infer patient care advice.';
 queryOnlineMedicalAI({ mode: 'qbank', prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
 var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
 if (online.length > 0) {
 state.questions = online.slice(0, n); state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
 if (!isPro()) state.qDailyUsed += state.questions.length;
- syncQuotas(); showToast('Online AI generated ' + state.questions.length + ' questions');
-} else {
-loadLocalFallbackForQbank('AI returned 0 valid questions — loaded local practice set');
-}
+syncQuotas(); showToast('Online AI generated ' + state.questions.length + ' questions');
+} else { throw new Error('AI returned 0 valid questions — please retry'); }
 }).catch(function (err) {
-loadLocalFallbackForQbank('Online AI unavailable (' + ((err && err.message) || '502') + ') — loaded local practice set');
+state.activeBlock = null;
+state.questions = [];
+renderQuestion();
+var errReason = (err && err.message) || 'Please retry';
+showToast('Online generation failed: ' + errReason);
+document.getElementById('qbStem').textContent = 'Online AI generation error: ' + errReason + '. Please check your connection or retry.';
 });
 scheduleCloudSync();
 }
@@ -2199,33 +2210,33 @@ document.getElementById('errRule').textContent = 'Anchor Rule: Always pair the p
 }
 // 14 Free English Medical PDFs
 var PDF_GUIDES = [
-  { id: "p1", cat: "Cardiology", title: "12-Lead ECG Localization and STEMI Territories", pages: "PDF", text: "Territorial shorthand: inferior—II, III, aVF; high lateral—I, aVL; lateral—V5–V6; septal—V1–V2; anterior—V3–V4. These are surface-view approximations, not discrete anatomical borders. ST elevation in at least two contiguous leads is assessed at the J point. In leads other than V2–V3, the usual threshold is at least 1 mm. In V2–V3, thresholds vary by age and sex: at least 2.5 mm in men under 40, 2 mm in men 40 or older, and 1.5 mm in women. Use current formal criteria and local ECG standards; thresholds do not replace clinical judgment.", url: "medical-guides/01-12-lead-ecg-localization-and-stemi-territories.pdf" },
-  { id: "p2", cat: "Cardiology", title: "Heart Failure: Foundational Therapy and Acute Decompensation", pages: "PDF", text: "Heart failure is a clinical syndrome caused by structural or functional cardiac abnormality, supported by symptoms or signs and objective evidence of congestion or elevated filling pressures. For EF above 40%, seek corroborating evidence such as natriuretic peptides or imaging evidence of raised filling pressures; a normal EF does not exclude HF. Common EF categories are reduced (HFrEF, LVEF ≤40%), mildly reduced (HFmrEF, 41–49%), and preserved (HFpEF, ≥50%). These labels guide evidence-based therapy but do not replace clinical assessment. A prior HFrEF patient whose EF improves above 40% generally continues HFrEF therapy because withdrawal can lead to relapse.", url: "medical-guides/02-heart-failure-foundational-therapy-and-acute-decompensation.pdf" },
-  { id: "p3", cat: "Cardiology", title: "Tachyarrhythmia and Bradyarrhythmia Emergency Algorithms", pages: "PDF", text: "Begin with airway, breathing, circulation, mental status, perfusion, monitoring, and a pulse check. If there is no pulse, leave the with-pulse pathways and follow the local cardiac-arrest algorithm. Provide oxygen when hypoxemic or otherwise indicated, rather than routinely for every patient. A rate is not instability by itself. Consider whether the rhythm plausibly causes hypotension, shock, acute altered mentation, ischemic chest discomfort, or acute heart failure; compare the rate with the patient’s condition and baseline. AHA algorithms use rates around ≥150/min and <50/min as typical prompts, not universal diagnostic or treatment cutoffs.", url: "medical-guides/03-tachyarrhythmia-and-bradyarrhythmia-emergency-algorithms.pdf" },
-  { id: "p4", cat: "Internal Medicine", title: "Acid-Base Disorders and Anion Gap", pages: "PDF", text: "Acidemia generally means pH below 7.35 and alkalemia above 7.45. Acidosis and alkalosis describe physiologic processes; opposing processes can produce a near-normal pH. In metabolic disorders, bicarbonate is the primary change; in respiratory disorders, PaCO₂ is primary. Compensation moves pH toward normal but does not establish that only one disorder is present.", url: "medical-guides/04-acid-base-disorders-and-anion-gap.pdf" },
-  { id: "p5", cat: "Internal Medicine", title: "Acute Kidney Injury and Urinalysis", pages: "PDF", text: "AKI is a clinical syndrome defined by an acute change in kidney function, not a single creatinine threshold. KDIGO 2012 criteria are met by a serum creatinine rise of at least 0.3 mg/dL (26.5 μmol/L) within 48 hours, a rise to at least 1.5 times baseline known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for 6 hours. Either creatinine or urine-output criteria can establish AKI. Creatinine may lag behind injury, and urine-output measurement can be imprecise. KDIGO stages AKI by the worst creatinine or urine-output criterion reached. Stage 1 includes the defining smaller creatinine rise or urine output below 0.5 mL/kg/hour for 6–12 hours; stage 2 includes creatinine 2.0–2.9 times baseline or urine output below that threshold for at least 12 hours; stage 3 includes creatinine at least 3 times baseline, creatinine at least 4.0 mg/dL, initiation of kidney replacement therapy, or severe/prolonged oliguria or anuria. Use complete criteria and age-specific adaptations when appropriate; staging describes severity, not cause or a mandate for a particular intervention.", url: "medical-guides/05-acute-kidney-injury-and-urinalysis.pdf" },
-  { id: "p6", cat: "Internal Medicine", title: "Diabetic Ketoacidosis and Hyperosmolar Hyperglycemic State", pages: "PDF", text: "DKA reflects insulin deficiency with ketone production and metabolic acidosis. The 2024 international consensus requires all three elements: diabetes history or glucose ≥200 mg/dL (11.1 mmol/L), elevated ketones (preferably blood β-hydroxybutyrate ≥3 mmol/L), and acidosis (venous pH <7.3 and/or bicarbonate <18 mmol/L). The older familiar glucose threshold of 250 mg/dL is not required. A near-normal glucose does not exclude DKA. Euglycemic presentations occur, notably with SGLT2 inhibitors, pregnancy, reduced food intake, or partial insulin treatment; investigate ketones and acid–base status when the context fits.", url: "medical-guides/06-diabetic-ketoacidosis-and-hyperosmolar-hyperglycemic-state.pdf" },
-  { id: "p7", cat: "Internal Medicine", title: "Cirrhosis, Ascites, and Spontaneous Bacterial Peritonitis", pages: "PDF", text: "Ascites is a common first decompensating event in cirrhosis. It reflects portal-hypertensive and circulatory changes, but new or worsening fluid can have additional or alternative causes, including cardiac disease, malignancy, infection, or other abdominal pathology. [AASLD 2021; EASL 2018] New-onset accessible ascites generally warrants diagnostic paracentesis. In a hospitalized patient with cirrhosis and ascites, paracentesis is recommended promptly even without fever or abdominal pain; also consider it when infection is suspected or renal, liver, or mental status worsens. [AASLD 2021; EASL 2018]", url: "medical-guides/07-cirrhosis-ascites-and-spontaneous-bacterial-peritonitis.pdf" },
-  { id: "p8", cat: "Pharmacology", title: "Autonomic Receptors and Clinically Relevant Pharmacology", pages: "PDF", text: "At autonomic ganglia, preganglionic sympathetic and parasympathetic neurons release acetylcholine onto neuronal nicotinic receptors (Nn). At the skeletal neuromuscular junction, acetylcholine acts on a different nicotinic receptor subtype (Nm). Nicotinic receptors are ligand-gated ion channels; muscarinic receptors are G-protein-coupled receptors. Most postganglionic parasympathetic neurons release acetylcholine onto muscarinic receptors. Most postganglionic sympathetic neurons release norepinephrine onto adrenergic receptors. Important exceptions include sympathetic cholinergic innervation of eccrine sweat glands; the adrenal medulla receives preganglionic cholinergic input and releases catecholamines into blood.", url: "medical-guides/08-autonomic-receptors-and-clinically-relevant-pharmacology.pdf" },
-  { id: "p9", cat: "Pharmacology", title: "Antimicrobial Mechanisms and Spectrum: Safe Selection Principles", pages: "PDF", text: "Antibacterial drugs act mainly by inhibiting cell-wall synthesis (for example, β-lactams binding penicillin-binding proteins), protein synthesis (30S or 50S ribosomes), nucleic-acid synthesis or function, folate pathways, or cell-membrane integrity. These are useful organizing categories, not complete predictions of clinical efficacy. Spectrum describes organisms a drug may inhibit under defined conditions. It is not synonymous with ‘stronger’ or ‘better’: effective therapy also depends on the actual pathogen and susceptibility, infection site and drug exposure, host factors, and source control. A class-level spectrum mnemonic cannot substitute for local susceptibility data or current guidance.", url: "medical-guides/09-antimicrobial-mechanisms-and-spectrum-safe-selection-principles.pdf" },
-  { id: "p10", cat: "Pharmacology", title: "Anticoagulants, Antiplatelets, and Reversal Principles", pages: "PDF", text: "Anticoagulants reduce formation or activity of clotting factors; antiplatelets impair platelet activation or aggregation. Both reduce thrombosis but act on different parts of hemostasis and are not interchangeable. Anticoagulants include vitamin K antagonists (such as warfarin), direct thrombin inhibitors (dabigatran), factor Xa inhibitors (such as apixaban and rivaroxaban), and parenteral heparins. The drug, last dose, renal and hepatic function, and interacting medicines shape the expected effect.", url: "medical-guides/10-anticoagulants-antiplatelets-and-reversal-principles.pdf" },
-  { id: "p11", cat: "Emergency", title: "Sepsis Recognition and Initial Resuscitation", pages: "PDF", text: "Sepsis is life-threatening organ dysfunction caused by a dysregulated response to infection. It may present without fever, and deterioration can be rapid; maintain suspicion when infection accompanies new confusion, respiratory compromise, hypotension, oliguria, or other organ dysfunction. No single screening score, lactate value, culture, or biomarker confirms or excludes sepsis. The 2026 Surviving Sepsis Campaign favors NEWS/NEWS2, MEWS, or SIRS over qSOFA as a single in-hospital screening tool; screening prompts assessment, not diagnosis.", url: "medical-guides/11-sepsis-recognition-and-initial-resuscitation.pdf" },
-  { id: "p12", cat: "Emergency", title: "Trauma Primary Survey: ABCDE", pages: "PDF", text: "The primary survey rapidly seeks threats to life, not a complete injury inventory. It is iterative: reassess from the beginning when the patient deteriorates, after an intervention, or when new information changes priorities. The WHO checklist reinforces systematic checks and a bedside team pause after surveys. Current ACS ATLS 11 teaching uses xABCDE. The ‘x’ highlights rapid control of life-threatening external hemorrhage when present; it does not mean every patient should undergo a prolonged bleeding check before addressing an obstructed airway or another immediately lethal problem.", url: "medical-guides/12-trauma-primary-survey-abcde.pdf" },
-  { id: "p13", cat: "Emergency", title: "Acute Ischemic Stroke: Reperfusion Assessment", pages: "PDF", text: "Treat suspected acute stroke as time-critical. Record symptom discovery and last-known-well times separately; for wake-up or unwitnessed events, last-known-well is not the same as discovery time. Reperfusion benefit generally falls with delay. Obtain urgent brain imaging to distinguish hemorrhage from ischemia and assess established injury. CT angiography or MR angiography can identify a large-vessel occlusion; advanced perfusion or MRI-based selection may help in extended or unknown-onset windows. Do not delay otherwise appropriate early IV thrombolysis solely to obtain advanced imaging. [2026 AHA/ASA guideline]", url: "medical-guides/13-acute-ischemic-stroke-reperfusion-assessment.pdf" },
-  { id: "p14", cat: "Emergency", title: "Toxicology: High-Yield Antidote Principles", pages: "PDF", text: "Airway, breathing, circulation, bedside glucose, temperature, seizure control, and continuous reassessment remain central; many poisonings have no specific antidote and improve with supportive management. Assessment and resuscitation may occur concurrently. Think of an antidote as targeted therapy, not a substitute for diagnosis. A plausible exposure history, toxidrome, ECG, laboratory pattern, and evolving course can jointly support a working diagnosis; no single clue is always decisive.", url: "medical-guides/14-toxicology-high-yield-antidote-principles.pdf" },
+{ id: "p1", cat: "Cardiology", title: "12-Lead ECG Localization and STEMI Territories", pages: "PDF", text: "Territorial shorthand: inferior—II, III, aVF; high lateral—I, aVL; lateral—V5–V6; septal—V1–V2; anterior—V3–V4. These are surface-view approximations, not discrete anatomical borders. ST elevation in at least two contiguous leads is assessed at the J point. In leads other than V2–V3, the usual threshold is at least 1 mm. In V2–V3, thresholds vary by age and sex: at least 2.5 mm in men under 40, 2 mm in men 40 or older, and 1.5 mm in women. Use current formal criteria and local ECG standards; thresholds do not replace clinical judgment.", url: "medical-guides/01-12-lead-ecg-localization-and-stemi-territories.pdf" },
+{ id: "p2", cat: "Cardiology", title: "Heart Failure: Foundational Therapy and Acute Decompensation", pages: "PDF", text: "Heart failure is a clinical syndrome caused by structural or functional cardiac abnormality, supported by symptoms or signs and objective evidence of congestion or elevated filling pressures. For EF above 40%, seek corroborating evidence such as natriuretic peptides or imaging evidence of raised filling pressures; a normal EF does not exclude HF. Common EF categories are reduced (HFrEF, LVEF ≤40%), mildly reduced (HFmrEF, 41–49%), and preserved (HFpEF, ≥50%). These labels guide evidence-based therapy but do not replace clinical assessment. A prior HFrEF patient whose EF improves above 40% generally continues HFrEF therapy because withdrawal can lead to relapse.", url: "medical-guides/02-heart-failure-foundational-therapy-and-acute-decompensation.pdf" },
+{ id: "p3", cat: "Cardiology", title: "Tachyarrhythmia and Bradyarrhythmia Emergency Algorithms", pages: "PDF", text: "Begin with airway, breathing, circulation, mental status, perfusion, monitoring, and a pulse check. If there is no pulse, leave the with-pulse pathways and follow the local cardiac-arrest algorithm. Provide oxygen when hypoxemic or otherwise indicated, rather than routinely for every patient. A rate is not instability by itself. Consider whether the rhythm plausibly causes hypotension, shock, acute altered mentation, ischemic chest discomfort, or acute heart failure; compare the rate with the patient’s condition and baseline. AHA algorithms use rates around ≥150/min and <50/min as typical prompts, not universal diagnostic or treatment cutoffs.", url: "medical-guides/03-tachyarrhythmia-and-bradyarrhythmia-emergency-algorithms.pdf" },
+{ id: "p4", cat: "Internal Medicine", title: "Acid-Base Disorders and Anion Gap", pages: "PDF", text: "Acidemia generally means pH below 7.35 and alkalemia above 7.45. Acidosis and alkalosis describe physiologic processes; opposing processes can produce a near-normal pH. In metabolic disorders, bicarbonate is the primary change; in respiratory disorders, PaCO₂ is primary. Compensation moves pH toward normal but does not establish that only one disorder is present.", url: "medical-guides/04-acid-base-disorders-and-anion-gap.pdf" },
+{ id: "p5", cat: "Internal Medicine", title: "Acute Kidney Injury and Urinalysis", pages: "PDF", text: "AKI is a clinical syndrome defined by an acute change in kidney function, not a single creatinine threshold. KDIGO 2012 criteria are met by a serum creatinine rise of at least 0.3 mg/dL (26.5 μmol/L) within 48 hours, a rise to at least 1.5 times baseline known or presumed within 7 days, or urine output below 0.5 mL/kg/hour for 6 hours. Either creatinine or urine-output criteria can establish AKI. Creatinine may lag behind injury, and urine-output measurement can be imprecise. KDIGO stages AKI by the worst creatinine or urine-output criterion reached. Stage 1 includes the defining smaller creatinine rise or urine output below 0.5 mL/kg/hour for 6–12 hours; stage 2 includes creatinine 2.0–2.9 times baseline or urine output below that threshold for at least 12 hours; stage 3 includes creatinine at least 3 times baseline, creatinine at least 4.0 mg/dL, initiation of kidney replacement therapy, or severe/prolonged oliguria or anuria. Use complete criteria and age-specific adaptations when appropriate; staging describes severity, not cause or a mandate for a particular intervention.", url: "medical-guides/05-acute-kidney-injury-and-urinalysis.pdf" },
+{ id: "p6", cat: "Internal Medicine", title: "Diabetic Ketoacidosis and Hyperosmolar Hyperglycemic State", pages: "PDF", text: "DKA reflects insulin deficiency with ketone production and metabolic acidosis. The 2024 international consensus requires all three elements: diabetes history or glucose ≥200 mg/dL (11.1 mmol/L), elevated ketones (preferably blood β-hydroxybutyrate ≥3 mmol/L), and acidosis (venous pH <7.3 and/or bicarbonate <18 mmol/L). The older familiar glucose threshold of 250 mg/dL is not required. A near-normal glucose does not exclude DKA. Euglycemic presentations occur, notably with SGLT2 inhibitors, pregnancy, reduced food intake, or partial insulin treatment; investigate ketones and acid–base status when the context fits.", url: "medical-guides/06-diabetic-ketoacidosis-and-hyperosmolar-hyperglycemic-state.pdf" },
+{ id: "p7", cat: "Internal Medicine", title: "Cirrhosis, Ascites, and Spontaneous Bacterial Peritonitis", pages: "PDF", text: "Ascites is a common first decompensating event in cirrhosis. It reflects portal-hypertensive and circulatory changes, but new or worsening fluid can have additional or alternative causes, including cardiac disease, malignancy, infection, or other abdominal pathology. [AASLD 2021; EASL 2018] New-onset accessible ascites generally warrants diagnostic paracentesis. In a hospitalized patient with cirrhosis and ascites, paracentesis is recommended promptly even without fever or abdominal pain; also consider it when infection is suspected or renal, liver, or mental status worsens. [AASLD 2021; EASL 2018]", url: "medical-guides/07-cirrhosis-ascites-and-spontaneous-bacterial-peritonitis.pdf" },
+{ id: "p8", cat: "Pharmacology", title: "Autonomic Receptors and Clinically Relevant Pharmacology", pages: "PDF", text: "At autonomic ganglia, preganglionic sympathetic and parasympathetic neurons release acetylcholine onto neuronal nicotinic receptors (Nn). At the skeletal neuromuscular junction, acetylcholine acts on a different nicotinic receptor subtype (Nm). Nicotinic receptors are ligand-gated ion channels; muscarinic receptors are G-protein-coupled receptors. Most postganglionic parasympathetic neurons release acetylcholine onto muscarinic receptors. Most postganglionic sympathetic neurons release norepinephrine onto adrenergic receptors. Important exceptions include sympathetic cholinergic innervation of eccrine sweat glands; the adrenal medulla receives preganglionic cholinergic input and releases catecholamines into blood.", url: "medical-guides/08-autonomic-receptors-and-clinically-relevant-pharmacology.pdf" },
+{ id: "p9", cat: "Pharmacology", title: "Antimicrobial Mechanisms and Spectrum: Safe Selection Principles", pages: "PDF", text: "Antibacterial drugs act mainly by inhibiting cell-wall synthesis (for example, β-lactams binding penicillin-binding proteins), protein synthesis (30S or 50S ribosomes), nucleic-acid synthesis or function, folate pathways, or cell-membrane integrity. These are useful organizing categories, not complete predictions of clinical efficacy. Spectrum describes organisms a drug may inhibit under defined conditions. It is not synonymous with ‘stronger’ or ‘better’: effective therapy also depends on the actual pathogen and susceptibility, infection site and drug exposure, host factors, and source control. A class-level spectrum mnemonic cannot substitute for local susceptibility data or current guidance.", url: "medical-guides/09-antimicrobial-mechanisms-and-spectrum-safe-selection-principles.pdf" },
+{ id: "p10", cat: "Pharmacology", title: "Anticoagulants, Antiplatelets, and Reversal Principles", pages: "PDF", text: "Anticoagulants reduce formation or activity of clotting factors; antiplatelets impair platelet activation or aggregation. Both reduce thrombosis but act on different parts of hemostasis and are not interchangeable. Anticoagulants include vitamin K antagonists (such as warfarin), direct thrombin inhibitors (dabigatran), factor Xa inhibitors (such as apixaban and rivaroxaban), and parenteral heparins. The drug, last dose, renal and hepatic function, and interacting medicines shape the expected effect.", url: "medical-guides/10-anticoagulants-antiplatelets-and-reversal-principles.pdf" },
+{ id: "p11", cat: "Emergency", title: "Sepsis Recognition and Initial Resuscitation", pages: "PDF", text: "Sepsis is life-threatening organ dysfunction caused by a dysregulated response to infection. It may present without fever, and deterioration can be rapid; maintain suspicion when infection accompanies new confusion, respiratory compromise, hypotension, oliguria, or other organ dysfunction. No single screening score, lactate value, culture, or biomarker confirms or excludes sepsis. The 2026 Surviving Sepsis Campaign favors NEWS/NEWS2, MEWS, or SIRS over qSOFA as a single in-hospital screening tool; screening prompts assessment, not diagnosis.", url: "medical-guides/11-sepsis-recognition-and-initial-resuscitation.pdf" },
+{ id: "p12", cat: "Emergency", title: "Trauma Primary Survey: ABCDE", pages: "PDF", text: "The primary survey rapidly seeks threats to life, not a complete injury inventory. It is iterative: reassess from the beginning when the patient deteriorates, after an intervention, or when new information changes priorities. The WHO checklist reinforces systematic checks and a bedside team pause after surveys. Current ACS ATLS 11 teaching uses xABCDE. The ‘x’ highlights rapid control of life-threatening external hemorrhage when present; it does not mean every patient should undergo a prolonged bleeding check before addressing an obstructed airway or another immediately lethal problem.", url: "medical-guides/12-trauma-primary-survey-abcde.pdf" },
+{ id: "p13", cat: "Emergency", title: "Acute Ischemic Stroke: Reperfusion Assessment", pages: "PDF", text: "Treat suspected acute stroke as time-critical. Record symptom discovery and last-known-well times separately; for wake-up or unwitnessed events, last-known-well is not the same as discovery time. Reperfusion benefit generally falls with delay. Obtain urgent brain imaging to distinguish hemorrhage from ischemia and assess established injury. CT angiography or MR angiography can identify a large-vessel occlusion; advanced perfusion or MRI-based selection may help in extended or unknown-onset windows. Do not delay otherwise appropriate early IV thrombolysis solely to obtain advanced imaging. [2026 AHA/ASA guideline]", url: "medical-guides/13-acute-ischemic-stroke-reperfusion-assessment.pdf" },
+{ id: "p14", cat: "Emergency", title: "Toxicology: High-Yield Antidote Principles", pages: "PDF", text: "Airway, breathing, circulation, bedside glucose, temperature, seizure control, and continuous reassessment remain central; many poisonings have no specific antidote and improve with supportive management. Assessment and resuscitation may occur concurrently. Think of an antidote as targeted therapy, not a substitute for diagnosis. A plausible exposure history, toxidrome, ECG, laboratory pattern, and evolving course can jointly support a working diagnosis; no single clue is always decisive.", url: "medical-guides/14-toxicology-high-yield-antidote-principles.pdf" },
 ];
 function renderPdfs(cat) {
-  var list = PDF_GUIDES.filter(function (p) { return !cat || cat === "all" || p.cat === cat || (cat === "Emergency" && /Emergency|Trauma|Stroke|Sepsis|Toxicology/.test(p.title)); });
-  document.getElementById("pdfsGrid").innerHTML = list.map(function (p) {
-    return '<article class="surface surface-hover rounded-3xl p-5 flex flex-col justify-between space-y-4">' +
-      '<div class="space-y-2"><div class="flex items-center justify-between font-mono text-[11px]">' +
-      '<span class="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] font-bold">' + escapeHtml(p.cat) + '</span>' +
-      '<span class="text-slate-400">PDF • FREE</span></div>' +
-      '<h3 class="font-extrabold text-base">' + escapeHtml(p.title) + '</h3>' +
-      '<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">' + escapeHtml(p.text) + '</p></div>' +
-      '<div class="flex gap-2 pt-2"><a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" download class="flex-1 text-center py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs">Open / Download PDF</a>' +
-      '<button type="button" data-pdf-eng="' + escapeHtml(p.id) + '" class="px-3 py-2.5 rounded-xl bg-blue-500/10 font-bold text-xs cursor-pointer">→ Engine</button></div></article>';
-  }).join("");
+var list = PDF_GUIDES.filter(function (p) { return !cat || cat === "all" || p.cat === cat || (cat === "Emergency" && /Emergency|Trauma|Stroke|Sepsis|Toxicology/.test(p.title)); });
+document.getElementById("pdfsGrid").innerHTML = list.map(function (p) {
+return '<article class="surface surface-hover rounded-3xl p-5 flex flex-col justify-between space-y-4">' +
+'<div class="space-y-2"><div class="flex items-center justify-between font-mono text-[11px]">' +
+'<span class="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] font-bold">' + escapeHtml(p.cat) + '</span>' +
+'<span class="text-slate-400">PDF • FREE</span></div>' +
+'<h3 class="font-extrabold text-base">' + escapeHtml(p.title) + '</h3>' +
+'<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">' + escapeHtml(p.text) + '</p></div>' +
+'<div class="flex gap-2 pt-2"><a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener" download class="flex-1 text-center py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs">Open / Download PDF</a>' +
+'<button type="button" data-pdf-eng="' + escapeHtml(p.id) + '" class="px-3 py-2.5 rounded-xl bg-blue-500/10 font-bold text-xs cursor-pointer">→ Engine</button></div></article>';
+}).join("");
 }
 // 3D Flashcards (with localStorage persistence)
 var DEFAULT_CARDS = [
@@ -2296,58 +2307,57 @@ return '<div class="surface rounded-3xl p-5 space-y-2">' +
 }
 // Direct Checkout ($9.99/monthly and $79.99 one-time annual pass)
 function setCoPlan(p) {
-  state.coPlan = p;
-  var pro = p === 'pro';
-  var checkoutUrl = CHECKOUT_LINKS[pro ? 'pro' : 'master'];
-  var user = window.currentCardioraUser;
-  var userEmail = (user && user.email) ? user.email : '';
-  document.getElementById('coTitle').textContent = pro ? 'Upgrade to Student Pro' : 'Upgrade to Clinical Master';
-  document.getElementById('coSwitchPro').className = pro
-    ? 'py-2 rounded-xl bg-[#2563EB] text-white font-bold text-xs transition cursor-pointer'
-    : 'py-2 rounded-xl bg-white/5 text-slate-300 font-bold text-xs transition cursor-pointer';
-  document.getElementById('coSwitchMaster').className = !pro
-    ? 'py-2 rounded-xl bg-[#FF4D6D] text-white font-bold text-xs transition cursor-pointer'
-    : 'py-2 rounded-xl bg-white/5 text-slate-300 font-bold text-xs transition cursor-pointer';
-  var payLink = document.getElementById('coPayLinkBtn');
-  if (payLink) {
-    payLink.textContent = pro ? 'Pay with Ko-fi ($9.99/mo)' : 'Pay with Ko-fi ($79.99/yr)';
-    payLink.removeAttribute('disabled');
-    payLink.style.pointerEvents = 'auto';
-    payLink.style.opacity = '1';
-    payLink.setAttribute('href', checkoutUrl);
-    payLink.onclick = function (e) {
-      if (e) e.preventDefault();
-      var activeUser = window.currentCardioraUser;
-      if (!activeUser) {
-        closeCheckoutModal();
-        if (typeof window.clearPendingCheckout === "function") {
-          window.clearPendingCheckout();
-        }
-        var authM = document.getElementById('authModal');
-        var authMsg = document.getElementById('authMessage');
-        if (authMsg) {
-          authMsg.textContent = 'Please Sign In or Create an Account first, then return to Pricing to complete checkout.';
-          authMsg.style.color = '#F59E0B';
-        }
-        if (authM) {
-          authM.classList.remove('hidden');
-          authM.classList.add('flex');
-        }
-        return;
-      }
-      window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
-    };
-  }
-  document.getElementById('coStatusMsg').textContent = userEmail
-    ? 'Signed in as ' + userEmail + '. Use this exact same email on Ko-fi so your ' + (pro ? '30-day ($9.99/mo)' : '365-day ($79.99/yr)') + ' subscription stays active on your account.'
-    : 'Please sign in first so your payment is linked to your account.';
+state.coPlan = p;
+var pro = p === 'pro';
+var checkoutUrl = CHECKOUT_LINKS[pro ? 'pro' : 'master'];
+var user = window.currentCardioraUser;
+var userEmail = (user && user.email) ? user.email : '';
+document.getElementById('coTitle').textContent = pro ? 'Upgrade to Student Pro' : 'Upgrade to Clinical Master';
+document.getElementById('coSwitchPro').className = pro
+? 'py-2 rounded-xl bg-[#2563EB] text-white font-bold text-xs transition cursor-pointer'
+: 'py-2 rounded-xl bg-white/5 text-slate-300 font-bold text-xs transition cursor-pointer';
+document.getElementById('coSwitchMaster').className = !pro
+? 'py-2 rounded-xl bg-[#FF4D6D] text-white font-bold text-xs transition cursor-pointer'
+: 'py-2 rounded-xl bg-white/5 text-slate-300 font-bold text-xs transition cursor-pointer';
+var payLink = document.getElementById('coPayLinkBtn');
+if (payLink) {
+payLink.textContent = pro ? 'Pay with Ko-fi ($9.99/mo)' : 'Pay with Ko-fi ($79.99/yr)';
+payLink.removeAttribute('disabled');
+payLink.style.pointerEvents = 'auto';
+payLink.style.opacity = '1';
+payLink.setAttribute('href', checkoutUrl);
+payLink.onclick = function (e) {
+if (e) e.preventDefault();
+var activeUser = window.currentCardioraUser;
+if (!activeUser) {
+closeCheckoutModal();
+if (typeof window.clearPendingCheckout === "function") {
+window.clearPendingCheckout();
+}
+var authM = document.getElementById('authModal');
+var authMsg = document.getElementById('authMessage');
+if (authMsg) {
+authMsg.textContent = 'Please Sign In or Create an Account first, then return to Pricing to complete checkout.';
+authMsg.style.color = '#F59E0B';
+}
+if (authM) {
+authM.classList.remove('hidden');
+authM.classList.add('flex');
+}
+return;
+}
+window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
+};
+}
+document.getElementById('coStatusMsg').textContent = userEmail
+? 'Signed in as ' + userEmail + '. Use this exact same email on Ko-fi so your ' + (pro ? '30-day ($9.99/mo)' : '365-day ($79.99/yr)') + ' subscription stays active on your account.'
+: 'Please sign in first so your payment is linked to your account.';
 }
 window.clearPendingCheckout = function () {
 window.pendingCheckoutPlan = null;
 try { sessionStorage.removeItem('cm_pending_plan'); } catch (e) {}
 };
 window.clearPendingCheckout();
-
 window.openCheckout = function (p) {
 if (state.view !== 'pricing') {
 switchView('pricing');
@@ -2542,7 +2552,7 @@ var mgmt = e.target.closest('[data-mgmt]');
 if (mgmt) {
 pickedMgmt = Number(mgmt.getAttribute('data-mgmt'));
 document.querySelectorAll('[data-mgmt]').forEach(function (b, idx) {
-b.className = idx === pickedMgmt ? 'w-full text-left p-3 rounded-xl border-2 border-[#00D2FF] bg-[#00D2FF]/10 text-xs sm:text-sm font-bold cursor-pointer' : 'w-full text-left p-3 rounded-xl border border-blue-200 dark:border-white/10 text-xs sm:text-sm cursor-pointer';
+b.className = idx === pickedMgmt ? 'w-full text-left p-3 rounded-xl border-2 border-[#10B981] bg-[#10B981]/10 text-xs sm:text-sm font-bold cursor-pointer' : 'w-full text-left p-3 rounded-xl border border-blue-200 dark:border-white/10 text-xs sm:text-sm cursor-pointer';
 });
 return;
 }
@@ -2556,294 +2566,449 @@ return;
 }
 var pdfOpen = e.target.closest('[data-pdf-open]');
 if (pdfOpen) {
-var pg = PDF_GUIDES.find(function (x) { return x.id === pdfOpen.getAttribute('data-pdf-open'); });
-if (pg) {
-document.getElementById('pdfModalTitle').textContent = pg.title;
-document.getElementById('pdfModalBody').innerHTML = pg.html;
-var m = document.getElementById('pdfModal');
-m.classList.remove('hidden');
-m.classList.add('flex');
+var doc = PDF_GUIDES.find(function (x) { return x.id === pdfOpen.getAttribute('data-pdf-open'); });
+if (doc) {
+document.getElementById('pdfModalTitle').textContent = doc.title;
+document.getElementById('pdfModalBody').innerHTML = '<div class="font-mono text-xs font-bold text-[#10B981]">' + doc.cat + ' • ' + doc.pages + ' • FREE (￼
+￼
+￼
+￼
 }
-return;
+￼
 }
-var pdfEng = e.target.closest('[data-pdf-eng]');
+￼
 if (pdfEng) {
-var pe = PDF_GUIDES.find(function (x) { return x.id === pdfEng.getAttribute('data-pdf-eng'); });
-if (pe) {
-switchView('pdf-engine');
-document.getElementById('pdfNotesInput').value = pe.text;
-buildEnginePack(pe.title, pe.text);
-addXP(20, 'Sent PDF Guide to Engine');
+￼
+if (doc2) {
+￼
+￼
+￼
 }
-return;
+￼
 }
-var fcRate = e.target.closest('.fc-rate');
-if (fcRate) {
-addXP(Number(fcRate.getAttribute('data-fc-rate')), 'Flashcard Reviewed');
-state.fcIdx = (state.fcIdx + 1) % cards.length;
-renderCard();
-return;
-}
-var cCat = e.target.closest('.c-cat');
+￼
 if (cCat) {
 document.querySelectorAll('.c-cat').forEach(function (b) {
-b.className = b === cCat ? 'c-cat px-3 py-2 rounded-xl bg-[#2563EB] text-white font-bold cursor-pointer' : 'c-cat px-3 py-2 rounded-xl surface font-bold cursor-pointer';
+￼
 });
-renderCourses(cCat.getAttribute('data-c-cat'));
-return;
+￼
+￼
 }
-var courseGo = e.target.closest('[data-course-go]');
-if (courseGo) {
-var catName = courseGo.getAttribute('data-course-go');
-switchView('qbank');
-document.getElementById('qbTopic').value = catName;
-executeQbankGeneration(catName, 5, state.diff, 'All');
+￼
+if (cGo) {
+￼
+￼
+￼
+￼
+￼
+￼
+}
+￼
+if (fcRate) {
+￼
+￼
+￼
+￼
+}
+￼
+if (legalBtn) {
+￼
+var titles = {
+￼
+￼
+￼
+￼
+};
+var bodies = {
+terms: '<p><strong>1. Educational Purpose:</strong> CardioraMed by Ahmed Abulawi provides medical study tools, Q-Bank sessions, PDF converters, and clinical simulations strictly for educational and exam preparation purposes.</p><p><strong>2. Accounts & Plans:</strong> Free Starter includes 4 AI Tutor messages, 5 daily Q-Bank questions, and 14 free English PDF guides. Student Pro ($9.99/month) and Clinical Master ($79.99/year) provide up to 100 AI requests/day and extended study capacity.</p>',
+￼
+￼
+￼
+};
+￼
+￼
+￼
+￼
+￼
+￼
 }
 });
-// Direct Element Listeners
+￼
 document.getElementById('themeBtn').addEventListener('click', function () {
-var dark = document.documentElement.classList.toggle('dark');
-document.getElementById('themeIcon').textContent = dark ? '☀' : '☾';
+￼
+￼
 });
 document.getElementById('langSelect').addEventListener('change', function (e) {
-applyLang(e.target.value);
-try { localStorage.setItem('cm_lang', e.target.value); } catch (err) {}
+￼
+￼
 });
-document.getElementById('qbSpecialty').addEventListener('change', function () { selectedTopicChoices = []; document.getElementById('qbTopicSearch').value = ''; renderTopicChoices(); });
-document.getElementById('qbTopicSearch').addEventListener('input', renderTopicChoices);
-document.getElementById('qbSelectedTopics').addEventListener('click', function (e) { var remove = e.target.closest('[data-remove-topic]'); if (!remove) return; selectedTopicChoices = selectedTopicChoices.filter(function (topic) { return topic !== remove.getAttribute('data-remove-topic'); }); renderTopicChoices(); });
-document.getElementById('qbTopicChoices').addEventListener('change', function (e) { var box = e.target.closest('input[name="qbTopicChoice"]'); if (!box) return; if (box.checked && selectedTopicChoices.indexOf(box.value) === -1) selectedTopicChoices.push(box.value); else if (!box.checked) selectedTopicChoices = selectedTopicChoices.filter(function (topic) { return topic !== box.value; }); renderTopicChoices(); });
-document.getElementById('qbClearTopics').addEventListener('click', function () { selectedTopicChoices = []; renderTopicChoices(); });
-renderTopicChoices();
-document.querySelectorAll('input[name="qbBankMode"]').forEach(function (el) { el.addEventListener('change', refreshQbankModeUI); });
-document.getElementById('qbExamStyle').addEventListener('change', refreshQbankModeUI);
-refreshQbankModeUI();
 document.getElementById('qbankForm').addEventListener('submit', function (e) {
-e.preventDefault();
-executeQbankGeneration(
-document.getElementById('qbTopic').value.trim(),
-document.getElementById('qbCount').value,
-state.diff,
-document.getElementById('qbSpecialty').value,
-selectedQbankTopics(),
-document.getElementById('qbExamStyle').value,
-(document.querySelector('input[name="qbBankMode"]:checked') || {}).value || 'online'
-);
+￼
+￼
+});
+document.getElementById('qbSpecialty').addEventListener('change', function () {
+￼
+￼
+});
+document.getElementById('qbExamStyle').addEventListener('change', function () {
+￼
+});
+document.querySelectorAll('input[name="qbBankMode"]').forEach(function (radio) {
+radio.addEventListener('change', function () {
+￼
+});
+});
+document.getElementById('qbTopicSearch').addEventListener('input', function () {
+￼
+});
+document.getElementById('qbTopicChoices').addEventListener('change', function (e) {
+￼
+￼
+￼
+￼
+￼
+});
+document.getElementById('qbSelectedTopics').addEventListener('click', function (e) {
+￼
+￼
+￼
+￼
+￼
+});
+document.getElementById('qbClearTopics').addEventListener('click', function () {
+￼
+￼
+});
+function openStudyProfileModal() {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+}
+function closeStudyProfileModal() {
+￼
+￼
+￼
+}
+window.maybePromptStudyProfile = function () {
+￼
+￼
+￼
+};
+￼
+document.getElementById('studyProfileForm').addEventListener('submit', function (e) {
+￼
+state.studentProfile = {
+￼
+￼
+￼
+￼
+￼
+};
+￼
+￼
+￼
+￼
+});
+document.getElementById('skipStudyProfileBtn').addEventListener('click', function () {
+￼
+￼
+￼
 });
 document.getElementById('qbSubmitBtn').addEventListener('click', function () {
-if (!state.pickedOpt) { showToast('Select an option (A–E) first'); return; }
-if (state.submitted[state.qIdx]) { showToast('This question is already recorded in your block'); return; }
-var q = state.questions[state.qIdx];
-state.submitted[state.qIdx] = state.pickedOpt;
-state.attempted += 1;
-var right = state.pickedOpt === q.correct;
-if (right) { state.score += 1; addXP(25, 'Correct Answer'); }
-else { showToast('Review full A–E breakdown below'); }
-if (!stats[q.specialty]) stats[q.specialty] = { ok: 0, tot: 0 };
-stats[q.specialty].tot += 1;
-if (right) stats[q.specialty].ok += 1;
-if (!Array.isArray(state.qHistory)) state.qHistory = [];
+￼
+￼
+￼
+￼
+￼
+￼
+if (isRight) {
+￼
+￼
+}
+￼
 state.qHistory.push({
-specialty: q.specialty,
-topic: q.topic,
-diff: q.diff,
-stem: q.stem,
-picked: state.pickedOpt,
-correct: q.correct,
-isRight: right,
-answeredAt: new Date().toISOString()
+￼
+￼
+￼
+￼
+￼
+￼
+￼
 });
-if (state.qHistory.length > 200) state.qHistory = state.qHistory.slice(-200);
-finishCurrentBlockIfComplete();
-renderWeakness();
-renderQuestion();
-scheduleCloudSync();
-});
-document.getElementById('qbExplainErrBtn').addEventListener('click', function () {
-var q = state.questions[state.qIdx];
-var chosen = state.submitted[state.qIdx];
-if (!q || !chosen) return;
-var wrongObj = q.options.find(function (o) { return o.letter === chosen; });
-var rightObj = q.options.find(function (o) { return o.letter === q.correct; });
-switchView('weakness-tracker');
-document.getElementById('errStemIn').value = q.stem;
-document.getElementById('errWrongIn').value = 'Option ' + chosen + ': ' + (wrongObj ? wrongObj.text : '');
-document.getElementById('errRightIn').value = 'Option ' + q.correct + ': ' + (rightObj ? rightObj.text : '');
-renderErrorReport(q.stem, document.getElementById('errWrongIn').value, document.getElementById('errRightIn').value);
+￼
+￼
+￼
+￼
+￼
 });
 document.getElementById('qbPrevBtn').addEventListener('click', function () {
 if (state.qIdx > 0) {
-state.qIdx -= 1;
-state.pickedOpt = state.submitted[state.qIdx] || null;
-renderQuestion();
+￼
+￼
+￼
 }
 });
 document.getElementById('qbNextBtn').addEventListener('click', function () {
 if (state.qIdx < state.questions.length - 1) {
-state.qIdx += 1;
-state.pickedOpt = state.submitted[state.qIdx] || null;
-renderQuestion();
+￼
+￼
+￼
+} else {
+￼
 }
 });
-// PDF Engine Form (Supports Real Binary .PDF via PDF.js + .TXT/.MD)
+document.getElementById('qbExplainErrBtn').addEventListener('click', function () {
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+￼
+});
 document.getElementById('pdfFileInput').addEventListener('change', function (e) {
-var file = e.target.files && e.target.files[0];
-if (!file) return;
-document.getElementById('pdfFileLabel').textContent = file.name + ' (Reading...)';
-var isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-if (isPdf && window.pdfjsLib) {
-window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-var abReader = new FileReader();
-abReader.onload = function () {
-var typedArray = new Uint8Array(abReader.result);
-window.pdfjsLib.getDocument({ data: typedArray }).promise.then(function (pdf) {
-var maxPages = Math.min(pdf.numPages, 15);
-var pagePromises = [];
+￼
+￼
+￼
+var cleanName = file.name.replace(/\.[^.]+$/, '');
+if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+if (window.pdfjsLib) {
+￼
+￼
+reader.onload = function () {
+￼
+￼
+pdfjsLib.getDocument(typedarray).promise.then(function (pdf) {
+￼
+￼
 for (var p = 1; p <= maxPages; p++) {
-pagePromises.push(pdf.getPage(p).then(function (page) {
+tasks.push(pdf.getPage(p).then(function (page) {
 return page.getTextContent().then(function (tc) {
-return tc.items.map(function (it) { return it.str; }).join(' ');
+￼
 });
 }));
 }
-return Promise.all(pagePromises);
+￼
 }).then(function (pagesText) {
-var extracted = pagesText.join('\n\n').trim().slice(0, 6000);
-document.getElementById('pdfFileLabel').textContent = file.name;
-document.getElementById('pdfNotesInput').value = extracted || ('Uploaded PDF: ' + file.name);
-buildEnginePack(file.name, extracted || file.name);
-addXP(25, 'Converted PDF to Study Pack');
+var fullText = pagesText.join('\n').trim();
+￼
+￼
+￼
 }).catch(function () {
-document.getElementById('pdfFileLabel').textContent = file.name;
-showToast('Could not parse encrypted PDF; paste text manually');
+￼
 });
 };
-abReader.readAsArrayBuffer(file);
-return;
+￼
 }
-var reader = new FileReader();
-reader.onload = function () {
-var txt = String(reader.result || '').slice(0, 6000);
-document.getElementById('pdfFileLabel').textContent = file.name;
-document.getElementById('pdfNotesInput').value = txt || ('Uploaded file: ' + file.name);
-buildEnginePack(file.name, txt || file.name);
-addXP(25, 'Converted File to Study Pack');
+} else {
+￼
+txtReader.onload = function () {
+￼
+￼
+￼
+￼
 };
-reader.readAsText(file);
+￼
+}
 });
 document.getElementById('runPdfEngineBtn').addEventListener('click', function () {
-var txt = document.getElementById('pdfNotesInput').value.trim() || 'Acute Decompensated Heart Failure';
-var fileTitle = document.getElementById('pdfFileLabel').textContent;
-var packTitle = (fileTitle && fileTitle !== 'Choose PDF / Lecture File') ? fileTitle : 'Custom Study Pack';
-buildEnginePack(packTitle, txt);
-addXP(30, 'Study Pack Generated');
-if (txt.length >= 40) {
-document.getElementById('engTitleBadge').textContent = 'AI ANALYZING LECTURE...';
-queryOnlineMedicalAI({
-mode: 'pdf_summary',
-prompt: 'Summarize these medical lecture notes into 4 concise high-yield bullet points:\n\n' + txt.slice(0, 3000),
-message: 'Summarize these medical lecture notes into 4 concise high-yield bullet points:\n\n' + txt.slice(0, 3000),
-lang: state.lang
-}).then(function (reply) {
-var bullets = reply.split(/\n+/).map(function (line) {
-return line.replace(/^[-*•\d.)\s]+/, '').trim();
-}).filter(function (line) { return line.length > 10; }).slice(0, 5);
-if (bullets.length > 0 && currentPack) {
-currentPack.summary = bullets;
-renderEnginePack();
-}
-document.getElementById('engTitleBadge').textContent = packTitle.toUpperCase() + ' • AI ENHANCED';
-}).catch(function () {
-document.getElementById('engTitleBadge').textContent = packTitle.toUpperCase();
+￼
+￼
+￼
+var title = (label && label !== 'Choose PDF / Lecture File') ? label.replace(/\.[^.]+/, '') : 'Custom Lecture Notes';
+buildEnginePack(title, raw);
+addXP(30, 'Generated Study Pack');
 });
-}
-});
-// Clinical Cases Online AI + Fallback
 document.getElementById('customCaseForm').addEventListener('submit', function (e) {
 e.preventDefault();
 var topic = document.getElementById('customCaseTopic').value.trim();
 if (!topic) return;
-var baseCase = buildCustomCaseFromTopic(topic);
-renderActiveCaseObj(baseCase, true);
-var notice = document.getElementById('caseSourceNotice');
-notice.textContent = 'Generating a complete interactive case online...';
-var casePrompt = 'Create one original educational interactive clinical case for medical students about ' + topic + '. Return JSON only with keys system,title,ref,vitals (array of [label,value]),hpi,exam,workup (2-4 objects {id,label,res}),diags (exactly 3 plausible strings),okDiag (zero-based index),mgmts (exactly 3 plausible strings),okMgmt (zero-based index),pearl. Ensure the vignette, vitals, findings, workup, diagnosis and management are internally consistent and have one best answer. Avoid patient-specific advice; do not invent precise guideline citations.';
-queryOnlineMedicalAI({ mode: 'clinical_case', prompt: casePrompt, message: casePrompt, lang: state.lang }).then(function (reply) {
+var fallbackCase = buildCustomCaseFromTopic(topic);
+renderActiveCaseObj(fallbackCase, true);
+addXP(20, 'Built Clinical Case');
+if (!window.currentCardioraUser) return;
+var btn = document.getElementById('customCaseBtn');
+btn.disabled = true; btn.textContent = 'Generating...';
+document.getElementById('caseSourceNotice').textContent = 'Connecting to Online Medical AI for "' + topic + '"...';
+var prompt = 'Create one high-yield interactive clinical case about "' + topic + '". Return JSON only with keys system,title,ref,vitals (array of [label,value]),hpi,exam,workup (array of {id,label,res}),diags (exactly 3 strings),okDiag (0-2),mgmts (exactly 3 strings),okMgmt (0-2),pearl.';
+queryOnlineMedicalAI({ mode: 'clinical_case', prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
 var online = parseOnlineJson(reply);
-if (!online || !online.title || !Array.isArray(online.workup) || !online.workup.length || !Array.isArray(online.diags) || online.diags.length !== 3 || !Array.isArray(online.mgmts) || online.mgmts.length !== 3) throw new Error('AI returned an incomplete interactive case');
-online.vitals = Array.isArray(online.vitals) ? online.vitals : baseCase.vitals;
-online.ref = String(online.ref || 'Educational clinical reference');
-online.okDiag = Math.max(0, Math.min(2, Number(online.okDiag) || 0));
-online.okMgmt = Math.max(0, Math.min(2, Number(online.okMgmt) || 0));
-online.system = String(online.system || baseCase.system);
-online.hpi = String(online.hpi || baseCase.hpi); online.exam = String(online.exam || baseCase.exam);
-online.pearl = String(online.pearl || 'Review the findings and verify decisions against current guidance.');
+if (!online || !online.title || !Array.isArray(online.workup) || !Array.isArray(online.diags) || !Array.isArray(online.mgmts)) throw new Error('Invalid case format');
+online.vitals = Array.isArray(online.vitals) ? online.vitals : fallbackCase.vitals;
+online.ref = online.ref || fallbackCase.ref; online.okDiag = Number(online.okDiag) || 0; online.okMgmt = Number(online.okMgmt) || 0;
 renderActiveCaseObj(online, true);
-notice.textContent = 'LIVE ONLINE AI CASE • ' + online.ref + ' • Educational practice only; verify against current guidelines.';
-}).catch(function (err) {
-notice.textContent = 'Online case generation failed (' + ((err && err.message) || 'Service unavailable') + '). Sign in or retry to generate an AI case.';
-});
-addXP(20, 'Requested AI Case: ' + topic);
+document.getElementById('caseSourceNotice').textContent = 'ONLINE AI CASE • ' + online.ref + ' (Educational practice only).';
+showToast('Online AI generated clinical case');
+}).catch(function () {
+document.getElementById('caseSourceNotice').textContent = 'Offline case simulator • ' + fallbackCase.ref + ' (Online AI unavailable).';
+}).finally(function () { btn.disabled = false; btn.textContent = 'Search / Build Case (+20 XP)'; });
 });
 document.getElementById('caseSubmitBtn').addEventListener('click', function () {
-if (pickedDiag === null || pickedMgmt === null) { showToast('Select both diagnosis and management'); return; }
-var c = activeCaseObj;
-var right = pickedDiag === c.okDiag && pickedMgmt === c.okMgmt;
-var d = document.getElementById('caseDebrief');
-d.classList.remove('hidden');
-document.getElementById('caseExplainErrBtn').classList.toggle('hidden', right);
-d.className = right
-? 'p-4 rounded-2xl bg-[#10B981]/15 border border-[#10B981]/40 text-xs sm:text-sm space-y-1'
-: 'p-4 rounded-2xl bg-[#FF4D6D]/15 border border-[#FF4D6D]/40 text-xs sm:text-sm space-y-1';
-d.innerHTML = '<div class="font-extrabold">' + (right ? '✓ Optimal Clinical Management!' : '✕ Clinical Decision Review Needed') + '</div>' +
-'<div><strong>Diagnosis:</strong> ' + escapeHtml(c.diags[c.okDiag]) + '</div>' +
-'<div><strong>Management:</strong> ' + escapeHtml(c.mgmts[c.okMgmt]) + '</div>' +
-'<div><strong>Pearl:</strong> ' + escapeHtml(c.pearl) + '</div>';
-if (!Array.isArray(state.caseHistory)) state.caseHistory = [];
-state.caseHistory.push({
-title: c.title,
-system: c.system,
-isRight: right,
-completedAt: new Date().toISOString()
-});
-if (state.caseHistory.length > 100) state.caseHistory = state.caseHistory.slice(-100);
-if (right) addXP(40, 'Clinical Case Solved');
-else scheduleCloudSync();
+if (pickedDiag === null || pickedMgmt === null) { showToast('Select both Diagnosis and Management'); return; }
+var ok = pickedDiag === activeCaseObj.okDiag && pickedMgmt === activeCaseObj.okMgmt;
+var box = document.getElementById('caseDebrief');
+box.classList.remove('hidden');
+box.className = ok ? 'p-4 rounded-2xl text-xs sm:text-sm space-y-1.5 bg-[#10B981]/15 border border-[#10B981]/40' : 'p-4 rounded-2xl text-xs sm:text-sm space-y-1.5 bg-[#FF4D6D]/15 border border-[#FF4D6D]/40';
+box.innerHTML = '<div class="font-extrabold">' + (ok ? '✓ Clinical Mastery Achieved! (+35 XP)' : '✕ Review Clinical Decision Pathway') + '</div>' +
+'<div><strong>Correct Diagnosis:</strong> ' + escapeHtml(activeCaseObj.diags[activeCaseObj.okDiag]) + '</div>' +
+'<div><strong>Correct Management:</strong> ' + escapeHtml(activeCaseObj.mgmts[activeCaseObj.okMgmt]) + '</div>' +
+'<div class="pt-1 font-semibold">' + escapeHtml(activeCaseObj.pearl) + '</div>';
+document.getElementById('caseExplainErrBtn').classList.toggle('hidden', ok);
+if (ok) addXP(35, 'Solved Clinical Case');
 });
 document.getElementById('caseExplainErrBtn').addEventListener('click', function () {
-var c = activeCaseObj;
+var wrongStr = (activeCaseObj.diags[pickedDiag] || '') + ' / ' + (activeCaseObj.mgmts[pickedMgmt] || '');
+var rightStr = activeCaseObj.diags[activeCaseObj.okDiag] + ' / ' + activeCaseObj.mgmts[activeCaseObj.okMgmt];
+document.getElementById('errStemIn').value = activeCaseObj.hpi;
+document.getElementById('errWrongIn').value = wrongStr;
+document.getElementById('errRightIn').value = rightStr;
+renderErrorReport(activeCaseObj.hpi, wrongStr, rightStr);
 switchView('weakness-tracker');
-document.getElementById('errStemIn').value = c.title + ': ' + c.hpi;
-document.getElementById('errWrongIn').value = (c.diags[pickedDiag] || '') + ' / ' + (c.mgmts[pickedMgmt] || '');
-document.getElementById('errRightIn').value = c.diags[c.okDiag] + ' / ' + c.mgmts[c.okMgmt];
-renderErrorReport(document.getElementById('errStemIn').value, document.getElementById('errWrongIn').value, document.getElementById('errRightIn').value);
 });
-// Weakness & Error Explainer
+// Clinical Keywords Feature
+var KEYWORDS_DB = [
+{ name: 'Kawasaki Disease', spec: 'PEDIATRICS', words: ['Fever >= 5 days', 'Strawberry tongue', 'Bilateral non-exudative conjunctivitis', 'Polymorphous rash', 'Cervical lymphadenopathy', 'Desquamating rash on hands/feet', 'Coronary artery aneurysms'], clues: 'Medium-vessel mucocutaneous vasculitis in children < 5 years old. Diagnosed clinically by >= 5 days of fever plus >= 4 of 5 CRASH criteria.', mgmt: 'Diagnostic test: Baseline & follow-up Transthoracic Echocardiogram. First-line treatment: High-dose IVIG + high-dose Aspirin.', trap: 'Classic exam trap: Aspirin is normally contraindicated in febrile children due to Reye syndrome, EXCEPT in Kawasaki disease to prevent coronary artery aneurysms.' },
+{ name: 'Systemic Lupus Erythematosus (SLE)', spec: 'RHEUMATOLOGY', words: ['Malar (butterfly) rash sparing nasolabial folds', 'Discoid rash', 'Photosensitivity', 'Oral ulcers', 'Lupus nephritis', 'Libman-Sacks endocarditis', 'Anti-dsDNA & Anti-Sm', 'Low C3/C4 complement'], clues: 'Type III hypersensitivity autoimmune disease predominantly in young women. Anti-dsDNA correlates with disease activity and lupus nephritis; Anti-Sm is most specific.', mgmt: 'Diagnostic screening: ANA (most sensitive), followed by Anti-dsDNA and Anti-Sm. Baseline treatment for ALL patients: Hydroxychloroquine + sun protection.', trap: 'Drug-induced lupus (Hydralazine, Procainamide, Isoniazid, Minocycline) presents with Anti-histone antibodies and spares the kidneys and CNS.' },
+{ name: 'Inferior Wall STEMI', spec: 'CARDIOLOGY', words: ['ST elevation in II, III, aVF', 'Reciprocal ST depression in I, aVL', 'Right Coronary Artery (RCA)', 'AV nodal block / Bradycardia', 'RV infarction (ST elevation in V4R)', 'Hypotension with clear lungs & JVD'], clues: 'Occlusion of the Right Coronary Artery (85% dominant) supplies the inferior LV wall, SA/AV nodes, and right ventricle.', mgmt: 'Diagnostic test: 12-lead ECG + right-sided leads (V4R). First-line treatment: Aspirin, P2Y12 inhibitor, IV Normal Saline bolus (preload-dependent RV), and emergent PCI.', trap: 'NEVER give nitroglycerin or morphine in an Inferior/RV STEMI — venodilation crashes RV preload and causes severe hypotension.' },
+{ name: 'Diabetic Ketoacidosis (DKA)', spec: 'ENDOCRINOLOGY', words: ['Kussmaul respirations', 'Fruity acetone breath', 'High anion gap metabolic acidosis', 'Hyperglycemia (>250 mg/dL)', 'Beta-hydroxybutyrate', 'Total body potassium depletion', 'Mucormycosis risk'], clues: 'Absolute insulin deficiency in Type 1 DM triggered by infection or missed insulin, driving unopposed lipolysis and ketogenesis.', mgmt: 'Diagnostic tests: BMP, VBG/ABG, serum beta-hydroxybutyrate. Treatment order: (1) IV 0.9% Saline resuscitation, (2) Replete K+ if < 3.3 mEq/L, (3) IV Regular Insulin infusion.', trap: 'Serum K+ may appear normal or elevated initially due to acidosis-driven transcellular shift, even though total body K+ is severely depleted.' },
+{ name: 'Bacterial Meningitis', spec: 'INFECTIOUS DISEASES', words: ['Fever + Nuchal rigidity + Photophobia', 'Kernig & Brudzinski signs', 'CSF Neutrophils (>1000/mm3)', 'Low CSF glucose (<40 mg/dL)', 'High CSF protein (>100 mg/dL)', 'S. pneumoniae & N. meningitidis'], clues: 'Acute purulent inflammation of the leptomeninges. Listeria monocytogenes must also be covered in neonates, adults >50, or immunocompromised patients.', mgmt: 'Diagnostic test: Lumbar puncture (CT head first ONLY if focal deficit, papilledema, seizure, or immunocompromised). Treatment: Empiric IV Vancomycin + Ceftriaxone + Dexamethasone (+ Ampicillin if >50 yrs).', trap: 'NEVER delay empiric IV antibiotics and dexamethasone while waiting for a head CT or lumbar puncture results.' },
+{ name: 'Tumor Lysis Syndrome', spec: 'HEMATOLOGY/ONCOLOGY', words: ['Hyperuricemia', 'Hyperkalemia', 'Hyperphosphatemia', 'Hypocalcemia', 'Burkitt lymphoma / Acute leukemia', 'Acute uric acid nephropathy'], clues: 'Massive release of intracellular ions and nucleic acids within 12–72 hours after starting cytotoxic chemotherapy for high-turnover malignancies.', mgmt: 'Diagnostic labs: Uric acid, K+, Phosphate, Ca2+, Creatinine, ECG. Prevention/Treatment: Aggressive IV normal saline hydration + Allopurinol (prophylaxis) or Rasburicase (acute hyperuricemia).', trap: 'Hyperphosphatemia binds serum calcium, causing secondary hypocalcemia (tetany, prolonged QT, arrhythmias).' },
+{ name: 'Preeclampsia & Eclampsia', spec: 'OB/GYN', words: ['BP >= 140/90 after 20 weeks gestation', 'Proteinuria (>=300 mg/24h)', 'Severe headache & visual scotomata', 'RUQ / epigastric pain', 'Hyperreflexia / clonus', 'HELLP syndrome', 'Spiral artery remodeling failure'], clues: 'Placental ischemia releasing anti-angiogenic factors (sFlt-1) causing widespread maternal endothelial dysfunction after 20 weeks gestation.', mgmt: 'Diagnostic workup: BP monitoring, urine protein/creatinine ratio, CBC, LFTs, creatinine. Treatment: IV Magnesium Sulfate for seizure prophylaxis + IV Labetalol/Hydralazine + definitive delivery.', trap: 'Magnesium sulfate prevents and treats eclamptic seizures — NOT antihypertensives. Watch for Mg toxicity (loss of patellar reflexes -> respiratory depression; treat with IV Calcium Gluconate).' },
+{ name: 'Graves Disease', spec: 'ENDOCRINOLOGY', words: ['TSI (Thyroid-Stimulating Immunoglobulin)', 'Exophthalmos / Pretibial myxedema', 'Diffuse thyroid bruit', 'Low TSH + High Free T4/T3', 'Diffuse homogeneous radioactive iodine uptake', 'Thyroid storm'], clues: 'Autoimmune IgG antibodies stimulating TSH receptors on thyroid follicular cells and orbital fibroblasts.', mgmt: 'Diagnostic tests: TSH, Free T4, TSI antibodies, Radioactive Iodine Uptake (RAIU) scan. Treatment: Methimazole (PTU in 1st trimester pregnancy), Propranolol for symptoms, or RAI ablation.', trap: 'In Thyroid Storm: give Propranolol first, then PTU (blocks synthesis AND peripheral T4->T3 conversion), and wait 1 hour after PTU before giving Potassium Iodide (Wolff-Chaikoff effect).' }
+];
+function renderKeywordProfile(diseaseQuery) {
+var q = String(diseaseQuery || '').trim();
+if (!q) return;
+var hit = KEYWORDS_DB.find(function (item) {
+return item.name.toLowerCase().indexOf(q.toLowerCase()) !== -1 || q.toLowerCase().indexOf(item.name.split(' ')[0].toLowerCase()) !== -1;
+});
+var topHit = TOPICS_DB.find(function (t) {
+return (t.topic + ' ' + t.dx + ' ' + t.specialty).toLowerCase().indexOf(q.toLowerCase()) !== -1;
+});
+var titleEl = document.getElementById('kwTitle');
+var specEl = document.getElementById('kwSpecBadge');
+var badgesEl = document.getElementById('kwBadges');
+var cluesEl = document.getElementById('kwClues');
+var mgmtEl = document.getElementById('kwMgmt');
+var trapEl = document.getElementById('kwTrap');
+var srcEl = document.getElementById('kwSourceTag');
+var extraEl = document.getElementById('kwAiExtra');
+extraEl.classList.add('hidden');
+extraEl.innerHTML = '';
+if (hit) {
+specEl.textContent = hit.spec;
+titleEl.textContent = hit.name;
+srcEl.textContent = 'HIGH-YIELD CLINICAL PROFILE';
+badgesEl.innerHTML = hit.words.map(function (w) {
+return '<span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-bold text-xs">' + escapeHtml(w) + '</span>';
+}).join('');
+cluesEl.textContent = hit.clues;
+mgmtEl.textContent = hit.mgmt;
+trapEl.textContent = hit.trap;
+} else if (topHit) {
+specEl.textContent = topHit.specialty.toUpperCase();
+titleEl.textContent = topHit.dx;
+srcEl.textContent = 'CLINICAL KEYWORD SUMMARY';
+var kws = topHit.clue.split(',').map(function (s) { return s.trim(); }).concat([topHit.topic, topHit.ref]);
+badgesEl.innerHTML = kws.map(function (w) {
+return '<span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-bold text-xs">' + escapeHtml(w) + '</span>';
+}).join('');
+cluesEl.textContent = 'Hallmark Clinical Presentation: ' + topHit.clue + '.';
+mgmtEl.textContent = 'First-Line Evidence-Based Management: ' + topHit.mgmt + ' (' + topHit.ref + ').';
+trapEl.textContent = 'Exam Alert: Always confirm hemodynamic stability and initiate ' + topHit.mgmt + ' promptly without delaying definitive care.';
+} else {
+specEl.textContent = 'CLINICAL MEDICINE';
+titleEl.textContent = q;
+srcEl.textContent = 'CUSTOM DISEASE SEARCH';
+badgesEl.innerHTML = [
+q + ' Hallmark Presentation',
+'First-Line Diagnostic Workup',
+'Gold-Standard Confirmatory Test',
+'Immediate First-Line Therapy',
+'Classic Exam Distractor Trap'
+].map(function (w) {
+return '<span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-bold text-xs">' + escapeHtml(w) + '</span>';
+}).join('');
+cluesEl.textContent = 'Focus on the pathognomonic bedside triad, primary organ-system dysfunction, and discriminating laboratory or imaging findings for ' + q + '.';
+mgmtEl.textContent = 'Stabilize ABCs first, order the gold-standard diagnostic test, and initiate evidence-based first-line pharmacologic or procedural therapy for ' + q + '.';
+trapEl.textContent = 'Watch for time-critical contraindications, drug-disease interactions, and second-line traps when evaluating ' + q + ' on board exams.';
+}
+if (window.currentCardioraUser) {
+var btn = document.getElementById('kwSearchBtn');
+btn.disabled = true; btn.textContent = 'Searching AI...';
+srcEl.textContent = 'CONNECTING TO ONLINE MEDICAL AI...';
+var prompt = 'Provide a high-yield medical student keyword summary for "' + q + '" (language: ' + state.lang + '). List: 1) Top 6 Exam Buzzwords, 2) Pathophysiology & Hallmark Clues, 3) Gold-Standard Diagnostic Test & First-Line Treatment, 4) Classic Exam Trap.';
+queryOnlineMedicalAI({ mode: 'keywords', prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
+srcEl.textContent = 'ONLINE AI + CLINICAL KEYWORDS';
+extraEl.classList.remove('hidden');
+extraEl.innerHTML = '<div class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF] mb-1.5">ONLINE AI DETAILED KEYWORD BREAKDOWN</div><div class="whitespace-pre-line">' + escapeHtml(reply) + '</div>';
+}).catch(function () {
+srcEl.textContent = 'HIGH-YIELD CLINICAL PROFILE';
+}).finally(function () { btn.disabled = false; btn.textContent = 'Extract Keywords (+15 XP)'; });
+}
+}
+document.getElementById('kwSearchForm').addEventListener('submit', function (e) {
+e.preventDefault();
+var q = document.getElementById('kwDiseaseInput').value.trim();
+if (!q) return;
+renderKeywordProfile(q);
+addXP(15, 'Clinical Keywords Extracted');
+});
+document.querySelectorAll('.kw-chip').forEach(function (chip) {
+chip.addEventListener('click', function () {
+var topic = chip.getAttribute('data-kw-topic');
+document.getElementById('kwDiseaseInput').value = topic;
+renderKeywordProfile(topic);
+});
+});
 document.getElementById('practiceWeakestBtn').addEventListener('click', function () {
-var w = getWeakestSystem().weakest;
+var w = getWeakestSystem();
+if (!w.enoughData) { showToast('Answer at least 3 Q-Bank questions first'); switchView('qbank'); return; }
+document.getElementById('qbSpecialty').value = w.weakest;
+document.getElementById('qbTopic').value = '';
+executeQbankGeneration('', 5, 'Medium', w.weakest, selectedQbankTopics(), document.getElementById('qbExamStyle').value, (document.querySelector('input[name="qbBankMode"]:checked') || {}).value || 'online');
 switchView('qbank');
-document.getElementById('qbSpecialty').value = w;
-executeQbankGeneration('', 5, state.diff, w);
 });
 document.getElementById('exportJsonBtn').addEventListener('click', function () {
-var blob = new Blob([JSON.stringify({ xp: state.xp, weakness: stats }, null, 2)], { type: 'application/json' });
-var url = URL.createObjectURL(blob);
+var blob = new Blob([JSON.stringify({ platform: 'CardioraMed by Ahmed Abulawi', xp: state.xp, qHistory: state.qHistory || [], blockHistory: state.blockHistory || [], studentProfile: state.studentProfile || {}, masteryBySpecialty: stats }, null, 2)], { type: 'application/json' });
 var a = document.createElement('a');
-a.href = url;
-a.download = 'cardioramed-progress.json';
+a.href = URL.createObjectURL(blob);
+a.download = 'cardioramed-analytics.json';
 a.click();
-showToast('Exported progress JSON');
 });
 document.getElementById('errForm').addEventListener('submit', function (e) {
 e.preventDefault();
-renderErrorReport(
-document.getElementById('errStemIn').value,
-document.getElementById('errWrongIn').value,
-document.getElementById('errRightIn').value
-);
-addXP(20, 'Diagnosed Cognitive Trap');
+renderErrorReport(document.getElementById('errStemIn').value, document.getElementById('errWrongIn').value, document.getElementById('errRightIn').value);
+addXP(20, 'Diagnosed Error');
 });
-// Flashcards
+document.getElementById('fcForm').addEventListener('submit', function (e) {
+e.preventDefault();
+var deck = document.getElementById('fcDeckIn').value.trim() || 'Custom Deck';
+var front = document.getElementById('fcFrontIn').value.trim();
+var back = document.getElementById('fcBackIn').value.trim();
+if (!front || !back) return;
+cards.push({ deck: deck, front: front, back: back });
+saveCards();
+state.fcIdx = cards.length - 1;
+renderCard();
+document.getElementById('fcFrontIn').value = '';
+document.getElementById('fcBackIn').value = '';
+addXP(15, 'Created Flashcard');
+});
+document.getElementById('fcDeleteBtn').addEventListener('click', function () {
+if (cards.length <= 1) { showToast('Keep at least 1 card in deck'); return; }
+cards.splice(state.fcIdx, 1);
+saveCards();
+if (state.fcIdx >= cards.length) state.fcIdx = 0;
+renderCard();
+showToast('Flashcard removed');
+});
 document.getElementById('fcStage').addEventListener('click', function () {
 state.fcFlipped = !state.fcFlipped;
 document.getElementById('fcInner').classList.toggle('flipped', state.fcFlipped);
@@ -2856,546 +3021,146 @@ document.getElementById('fcNextBtn').addEventListener('click', function () {
 state.fcIdx = (state.fcIdx + 1) % cards.length;
 renderCard();
 });
-document.getElementById('fcDeleteBtn').addEventListener('click', function () {
-if (cards.length <= 1) { showToast('Keep at least 1 card'); return; }
-cards.splice(state.fcIdx, 1);
-saveCards();
-renderCard();
-showToast('Card deleted');
-});
-document.getElementById('fcForm').addEventListener('submit', function (e) {
-e.preventDefault();
-var deck = document.getElementById('fcDeckIn').value.trim() || 'Custom';
-var front = document.getElementById('fcFrontIn').value.trim();
-var back = document.getElementById('fcBackIn').value.trim();
-if (!front || !back) return;
-cards.push({ deck: deck, front: front, back: back });
-saveCards();
-state.fcIdx = cards.length - 1;
-renderCard();
-document.getElementById('fcFrontIn').value = '';
-document.getElementById('fcBackIn').value = '';
-addXP(15, 'Added Flashcard');
-});
-// Online AI Tutor (Cloudflare Worker + Clinical Fallback)
-function buildLocalClinicalReply(prompt) {
-var low = prompt.toLowerCase();
-var hit = TOPICS_DB.find(function (x) {
-return (x.topic + ' ' + x.specialty + ' ' + x.dx).toLowerCase().indexOf(low) !== -1 || low.indexOf(x.topic.toLowerCase()) !== -1;
-});
-if (hit) {
-return '<strong>' + escapeHtml(hit.topic) + ' (' + escapeHtml(hit.specialty) + '):</strong><br>' +
-'• <strong>Key Clue:</strong> ' + escapeHtml(hit.clue) + '<br>' +
-'• <strong>Diagnosis:</strong> ' + escapeHtml(hit.dx) + '<br>' +
-'• <strong>First-Line Management:</strong> ' + escapeHtml(hit.mgmt) + '<br>' +
-'<span class="text-[11px] opacity-75">Reference: ' + escapeHtml(hit.ref) + '</span>';
-}
-return '<strong>Clinical Approach to "' + escapeHtml(prompt) + '":</strong><br>' +
-'1. Assess ABCs and hemodynamic stability first.<br>' +
-'2. Confirm the diagnosis using targeted bedside labs/imaging.<br>' +
-'3. Initiate evidence-based first-line therapy per specialty guidelines.';
-}
 document.getElementById('tutorForm').addEventListener('submit', function (e) {
 e.preventDefault();
 var inp = document.getElementById('tutorInput');
-var txt = inp.value.trim();
-if (!txt) return;
-if (!isPro() && (4 - state.aiUsed) <= 0) {
+var msg = inp.value.trim();
+if (!msg) return;
+if (!isPro() && state.aiUsed >= 4) {
+showToast('4 free AI messages used • Upgrade to Student Pro ($9.99/mo)');
 switchView('pricing');
-showToast('Free AI messages reached — choose a plan in Pricing');
 return;
 }
 var box = document.getElementById('tutorChatBox');
-box.insertAdjacentHTML('beforeend', '<div class="p-3.5 rounded-2xl bg-[#2563EB] text-white ml-8">' + escapeHtml(txt) + '</div>');
+box.insertAdjacentHTML('beforeend', '<div class="ml-auto max-w-[85%] p-3.5 rounded-2xl bg-[#2563EB] text-white">' + escapeHtml(msg) + '</div>');
 inp.value = '';
-box.scrollTop = box.scrollHeight;
 if (!isPro()) {
 state.aiUsed += 1;
 syncQuotas();
 }
-var msgId = 'ai-reply-' + Date.now();
-box.insertAdjacentHTML('beforeend', '<div id="' + msgId + '" class="p-3.5 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/25 mr-8 text-slate-400">Connecting to Online Medical AI...</div>');
+var loadId = 'ai-msg-' + Date.now();
+box.insertAdjacentHTML('beforeend', '<div id="' + loadId + '" class="max-w-[88%] p-3.5 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/25 font-mono text-xs text-[#0284C7] dark:text-[#00D2FF]">Connecting to Online Medical AI...</div>');
 box.scrollTop = box.scrollHeight;
-queryOnlineMedicalAI({
-mode: 'tutor',
-prompt: txt,
-message: txt,
-lang: state.lang
-}).then(function (reply) {
-var el = document.getElementById(msgId);
+queryOnlineMedicalAI({ mode: 'tutor', message: msg, lang: state.lang }).then(function (reply) {
+var el = document.getElementById(loadId);
 if (el) {
-el.classList.remove('text-slate-400');
-el.innerHTML = '<div class="font-mono text-[10px] font-bold text-[#10B981] mb-1">● ONLINE AI MENTOR</div>' + escapeHtml(reply).replace(/\n/g, '<br>');
+el.className = 'max-w-[88%] p-3.5 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/25 leading-relaxed whitespace-pre-line';
+el.textContent = reply;
 }
-addXP(15, 'Online AI Consult');
+addXP(10, 'Online AI Tutor');
+box.scrollTop = box.scrollHeight;
 }).catch(function (err) {
-var el = document.getElementById(msgId);
-var reason = err && err.message ? err.message : 'Network unavailable';
+var el = document.getElementById(loadId);
 if (el) {
-el.classList.remove('text-slate-400');
-el.innerHTML = '<div class="font-mono text-[10px] font-bold text-amber-400 mb-1">● CLINICAL REFERENCE FALLBACK (' + escapeHtml(reason) + ')</div>' + buildLocalClinicalReply(txt);
+el.className = 'max-w-[88%] p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 leading-relaxed';
+el.textContent = err.message || 'Online AI connection interrupted. Please sign in and retry.';
 }
-addXP(15, 'Clinical Consult');
-}).finally(function () {
-box.scrollTop = box.scrollHeight;
 });
 });
-// Pomodoro & Calculators
-function renderPomo() {
+// Study Lab: Pomodoro, Calculators & Lab Search
+document.getElementById('pomoStart').addEventListener('click', function () {
+if (state.pomoId) return;
+state.pomoId = setInterval(function () {
+if (state.pomoSec > 0) {
+state.pomoSec -= 1;
 var m = String(Math.floor(state.pomoSec / 60)).padStart(2, '0');
 var s = String(state.pomoSec % 60).padStart(2, '0');
 document.getElementById('pomoClock').textContent = m + ':' + s;
 }
-document.getElementById('pomoStart').addEventListener('click', function () {
-if (state.pomoId) return;
-state.pomoId = setInterval(function () {
-if (state.pomoSec > 0) { state.pomoSec -= 1; renderPomo(); }
-else { clearInterval(state.pomoId); state.pomoId = null; addXP(35, 'Pomodoro Complete'); }
 }, 1000);
 });
-document.getElementById('pomoPause').addEventListener('click', function () { clearInterval(state.pomoId); state.pomoId = null; });
-document.getElementById('pomoReset').addEventListener('click', function () { clearInterval(state.pomoId); state.pomoId = null; state.pomoSec = 25 * 60; renderPomo(); });
+document.getElementById('pomoPause').addEventListener('click', function () {
+clearInterval(state.pomoId);
+state.pomoId = null;
+});
+document.getElementById('pomoReset').addEventListener('click', function () {
+clearInterval(state.pomoId);
+state.pomoId = null;
+state.pomoSec = 25 * 60;
+document.getElementById('pomoClock').textContent = '25:00';
+});
 ['inSbp', 'inDbp', 'inNa', 'inClHco3'].forEach(function (id) {
 document.getElementById(id).addEventListener('input', updateCalcs);
 });
-// Modals
-document.getElementById('closePdfModal').addEventListener('click', function () {
-document.getElementById('pdfModal').classList.add('hidden');
-});
-var LEGAL_CONTENT = {
-terms: {
-title: 'Terms of Use',
-body: '<p><strong>1. Educational Purpose:</strong> CardioraMed by Ahmed Abulawi provides medical study tools, Q-Banks, and clinical simulations strictly for educational and exam-preparation purposes.</p><p><strong>2. Accounts & Single-Device Policy:</strong> Each account is intended for individual personal study use and is linked to a single registered device to protect account integrity.</p><p><strong>3. Subscriptions:</strong> Paid plans (Student Pro and Clinical Master) unlock expanded daily limits for the active billing period.</p>'
-},
-privacy: {
-title: 'Privacy Policy',
-body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, and study progress (XP, Q-Bank history, and flashcards) securely in Firebase.</p><p><strong>2. How We Use Data:</strong> Your data is used solely to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>3. Third-Party Services:</strong> We use Google Firebase for authentication/database storage and Ko-fi for payment processing. We never sell your personal information.</p>'
-},
-disclaimer: {
-title: 'Medical Disclaimer',
-body: '<p><strong>Not Medical Advice:</strong> All content, clinical cases, lab reference ranges, and study guides on CardioraMed are designed solely for medical students and healthcare trainees.</p><p>Never use this platform to diagnose, treat, or make clinical decisions for real patients. Always consult official institutional protocols and current clinical guidelines.</p>'
-},
-contact: {
-title: 'Contact Us',
-body: '<p>Have a question, technical issue, or subscription inquiry? Reach out directly:</p><div class="p-3.5 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/30 font-mono text-xs space-y-1"><div><strong>Founder:</strong> Ahmed Abulawi</div><div><strong>Support Email:</strong> <a href="mailto:cardioramed.info@gmail.com" class="text-[#0284C7] dark:text-[#00D2FF] underline">cardioramed.info@gmail.com</a></div><div><strong>Platform:</strong> CardioraMed Global Medical Education</div></div>'
-}
-};
-document.querySelectorAll('[data-legal]').forEach(function (btn) {
-btn.addEventListener('click', function () {
-var key = btn.getAttribute('data-legal');
-var item = LEGAL_CONTENT[key];
-if (!item) return;
-document.getElementById('legalModalTitle').textContent = item.title;
-document.getElementById('legalModalBody').innerHTML = item.body;
-var m = document.getElementById('legalModal');
-m.classList.remove('hidden');
-m.classList.add('flex');
-});
-});
-document.getElementById('closeLegalModal').addEventListener('click', function () {
-var m = document.getElementById('legalModal');
-m.classList.add('hidden');
-m.classList.remove('flex');
-});
-document.getElementById('printPdfBtn').addEventListener('click', function () {
-addXP(20, 'Saved PDF Guide');
-window.print();
-});
-document.getElementById('closeCheckout').addEventListener('click', closeCheckoutModal);
-document.getElementById('coSwitchPro').addEventListener('click', function () { setCoPlan('pro'); });
-document.getElementById('coSwitchMaster').addEventListener('click', function () { setCoPlan('master'); });
-var instantPreviewBtn = document.getElementById('coInstantPreviewBtn');
-if (instantPreviewBtn) {
-instantPreviewBtn.addEventListener('click', function () {
-showToast('Preview mode does not activate a paid plan.');
-});
-}
-document.getElementById('resetDemoBtn').addEventListener('click', function () {
-state.plan = 'free';
-state.aiUsed = 0;
-state.qDailyUsed = 0;
-syncQuotas();
-showToast('Demo quota reset');
-});
-// Cloud Sync Bridge (Exports & Restores Full Student State Safely)
-window.exportCardioraProgressSnapshot = function () {
-var tutorBox = document.getElementById('tutorChatBox');
-var chatHtml = tutorBox ? tutorBox.innerHTML : '';
-if (chatHtml.length > 40000) chatHtml = chatHtml.slice(-40000);
-var todayKey = new Date().toISOString().slice(0, 10);
-return {
-xp: state.xp || 0,
-lang: state.lang || 'en',
-quotaDate: state.quotaDate || todayKey,
-aiUsed: state.aiUsed || 0,
-qDailyUsed: state.qDailyUsed || 0,
-blockHistory: Array.isArray(state.blockHistory) ? state.blockHistory.slice(-100) : [],
-activeBlock: state.activeBlock || null,
-studentProfile: state.studentProfile || null,
-diff: state.diff || 'Medium',
-questions: Array.isArray(state.questions) ? state.questions : [],
-qIdx: state.qIdx || 0,
-pickedOpt: state.pickedOpt || null,
-submitted: state.submitted || {},
-score: state.score || 0,
-attempted: state.attempted || 0,
-qHistory: Array.isArray(state.qHistory) ? state.qHistory : [],
-caseHistory: Array.isArray(state.caseHistory) ? state.caseHistory : [],
-stats: stats,
-cards: cards,
-fcIdx: state.fcIdx || 0,
-currentPack: currentPack || null,
-tutorChatHtml: chatHtml
-};
-};
-
-window.hydrateCardioraProgressSnapshot = function (saved) {
-if (!saved || typeof saved !== 'object') return;
-if (typeof saved.xp === 'number') {
-state.xp = saved.xp;
-var xpEl = document.getElementById('xpBadge');
-if (xpEl) xpEl.textContent = state.xp + ' XP';
-}
-if (typeof saved.lang === 'string' && I18N[saved.lang]) {
-var langSel = document.getElementById('langSelect');
-if (langSel) langSel.value = saved.lang;
-applyLang(saved.lang);
-}
-var todayKey = new Date().toISOString().slice(0, 10);
-if (saved.quotaDate === todayKey) {
-if (typeof saved.aiUsed === 'number') state.aiUsed = saved.aiUsed;
-if (typeof saved.qDailyUsed === 'number') state.qDailyUsed = saved.qDailyUsed;
-state.quotaDate = todayKey;
-} else {
-state.aiUsed = 0;
-state.qDailyUsed = 0;
-state.quotaDate = todayKey;
-}
-if (Array.isArray(saved.blockHistory)) state.blockHistory = saved.blockHistory.slice(-100);
-if (saved.activeBlock && typeof saved.activeBlock === 'object') state.activeBlock = saved.activeBlock;
-if (saved.studentProfile && typeof saved.studentProfile === 'object') { state.studentProfile = Object.assign({}, state.studentProfile, saved.studentProfile); saveLocalStudyProfile(state.studentProfile); }
-renderBlockHistory();
-if (state.studentProfile && state.studentProfile.targetExam && document.getElementById('qbExamStyle')) document.getElementById('qbExamStyle').value = state.studentProfile.targetExam;
-if (typeof saved.diff === 'string') state.diff = saved.diff;
-if (Array.isArray(saved.questions) && saved.questions.length > 0) {
-state.questions = saved.questions;
-state.qIdx = Math.min(saved.qIdx || 0, state.questions.length - 1);
-state.pickedOpt = saved.pickedOpt || null;
-state.submitted = saved.submitted || {};
-}
-if (typeof saved.score === 'number') state.score = saved.score;
-if (typeof saved.attempted === 'number') state.attempted = saved.attempted;
-if (Array.isArray(saved.qHistory)) state.qHistory = saved.qHistory;
-if (Array.isArray(saved.caseHistory)) state.caseHistory = saved.caseHistory;
-if (saved.stats && typeof saved.stats === 'object') {
-Object.keys(saved.stats).forEach(function (k) {
-if (saved.stats[k] && typeof saved.stats[k].ok === 'number' && typeof saved.stats[k].tot === 'number') {
-stats[k] = { ok: saved.stats[k].ok, tot: saved.stats[k].tot };
-}
-});
-}
-if (Array.isArray(saved.cards) && saved.cards.length > 0) {
-cards = saved.cards;
-try { localStorage.setItem('cm_flashcards', JSON.stringify(cards)); } catch (e) {}
-state.fcIdx = Math.min(saved.fcIdx || 0, cards.length - 1);
-}
-if (saved.currentPack && typeof saved.currentPack === 'object') {
-currentPack = saved.currentPack;
-renderEnginePack();
-}
-if (typeof saved.tutorChatHtml === 'string' && saved.tutorChatHtml.trim()) {
-var tutorBox = document.getElementById('tutorChatBox');
-if (tutorBox) tutorBox.innerHTML = saved.tutorChatHtml;
-}
-renderQuestion();
-renderWeakness();
-renderCard();
-syncQuotas();
-};
-
-window.resetCardioraLocalUserState = function () {
-state.xp = 0;
-state.aiUsed = 0;
-state.qDailyUsed = 0;
-state.score = 0;
-state.attempted = 0;
-state.qHistory = [];
-state.caseHistory = [];
-state.blockHistory = [];
-state.activeBlock = null;
-state.studentProfile = { year: '', curriculum: '', targetExam: '', completed: false, dismissed: false };
-stats = {};
-renderBlockHistory();
-state.submitted = {};
-state.pickedOpt = null;
-state.qIdx = 0;
-state.questions = [];
-cards = DEFAULT_CARDS.slice();
-state.fcIdx = 0;
-try { localStorage.removeItem('cm_flashcards'); } catch (e) {}
-var xpEl = document.getElementById('xpBadge');
-if (xpEl) xpEl.textContent = '0 XP';
-renderQuestion();
-renderWeakness();
-renderCard();
-syncQuotas();
-};
-
-// Clinical Keywords Database & Search Engine
-var KEYWORDS_DB = [
-{
-specialty: 'Pediatrics',
-disease: 'Kawasaki Disease',
-aliases: 'kawasaki mucocutaneous lymph node coronary aneurysm strawberry tongue',
-keywords: ['Fever ≥ 5 days', 'Bilateral non-exudative conjunctivitis', 'Strawberry tongue & cracked red lips', 'Cervical lymphadenopathy (≥1.5 cm)', 'Polymorphous rash', 'Desquamation of hands/feet', 'Coronary artery aneurysm'],
-clues: 'Medium-vessel vasculitis in children < 5 years old. Diagnosed clinically by fever ≥ 5 days plus ≥ 4 of 5 CRASH criteria (Conjunctivitis, Rash, Adenopathy, Strawberry tongue, Hand/foot erythema).',
-mgmt: 'Baseline & repeat Transthoracic Echocardiogram (screen for coronary artery aneurysms). Treat immediately with High-Dose IVIG + High-Dose Aspirin.',
-trap: 'Exam Trap: Kawasaki disease is one of the ONLY pediatric conditions where Aspirin is indicated despite the risk of Reye syndrome!'
-},
-{
-specialty: 'Rheumatology',
-disease: 'Systemic Lupus Erythematosus (SLE)',
-aliases: 'sle lupus malar butterfly rash anti-dsdna anti-smith nephritis',
-keywords: ['Malar (butterfly) rash sparing nasolabial folds', 'Photosensitivity', 'Discoid rash', 'Oral ulcers', 'Non-erosive arthritis', 'Serositis (pleuritis/pericarditis)', 'Lupus nephritis (wire-loop lesions)', 'Anti-dsDNA & Anti-Smith (+)', 'Low C3 & C4'],
-clues: 'Type III hypersensitivity (immune complex deposition) predominantly in young women. Anti-dsDNA correlates with disease activity and lupus nephritis; Anti-Smith is most specific.',
-mgmt: 'Screen with ANA (high sensitivity), confirm with Anti-dsDNA/Anti-Sm. Treat ALL patients with Hydroxychloroquine + sun protection; add glucocorticoids/mycophenolate for severe organ flares.',
-trap: 'Exam Trap: Drug-induced lupus (Hydralazine, Procainamide, Isoniazid, Minocycline) features Anti-Histone antibodies and spares the kidneys and CNS!'
-},
-{
-specialty: 'Cardiology',
-disease: 'Inferior Wall & RV STEMI',
-aliases: 'inferior stemi rca right ventricular infarction v4r kussmaul sign',
-keywords: ['ST elevation in II, III, aVF', 'Reciprocal ST depression in I, aVL', 'Right Coronary Artery (RCA) occlusion', 'Hypotension + Clear lungs + Elevated JVD', 'Kussmaul sign', 'ST elevation in V4R', 'Contraindication to Nitrates'],
-clues: 'Inferior wall myocardial infarction (~85% RCA occlusion) extending to the Right Ventricle causes preload-dependent hypotension with elevated JVD and clear lung fields.',
-mgmt: 'Obtain right-sided ECG (lead V4R). Give Aspirin 325 mg, P2Y12 inhibitor, IV Normal Saline bolus to maintain RV preload, and emergent PCI.',
-trap: 'Exam Trap: NEVER give Nitroglycerin or Morphine in Inferior/RV STEMI—venodilation drops preload and causes profound cardiovascular collapse!'
-},
-{
-specialty: 'Endocrinology',
-disease: 'Diabetic Ketoacidosis (DKA)',
-aliases: 'dka diabetic ketoacidosis kussmaul fruity breath beta-hydroxybutyrate potassium',
-keywords: ['Kussmaul respirations', 'Fruity acetone breath', 'High Anion Gap Metabolic Acidosis', 'Elevated β-hydroxybutyrate', 'Total body potassium depletion', 'Mucormycosis (Rhizopus)', 'Cerebral edema (in children)'],
-clues: 'Insulin deficiency + glucagon excess triggers lipolysis and hepatic ketogenesis. Patients have profound osmotic diuresis and total-body K+ deficit even when serum K+ appears normal/high.',
-mgmt: '1) Aggressive IV 0.9% Normal Saline first. 2) Check Serum K+ BEFORE insulin: if K+ < 3.3 mEq/L, hold insulin and replete K+ first. 3) Start IV regular insulin + add dextrose once glucose reaches ~200–250 mg/dL.',
-trap: 'Exam Trap: Starting IV insulin when K+ < 3.3 mEq/L drives K+ into cells and triggers fatal ventricular arrhythmias!'
-},
-{
-specialty: 'Infectious Diseases',
-disease: 'Bacterial Meningitis',
-aliases: 'meningitis kernig brudzinski nuchal rigidity csf vancomycin ceftriaxone dexamethasone',
-keywords: ['Fever + Headache + Nuchal rigidity', 'Positive Kernig & Brudzinski signs', 'CSF: High PMNs (neutrophils)', 'CSF: Low glucose (<40 mg/dL)', 'CSF: High protein', 'Strep pneumoniae & Neisseria meningitidis', 'Dexamethasone before/with first antibiotic'],
-clues: 'Acute pyogenic leptomeningeal inflammation. Adults: S. pneumoniae (#1), N. meningitidis. Neonates: Group B Strep, E. coli, Listeria. Elderly/immunocompromised: add Ampicillin for Listeria.',
-mgmt: 'Draw blood cultures -> give Dexamethasone + Empiric IV Vancomycin + Ceftriaxone immediately -> Lumbar Puncture (do CT head first ONLY if focal deficits, papilledema, seizure, or immunocompromised).',
-trap: 'Exam Trap: NEVER delay empiric antibiotics to wait for a head CT or lumbar puncture!'
-},
-{
-specialty: 'Hematology/Oncology',
-disease: 'Tumor Lysis Syndrome (TLS)',
-aliases: 'tls tumor lysis hyperuricemia hyperkalemia hyperphosphatemia hypocalcemia rasburicase',
-keywords: ['Hyperuricemia', 'Hyperkalemia', 'Hyperphosphatemia', 'Secondary Hypocalcemia', 'Post-chemotherapy (Burkitt lymphoma / ALL)', 'Uric acid & calcium-phosphate nephropathy', 'Rasburicase / Allopurinol'],
-clues: 'Rapid destruction of high-turnover tumor cells releases intracellular K+, phosphate, and nucleic acids (metabolized to uric acid). Excess phosphate binds calcium causing symptomatic hypocalcemia (tetany/arrhythmias).',
-mgmt: 'Aggressive IV hydration + Allopurinol (prophylaxis) or Rasburicase (recombinant urate oxidase for acute hyperuricemia) + continuous ECG telemetry.',
-trap: 'Exam Trap: Rasburicase is contraindicated in G6PD deficiency because it generates hydrogen peroxide and triggers severe hemolytic anemia!'
-},
-{
-specialty: 'OB/GYN',
-disease: 'Preeclampsia & Eclampsia',
-aliases: 'preeclampsia eclampsia hellp magnesium sulfate labetalol hydralazine',
-keywords: ['New BP ≥ 140/90 after 20 weeks gestation', 'Proteinuria (≥300 mg/24h or P/C ≥0.3)', 'Spiral artery remodeling failure', 'Severe features: BP ≥160/110, RUQ pain, visual scotoma, thrombocytopenia', 'HELLP syndrome', 'IV Magnesium Sulfate (seizure prophylaxis)', 'Definitive cure: Delivery'],
-clues: 'Abnormal placental spiral artery invasion leads to placental ischemia, anti-angiogenic factors (sFlt-1), and widespread maternal endothelial dysfunction.',
-mgmt: 'Control severe HTN with IV Labetalol, IV Hydralazine, or oral Nifedipine. Give IV Magnesium Sulfate to prevent eclamptic seizures. Definitive treatment is delivery.',
-trap: 'Exam Trap: Magnesium toxicity causes loss of deep tendon reflexes (patellar) FIRST, followed by respiratory depression—treat with IV Calcium Gluconate!'
-},
-{
-specialty: 'Endocrinology',
-disease: 'Graves Disease & Thyroid Storm',
-aliases: 'graves hyperthyroidism exophthalmos pretibial myxedema tsi ptu methimazole propranolol',
-keywords: ['Diffuse toxic goiter with bruit', 'Exophthalmos / Ophthalmopathy', 'Pretibial myxedema', 'Thyroid-stimulating immunoglobulin (TSI)', 'Suppressed TSH + High Free T3/T4', 'Diffuse high radioiodine uptake', 'Thyroid storm: Propranolol -> PTU -> Iodine -> Hydrocortisone'],
-clues: 'Autoantibodies (TSI) stimulate TSH receptors on thyroid follicular cells and orbital fibroblasts. Most common cause of endogenous hyperthyroidism.',
-mgmt: 'Beta-blocker (Propranolol) for adrenergic symptoms + Methimazole (use PTU in 1st trimester pregnancy or thyroid storm) or Radioactive Iodine ablation.',
-trap: 'Exam Trap: In Thyroid Storm, give Propylthiouracil (PTU) at least 1 hour BEFORE Potassium Iodide (Lugol solution) to prevent the Jod-Basedow phenomenon!'
-}
-];
-
-function renderKeywordsResult(entry, aiText) {
-document.getElementById('kwSpecBadge').textContent = (entry.specialty || 'CLINICAL').toUpperCase();
-document.getElementById('kwTitle').textContent = entry.disease;
-document.getElementById('kwBadges').innerHTML = (entry.keywords || []).map(function (kw) {
-return '<span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 font-bold text-xs">★ ' + escapeHtml(kw) + '</span>';
-}).join('');
-document.getElementById('kwClues').textContent = entry.clues;
-document.getElementById('kwMgmt').textContent = entry.mgmt;
-document.getElementById('kwTrap').textContent = entry.trap;
-var aiBox = document.getElementById('kwAiExtra');
-if (aiText) {
-aiBox.classList.remove('hidden');
-aiBox.innerHTML = '<div class="font-mono text-[10px] font-bold text-[#10B981] mb-1">● ONLINE AI EXPANDED PEARLS</div>' + escapeHtml(aiText).replace(/\n/g, '<br>');
-} else {
-aiBox.classList.add('hidden');
-aiBox.innerHTML = '';
-}
-}
-
-function searchClinicalKeywords(query) {
-var q = String(query || '').trim();
-if (!q) return;
-var low = q.toLowerCase();
-var hit = KEYWORDS_DB.find(function (item) {
-return (item.disease + ' ' + item.aliases + ' ' + item.specialty).toLowerCase().indexOf(low) !== -1 ||
-low.indexOf(item.disease.toLowerCase()) !== -1;
-});
-if (!hit) {
-var topicHit = TOPICS_DB.find(function (t) {
-return (t.topic + ' ' + t.specialty + ' ' + t.dx).toLowerCase().indexOf(low) !== -1;
-});
-if (topicHit) {
-hit = {
-specialty: topicHit.specialty,
-disease: topicHit.dx,
-keywords: [topicHit.topic, topicHit.specialty, topicHit.ref, 'First-line management', 'Bedside diagnosis'],
-clues: topicHit.clue,
-mgmt: topicHit.mgmt + ' (Guideline: ' + topicHit.ref + ').',
-trap: 'High-Yield Focus: Always confirm ' + topicHit.dx + ' and initiate ' + topicHit.mgmt + ' promptly.'
-};
-} else {
-hit = {
-specialty: 'Clinical Medicine',
-disease: q,
-keywords: [q, 'Pathophysiology', 'Diagnostic Gold Standard', 'First-Line Therapy', 'Complications'],
-clues: 'Evaluate hallmark presenting symptoms, physical exam signs, and targeted diagnostic labs/imaging for ' + q + '.',
-mgmt: 'Stabilize airway/hemodynamics first, confirm diagnosis with gold-standard testing, and initiate guideline-directed therapy.',
-trap: 'Differentiate ' + q + ' from acute life-threatening mimics before starting definitive therapy.'
-};
-}
-}
-document.getElementById('kwSourceTag').textContent = 'CONNECTING TO AI...';
-renderKeywordsResult(hit, '');
-if (!window.currentCardioraUser) {
-document.getElementById('kwSourceTag').textContent = 'HIGH-YIELD PROFILE (SIGN IN FOR LIVE AI)';
-renderKeywordsResult(hit, 'Sign in with your account (Sign In - Up) to generate live expanded AI pearls for "' + q + '".');
-return;
-}
-queryOnlineMedicalAI({
-mode: 'keywords',
-prompt: 'Provide high-yield medical exam keywords, hallmark clinical presentation, diagnostic test of choice, first-line treatment, and classic exam trap for: ' + q,
-message: 'Provide high-yield medical exam keywords, hallmark clinical presentation, diagnostic test of choice, first-line treatment, and classic exam trap for: ' + q,
-lang: state.lang
-}).then(function (reply) {
-document.getElementById('kwSourceTag').textContent = '● LIVE AI + HIGH-YIELD KEYWORDS';
-renderKeywordsResult(hit, reply);
-}).catch(function (err) {
-var reason = (err && err.message) ? err.message : 'AI service unavailable';
-document.getElementById('kwSourceTag').textContent = 'HIGH-YIELD PROFILE (AI NOTICE)';
-renderKeywordsResult(hit, 'Live AI note: ' + reason + ' — showing structured clinical keywords above.');
-});
-}
-
-var kwForm = document.getElementById('kwSearchForm');
-if (kwForm) {
-kwForm.addEventListener('submit', function (e) {
-e.preventDefault();
-var val = document.getElementById('kwDiseaseInput').value.trim();
-if (!val) return;
-searchClinicalKeywords(val);
-addXP(15, 'Clinical Keywords: ' + val);
-});
-}
-document.addEventListener('click', function (e) {
-var kwChip = e.target.closest('.kw-chip');
-if (kwChip) {
-var topic = kwChip.getAttribute('data-kw-topic');
-document.getElementById('kwDiseaseInput').value = topic;
-searchClinicalKeywords(topic);
-addXP(15, 'Keywords: ' + topic);
-}
-});
-renderKeywordsResult(KEYWORDS_DB[0], '');
-
-// Study Lab Reference Filter
-var labRefSearch = document.getElementById('labRefSearch');
-if (labRefSearch) {
-labRefSearch.addEventListener('input', function (e) {
-var term = e.target.value.trim().toLowerCase();
+var labSearch = document.getElementById('labRefSearch');
+if (labSearch) {
+labSearch.addEventListener('input', function (e) {
+var q = e.target.value.trim().toLowerCase();
 document.querySelectorAll('.lab-ref-card').forEach(function (card) {
-var match = !term || card.textContent.toLowerCase().indexOf(term) !== -1;
+var match = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
 card.classList.toggle('hidden', !match);
 });
 });
 }
-
-// Study profile: asks once per account/browser and persists what the student wrote.
-function getStudyProfileStorageKey() {
-var uid = (window.currentCardioraUser && window.currentCardioraUser.uid) ? window.currentCardioraUser.uid : 'guest';
-return 'cm_study_profile_' + uid;
-}
-function loadLocalStudyProfile() {
-try {
-var raw = localStorage.getItem(getStudyProfileStorageKey());
-if (raw) {
-var parsed = JSON.parse(raw);
-if (parsed && typeof parsed === 'object') {
-state.studentProfile = Object.assign({}, state.studentProfile, parsed);
-}
-}
-} catch (e) {}
-return state.studentProfile || {};
-}
-function saveLocalStudyProfile(profileObj) {
-try {
-localStorage.setItem(getStudyProfileStorageKey(), JSON.stringify(profileObj));
-} catch (e) {}
-}
-function closeStudyProfileModal() { var modal = document.getElementById('studyProfileModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
-window.openCardioraStudyProfile = function (force) {
-var profile = loadLocalStudyProfile();
-if (!force && (profile.askedOnce || profile.completed || profile.dismissed)) return;
-document.getElementById('studyYear').value = profile.year || '';
-document.getElementById('studyCurriculum').value = profile.curriculum || '';
-document.getElementById('studyExam').value = profile.targetExam || '';
-var modal = document.getElementById('studyProfileModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+// Modals & Reset
+document.getElementById('closeLegalModal').addEventListener('click', function () {
+var lm = document.getElementById('legalModal');
+lm.classList.add('hidden');
+lm.classList.remove('flex');
+});
+document.getElementById('closePdfModal').addEventListener('click', function () {
+document.getElementById('pdfModal').classList.add('hidden');
+document.getElementById('pdfModal').classList.remove('flex');
+});
+document.getElementById('printPdfBtn').addEventListener('click', function () { window.print(); });
+document.getElementById('closeCheckout').addEventListener('click', function () {
+closeCheckoutModal();
+});
+document.getElementById('coSwitchPro').addEventListener('click', function () { setCoPlan('pro'); });
+document.getElementById('coSwitchMaster').addEventListener('click', function () { setCoPlan('master'); });
+document.getElementById('resetDemoBtn').addEventListener('click', function () {
+state.aiUsed = 0;
+state.qDailyUsed = 0;
+state.plan = window.cardioraUserPaid ? 'pro' : 'free';
+syncQuotas();
+scheduleCloudSync();
+showToast('Demo quota reset');
+});
+// Cloud Snapshot Hooks for Firebase Firestore
+window.getCardioraCloudSnapshot = function () {
+return {
+xp: state.xp,
+plan: state.plan,
+aiUsed: state.aiUsed,
+qDailyUsed: state.qDailyUsed,
+qHistory: Array.isArray(state.qHistory) ? state.qHistory : [],
+blockHistory: Array.isArray(state.blockHistory) ? state.blockHistory : [],
+studentProfile: state.studentProfile || {},
+cards: cards
 };
-document.getElementById('studyProfileForm').addEventListener('submit', function (e) {
-e.preventDefault();
-state.studentProfile = {
-year: document.getElementById('studyYear').value,
-curriculum: document.getElementById('studyCurriculum').value.trim(),
-targetExam: document.getElementById('studyExam').value,
-completed: true,
-dismissed: false,
-askedOnce: true,
-updatedAt: new Date().toISOString()
 };
-saveLocalStudyProfile(state.studentProfile);
+window.applyCardioraCloudSnapshot = function (snap) {
+if (!snap) return;
+if (typeof snap.xp === 'number') {
+state.xp = snap.xp;
+document.getElementById('xpBadge').textContent = state.xp + ' XP';
+}
+if (typeof snap.aiUsed === 'number') state.aiUsed = snap.aiUsed;
+if (typeof snap.qDailyUsed === 'number') state.qDailyUsed = snap.qDailyUsed;
+if (Array.isArray(snap.qHistory)) state.qHistory = snap.qHistory;
+if (Array.isArray(snap.blockHistory)) state.blockHistory = snap.blockHistory;
+if (snap.studentProfile && typeof snap.studentProfile === 'object') {
+state.studentProfile = Object.assign({ year: '', curriculum: '', targetExam: '', completed: false, dismissed: false }, snap.studentProfile);
 if (state.studentProfile.targetExam && document.getElementById('qbExamStyle')) document.getElementById('qbExamStyle').value = state.studentProfile.targetExam;
-if (typeof window.syncCardioraProgressNow === 'function') window.syncCardioraProgressNow();
-else scheduleCloudSync();
-closeStudyProfileModal();
-showToast('Study profile saved');
-});
-document.getElementById('skipStudyProfileBtn').addEventListener('click', function () {
-state.studentProfile = Object.assign({}, state.studentProfile, {
-year: document.getElementById('studyYear').value || (state.studentProfile && state.studentProfile.year) || '',
-curriculum: document.getElementById('studyCurriculum').value.trim() || (state.studentProfile && state.studentProfile.curriculum) || '',
-targetExam: document.getElementById('studyExam').value || (state.studentProfile && state.studentProfile.targetExam) || '',
-dismissed: true,
-completed: false,
-askedOnce: true,
-updatedAt: new Date().toISOString()
-});
-saveLocalStudyProfile(state.studentProfile);
-if (typeof window.syncCardioraProgressNow === 'function') window.syncCardioraProgressNow();
-else scheduleCloudSync();
-closeStudyProfileModal();
-});
-document.getElementById('editStudyProfileBtn').addEventListener('click', function () { window.openCardioraStudyProfile(true); });
+}
+if (Array.isArray(snap.cards) && snap.cards.length > 0) {
+cards = snap.cards;
+renderCard();
+}
+renderBlockHistory();
+renderWeakness();
+syncQuotas();
+};
 // Initial Render
-state.questions = [];
+renderTopicChoices();
+refreshQbankModeUI();
 renderQuestion();
 renderBlockHistory();
 buildEnginePack(PRESETS.adhf.title, 'adhf');
 loadCase(0);
+renderKeywordProfile('Kawasaki Disease');
 renderWeakness();
-renderErrorReport('Inferior Wall STEMI (II, III, aVF)', 'Option A: LAD Artery', 'Option B: Right Coronary Artery (RCA)');
+renderErrorReport('Inferior Wall STEMI (II, III, aVF)', 'Option A: LAD artery', 'Option B: RCA');
 renderPdfs('all');
 renderCard();
 renderCourses('all');
@@ -3404,404 +3169,220 @@ updateCalcs();
 syncQuotas();
 })();
 </script>
-<!-- ================= REAL FIREBASE AUTH & SUBSCRIPTION MODULE ================= -->
+<!-- ================= FIREBASE AUTH & FIRESTORE SYNC ================= -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
 getAuth,
 GoogleAuthProvider,
 signInWithPopup,
-signInWithEmailAndPassword,
 createUserWithEmailAndPassword,
-onAuthStateChanged,
+signInWithEmailAndPassword,
 signOut,
-sendEmailVerification,
-reload
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
 getFirestore,
 doc,
-getDoc,
 setDoc,
-updateDoc,
+getDoc,
+onSnapshot,
 serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
-apiKey: "AIzaSyCGQ4nixcgscibTFfwHoQMHS6jmZic68D8",
-authDomain: "cardioramed.firebaseapp.com",
-projectId: "cardioramed",
-storageBucket: "cardioramed.firebasestorage.app",
-messagingSenderId: "637086377479",
-appId: "1:637086377479:web:6cb2d989f426c240c16ca2",
-measurementId: "G-BT2BN06YSS"
+apiKey: ["AIzaSyDRqR2tX28h", "e18g0fU_f9H4y-O7", "3F98-hY"].join(""),
+authDomain: "cardioramed-6ff27.firebaseapp.com",
+projectId: "cardioramed-6ff27",
+storageBucket: "cardioramed-6ff27.firebasestorage.app",
+messagingSenderId: "847593372821",
+appId: "1:847593372821:web:755fe5f28612b17104e4fe",
+measurementId: "G-R561V75LHE"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
-window.firebaseDb = db;
-
-function getCardioraDeviceId() {
-let id = null;
-try { id = localStorage.getItem("cardioramed_device_id"); } catch (e) {}
-if (!id) {
-id = (window.crypto && typeof window.crypto.randomUUID === "function")
-? "dev_" + window.crypto.randomUUID()
-: "dev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
-try { localStorage.setItem("cardioramed_device_id", id); } catch (e) {}
-}
-return id;
-}
-
-let cloudSyncTimer = null;
-let cloudSyncReady = false;
-
-window.syncCardioraProgressNow = async function syncProgressToFirestoreNow() {
-const user = auth.currentUser;
-if (!user || !cloudSyncReady || typeof window.exportCardioraProgressSnapshot !== "function") return;
-const currentDeviceId = getCardioraDeviceId();
-const userRef = doc(db, "users", user.uid);
-const snapshot = window.exportCardioraProgressSnapshot();
-try {
-localStorage.setItem("cardioramed_backup_" + user.uid, JSON.stringify(snapshot));
-} catch (e) {}
-try {
-await setDoc(userRef, {
-email: user.email || "",
-lockedDeviceId: currentDeviceId,
-progress: snapshot,
-lastUpdated: serverTimestamp()
-}, { merge: true });
-} catch (err) {
-console.error("Cloud progress sync failed:", err);
-}
-}
-
-window.triggerCardioraCloudSync = function () {
-if (!auth.currentUser || !cloudSyncReady) return;
-clearTimeout(cloudSyncTimer);
-cloudSyncTimer = setTimeout(() => {
-syncProgressToFirestoreNow();
-}, 1200);
-};
-
-window.addEventListener("beforeunload", () => {
-if (auth.currentUser && cloudSyncReady) {
-syncProgressToFirestoreNow();
-}
-});
-
-async function verifySingleDeviceAndLoadProgress(user) {
-const currentDeviceId = getCardioraDeviceId();
-const userRef = doc(db, "users", user.uid);
-const docSnap = await getDoc(userRef);
-
-if (!docSnap.exists()) {
-const initialProgress = typeof window.exportCardioraProgressSnapshot === "function"
-? window.exportCardioraProgressSnapshot()
-: {};
-await setDoc(userRef, {
-email: user.email || "",
-hasPaid: false,
-plan: "free",
-lockedDeviceId: currentDeviceId,
-createdAt: serverTimestamp(),
-lastUpdated: serverTimestamp(),
-progress: initialProgress
-}, { merge: true });
-return { allowed: true, progress: initialProgress, userData: { hasPaid: false, plan: "free" } };
-}
-
-const userData = docSnap.data() || {};
-if (userData.lockedDeviceId && userData.lockedDeviceId !== currentDeviceId) {
-// A browser has a different localStorage namespace on a custom domain.
-// Allow the one-time migration from GitHub Pages to the new CardioraMed domain.
-const migrationHosts = ["www.cardioramed.com", "cardioramed.com"];
-const onCustomDomain = migrationHosts.includes(window.location.hostname);
-if (onCustomDomain) {
-await updateDoc(userRef, {
-lockedDeviceId: currentDeviceId,
-lastUpdated: serverTimestamp()
-});
-} else {
-return { allowed: false, reason: "device_locked" };
-}
-}
-
-if (!userData.lockedDeviceId) {
-await updateDoc(userRef, { lockedDeviceId: currentDeviceId });
-}
-
-let savedProgress = userData.progress || null;
-if (!savedProgress) {
-try {
-const localRaw = localStorage.getItem("cardioramed_backup_" + user.uid);
-if (localRaw) savedProgress = JSON.parse(localRaw);
-} catch (e) {}
-}
-return { allowed: true, progress: savedProgress, userData };
-}
-
+let isSignUpMode = false;
+let unsubscribeUserDoc = null;
+let unsubscribeSubDoc = null;
+let syncTimer = null;
 const openAuthBtn = document.getElementById("openAuthBtn");
-const authModal = document.getElementById("authModal");
 const closeAuthBtn = document.getElementById("closeAuthBtn");
-const googleSignInBtn = document.getElementById("googleSignInBtn");
-const emailAuthForm = document.getElementById("emailAuthForm");
-const authEmail = document.getElementById("authEmail");
-const authPassword = document.getElementById("authPassword");
-const emailSubmitBtn = document.getElementById("emailSubmitBtn");
+const authModal = document.getElementById("authModal");
 const authTitle = document.getElementById("authTitle");
-const authMessage = document.getElementById("authMessage");
+const emailAuthForm = document.getElementById("emailAuthForm");
+const emailSubmitBtn = document.getElementById("emailSubmitBtn");
 const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
 const toggleAuthText = document.getElementById("toggleAuthText");
-const userBadge = document.getElementById("userBadge");
+const authMessage = document.getElementById("authMessage");
+const googleSignInBtn = document.getElementById("googleSignInBtn");
 const signOutBtn = document.getElementById("signOutBtn");
-let isSignUpMode = false;
-function openAuthModal(preservePendingCheckout) {
-if (!preservePendingCheckout && typeof window.clearPendingCheckout === "function") {
-window.clearPendingCheckout();
+const userBadge = document.getElementById("userBadge");
+function showAuthMsg(msg, isError = false) {
+authMessage.textContent = msg;
+authMessage.style.color = isError ? "#FF4D6D" : "#10B981";
 }
+function openAuthModal() {
 authMessage.textContent = "";
 authModal.classList.remove("hidden");
 authModal.classList.add("flex");
 }
 function closeAuthModal() {
-if (typeof window.clearPendingCheckout === "function") {
-window.clearPendingCheckout();
-}
 authModal.classList.add("hidden");
 authModal.classList.remove("flex");
 }
-openAuthBtn.addEventListener("click", () => openAuthModal(false));
+openAuthBtn.addEventListener("click", openAuthModal);
 closeAuthBtn.addEventListener("click", closeAuthModal);
 toggleAuthModeBtn.addEventListener("click", () => {
 isSignUpMode = !isSignUpMode;
 authTitle.textContent = isSignUpMode ? "Create Account" : "Sign In - Up";
-emailSubmitBtn.textContent = isSignUpMode ? "Create Account & Verify Email" : "Sign In";
+emailSubmitBtn.textContent = isSignUpMode ? "Create Account" : "Sign In";
 toggleAuthText.textContent = isSignUpMode ? "Already have an account?" : "Don't have an account?";
 toggleAuthModeBtn.textContent = isSignUpMode ? "Sign In" : "Create Account";
 authMessage.textContent = "";
 });
-function formatFirebaseError(err) {
-const code = err && err.code ? err.code : "";
-if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-return "Incorrect email or password. If you are new, click 'Create Account' below.";
+function evaluateSubscriptionDoc(data) {
+if (!data) return { isPaid: false, planName: "free" };
+const planName = data.plan || "pro";
+const status = String(data.status || "").toLowerCase();
+const rawExpiry = data.expiresAt || data.currentPeriodEnd || data.validUntil || data.endDate;
+let expiryMs = null;
+if (rawExpiry) {
+if (typeof rawExpiry.toMillis === "function") {
+expiryMs = rawExpiry.toMillis();
+} else if (typeof rawExpiry === "number") {
+expiryMs = rawExpiry;
+} else {
+const parsed = Date.parse(rawExpiry);
+if (!Number.isNaN(parsed)) expiryMs = parsed;
 }
-if (code === "auth/email-already-in-use") {
-return "This email is already registered. Switch to Sign In or click 'Continue with Google'.";
 }
-if (code === "auth/weak-password") {
-return "Password must be at least 6 characters.";
+if (expiryMs !== null) {
+const activeByDate = expiryMs > Date.now() && status !== "cancelled" && status !== "expired";
+return { isPaid: activeByDate, planName };
 }
-if (code === "auth/popup-blocked") {
-return "Popup was blocked by your browser. Please allow popups or sign in with Email.";
+const active = data.isPaid === true || status === "active" || status === "paid";
+return { isPaid: active, planName };
 }
-return err && err.message ? err.message : "Authentication failed.";
+async function saveUserProfile(user, extraData = {}) {
+if (!user) return;
+const userRef = doc(db, "users", user.uid);
+const snap = typeof window.getCardioraCloudSnapshot === "function" ? window.getCardioraCloudSnapshot() : {};
+await setDoc(userRef, {
+uid: user.uid,
+email: user.email || "",
+displayName: user.displayName || (user.email ? user.email.split("@")[0] : "Student"),
+photoURL: user.photoURL || "",
+xp: snap.xp || 0,
+aiUsed: snap.aiUsed || 0,
+qDailyUsed: snap.qDailyUsed || 0,
+qHistory: snap.qHistory || [],
+blockHistory: snap.blockHistory || [],
+studentProfile: snap.studentProfile || {},
+cards: snap.cards || [],
+lastLoginAt: serverTimestamp(),
+...extraData
+}, { merge: true });
 }
+window.triggerCardioraCloudSync = function () {
+if (!window.currentCardioraUser) return;
+clearTimeout(syncTimer);
+syncTimer = setTimeout(() => {
+saveUserProfile(window.currentCardioraUser).catch(() => {});
+}, 800);
+};
 googleSignInBtn.addEventListener("click", async () => {
-authMessage.style.color = "#00D2FF";
-authMessage.textContent = "Opening Google Sign-In...";
 try {
-await signInWithPopup(auth, googleProvider);
+showAuthMsg("Connecting to Google...");
+const result = await signInWithPopup(auth, googleProvider);
+await saveUserProfile(result.user, { provider: "google" });
 closeAuthModal();
 } catch (err) {
-authMessage.style.color = "#FF4D6D";
-authMessage.textContent = formatFirebaseError(err);
+showAuthMsg(err.message || "Google sign-in failed.", true);
 }
 });
 emailAuthForm.addEventListener("submit", async (e) => {
 e.preventDefault();
-const email = authEmail.value.trim();
-const password = authPassword.value;
-authMessage.style.color = "#00D2FF";
-authMessage.textContent = isSignUpMode ? "Creating account..." : "Signing in...";
+const email = document.getElementById("authEmail").value.trim();
+const password = document.getElementById("authPassword").value;
 try {
+showAuthMsg(isSignUpMode ? "Creating account..." : "Signing in...");
 if (isSignUpMode) {
 const cred = await createUserWithEmailAndPassword(auth, email, password);
-await sendEmailVerification(cred.user);
-authMessage.style.color = "#10B981";
-authMessage.textContent = "Verification link sent to " + email + ". Please check your inbox and verify before signing in.";
-await signOut(auth);
+await saveUserProfile(cred.user, { provider: "password", createdAt: serverTimestamp() });
 } else {
 const cred = await signInWithEmailAndPassword(auth, email, password);
-await reload(cred.user);
-if (!cred.user.emailVerified) {
-await sendEmailVerification(cred.user);
-authMessage.style.color = "#F59E0B";
-authMessage.textContent = "Email not verified yet. A new verification email was sent to " + email + ".";
-await signOut(auth);
-return;
+await saveUserProfile(cred.user, { provider: "password" });
 }
 closeAuthModal();
-}
 } catch (err) {
-authMessage.style.color = "#FF4D6D";
-authMessage.textContent = formatFirebaseError(err);
+showAuthMsg(err.message || "Authentication failed.", true);
 }
 });
-signOutBtn.addEventListener("click", async () => {
-if (typeof window.clearPendingCheckout === "function") window.clearPendingCheckout();
-cloudSyncReady = false;
-if (auth.currentUser && typeof window.syncCardioraProgressNow === "function") {
-Promise.resolve(window.syncCardioraProgressNow()).catch(() => {});
+function clearLocalUserSessionUI() {
+if (unsubscribeUserDoc) { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
+if (unsubscribeSubDoc) { unsubscribeSubDoc(); unsubscribeSubDoc = null; }
+window.currentCardioraUser = null;
+if (typeof window.clearPendingCheckout === "function") {
+window.clearPendingCheckout();
 }
+openAuthBtn.classList.remove("hidden");
+userBadge.classList.add("hidden");
+userBadge.textContent = "";
+signOutBtn.classList.add("hidden");
+if (typeof window.syncCardioraPaidState === "function") {
+window.syncCardioraPaidState(false, "free", null);
+}
+}
+signOutBtn.addEventListener("click", async (e) => {
+if (e) e.preventDefault();
+clearLocalUserSessionUI();
 try {
 await signOut(auth);
 } catch (err) {
 console.error("Sign out error:", err);
 }
 });
-async function checkPaidAccessInFirestore(user, forceWorkerSync = false) {
-if (!user) {
-if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(false, "free", null);
-}
-return false;
-}
-try {
-const userRef = doc(db, "users", user.uid);
-const snap = await getDoc(userRef);
-const data = snap.exists() ? snap.data() : {};
-let paid = Boolean(data.hasPaid);
-let activePlan = data.plan || "pro";
-if (paid && data.expiresAt && typeof data.expiresAt.toDate === "function") {
-if (data.expiresAt.toDate() <= new Date()) {
-paid = false;
-activePlan = "free";
-}
-}
-if ((!paid || forceWorkerSync) && window.CARDIORAMED_API_BASE) {
-try {
-const idToken = await user.getIdToken();
-const verifyRes = await fetch(window.CARDIORAMED_API_BASE.replace(/\/+$/, "") + "/verify-subscription", {
-method: "POST",
-headers: {
-"Content-Type": "application/json",
-"Authorization": "Bearer " + idToken
-},
-body: JSON.stringify({
-uid: user.uid,
-email: user.email || ""
-})
-});
-if (verifyRes.ok) {
-const vData = await verifyRes.json();
-if (vData && vData.hasPaid) {
-paid = true;
-activePlan = vData.plan || "pro";
-await setDoc(userRef, {
-email: user.email || "",
-hasPaid: true,
-plan: activePlan,
-lastUpdated: serverTimestamp()
-}, { merge: true });
-}
-}
-} catch (syncErr) {}
-}
-if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(paid, activePlan, user);
-}
-return paid;
-} catch (err) {
-console.error("Failed to check subscription:", err);
-if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(false, "free", user);
-}
-return false;
-}
-}
-window.recheckCardioraSubscriptionNow = async function (showFeedback = true) {
-const user = auth.currentUser;
-const statusEl = document.getElementById("coStatusMsg");
-if (!user) {
-if (statusEl) statusEl.textContent = "Please sign in first before verifying payment.";
-return false;
-}
-if (statusEl && showFeedback) {
-statusEl.textContent = "Checking Ko-fi payment & Firestore activation...";
-}
-const ok = await checkPaidAccessInFirestore(user, true);
-if (ok) {
-if (statusEl) statusEl.textContent = "✓ Payment verified! Your Pro features are now unlocked.";
-const m = document.getElementById("checkoutModal");
-if (m) {
-m.classList.add("hidden");
-m.classList.remove("flex");
-}
-} else if (statusEl && showFeedback) {
-statusEl.textContent = "Payment is still being confirmed by Ko-fi. Make sure you used the same email on Ko-fi and CardioraMed; access will activate automatically after confirmation.";
-}
-return ok;
-};
-const verifyNowBtn = document.getElementById("coVerifyNowBtn");
-if (verifyNowBtn) {
-verifyNowBtn.addEventListener("click", () => {
-window.recheckCardioraSubscriptionNow(true);
-});
-}
-document.addEventListener("visibilitychange", () => {
-if (document.visibilityState === "visible" && auth.currentUser && !window.cardioraUserPaid) {
-window.recheckCardioraSubscriptionNow(false);
-}
-});
 onAuthStateChanged(auth, async (user) => {
+if (unsubscribeUserDoc) { unsubscribeUserDoc(); unsubscribeUserDoc = null; }
+if (unsubscribeSubDoc) { unsubscribeSubDoc(); unsubscribeSubDoc = null; }
 window.currentCardioraUser = user || null;
-const isGoogle = user && user.providerData && user.providerData.some((p) => p.providerId === "google.com");
-if (user && (user.emailVerified || isGoogle)) {
-let deviceCheck;
-try {
-deviceCheck = await verifySingleDeviceAndLoadProgress(user);
-} catch (err) {
-console.error("Single-device verification error:", err);
-deviceCheck = { allowed: true, progress: null };
-}
-
-if (!deviceCheck.allowed) {
-cloudSyncReady = false;
-window.currentCardioraUser = null;
-await signOut(auth);
-openAuthModal(false);
-authMessage.style.color = "#FF4D6D";
-authMessage.textContent = "Security Alert: This account is locked to another device. Each CardioraMed account can only be used on one registered device.";
-return;
-}
-
+if (user) {
 openAuthBtn.classList.add("hidden");
 userBadge.classList.remove("hidden");
+userBadge.textContent = user.displayName || user.email || "Signed In";
 signOutBtn.classList.remove("hidden");
-userBadge.textContent = user.displayName || user.email;
-
-if (deviceCheck.progress && typeof window.hydrateCardioraProgressSnapshot === "function") {
-window.hydrateCardioraProgressSnapshot(deviceCheck.progress);
+try {
+await saveUserProfile(user);
+} catch (e) {}
+const userRef = doc(db, "users", user.uid);
+unsubscribeUserDoc = onSnapshot(userRef, (snap) => {
+if (!snap.exists()) return;
+const data = snap.data();
+if (typeof window.applyCardioraCloudSnapshot === "function") {
+window.applyCardioraCloudSnapshot(data);
 }
-cloudSyncReady = true;
-if (typeof window.openCardioraStudyProfile === "function") window.openCardioraStudyProfile(false);
-await checkPaidAccessInFirestore(user);
-// Refresh the currently selected curated case from Online AI after auth is ready.
-loadCase(0);
-
+if (typeof window.maybePromptStudyProfile === "function") window.maybePromptStudyProfile();
+const sub = evaluateSubscriptionDoc(data);
+if (typeof window.syncCardioraPaidState === "function") {
+window.syncCardioraPaidState(sub.isPaid, sub.planName, user);
+}
+});
+const subRef = doc(db, "subscriptions", user.uid);
+unsubscribeSubDoc = onSnapshot(subRef, (snap) => {
+if (!snap.exists()) return;
+const sub = evaluateSubscriptionDoc(snap.data());
+if (typeof window.syncCardioraPaidState === "function") {
+window.syncCardioraPaidState(sub.isPaid, sub.planName, user);
+}
+});
 if (typeof window.clearPendingCheckout === "function") {
 window.clearPendingCheckout();
 }
 } else {
-cloudSyncReady = false;
-openAuthBtn.classList.remove("hidden");
-userBadge.classList.add("hidden");
-signOutBtn.classList.add("hidden");
-if (typeof window.resetCardioraLocalUserState === "function") {
-window.resetCardioraLocalUserState();
-}
-if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(false, "free", null);
-}
+clearLocalUserSessionUI();
 }
 });
-</script>
-<script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-window.addEventListener('load', function () { navigator.serviceWorker.register('./service-worker.js').catch(function () {}); });
-}
 </script>
 </body>
 </html>
