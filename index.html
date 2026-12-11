@@ -1752,7 +1752,8 @@ var dateLabel = dateValue && !isNaN(new Date(dateValue).getTime()) ? new Date(da
 var reviewAction = Array.isArray(b.questions) && b.questions.length && b.id
 ? '<button type="button" data-review-block="' + escapeHtml(b.id) + '" class="px-3 py-1.5 rounded-lg bg-blue-500/10 text-[#0284C7] dark:text-[#00D2FF] font-bold hover:bg-blue-500/20">Review</button>'
 : '<span class="text-[10px] text-slate-400">Review not available</span>';
-return '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-500/5 border border-blue-200/50 dark:border-white/10"><div class="min-w-0 flex-1"><div class="font-bold">' + escapeHtml(b.specialty || 'All specialties') + ' • ' + escapeHtml(b.topic || 'Mixed topics') + ' • ' + escapeHtml(b.examStyle || 'College/MBBS') + ' • ' + escapeHtml(b.bankMode || 'Online Bank') + ' • ' + Number(b.total || 0) + ' questions</div><div class="mt-1 text-slate-500">' + escapeHtml(b.status || 'Completed') + ' • ' + answered + '/' + Number(b.total || 0) + ' answered' + (dateLabel ? ' • ' + escapeHtml(dateLabel) : '') + '</div></div><span class="font-mono text-[#10B981] font-bold">' + Number(b.score || 0) + '/' + Number(b.total || 0) + ' (' + pct + '%)</span>' + reviewAction + '</div>';
+var removeAction = b.id ? '<button type="button" data-remove-block="' + escapeHtml(b.id) + '" class="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-300 font-bold hover:bg-rose-500/20">Remove</button>' : '';
+return '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-500/5 border border-blue-200/50 dark:border-white/10"><div class="min-w-0 flex-1"><div class="font-bold">' + escapeHtml(b.specialty || 'All specialties') + ' • ' + escapeHtml(b.topic || 'Mixed topics') + ' • ' + escapeHtml(b.examStyle || 'College/MBBS') + ' • ' + escapeHtml(b.bankMode || 'Online Bank') + ' • ' + Number(b.total || 0) + ' questions</div><div class="mt-1 text-slate-500">' + escapeHtml(b.status || 'Completed') + ' • ' + answered + '/' + Number(b.total || 0) + ' answered' + (dateLabel ? ' • ' + escapeHtml(dateLabel) : '') + '</div></div><span class="font-mono text-[#10B981] font-bold">' + Number(b.score || 0) + '/' + Number(b.total || 0) + ' (' + pct + '%)</span><div class="flex items-center gap-2">' + reviewAction + removeAction + '</div></div>';
 }).join('') : '<p class="text-slate-500">Pause, end &amp; save, or complete a question block to save it here.</p>';
 }
 function pruneBlockHistoryReviewData() {
@@ -1852,7 +1853,19 @@ else state.blockHistory.push(record);
 if (state.blockHistory.length > 100) state.blockHistory = state.blockHistory.slice(-100);
 pruneBlockHistoryReviewData();
 renderBlockHistory();
+if (typeof window.saveQbankBlockToCloud === 'function') window.saveQbankBlockToCloud(record);
 scheduleCloudSync();
+}
+function removeSavedBlock(blockId) {
+if (!blockId) return;
+if (!window.confirm('Remove this question block permanently from your history?')) return;
+var before = Array.isArray(state.blockHistory) ? state.blockHistory.length : 0;
+state.blockHistory = (state.blockHistory || []).filter(function (entry) { return entry && entry.id !== blockId; });
+if (state.blockHistory.length === before) return;
+renderBlockHistory();
+if (typeof window.deleteQbankBlockFromCloud === 'function') window.deleteQbankBlockFromCloud(blockId);
+scheduleCloudSync();
+showToast('Question block removed from history');
 }
 function finishCurrentBlockIfComplete() {
 var b = state.activeBlock;
@@ -2045,6 +2058,7 @@ if (bankMode === 'cardiora') {
 showToast('Loading Cardiora Bank question pack...');
 loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, diff, n).then(function (offlineQuestions) {
 state.qbankGenerating = false; state.questions = offlineQuestions; state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
+saveCurrentBlockToHistory('In progress');
 if (!isPro()) state.qDailyUsed += state.questions.length;
 syncQuotas(); scheduleCloudSync(); showToast('Loaded ' + state.questions.length + ' Cardiora Bank pack questions');
 }).catch(function (err) {
@@ -2066,6 +2080,7 @@ if (specVal && specVal !== 'All') online = online.map(function (q) { q.specialty
 var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); });
 if (relevant.length > 0) {
 state.questions = relevant.slice(0, n); state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
+saveCurrentBlockToHistory('In progress');
 if (!isPro()) state.qDailyUsed += state.questions.length;
 syncQuotas(); scheduleCloudSync(); showToast('Online AI generated ' + state.questions.length + ' topic-matched questions');
 } else { throw new Error(requestedTopics.length ? 'AI returned no questions matching "' + requestedTopics.join(', ') + '". No off-topic questions were loaded; please retry.' : 'AI returned 0 valid questions — please retry'); }
@@ -2915,7 +2930,9 @@ document.getElementById('qbEndBtn').addEventListener('click', endQbankBlock);
 var qbBlockHistoryEl = document.getElementById('qbBlockHistory');
 if (qbBlockHistoryEl) qbBlockHistoryEl.addEventListener('click', function (event) {
 var reviewButton = event.target.closest('[data-review-block]');
-if (reviewButton && qbBlockHistoryEl.contains(reviewButton)) reviewSavedBlock(reviewButton.getAttribute('data-review-block'));
+if (reviewButton && qbBlockHistoryEl.contains(reviewButton)) { reviewSavedBlock(reviewButton.getAttribute('data-review-block')); return; }
+var removeButton = event.target.closest('[data-remove-block]');
+if (removeButton && qbBlockHistoryEl.contains(removeButton)) removeSavedBlock(removeButton.getAttribute('data-remove-block'));
 });
 var qbHistoryReviewEl = document.getElementById('qbHistoryReview');
 if (qbHistoryReviewEl) qbHistoryReviewEl.addEventListener('click', function (event) {
@@ -3371,7 +3388,7 @@ state.aiUsed = 0;
 state.qDailyUsed = 0;
 state.quotaDate = todayKey;
 }
-if (Array.isArray(saved.blockHistory)) state.blockHistory = saved.blockHistory.slice(-100);
+if (Array.isArray(saved.blockHistory)) { state.blockHistory = saved.blockHistory.slice(-100); window.__cardioraBlockHistory = state.blockHistory.slice(); }
 if (saved.activeBlock && typeof saved.activeBlock === 'object') state.activeBlock = saved.activeBlock;
 if (saved.studentProfile && typeof saved.studentProfile === 'object') { state.studentProfile = Object.assign({}, state.studentProfile, saved.studentProfile); saveLocalStudyProfile(state.studentProfile); }
 renderBlockHistory();
@@ -3413,6 +3430,13 @@ renderCard();
 syncQuotas();
 };
 
+window.applyQbankCloudHistory = function (blocks) {
+if (!Array.isArray(blocks)) return;
+state.blockHistory = blocks;
+window.__cardioraBlockHistory = blocks;
+if (typeof renderBlockHistory === 'function') renderBlockHistory();
+};
+window.__cardioraBlockHistory = Array.isArray(state.blockHistory) ? state.blockHistory : [];
 window.resetCardioraLocalUserState = function () {
 state.xp = 0;
 state.aiUsed = 0;
@@ -3723,9 +3747,12 @@ reload
 import {
 getFirestore,
 doc,
+collection,
 getDoc,
+getDocs,
 setDoc,
 updateDoc,
+deleteDoc,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig = {
@@ -3742,6 +3769,58 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 window.firebaseDb = db;
+
+// Question blocks are stored separately from the general progress snapshot so they
+// survive refreshes, device migrations, and progress-size pruning. They remain until
+// the user explicitly removes them.
+function qbankBlocksCollection(user) {
+return collection(db, 'users', user.uid, 'questionBlocks');
+}
+window.saveQbankBlockToCloud = async function (record) {
+const user = auth.currentUser;
+if (!user || !record || !record.id) return;
+try {
+await setDoc(doc(qbankBlocksCollection(user), String(record.id)), {
+...record,
+ownerUid: user.uid,
+updatedAt: serverTimestamp()
+}, { merge: true });
+} catch (err) {
+console.error('Question block save failed:', err);
+}
+};
+window.deleteQbankBlockFromCloud = async function (blockId) {
+const user = auth.currentUser;
+if (!user || !blockId) return;
+try {
+await deleteDoc(doc(qbankBlocksCollection(user), String(blockId)));
+} catch (err) {
+console.error('Question block delete failed:', err);
+}
+};
+window.loadQbankBlocksFromCloud = async function () {
+const user = auth.currentUser;
+if (!user) return;
+try {
+const snap = await getDocs(qbankBlocksCollection(user));
+const cloudBlocks = snap.docs.map((item) => ({ id: item.id, ...item.data() }));
+const local = Array.isArray(window.__cardioraBlockHistory) ? window.__cardioraBlockHistory : [];
+const merged = new Map();
+local.forEach((item) => { if (item && item.id) merged.set(item.id, item); });
+cloudBlocks.forEach((item) => { if (item && item.id) merged.set(item.id, item); });
+const blocks = Array.from(merged.values()).sort((a, b) => String(a.lastUpdatedAt || '').localeCompare(String(b.lastUpdatedAt || '')));
+if (typeof window.applyQbankCloudHistory === 'function') window.applyQbankCloudHistory(blocks);
+} catch (err) {
+console.error('Question block history load failed:', err);
+}
+};
+window.syncAllQbankBlocksToCloud = async function () {
+const user = auth.currentUser;
+if (!user || typeof window.exportCardioraProgressSnapshot !== 'function') return;
+const snapshot = window.exportCardioraProgressSnapshot();
+const blocks = Array.isArray(snapshot.blockHistory) ? snapshot.blockHistory : [];
+await Promise.all(blocks.filter((item) => item && item.id).map((item) => window.saveQbankBlockToCloud(item)));
+};
 
 function getCardioraDeviceId() {
 let id = null;
@@ -4119,6 +4198,8 @@ if (deviceCheck.progress && typeof window.hydrateCardioraProgressSnapshot === "f
 window.hydrateCardioraProgressSnapshot(deviceCheck.progress);
 }
 cloudSyncReady = true;
+await window.loadQbankBlocksFromCloud();
+await window.syncAllQbankBlocksToCloud();
 if (typeof window.openCardioraStudyProfile === "function") window.openCardioraStudyProfile(false);
 await checkPaidAccessInFirestore(user);
 // Refresh the currently selected curated case from Online AI after auth is ready.
