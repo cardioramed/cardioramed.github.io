@@ -1197,7 +1197,18 @@ Print / Save as PDF
 <button type="button" id="coSwitchPro" class="py-2 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">Student Pro ($9.99/mo)</button>
 <button type="button" id="coSwitchMaster" class="py-2 rounded-xl font-bold text-xs cursor-pointer">Clinical Master ($79.99 one-time / 1 year)</button>
 </div>
-<button id="coPayLinkBtn" type="button" class="block w-full text-center py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm shadow-md hover:opacity-95 cursor-pointer">
+<section id="checkoutConsentSection" class="rounded-2xl border border-[#00D2FF]/25 bg-[#00D2FF]/5 p-3.5 space-y-2.5" aria-labelledby="checkoutConsentTitle">
+<h4 id="checkoutConsentTitle" class="font-extrabold text-xs sm:text-sm">Before completing your subscription</h4>
+<div class="space-y-2 text-[10px] sm:text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="subscription-consent-check mt-0.5 accent-[#2563EB]" data-consent-group="checkout" required><span>I understand that CardioraMed is an educational platform and not medical advice.</span></label>
+<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="subscription-consent-check mt-0.5 accent-[#2563EB]" data-consent-group="checkout" required><span>I understand that some content may be generated or assisted by artificial intelligence and may contain errors or outdated information.</span></label>
+<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="subscription-consent-check mt-0.5 accent-[#2563EB]" data-consent-group="checkout" required><span>I have reviewed the subscription details and understand that access is linked to the CardioraMed account used for payment.</span></label>
+<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="subscription-consent-check mt-0.5 accent-[#2563EB]" data-consent-group="checkout" required><span>I have reviewed the subscription price, billing cycle, and automatic renewal terms (if applicable), and I acknowledge that all payments are final and strictly non-refundable once access is granted or the subscription begins.</span></label>
+</div>
+<button id="checkoutConfirmConsentBtn" type="button" disabled class="w-full py-2.5 rounded-xl bg-slate-300 dark:bg-white/10 text-slate-500 dark:text-slate-400 font-extrabold text-xs cursor-not-allowed opacity-60" aria-disabled="true">Confirm consent</button>
+<p id="checkoutConsentStatus" class="text-[10px] text-amber-600 dark:text-amber-300" role="status">Check all four boxes to continue.</p>
+</section>
+<button id="coPayLinkBtn" type="button" disabled aria-disabled="true" class="block w-full text-center py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm shadow-md hover:opacity-95 cursor-not-allowed opacity-60">
 Pay with Ko-fi ($9.99/mo)
 </button>
 <p id="coStatusMsg" class="text-xs text-center text-amber-600 dark:text-amber-400 leading-relaxed">After Ko-fi confirms your payment, your paid features activate automatically. Use the same email on Ko-fi and CardioraMed (30 days monthly / 365 days yearly).</p>
@@ -1210,6 +1221,17 @@ Pay with Ko-fi ($9.99/mo)
 <h3 id="authTitle" class="font-extrabold text-xl">Sign In - Up</h3>
 <button id="closeAuthBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 font-bold cursor-pointer">✕</button>
 </div>
+<section id="authConsentSection" class="rounded-2xl border border-[#00D2FF]/25 bg-[#00D2FF]/5 p-3.5 space-y-2.5" aria-labelledby="authConsentTitle">
+<h4 id="authConsentTitle" class="font-extrabold text-xs sm:text-sm">Before completing your subscription</h4>
+<div class="space-y-2 text-[10px] sm:text-[11px] leading-relaxed text-slate-300">
+<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="subscription-consent-check mt-0.5 accent-[#00D2FF]" data-consent-group="auth" required><span>I understand that CardioraMed is an educational platform and not medical advice.</span></label>
+<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="subscription-consent-check mt-0.5 accent-[#00D2FF]" data-consent-group="auth" required><span>I understand that some content may be generated or assisted by artificial intelligence and may contain errors or outdated information.</span></label>
+<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="subscription-consent-check mt-0.5 accent-[#00D2FF]" data-consent-group="auth" required><span>I have reviewed the subscription details and understand that access is linked to the CardioraMed account used for payment.</span></label>
+<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="subscription-consent-check mt-0.5 accent-[#00D2FF]" data-consent-group="auth" required><span>I have reviewed the subscription price, billing cycle, and automatic renewal terms (if applicable), and I acknowledge that all payments are final and strictly non-refundable once access is granted or the subscription begins.</span></label>
+</div>
+<button id="authConfirmConsentBtn" type="button" disabled class="w-full py-2.5 rounded-xl bg-white/10 text-slate-400 font-extrabold text-xs cursor-not-allowed opacity-60" aria-disabled="true">Confirm consent</button>
+<p id="authConsentStatus" class="text-[10px] text-amber-300" role="status">Check all four boxes to continue.</p>
+</section>
 <button id="googleSignInBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-white text-[#0B1530] font-bold text-xs sm:text-sm hover:bg-slate-100 cursor-pointer flex items-center justify-center gap-2">
 <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
 <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
@@ -2494,6 +2516,77 @@ return '<div class="surface rounded-3xl p-5 space-y-2">' +
 '</div>';
 }).join('');
 }
+// Subscription consent gate: blocks account creation and Ko-fi navigation until all four acknowledgements are confirmed.
+var subscriptionConsentConfirmed = false;
+function consentChecksComplete(group) {
+return Array.prototype.every.call(document.querySelectorAll('.subscription-consent-check[data-consent-group="' + group + '"]'), function (el) { return el.checked; });
+}
+function setConsentButtonState(group, buttonId, statusId) {
+var button = document.getElementById(buttonId);
+var status = document.getElementById(statusId);
+var complete = consentChecksComplete(group);
+if (!button) return complete;
+button.disabled = !complete;
+button.setAttribute('aria-disabled', complete ? 'false' : 'true');
+button.classList.toggle('cursor-pointer', complete);
+button.classList.toggle('cursor-not-allowed', !complete);
+button.classList.toggle('opacity-60', !complete);
+button.classList.toggle('bg-gradient-to-r', complete);
+button.classList.toggle('from-[#2563EB]', complete);
+button.classList.toggle('to-[#00D2FF]', complete);
+button.classList.toggle('text-white', complete);
+button.classList.toggle('bg-slate-300', !complete);
+if (status) status.textContent = complete ? 'All required acknowledgements are checked. Confirm consent to continue.' : 'Check all four boxes to continue.';
+return complete;
+}
+function updateSubscriptionConsentUI() {
+setConsentButtonState('auth', 'authConfirmConsentBtn', 'authConsentStatus');
+setConsentButtonState('checkout', 'checkoutConfirmConsentBtn', 'checkoutConsentStatus');
+var payLink = document.getElementById('coPayLinkBtn');
+if (payLink) {
+payLink.disabled = !subscriptionConsentConfirmed;
+payLink.setAttribute('aria-disabled', subscriptionConsentConfirmed ? 'false' : 'true');
+payLink.classList.toggle('cursor-pointer', subscriptionConsentConfirmed);
+payLink.classList.toggle('cursor-not-allowed', !subscriptionConsentConfirmed);
+payLink.classList.toggle('opacity-60', !subscriptionConsentConfirmed);
+payLink.style.pointerEvents = subscriptionConsentConfirmed ? 'auto' : 'none';
+}
+}
+function requireSubscriptionConsent(message) {
+if (subscriptionConsentConfirmed) return true;
+var authM = document.getElementById('authModal');
+var authMsg = document.getElementById('authMessage');
+if (authMsg) {
+authMsg.style.color = '#F59E0B';
+authMsg.textContent = message || 'Complete all four subscription consent acknowledgements before continuing.';
+}
+if (authM && !window.currentCardioraUser) {
+authM.classList.remove('hidden');
+authM.classList.add('flex');
+}
+return false;
+}
+document.querySelectorAll('.subscription-consent-check').forEach(function (check) {
+check.addEventListener('change', function () {
+setConsentButtonState('auth', 'authConfirmConsentBtn', 'authConsentStatus');
+setConsentButtonState('checkout', 'checkoutConfirmConsentBtn', 'checkoutConsentStatus');
+});
+});
+document.getElementById('authConfirmConsentBtn').addEventListener('click', function () {
+if (!setConsentButtonState('auth', 'authConfirmConsentBtn', 'authConsentStatus')) return;
+subscriptionConsentConfirmed = true;
+document.querySelectorAll('.subscription-consent-check').forEach(function (check) { check.checked = true; });
+updateSubscriptionConsentUI();
+document.getElementById('authConsentStatus').textContent = 'Consent confirmed. You may continue.';
+});
+document.getElementById('checkoutConfirmConsentBtn').addEventListener('click', function () {
+if (!setConsentButtonState('checkout', 'checkoutConfirmConsentBtn', 'checkoutConsentStatus')) return;
+subscriptionConsentConfirmed = true;
+document.querySelectorAll('.subscription-consent-check').forEach(function (check) { check.checked = true; });
+updateSubscriptionConsentUI();
+document.getElementById('checkoutConsentStatus').textContent = 'Consent confirmed. You may continue to payment.';
+});
+
 // Direct Checkout ($9.99/monthly and $79.99 one-time annual pass)
 function setCoPlan(p) {
   state.coPlan = p;
@@ -2511,12 +2604,14 @@ function setCoPlan(p) {
   var payLink = document.getElementById('coPayLinkBtn');
   if (payLink) {
     payLink.textContent = pro ? 'Pay with Ko-fi ($9.99/mo)' : 'Pay with Ko-fi ($79.99/yr)';
-    payLink.removeAttribute('disabled');
-    payLink.style.pointerEvents = 'auto';
-    payLink.style.opacity = '1';
+    payLink.disabled = !subscriptionConsentConfirmed;
+    payLink.setAttribute('aria-disabled', subscriptionConsentConfirmed ? 'false' : 'true');
+    payLink.style.pointerEvents = subscriptionConsentConfirmed ? 'auto' : 'none';
+    payLink.style.opacity = subscriptionConsentConfirmed ? '1' : '0.6';
     payLink.setAttribute('href', checkoutUrl);
     payLink.onclick = function (e) {
       if (e) e.preventDefault();
+      if (!requireSubscriptionConsent('Confirm all four subscription consent acknowledgements before proceeding to Ko-fi.')) return;
       var activeUser = window.currentCardioraUser;
       if (!activeUser) {
         closeCheckoutModal();
@@ -3224,6 +3319,7 @@ window.print();
 document.getElementById('closeCheckout').addEventListener('click', closeCheckoutModal);
 document.getElementById('coSwitchPro').addEventListener('click', function () { setCoPlan('pro'); });
 document.getElementById('coSwitchMaster').addEventListener('click', function () { setCoPlan('master'); });
+updateSubscriptionConsentUI();
 var instantPreviewBtn = document.getElementById('coInstantPreviewBtn');
 if (instantPreviewBtn) {
 instantPreviewBtn.addEventListener('click', function () {
@@ -3847,6 +3943,7 @@ forgotPasswordBtn.textContent = "Forgot password?";
 }
 });
 googleSignInBtn.addEventListener("click", async () => {
+if (!requireSubscriptionConsent("Confirm all four subscription consent acknowledgements before creating or using an account for subscription access.")) return;
 authMessage.style.color = "#00D2FF";
 authMessage.textContent = "Opening Google Sign-In...";
 try {
@@ -3859,6 +3956,7 @@ authMessage.textContent = formatFirebaseError(err);
 });
 emailAuthForm.addEventListener("submit", async (e) => {
 e.preventDefault();
+if (isSignUpMode && !requireSubscriptionConsent("Confirm all four subscription consent acknowledgements before creating your account.")) return;
 const email = authEmail.value.trim();
 const password = authPassword.value;
 authMessage.style.color = "#00D2FF";
