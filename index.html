@@ -1608,28 +1608,58 @@ document.getElementById('qbRefLine').textContent = 'Guideline Reference: ' + q.r
 bd.classList.add('hidden');
 }
 }
+function parseOnlineJson(text) {
+try { return JSON.parse(text); } catch (e) {}
+var fenced = String(text || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+try { return JSON.parse(fenced); } catch (e) {}
+var start = fenced.indexOf('{');
+var end = fenced.lastIndexOf('}');
+if (start >= 0 && end > start) { try { return JSON.parse(fenced.slice(start, end + 1)); } catch (e) {} }
+start = fenced.indexOf('['); end = fenced.lastIndexOf(']');
+if (start >= 0 && end > start) { try { return JSON.parse(fenced.slice(start, end + 1)); } catch (e) {} }
+return null;
+}
+function normalizeOnlineQuestions(payload, diff) {
+var raw = Array.isArray(payload) ? payload : (payload && (payload.questions || payload.items));
+if (!Array.isArray(raw)) return [];
+return raw.map(function (q) {
+var rawOpts = Array.isArray(q.options) ? q.options : [];
+var options = rawOpts.slice(0, 5).map(function (o, i) {
+var obj = typeof o === 'string' ? { text: o } : (o || {});
+return { letter: String.fromCharCode(65 + i), text: String(obj.text || obj.answer || ''), why: String(obj.why || obj.explanation || '') };
+}).filter(function (o) { return o.text; });
+while (options.length < 5) options.push({ letter: String.fromCharCode(65 + options.length), text: 'Not the best answer in this clinical context.', why: 'This distractor is less appropriate than the evidence-based answer.' });
+var correct = String(q.correct || q.answer || 'A').trim().toUpperCase();
+if (/^[1-5]$/.test(correct)) correct = String.fromCharCode(64 + Number(correct));
+if (!/^[A-E]$/.test(correct)) correct = 'A';
+return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff, stem: String(q.stem || q.question || ''), options: options, correct: correct, pearl: String(q.pearl || q.explanation || ''), ref: String(q.ref || 'Online AI clinical reference') };
+}).filter(function (q) { return q.stem && q.options.length === 5; });
+}
 function executeQbankGeneration(topicVal, reqCount, diff, specVal) {
 var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
 if (!isPro()) {
 var rem = Math.max(0, 5 - state.qDailyUsed);
-if (rem <= 0) {
-syncQuotas();
-showToast('Daily 5 free questions reached');
-return;
+if (rem <= 0) { syncQuotas(); showToast('Daily 5 free questions reached'); return; }
+if (n > rem) { n = rem; document.getElementById('qbCount').value = String(n); }
 }
-if (n > rem) {
-n = rem;
-document.getElementById('qbCount').value = String(n);
-}
-state.qDailyUsed += n;
-syncQuotas();
-}
-state.questions = buildQuestions(topicVal, n, diff, specVal);
-state.qIdx = 0;
-state.pickedOpt = null;
-state.submitted = {};
+var localQuestions = buildQuestions(topicVal, n, diff, specVal);
+state.questions = localQuestions;
+state.qIdx = 0; state.pickedOpt = null; state.submitted = {};
 renderQuestion();
-showToast('Generated ' + n + ' ' + diff + ' questions');
+document.getElementById('qbTopicTag').textContent = 'ONLINE AI • GENERATING...';
+showToast('Connecting to Online Medical AI...');
+var prompt = 'Create exactly ' + n + ' original medical exam questions. Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Topic filter: ' + (topicVal || 'mixed').replace(/\n/g, ' ');
+queryOnlineMedicalAI({ mode: 'qbank', prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
+var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
+if (online.length) {
+state.questions = online.slice(0, n); state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
+if (!isPro()) state.qDailyUsed += state.questions.length;
+ syncQuotas(); showToast('Online AI generated ' + state.questions.length + ' questions');
+} else { throw new Error('Invalid question format'); }
+}).catch(function () {
+if (!isPro()) { state.qDailyUsed += n; syncQuotas(); }
+renderQuestion(); showToast('Online unavailable — local practice set loaded');
+});
 scheduleCloudSync();
 }
 // PDF Engine Presets
@@ -1901,7 +1931,21 @@ b.className = i === idx
 ? 'case-select-btn px-3.5 py-2 rounded-xl bg-[#10B981] text-[#050B1A] font-extrabold text-xs cursor-pointer'
 : 'case-select-btn px-3.5 py-2 rounded-xl surface font-bold text-xs cursor-pointer';
 });
-renderActiveCaseObj(CASES[idx] || CASES[0], false);
+var localCase = CASES[idx] || CASES[0];
+renderActiveCaseObj(localCase, false);
+if (!window.currentCardioraUser) return;
+document.getElementById('caseSourceNotice').textContent = 'Connecting to Online Medical AI...';
+var prompt = 'Create one high-yield interactive medical case for medical students. Return JSON only with keys system,title,ref,vitals (array of [label,value]),hpi,exam,workup (array of {id,label,res}),diags (exactly 3 strings),okDiag (0-2),mgmts (exactly 3 strings),okMgmt (0-2),pearl. Base it on: ' + localCase.title;
+queryOnlineMedicalAI({ mode: 'clinical_case', prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
+var online = parseOnlineJson(reply);
+if (!online || !online.title || !Array.isArray(online.workup) || !Array.isArray(online.diags) || !Array.isArray(online.mgmts)) throw new Error('Invalid case format');
+online.vitals = Array.isArray(online.vitals) ? online.vitals : localCase.vitals;
+online.ref = online.ref || localCase.ref; online.okDiag = Number(online.okDiag) || 0; online.okMgmt = Number(online.okMgmt) || 0;
+renderActiveCaseObj(online, false);
+document.getElementById('caseSourceNotice').textContent = 'ONLINE AI CASE • ' + online.ref + ' (Educational practice only).';
+}).catch(function () {
+document.getElementById('caseSourceNotice').textContent = 'Curated offline case • ' + localCase.ref + ' (Online AI unavailable).';
+});
 }
 // Weakness Tracker & Error Explainer
 function getWeakestSystem() {
