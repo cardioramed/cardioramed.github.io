@@ -3457,6 +3457,8 @@ window.hydrateCardioraProgressSnapshot(deviceCheck.progress);
 }
 cloudSyncReady = true;
 await checkPaidAccessInFirestore(user);
+// Refresh the currently selected curated case from Online AI after auth is ready.
+loadCase(0);
 
 if (typeof window.clearPendingCheckout === "function") {
 window.clearPendingCheckout();
