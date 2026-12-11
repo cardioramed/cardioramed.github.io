@@ -1165,10 +1165,7 @@ Print / Save as PDF
 <button id="coPayLinkBtn" type="button" class="block w-full text-center py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm shadow-md hover:opacity-95 cursor-pointer">
 Pay with Ko-fi ($9.99/mo)
 </button>
-<button id="coVerifyNowBtn" type="button" class="block w-full text-center py-3 rounded-2xl border border-[#10B981]/50 bg-[#10B981]/15 text-[#10B981] font-extrabold text-xs hover:bg-[#10B981]/25 cursor-pointer">
-✓ I Completed Payment — Verify & Activate Now
-</button>
-<p id="coStatusMsg" class="text-xs text-center text-amber-600 dark:text-amber-400 leading-relaxed">Sign in first and use the exact same email on Ko-fi so your subscription stays linked to your account for the full period (30 days monthly / 365 days yearly).</p>
+<p id="coStatusMsg" class="text-xs text-center text-amber-600 dark:text-amber-400 leading-relaxed">After Ko-fi confirms your payment, your paid features activate automatically. Use the same email on Ko-fi and CardioraMed (30 days monthly / 365 days yearly).</p>
 </div>
 </div>
 <!-- ================= FIREBASE AUTH MODAL ================= -->
@@ -3369,7 +3366,7 @@ m.classList.add("hidden");
 m.classList.remove("flex");
 }
 } else if (statusEl && showFeedback) {
-statusEl.textContent = "Payment not confirmed yet. Make sure you used the exact same email (" + (user.email || "") + ") on Ko-fi, then wait 10 seconds and click Verify again.";
+statusEl.textContent = "Payment is still being confirmed by Ko-fi. Make sure you used the same email on Ko-fi and CardioraMed; access will activate automatically after confirmation.";
 }
 return ok;
 };
