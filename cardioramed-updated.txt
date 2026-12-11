@@ -144,6 +144,7 @@ body * { visibility: hidden; }
 }
 
 </style>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6cf6ee26d674487d84512dfdf8638a99"}'></script>
 </head>
 <body class="bg-[#F4F8FF] text-slate-900 dark:bg-[#060D1F] dark:text-slate-100 font-sans selection:bg-[#00D2FF]/25 selection:text-[#00D2FF]">
 <!-- ================= INTRO SPLASH SCREEN ================= -->
@@ -3267,7 +3268,7 @@ body: '<p><strong>Educational purpose:</strong> CardioraMed provides study tools
 },
 privacy: {
 title: 'Privacy Policy',
-body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, and study progress (XP, Q-Bank history, and flashcards) securely in Firebase.</p><p><strong>2. How We Use Data:</strong> Your data is used solely to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>3. Third-Party Services:</strong> We use Google Firebase for authentication/database storage and Ko-fi for payment processing. We never sell your personal information.</p>'
+body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, and study progress (XP, Q-Bank history, and flashcards) securely in Firebase.</p><p><strong>2. How We Use Data:</strong> Your data is used solely to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>3. Third-Party Services:</strong> We use Google Firebase for authentication/database storage and Ko-fi for payment processing. We never sell your personal information.</p><p><strong>4. Privacy-friendly analytics:</strong> We use Cloudflare Web Analytics to measure aggregate website usage and performance, such as page visits, device/browser categories, approximate location, and referral information. It is used for site improvement and is not intended to identify anonymous visitors by name or email. Subscription and account information is handled separately through Firebase, Ko-fi, and the CardioraMed payment-verification service.</p>'
 },
 disclaimer: {
 title: 'Medical Disclaimer',
@@ -4034,6 +4035,7 @@ await setDoc(userRef, {
 email: user.email || "",
 hasPaid: true,
 plan: activePlan,
+expiresAt: vData.expiresAt ? new Date(vData.expiresAt) : null,
 lastUpdated: serverTimestamp()
 }, { merge: true });
 }
