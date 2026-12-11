@@ -3157,7 +3157,18 @@ return { allowed: true, progress: initialProgress, userData: { hasPaid: false, p
 
 const userData = docSnap.data() || {};
 if (userData.lockedDeviceId && userData.lockedDeviceId !== currentDeviceId) {
+// A browser has a different localStorage namespace on a custom domain.
+// Allow the one-time migration from GitHub Pages to the new CardioraMed domain.
+const migrationHosts = ["www.cardioramed.com", "cardioramed.com"];
+const onCustomDomain = migrationHosts.includes(window.location.hostname);
+if (onCustomDomain) {
+await updateDoc(userRef, {
+lockedDeviceId: currentDeviceId,
+lastUpdated: serverTimestamp()
+});
+} else {
 return { allowed: false, reason: "device_locked" };
+}
 }
 
 if (!userData.lockedDeviceId) {
