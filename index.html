@@ -1899,9 +1899,11 @@ note.textContent = 'Online Bank generates original questions on demand. Check th
 updateQbankSessionControls();
 return;
 }
-var embeddedPack = (typeof CARDIORA_EMBEDDED_PACKS === 'object' && CARDIORA_EMBEDDED_PACKS) ? CARDIORA_EMBEDDED_PACKS[cardioraBankStyleKey(style)] : null;
-var embeddedCount = embeddedPack && Array.isArray(embeddedPack.questions) ? embeddedPack.questions.length : 0;
-if (availability && embeddedCount > 0) availability.textContent = embeddedCount + ' questions ready offline';
+var embeddedPacks = (typeof CARDIORA_EMBEDDED_PACKS === 'object' && CARDIORA_EMBEDDED_PACKS) ? CARDIORA_EMBEDDED_PACKS : {};
+var embeddedCounts = Object.keys(embeddedPacks).map(function (key) { return Array.isArray(embeddedPacks[key].questions) ? embeddedPacks[key].questions.length : 0; });
+var totalEmbeddedCount = embeddedCounts.reduce(function (sum, count) { return sum + count; }, 0);
+var sameCountPerStyle = embeddedCounts.length > 0 && embeddedCounts.every(function (count) { return count === embeddedCounts[0]; });
+if (availability && totalEmbeddedCount > 0) availability.textContent = totalEmbeddedCount.toLocaleString() + ' questions available offline' + (sameCountPerStyle ? ' • ' + embeddedCounts[0] + ' per exam style' : '');
 note.textContent = 'Cardiora Bank is an active offline study bank. Check answer explanations carefully.';
 updateQbankSessionControls();
 }
