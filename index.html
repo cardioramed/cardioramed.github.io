@@ -434,7 +434,7 @@ Upgrade to Student Pro ($9.99/mo)
 <div class="rounded-2xl border border-blue-200/60 dark:border-white/10 p-3 space-y-2">
 <div class="flex flex-wrap items-center justify-between gap-2"><div><p class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Question bank</p><p class="text-[11px] text-slate-500 mt-1">Choose live AI questions or the locally stored Cardiora Bank.</p></div><span id="qbBankAvailability" class="text-[10px] font-semibold text-amber-600 dark:text-amber-300"></span></div>
 <div class="grid grid-cols-2 gap-2"><label class="flex items-center gap-2 p-3 rounded-xl border border-blue-200 dark:border-cyan-400/25 bg-blue-500/5 cursor-pointer"><input type="radio" name="qbBankMode" value="online" checked class="accent-blue-600"><span><span class="block text-xs font-extrabold">Online Bank</span><span class="block text-[10px] text-slate-500">AI-generated when connected</span></span></label><label class="flex items-center gap-2 p-3 rounded-xl border border-blue-200 dark:border-cyan-400/25 bg-blue-500/5 cursor-pointer"><input type="radio" name="qbBankMode" value="cardiora" class="accent-blue-600"><span><span class="block text-xs font-extrabold">Cardiora Bank</span><span class="block text-[10px] text-slate-500">Offline • fixed question packs</span></span></label></div>
-<p id="qbBankModeNote" class="text-[11px] text-slate-500" role="status">Online Bank generates original questions on demand. Accuracy and references require verification.</p>
+<p id="qbBankModeNote" class="text-[10px] leading-relaxed text-slate-500" role="status">AI Bank: Online Question Bank: AI-generated content may contain errors. For educational purposes only. Always verify with trusted medical references.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
 <div class="md:col-span-2">
@@ -513,8 +513,9 @@ Generate
 </div>
 </form>
 <div class="surface rounded-3xl p-5 space-y-3">
-<div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-extrabold text-base">My block history</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ended and completed blocks, scores, and progress are saved with your account.</p></div><span id="qbBlockCount" class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">0 blocks</span></div>
-<div id="qbBlockHistory" class="space-y-2 text-xs"><p class="text-slate-500">End or complete a question block to save it here.</p></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-extrabold text-base">My block history</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Paused, ended, and completed blocks are saved with your account. Review a saved block without changing your current session.</p></div><span id="qbBlockCount" class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">0 blocks</span></div>
+<div id="qbBlockHistory" class="space-y-2 text-xs"><p class="text-slate-500">Pause, end &amp; save, or complete a question block to save it here.</p></div>
+<div id="qbHistoryReview" class="hidden space-y-3 border-t border-blue-200/60 dark:border-white/10 pt-4" aria-live="polite"></div>
 </div>
 <div class="surface rounded-3xl p-6 space-y-5">
 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
@@ -1723,18 +1724,70 @@ return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.
 }).filter(Boolean);
 }
 function renderBlockHistory() {
-var history = Array.isArray(state.blockHistory) ? state.blockHistory.slice(-30).reverse() : [];
+var allHistory = Array.isArray(state.blockHistory) ? state.blockHistory : [];
+pruneBlockHistoryReviewData();
+var history = allHistory.slice(-30).reverse();
 var countEl = document.getElementById('qbBlockCount');
 var listEl = document.getElementById('qbBlockHistory');
 if (!countEl || !listEl) return;
-countEl.textContent = history.length + (history.length === 1 ? ' block' : ' blocks');
+countEl.textContent = allHistory.length + (allHistory.length === 1 ? ' block' : ' blocks');
 listEl.innerHTML = history.length ? history.map(function (b) {
 var pct = b.total ? Math.round((b.score / b.total) * 100) : 0;
 var answered = Number.isFinite(Number(b.answered)) ? Number(b.answered) : Number(b.total || 0);
-var dateValue = b.completedAt || b.endedAt || '';
+var dateValue = b.lastUpdatedAt || b.completedAt || b.endedAt || b.pausedAt || '';
 var dateLabel = dateValue && !isNaN(new Date(dateValue).getTime()) ? new Date(dateValue).toLocaleString() : '';
-return '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-500/5 border border-blue-200/50 dark:border-white/10"><div><div class="font-bold">' + escapeHtml(b.specialty || 'All specialties') + ' • ' + escapeHtml(b.topic || 'Mixed topics') + ' • ' + escapeHtml(b.examStyle || 'College/MBBS') + ' • ' + escapeHtml(b.bankMode || 'Online Bank') + ' • ' + Number(b.total || 0) + ' questions</div><div class="mt-1 text-slate-500">' + escapeHtml(b.status || 'Completed') + ' • ' + answered + '/' + Number(b.total || 0) + ' answered' + (dateLabel ? ' • ' + escapeHtml(dateLabel) : '') + '</div></div><span class="font-mono text-[#10B981] font-bold">' + Number(b.score || 0) + '/' + Number(b.total || 0) + ' (' + pct + '%)</span></div>';
-}).join('') : '<p class="text-slate-500">End or complete a question block to save it here.</p>';
+var reviewAction = Array.isArray(b.questions) && b.questions.length && b.id
+? '<button type="button" data-review-block="' + escapeHtml(b.id) + '" class="px-3 py-1.5 rounded-lg bg-blue-500/10 text-[#0284C7] dark:text-[#00D2FF] font-bold hover:bg-blue-500/20">Review</button>'
+: '<span class="text-[10px] text-slate-400">Review not available</span>';
+return '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-500/5 border border-blue-200/50 dark:border-white/10"><div class="min-w-0 flex-1"><div class="font-bold">' + escapeHtml(b.specialty || 'All specialties') + ' • ' + escapeHtml(b.topic || 'Mixed topics') + ' • ' + escapeHtml(b.examStyle || 'College/MBBS') + ' • ' + escapeHtml(b.bankMode || 'Online Bank') + ' • ' + Number(b.total || 0) + ' questions</div><div class="mt-1 text-slate-500">' + escapeHtml(b.status || 'Completed') + ' • ' + answered + '/' + Number(b.total || 0) + ' answered' + (dateLabel ? ' • ' + escapeHtml(dateLabel) : '') + '</div></div><span class="font-mono text-[#10B981] font-bold">' + Number(b.score || 0) + '/' + Number(b.total || 0) + ' (' + pct + '%)</span>' + reviewAction + '</div>';
+}).join('') : '<p class="text-slate-500">Pause, end &amp; save, or complete a question block to save it here.</p>';
+}
+function pruneBlockHistoryReviewData() {
+var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
+var remaining = 350000;
+for (var i = history.length - 1; i >= 0; i--) {
+var entry = history[i];
+if (!entry || !Array.isArray(entry.questions)) continue;
+var bytes = 0;
+try {
+var serialized = JSON.stringify({ questions: entry.questions, submitted: entry.submitted || {} });
+bytes = typeof TextEncoder === 'function' ? new TextEncoder().encode(serialized).length : serialized.length;
+} catch (e) { bytes = remaining + 1; }
+if (bytes > remaining && i !== history.length - 1) {
+delete entry.questions;
+delete entry.submitted;
+entry.reviewUnavailable = true;
+} else {
+remaining -= bytes;
+entry.reviewUnavailable = false;
+}
+}
+}
+function reviewSavedBlock(blockId) {
+var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
+var block = history.find(function (entry) { return entry && entry.id === blockId; });
+var panel = document.getElementById('qbHistoryReview');
+if (!panel || !block || !Array.isArray(block.questions) || !block.questions.length) { showToast('The saved question review is not available for this block.'); return; }
+var questionCards = block.questions.map(function (q, index) {
+q = q || {};
+var selected = block.submitted && block.submitted[index] ? String(block.submitted[index]) : '';
+var correct = String(q.correct || '').toUpperCase();
+var options = Array.isArray(q.options) ? q.options : [];
+var optionRows = options.map(function (option) {
+option = option || {};
+var letter = String(option.letter || '').toUpperCase();
+var isCorrect = letter === correct;
+var isSelected = letter === selected;
+var tone = isCorrect ? 'border-emerald-500/40 bg-emerald-500/10' : (isSelected ? 'border-rose-500/40 bg-rose-500/10' : 'border-blue-200/50 dark:border-white/10 bg-blue-500/5');
+var label = isCorrect && isSelected ? 'Your answer • Correct answer' : (isCorrect ? 'Correct answer' : (isSelected ? 'Your answer' : ''));
+return '<div class="p-3 rounded-xl border ' + tone + ' space-y-1.5"><div class="flex flex-wrap items-center gap-2"><span class="font-mono font-bold">' + escapeHtml(letter) + '</span>' + (label ? '<span class="text-[10px] font-bold">' + escapeHtml(label) + '</span>' : '') + '</div><p>' + escapeHtml(option.text || '') + '</p><p class="text-slate-500 dark:text-slate-400"><span class="font-semibold">Explanation:</span> ' + escapeHtml(option.why || 'No explanation was saved for this option.') + '</p></div>';
+}).join('');
+var selectedLabel = selected ? 'Your answer: ' + selected : 'Not answered';
+return '<article class="rounded-2xl border border-blue-200/60 dark:border-white/10 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-extrabold">Question ' + (index + 1) + ' • ' + escapeHtml(q.specialty || block.specialty || 'Clinical Medicine') + ' • ' + escapeHtml(q.topic || '') + '</h4><span class="text-[11px] font-bold ' + (selected === correct ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500') + '">' + escapeHtml(selectedLabel) + ' • Correct answer: ' + escapeHtml(correct || '—') + '</span></div><p class="font-semibold leading-relaxed">' + escapeHtml(q.stem || '') + '</p><div class="space-y-2">' + optionRows + '</div>' + (q.pearl ? '<p class="rounded-xl bg-amber-500/10 p-3 text-xs"><span class="font-bold">Key takeaway:</span> ' + escapeHtml(q.pearl) + '</p>' : '') + (q.ref ? '<p class="text-[10px] text-slate-500">Reference: ' + escapeHtml(q.ref) + '</p>' : '') + '</article>';
+}).join('');
+var title = (block.topic || 'Question block') + ' • ' + (block.examStyle || 'College/MBBS');
+panel.innerHTML = '<div class="flex flex-wrap items-start justify-between gap-3"><div><h4 class="font-extrabold text-base">Review saved block</h4><p class="mt-1 text-xs text-slate-500">' + escapeHtml(title) + ' • ' + escapeHtml(block.status || 'Saved') + ' • Score ' + Number(block.score || 0) + '/' + Number(block.total || block.questions.length) + ' • ' + Number(block.answered || 0) + '/' + Number(block.total || block.questions.length) + ' answered</p></div><button type="button" data-close-history-review class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Close review</button></div>' + questionCards;
+panel.classList.remove('hidden');
 }
 function updateQbankSessionControls() {
 var block = state.activeBlock;
@@ -1775,14 +1828,16 @@ if (!block) return;
 var answeredKeys = Object.keys(state.submitted || {}).filter(function (key) { return Boolean(state.submitted[key]); });
 var total = state.questions.length || Number(block.total || block.requestedCount || 0);
 var score = state.questions.reduce(function (sum, question, index) { return sum + (state.submitted[index] === question.correct ? 1 : 0); }, 0);
+var now = new Date().toISOString();
 block.status = status;
 block.historySaved = true;
-var record = { id: block.id, specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', total: total, answered: answeredKeys.length, score: score, status: status, completedAt: status === 'Completed' ? new Date().toISOString() : null, endedAt: status === 'Completed' ? null : new Date().toISOString() };
+var record = { id: block.id, specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), submitted: Object.assign({}, state.submitted || {}), currentQuestionIndex: Number(state.qIdx) || 0 };
 if (!Array.isArray(state.blockHistory)) state.blockHistory = [];
 var existing = state.blockHistory.findIndex(function (item) { return item.id === record.id; });
 if (existing >= 0) state.blockHistory[existing] = record;
 else state.blockHistory.push(record);
 if (state.blockHistory.length > 100) state.blockHistory = state.blockHistory.slice(-100);
+pruneBlockHistoryReviewData();
 renderBlockHistory();
 scheduleCloudSync();
 }
@@ -1801,6 +1856,8 @@ function toggleQbankPause() {
 var block = state.activeBlock;
 if (!block || block.completed || block.ended || !state.questions.length || state.qbankGenerating) return;
 block.paused = !block.paused;
+if (block.paused) saveCurrentBlockToHistory('Paused');
+else if (block.historySaved) saveCurrentBlockToHistory('In progress');
 updateQbankSessionControls();
 renderQuestion();
 scheduleCloudSync();
@@ -1895,7 +1952,7 @@ var note = document.getElementById('qbBankModeNote');
 var availability = document.getElementById('qbBankAvailability');
 if (availability) availability.textContent = '';
 if (mode === 'online') {
-note.textContent = 'Online Bank generates original questions on demand. Check the answer breakdown and sources.';
+note.textContent = 'AI Bank: Online Question Bank: AI-generated content may contain errors. For educational purposes only. Always verify with trusted medical references.';
 updateQbankSessionControls();
 return;
 }
@@ -1904,7 +1961,7 @@ var embeddedCounts = Object.keys(embeddedPacks).map(function (key) { return Arra
 var totalEmbeddedCount = embeddedCounts.reduce(function (sum, count) { return sum + count; }, 0);
 var sameCountPerStyle = embeddedCounts.length > 0 && embeddedCounts.every(function (count) { return count === embeddedCounts[0]; });
 if (availability && totalEmbeddedCount > 0) availability.textContent = totalEmbeddedCount.toLocaleString() + ' questions available offline' + (sameCountPerStyle ? ' • ' + embeddedCounts[0] + ' per exam style' : '');
-note.textContent = 'Cardiora Bank is an active offline study bank. Check answer explanations carefully.';
+note.textContent = 'Cardiora Question Bank: Content under review. For educational purposes only.';
 updateQbankSessionControls();
 }
 function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, diff, count) {
@@ -2776,6 +2833,15 @@ document.getElementById('qbExamStyle').value,
 });
 document.getElementById('qbPauseBtn').addEventListener('click', toggleQbankPause);
 document.getElementById('qbEndBtn').addEventListener('click', endQbankBlock);
+var qbBlockHistoryEl = document.getElementById('qbBlockHistory');
+if (qbBlockHistoryEl) qbBlockHistoryEl.addEventListener('click', function (event) {
+var reviewButton = event.target.closest('[data-review-block]');
+if (reviewButton && qbBlockHistoryEl.contains(reviewButton)) reviewSavedBlock(reviewButton.getAttribute('data-review-block'));
+});
+var qbHistoryReviewEl = document.getElementById('qbHistoryReview');
+if (qbHistoryReviewEl) qbHistoryReviewEl.addEventListener('click', function (event) {
+if (event.target.closest('[data-close-history-review]')) { qbHistoryReviewEl.classList.add('hidden'); qbHistoryReviewEl.innerHTML = ''; }
+});
 document.getElementById('qbSubmitBtn').addEventListener('click', function () {
 if (state.activeBlock && (state.activeBlock.paused || state.activeBlock.completed || state.activeBlock.ended)) { showToast('Resume the block before answering.'); return; }
 if (!state.pickedOpt) { showToast('Select an option (A–E) first'); return; }
@@ -2802,6 +2868,7 @@ answeredAt: new Date().toISOString()
 });
 if (state.qHistory.length > 200) state.qHistory = state.qHistory.slice(-200);
 finishCurrentBlockIfComplete();
+if (state.activeBlock && state.activeBlock.historySaved && !state.activeBlock.completed && !state.activeBlock.ended) saveCurrentBlockToHistory('In progress');
 renderWeakness();
 renderQuestion();
 scheduleCloudSync();
