@@ -3625,11 +3625,29 @@ authMessage.textContent = formatFirebaseError(err);
 });
 signOutBtn.addEventListener("click", async () => {
 if (typeof window.clearPendingCheckout === "function") window.clearPendingCheckout();
-if (auth.currentUser && cloudSyncReady) {
-await syncProgressToFirestoreNow();
-}
+signOutBtn.disabled = true;
+let syncFailed = false;
+try {
+if (auth.currentUser && cloudSyncReady) await syncProgressToFirestoreNow();
+} catch (err) {
+syncFailed = true;
+console.error("Progress sync failed during sign-out:", err);
+} finally {
 cloudSyncReady = false;
+try {
 await signOut(auth);
+if (syncFailed) {
+authMessage.style.color = "#F59E0B";
+authMessage.textContent = "You are signed out, but your latest study progress could not be synced. Please check your connection before signing out next time.";
+}
+} catch (err) {
+console.error("Firebase sign-out failed:", err);
+authMessage.style.color = "#FF4D6D";
+authMessage.textContent = "Could not sign out: " + formatFirebaseError(err);
+} finally {
+signOutBtn.disabled = false;
+}
+}
 });
 async function checkPaidAccessInFirestore(user, forceWorkerSync = false) {
 if (!user) {
