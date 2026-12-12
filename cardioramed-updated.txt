@@ -1650,10 +1650,12 @@ return;
 updateQbankSessionControls();
 document.getElementById('qbNumBadge').textContent = 'Q' + (state.qIdx + 1) + ' / ' + state.questions.length;
 document.getElementById('qbDiffTag').textContent = q.diff.toUpperCase();
-document.getElementById('qbTopicTag').textContent = q.specialty + ' • ' + q.topic;
+var topicTag = document.getElementById('qbTopicTag');
+var sub = state.submitted[state.qIdx];
+topicTag.textContent = q.specialty + ' • ' + q.topic;
+topicTag.classList.toggle('hidden', !sub);
 document.getElementById('qbScoreTag').textContent = 'Score: ' + state.score + ' / ' + state.attempted;
 document.getElementById('qbStem').textContent = q.stem;
-var sub = state.submitted[state.qIdx];
 var blockLocked = Boolean(state.activeBlock && (state.activeBlock.paused || state.activeBlock.completed || state.activeBlock.ended));
 var optsEl = document.getElementById('qbOptions');
 optsEl.innerHTML = q.options.map(function (o) {
