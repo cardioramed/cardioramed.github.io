@@ -14,18 +14,20 @@ service cloud.firestore {
 
       // Preserve the one-device lock. Subscription fields cannot be changed
       // by the browser; progress and profile synchronization can still update.
+      // Legacy random browser IDs may be upgraded exactly once, during a fresh
+      // authenticated session, to the stable cross-browser device ID (v2).
       allow update: if request.auth != null
                     && request.auth.uid == userId
                     && (!('lockedDeviceId' in resource.data)
                         || resource.data.lockedDeviceId == request.resource.data.lockedDeviceId
-                        || (((!('deviceLockMigrationComplete' in resource.data)
-                              || resource.data.deviceLockMigrationComplete == false)
+                        || (((!('deviceLockVersion' in resource.data)
+                              || resource.data.deviceLockVersion < 2)
                              && request.resource.data.deviceLockMigrationComplete == true
+                             && request.resource.data.deviceLockVersion == 2
                              && request.auth.token.auth_time >= request.time.toMillis() / 1000 - 600)))
-                    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['deviceLockMigrationComplete'])
-                        || request.resource.data.deviceLockMigrationComplete == true)
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-                      'email', 'lockedDeviceId', 'progress', 'lastUpdated', 'deviceLockMigrationComplete'
+                      'email', 'lockedDeviceId', 'progress', 'lastUpdated',
+                      'deviceLockVersion', 'deviceLockMigrationComplete'
                     ]);
 
       match /questionBlocks/{blockId} {
