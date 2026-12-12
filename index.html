@@ -1401,34 +1401,38 @@ if (label) showToast('+' + pts + ' XP • ' + label);
 scheduleCloudSync();
 }
 var AI_QUESTION_LIMIT = 50;
-var AI_QUESTION_WINDOW_MS = 24 * 60 * 60 * 1000;
 function refreshAiQuestionWindow() {
-var started = state.aiQuestionWindowStartedAt ? new Date(state.aiQuestionWindowStartedAt).getTime() : 0;
-if (!started || Date.now() - started >= AI_QUESTION_WINDOW_MS) {
-state.aiQuestionWindowStartedAt = new Date().toISOString();
+if (!isPro()) return AI_QUESTION_LIMIT;
+var utcDay = new Date().toISOString().slice(0, 10);
+var started = state.aiQuestionWindowStartedAt ? new Date(state.aiQuestionWindowStartedAt) : null;
+var recordedDay = started && Number.isFinite(started.getTime()) ? started.toISOString().slice(0, 10) : '';
+if (recordedDay !== utcDay) {
+state.aiQuestionWindowStartedAt = utcDay + 'T00:00:00.000Z';
 state.aiQuestionWindowCount = 0;
 }
 return Math.max(0, AI_QUESTION_LIMIT - Number(state.aiQuestionWindowCount || 0));
 }
 function recordAiQuestionUsage(count) {
+if (!isPro()) return;
 refreshAiQuestionWindow();
 state.aiQuestionWindowCount = Math.min(AI_QUESTION_LIMIT, Number(state.aiQuestionWindowCount || 0) + Math.max(0, Number(count) || 0));
-state.aiQuestionWindowStartedAt = state.aiQuestionWindowStartedAt || new Date().toISOString();
+state.aiQuestionWindowStartedAt = state.aiQuestionWindowStartedAt || new Date().toISOString().slice(0, 10) + 'T00:00:00.000Z';
 scheduleCloudSync();
 }
 function syncQuotas() {
 var qLeft = Math.max(0, 5 - state.qDailyUsed);
 var aiLeft = Math.max(0, 4 - state.aiUsed);
-var aiQuestionLeft = refreshAiQuestionWindow();
-document.getElementById('topQbankBadge').innerHTML = isPro()
-? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiQuestionLeft + '/50 AI • 24H</span>'
-: '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>' + qLeft + '/5 Free • ' + aiQuestionLeft + '/50 AI</span>';
+var paid = isPro();
+var aiQuestionLeft = paid ? refreshAiQuestionWindow() : 0;
+document.getElementById('topQbankBadge').innerHTML = paid
+? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiQuestionLeft + '/50 AI • TODAY</span>'
+ : '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>' + qLeft + '/5 Free • questions/day</span>';
 document.getElementById('topTutorBadge').innerHTML = isPro() ? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>100 AI/DAY</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiLeft + ' AI Left</span>';
 document.getElementById('qbankDailyBadge').textContent = isPro()
-? aiQuestionLeft + ' / 50 AI Questions Left • rolling 24h'
-: qLeft + ' / 5 Free Questions • ' + aiQuestionLeft + ' / 50 AI Questions';
+? aiQuestionLeft + ' / 50 AI Questions Left • today (UTC)'
+: qLeft + ' / 5 Free Questions Left • daily limit';
 document.getElementById('tutorQuotaPill').textContent = isPro() ? 'PAID • 100 AI/DAY' : aiLeft + ' / 4 Free AI Left';
-document.getElementById('qbankLimitBanner').classList.toggle('hidden', isPro() || qLeft > 0);
+document.getElementById('qbankLimitBanner').classList.toggle('hidden', paid || qLeft > 0);
 }
 // Navigation Switcher
 function switchView(viewName) {
@@ -2169,9 +2173,9 @@ if (n > rem) { n = rem; document.getElementById('qbCount').value = String(n); }
 selectedTopics = Array.isArray(selectedTopics) ? selectedTopics : [];
 examStyle = examStyle || (document.getElementById('qbExamStyle') ? document.getElementById('qbExamStyle').value : 'College/MBBS');
 bankMode = bankMode || 'online';
-if (bankMode !== 'cardiora') {
+if (bankMode !== 'cardiora' && isPro()) {
 var aiRemaining = refreshAiQuestionWindow();
-if (aiRemaining <= 0) { syncQuotas(); showToast('50 AI questions used. Try again after your rolling 24-hour window resets.'); return; }
+if (aiRemaining <= 0) { syncQuotas(); showToast('50 AI questions used. Try again after the daily UTC reset.'); return; }
 if (n > aiRemaining) { n = aiRemaining; document.getElementById('qbCount').value = String(n); }
 }
 var requestedTopics = selectedTopics.concat(topicVal ? [topicVal] : []);
@@ -3445,7 +3449,7 @@ body: '<p><strong>Educational purpose:</strong> CardioraMed provides study tools
 },
 privacy: {
 title: 'Privacy Policy',
-body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, and study progress (XP, Q-Bank history, and flashcards) securely in Firebase.</p><p><strong>2. How We Use Data:</strong> Your data is used solely to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>3. Third-Party Services:</strong> We use Google Firebase for authentication/database storage and Ko-fi for payment processing. We never sell your personal information.</p><p><strong>4. Privacy-friendly analytics:</strong> We use Cloudflare Web Analytics to measure aggregate website usage and performance, such as page visits, device/browser categories, approximate location, and referral information. It is used for site improvement and is not intended to identify anonymous visitors by name or email. Subscription and account information is handled separately through Firebase, Ko-fi, and the CardioraMed payment-verification service.</p>'
+body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, a browser-device identifier used to enforce the one-device sign-in restriction, and study progress (XP, Q-Bank history, and flashcards) in Firebase. The device identifier is also stored in your browser; on CardioraMed custom domains, a first-party cookie shares it between the apex and www hostnames.</p><p><strong>2. How We Use Data:</strong> Your data is used solely to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>3. Third-Party Services:</strong> We use Google Firebase for authentication/database storage and Ko-fi for payment processing. We never sell your personal information.</p><p><strong>4. Privacy-friendly analytics:</strong> We use Cloudflare Web Analytics to measure aggregate website usage and performance, such as page visits, device/browser categories, approximate location, and referral information. It is used for site improvement and is not intended to identify anonymous visitors by name or email. Subscription and account information is handled separately through Firebase, Ko-fi, and the CardioraMed payment-verification service.</p>'
 },
 disclaimer: {
 title: 'Medical Disclaimer',
@@ -3998,13 +4002,23 @@ await Promise.all(blocks.filter((item) => item && item.id).map((item) => window.
 };
 
 function getCardioraDeviceId() {
+const shareAcrossCardioraHosts = ["www.cardioramed.com", "cardioramed.com"].includes(window.location.hostname);
 let id = null;
-try { id = localStorage.getItem("cardioramed_device_id"); } catch (e) {}
+if (shareAcrossCardioraHosts) {
+try {
+const cookie = document.cookie.split(";").map((part) => part.trim()).find((part) => part.startsWith("cardioramed_device_id="));
+if (cookie) id = decodeURIComponent(cookie.slice("cardioramed_device_id=".length));
+} catch (e) {}
+}
+if (!id) { try { id = localStorage.getItem("cardioramed_device_id"); } catch (e) {} }
 if (!id) {
 id = (window.crypto && typeof window.crypto.randomUUID === "function")
 ? "dev_" + window.crypto.randomUUID()
 : "dev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
+}
 try { localStorage.setItem("cardioramed_device_id", id); } catch (e) {}
+if (shareAcrossCardioraHosts) {
+try { document.cookie = "cardioramed_device_id=" + encodeURIComponent(id) + "; Domain=.cardioramed.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch (e) {}
 }
 return id;
 }
@@ -4049,6 +4063,7 @@ syncProgressToFirestoreNow();
 
 async function verifySingleDeviceAndLoadProgress(user) {
 const currentDeviceId = getCardioraDeviceId();
+const onCustomDomain = ["www.cardioramed.com", "cardioramed.com"].includes(window.location.hostname);
 const userRef = doc(db, "users", user.uid);
 const docSnap = await getDoc(userRef);
 
@@ -4056,7 +4071,7 @@ if (!docSnap.exists()) {
 const initialProgress = typeof window.exportCardioraProgressSnapshot === "function"
 ? window.exportCardioraProgressSnapshot()
 : {};
-await setDoc(userRef, {
+const initialUserData = {
 email: user.email || "",
 hasPaid: false,
 plan: "free",
@@ -4064,28 +4079,36 @@ lockedDeviceId: currentDeviceId,
 createdAt: serverTimestamp(),
 lastUpdated: serverTimestamp(),
 progress: initialProgress
-}, { merge: true });
+};
+if (onCustomDomain) initialUserData.deviceLockMigrationComplete = true;
+await setDoc(userRef, initialUserData, { merge: true });
 return { allowed: true, progress: initialProgress, userData: { hasPaid: false, plan: "free" } };
 }
 
 const userData = docSnap.data() || {};
+let migrationComplete = userData.deviceLockMigrationComplete === true;
 if (userData.lockedDeviceId && userData.lockedDeviceId !== currentDeviceId) {
-// A browser has a different localStorage namespace on a custom domain.
-// Allow the one-time migration from GitHub Pages to the new CardioraMed domain.
-const migrationHosts = ["www.cardioramed.com", "cardioramed.com"];
-const onCustomDomain = migrationHosts.includes(window.location.hostname);
-if (onCustomDomain) {
+// The custom domain has a separate localStorage namespace. Permit a one-time
+// migration, then preserve the one-device lock for later sign-ins.
+if (onCustomDomain && !migrationComplete) {
 await updateDoc(userRef, {
 lockedDeviceId: currentDeviceId,
+deviceLockMigrationComplete: true,
 lastUpdated: serverTimestamp()
 });
+migrationComplete = true;
 } else {
 return { allowed: false, reason: "device_locked" };
 }
 }
 
 if (!userData.lockedDeviceId) {
-await updateDoc(userRef, { lockedDeviceId: currentDeviceId });
+const deviceUpdate = { lockedDeviceId: currentDeviceId };
+if (onCustomDomain) deviceUpdate.deviceLockMigrationComplete = true;
+await updateDoc(userRef, deviceUpdate);
+migrationComplete = onCustomDomain;
+} else if (onCustomDomain && !migrationComplete) {
+await updateDoc(userRef, { deviceLockMigrationComplete: true, lastUpdated: serverTimestamp() });
 }
 
 let savedProgress = userData.progress || null;

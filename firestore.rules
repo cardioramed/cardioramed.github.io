@@ -17,9 +17,15 @@ service cloud.firestore {
       allow update: if request.auth != null
                     && request.auth.uid == userId
                     && (!('lockedDeviceId' in resource.data)
-                        || resource.data.lockedDeviceId == request.resource.data.lockedDeviceId)
+                        || resource.data.lockedDeviceId == request.resource.data.lockedDeviceId
+                        || (((!('deviceLockMigrationComplete' in resource.data)
+                              || resource.data.deviceLockMigrationComplete == false)
+                             && request.resource.data.deviceLockMigrationComplete == true
+                             && request.auth.token.auth_time >= request.time.toMillis() / 1000 - 600)))
+                    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['deviceLockMigrationComplete'])
+                        || request.resource.data.deviceLockMigrationComplete == true)
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-                      'email', 'lockedDeviceId', 'progress', 'lastUpdated'
+                      'email', 'lockedDeviceId', 'progress', 'lastUpdated', 'deviceLockMigrationComplete'
                     ]);
 
       match /questionBlocks/{blockId} {
