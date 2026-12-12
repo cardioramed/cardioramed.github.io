@@ -1400,7 +1400,7 @@ document.getElementById('xpBadge').textContent = state.xp + ' XP';
 if (label) showToast('+' + pts + ' XP • ' + label);
 scheduleCloudSync();
 }
-var AI_QUESTION_LIMIT = 100;
+var AI_QUESTION_LIMIT = 50;
 var AI_QUESTION_WINDOW_MS = 24 * 60 * 60 * 1000;
 function refreshAiQuestionWindow() {
 var started = state.aiQuestionWindowStartedAt ? new Date(state.aiQuestionWindowStartedAt).getTime() : 0;
@@ -1421,12 +1421,12 @@ var qLeft = Math.max(0, 5 - state.qDailyUsed);
 var aiLeft = Math.max(0, 4 - state.aiUsed);
 var aiQuestionLeft = refreshAiQuestionWindow();
 document.getElementById('topQbankBadge').innerHTML = isPro()
-? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiQuestionLeft + '/100 AI • 24H</span>'
-: '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>' + qLeft + '/5 Free • ' + aiQuestionLeft + '/100 AI</span>';
+? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiQuestionLeft + '/50 AI • 24H</span>'
+: '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>' + qLeft + '/5 Free • ' + aiQuestionLeft + '/50 AI</span>';
 document.getElementById('topTutorBadge').innerHTML = isPro() ? '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>100 AI/DAY</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span><span>' + aiLeft + ' AI Left</span>';
 document.getElementById('qbankDailyBadge').textContent = isPro()
-? aiQuestionLeft + ' / 100 AI Questions Left • rolling 24h'
-: qLeft + ' / 5 Free Questions • ' + aiQuestionLeft + ' / 100 AI Questions';
+? aiQuestionLeft + ' / 50 AI Questions Left • rolling 24h'
+: qLeft + ' / 5 Free Questions • ' + aiQuestionLeft + ' / 50 AI Questions';
 document.getElementById('tutorQuotaPill').textContent = isPro() ? 'PAID • 100 AI/DAY' : aiLeft + ' / 4 Free AI Left';
 document.getElementById('qbankLimitBanner').classList.toggle('hidden', isPro() || qLeft > 0);
 }
@@ -2171,7 +2171,7 @@ examStyle = examStyle || (document.getElementById('qbExamStyle') ? document.getE
 bankMode = bankMode || 'online';
 if (bankMode !== 'cardiora') {
 var aiRemaining = refreshAiQuestionWindow();
-if (aiRemaining <= 0) { syncQuotas(); showToast('100 AI questions used. Try again after your rolling 24-hour window resets.'); return; }
+if (aiRemaining <= 0) { syncQuotas(); showToast('50 AI questions used. Try again after your rolling 24-hour window resets.'); return; }
 if (n > aiRemaining) { n = aiRemaining; document.getElementById('qbCount').value = String(n); }
 }
 var requestedTopics = selectedTopics.concat(topicVal ? [topicVal] : []);
