@@ -4685,16 +4685,13 @@ const cred = await createUserWithEmailAndPassword(auth, email, password);
 await sendEmailVerification(cred.user);
 authMessage.style.color = "#10B981";
 authMessage.textContent = "Verification link sent to " + email + ". Please check your inbox and verify before signing in.";
-await signOut(auth);
 } else {
 const cred = await signInWithEmailAndPassword(auth, email, password);
 await reload(cred.user);
 if (!cred.user.emailVerified) {
 await sendEmailVerification(cred.user);
 authMessage.style.color = "#F59E0B";
-authMessage.textContent = "Email not verified yet. A new verification email was sent to " + email + ".";
-await signOut(auth);
-return;
+authMessage.textContent = "Email not verified yet. A verification email was sent to " + email + ". Your account can still load any admin-granted access.";
 }
 await cred.user.getIdToken(true);
 }
@@ -4923,7 +4920,7 @@ window.currentCardioraUser = user || null;
 window.cardioraAuthReady = true;
 window.dispatchEvent(new Event('cardiora-auth-ready'));
 const isGoogle = user && user.providerData && user.providerData.some((p) => p.providerId === "google.com");
-if (user && (user.emailVerified || isGoogle)) {
+if (user) {
 let deviceCheck;
 try {
 deviceCheck = await verifySingleDeviceAndLoadProgress(user);
