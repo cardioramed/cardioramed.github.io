@@ -1687,9 +1687,11 @@ loadGuestQuota();
 function normalizeSubscriptionPlan(planName) {
 var raw = String(planName == null ? '' : planName).trim().toLowerCase().replace(/[\s-]+/g, '_');
 if (raw === 'trial' || raw === 'free_trial' || raw === 'freetrial') return 'trial';
-if (raw === 'master' || raw === 'clinical_master' || raw === 'clinicalmaster' || raw === 'yearly' || raw === 'annual' || raw === 'paid_master') return 'master';
-if (raw === 'pro' || raw === 'student_pro' || raw === 'studentpro' || raw === 'monthly' || raw === 'paid_pro') return 'pro';
-return raw === 'free' || raw === 'starter' || raw === 'none' ? 'free' : 'pro';
+if (raw === 'free' || raw === 'starter' || raw === 'none' || raw === 'inactive' || raw === 'expired') return 'free';
+var compact = raw.replace(/_/g, '');
+if (raw === 'master' || raw === 'clinical_master' || raw === 'clinicalmaster' || raw === 'yearly' || raw === 'annual' || raw === 'paid_master' || compact.indexOf('clinicalmaster') !== -1 || compact.indexOf('master') !== -1 || compact.indexOf('annual') !== -1 || compact.indexOf('yearly') !== -1) return 'master';
+if (raw === 'pro' || raw === 'student_pro' || raw === 'studentpro' || raw === 'monthly' || raw === 'paid_pro' || compact.indexOf('studentpro') !== -1 || compact.indexOf('pro') !== -1 || compact.indexOf('monthly') !== -1) return 'pro';
+return 'pro';
 }
 function isPro() {
 return normalizeSubscriptionPlan(state.plan) !== 'free';
@@ -4813,12 +4815,19 @@ body: JSON.stringify({ uid: user.uid, email: user.email || "" })
 });
 if (verifyRes.ok) {
 const vData = await verifyRes.json();
-if (!vData || typeof vData.hasPaid !== "boolean" || vData.requiresEmailVerification) {
+var workerPlanText = vData && typeof vData.plan === 'string' ? vData.plan.trim() : '';
+var workerPlan = normalizeSubscriptionPlan(workerPlanText);
+var workerPaidFlag = vData && (vData.hasPaid === true || vData.paid === true || vData.isPaid === true || vData.subscriptionActive === true || String(vData.hasPaid).toLowerCase() === 'true' || String(vData.paid).toLowerCase() === 'true');
+var workerExplicitPaidPlan = Boolean(workerPlanText) && workerPlan !== 'free' && workerPlan !== 'trial';
+if (!vData || vData.requiresEmailVerification) {
 verificationUnavailable = true;
 verificationMessage = "We could not confirm your subscription status. Please sign in again with a verified email, then retry. Your account has not been changed and no trial has been started.";
-} else if (vData.hasPaid) {
+} else if (workerPaidFlag || workerExplicitPaidPlan) {
 paid = true;
-activePlan = normalizeSubscriptionPlan(vData.plan);
+activePlan = workerPlan === 'trial' ? 'pro' : workerPlan;
+} else if (vData.hasPaid === false || String(vData.hasPaid).toLowerCase() === 'false') {
+paid = false;
+activePlan = 'free';
 }
 } else {
 verificationUnavailable = true;

@@ -20,6 +20,8 @@ const cases = [
   ['clinical-master', 'master'],
   ['master', 'master'],
   ['annual', 'master'],
+  ['Clinical Master Plan', 'master'],
+  ['Student Pro Monthly', 'pro'],
 ];
 for (const [input, expected] of cases) {
   assert.equal(normalize(input), expected, `${input} should normalize to ${expected}`);
@@ -29,7 +31,8 @@ assert.equal(normalize(undefined), 'pro', 'a paid record with no plan defaults s
 for (const marker of [
   'pricingFreeStatus', 'pricingProStatus', 'pricingMasterStatus',
   'pricingFreeButton', 'pricingProButton', 'pricingMasterButton',
-  'PAID • ACTIVE', 'normalizeSubscriptionPlan(vData.plan)',
+  'PAID • ACTIVE', 'workerPlanText',
+  'workerExplicitPaidPlan', 'vData.paid',
 ]) {
   assert.ok(source.includes(marker), `Pricing/subscription marker missing: ${marker}`);
 }
