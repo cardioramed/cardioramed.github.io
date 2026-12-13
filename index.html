@@ -3080,6 +3080,8 @@ m.classList.add('flex');
 window.syncCardioraPaidState = function (isPaid, planName, userObj) {
 window.cardioraUserPaid = Boolean(isPaid);
 window.cardioraAccessLocked = Boolean(userObj && !isPaid);
+var trialBanner = document.getElementById('trialBanner');
+if (trialBanner) trialBanner.classList.toggle('hidden', Boolean(isPaid));
 if (isPaid) {
 state.plan = planName || 'pro';
 try { localStorage.setItem('cm_plan', state.plan); } catch (e) {}
@@ -4173,6 +4175,8 @@ import {
 getAuth,
 GoogleAuthProvider,
 signInWithPopup,
+signInWithRedirect,
+getRedirectResult,
 signInWithEmailAndPassword,
 sendPasswordResetEmail,
 createUserWithEmailAndPassword,
@@ -4470,8 +4474,14 @@ return "This email is already registered. Switch to Sign In or click 'Continue w
 if (code === "auth/weak-password") {
 return "Password must be at least 6 characters.";
 }
-if (code === "auth/popup-blocked") {
-return "Popup was blocked by your browser. Please allow popups or sign in with Email.";
+if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+return "This browser does not support the Google pop-up. We will retry with secure redirect sign-in.";
+}
+if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+return "Google sign-in was closed before completion. Please try again.";
+}
+if (code === "auth/unauthorized-domain") {
+return "This website domain is not authorized for Google sign-in yet. Please use Email sign-in or contact support.";
 }
 return err && err.message ? err.message : "Authentication failed.";
 }
@@ -4499,14 +4509,42 @@ forgotPasswordBtn.disabled = false;
 forgotPasswordBtn.textContent = "Forgot password?";
 }
 });
+function shouldUseGoogleRedirect() {
+return /iphone|ipad|ipod|android/i.test(navigator.userAgent || "")
+|| (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+}
+async function finishGoogleRedirectIfPresent() {
+try {
+await getRedirectResult(auth);
+} catch (err) {
+console.error("Google redirect sign-in failed:", err);
+if (authModal && !authModal.classList.contains("hidden")) {
+authMessage.style.color = "#FF4D6D";
+authMessage.textContent = formatFirebaseError(err);
+}
+}
+}
+finishGoogleRedirectIfPresent();
 googleSignInBtn.addEventListener("click", async () => {
 if (googleSignInBtn.disabled) return;
 setAuthBusy(true);
 authMessage.style.color = "#00D2FF";
-authMessage.textContent = "Opening Google Sign-In...";
+authMessage.textContent = shouldUseGoogleRedirect() ? "Opening secure Google Sign-In..." : "Opening Google Sign-In...";
 try {
+if (shouldUseGoogleRedirect()) {
+await signInWithRedirect(auth, googleProvider);
+return;
+}
 await signInWithPopup(auth, googleProvider);
 } catch (err) {
+if (err && ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/internal-error"].includes(err.code)) {
+try {
+await signInWithRedirect(auth, googleProvider);
+return;
+} catch (redirectErr) {
+err = redirectErr;
+}
+}
 authMessage.style.color = "#FF4D6D";
 authMessage.textContent = formatFirebaseError(err);
 } finally {
@@ -4574,63 +4612,53 @@ signOutBtn.disabled = false;
 });
 async function checkPaidAccessInFirestore(user, forceWorkerSync = false) {
 if (!user) {
-if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(false, "free", null);
-}
+if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", null);
 return false;
 }
 try {
 const userRef = doc(db, "users", user.uid);
 const snap = await getDoc(userRef);
 const data = snap.exists() ? snap.data() : {};
-const trial = getTrialState(data);
-if (trial.active) {
-updateTrialBanner(trial);
-window.syncCardioraPaidState(true, "trial", user);
-return true;
-}
-if (trial.available || trial.expired) updateTrialBanner(trial);
 let paid = Boolean(data.hasPaid);
 let activePlan = data.plan || "pro";
-if (paid && data.expiresAt && typeof data.expiresAt.toDate === "function") {
-if (data.expiresAt.toDate() <= new Date()) {
+if (paid && data.expiresAt && typeof data.expiresAt.toDate === "function" && data.expiresAt.toDate() <= new Date()) {
 paid = false;
 activePlan = "free";
 }
-}
+// Recheck with the trusted worker whenever Firestore is not already positive,
+// and when the user explicitly presses Verify payment.
 if ((!paid || forceWorkerSync) && window.CARDIORAMED_API_BASE) {
 try {
 const idToken = await user.getIdToken();
 const verifyRes = await fetch(window.CARDIORAMED_API_BASE.replace(/\/+$/, "") + "/verify-subscription", {
 method: "POST",
-headers: {
-"Content-Type": "application/json",
-"Authorization": "Bearer " + idToken
-},
-body: JSON.stringify({
-uid: user.uid,
-email: user.email || ""
-})
+headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
+body: JSON.stringify({ uid: user.uid, email: user.email || "" })
 });
 if (verifyRes.ok) {
 const vData = await verifyRes.json();
 if (vData && vData.hasPaid) {
 paid = true;
 activePlan = vData.plan || "pro";
-// The trusted worker owns Firestore entitlement fields; the browser only applies the verified session state.
 }
 }
-} catch (syncErr) {}
+} catch (syncErr) {
+console.warn("Trusted subscription verification unavailable:", syncErr);
 }
-if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(paid, activePlan, user);
 }
-return paid;
+if (paid) {
+const banner = document.getElementById('trialBanner');
+if (banner) { banner.classList.add('hidden'); banner.classList.remove('flex'); }
+if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(true, activePlan, user);
+return true;
+}
+const trial = getTrialState(data);
+updateTrialBanner(trial);
+if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", user);
+return false;
 } catch (err) {
 console.error("Failed to check subscription:", err);
-if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(false, "free", user);
-}
+if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", user);
 return false;
 }
 }
