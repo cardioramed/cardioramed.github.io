@@ -1393,44 +1393,115 @@ var step = -1;
 var voiceOn = true;
 var language = 'en';
 var labels = {
-en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish', voiceOn: 'Voice on', voiceOff: 'Voice off', choose: 'Choose your tutorial language', welcome: 'Welcome to CardioraMed. Take a quick tour of the main tools and learn where to start.', steps: [
-{ title: 'Q-Bank', text: 'Create medical question sessions by specialty, difficulty, and number of questions.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: 'Clinical Cases', text: 'Practice clinical reasoning with structured patient cases and diagnostic thinking.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: 'PDF Engine', text: 'Turn lecture PDFs into focused study material and revision tools.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: 'AI Tutor', text: 'Ask for clear explanations and study support from the AI Tutor.', target: '[data-nav="tutor"]', view: 'tutor' },
-{ title: 'Study Lab', text: 'Track your progress, review weak areas, and build better study habits.', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: 'Language and theme', text: 'Use the language selector and the theme button any time. Your choices are saved on this device.', target: '#themeBtn' }
+en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish', voiceOn: 'Voice on', voiceOff: 'Voice off', choose: 'Choose your tutorial language', welcome: 'Welcome to CardioraMed. This short tour covers the platform from the highest-impact study tools to your account controls.', steps: [
+{ title: '1. Overview and roadmap', text: 'Start here for the platform roadmap, quick launch cards, your cardiac telemetry demo, and a clear path into every study area.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Medical Q-Bank', text: 'Build focused question sessions across fourteen specialties. Choose difficulty, question count, exam style, timed or tutor mode, and review every answer with explanations.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Clinical reasoning suite', text: 'Search or build Clinical Cases, explore Clinical Keywords, and use Weakness and Error Review to identify patterns and target your revision.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '4. PDF Engine and free guides', text: 'Turn lecture PDFs or text notes into summaries, quizzes, flashcards, and study packs. You can also open fourteen free high-yield medical guides.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '5. AI Tutor', text: 'Ask the AI Tutor to explain difficult concepts, compare diagnoses, create revision plans, and guide your learning. Always verify medical information with trusted references.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '6. Study Lab and practice tools', text: 'Use Study Lab for focus sessions and progress tracking, 3D Flashcards for active recall, and Courses and References to support structured learning.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Plans, trial, and your account', text: 'Create an account to save progress across browsers on your one registered device. New accounts can explicitly start one full-access three-day trial; after seventy-two hours, choose a plan to continue.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '8. Language, theme, and saved preferences', text: 'Change the interface language, switch between light and dark mode, and use this tutorial again from the platform controls. Your preferences and tutorial completion are saved on this device.', target: '#langSelect' }
 ]},
-ar: { name: 'العربية', start: 'ابدأ الجولة', next: 'التالي', back: 'السابق', skip: 'تخطي', finish: 'إنهاء', voiceOn: 'الصوت مفعل', voiceOff: 'الصوت مكتوم', choose: 'اختر لغة الشرح', welcome: 'أهلاً بك في CardioraMed. خذ جولة سريعة للتعرف على أهم أدوات المنصة ومكان البدء.', steps: [
-{ title: 'بنك الأسئلة', text: 'أنشئ جلسات أسئلة طبية حسب التخصص والصعوبة وعدد الأسئلة.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: 'الحالات السريرية', text: 'تدرّب على التفكير السريري من خلال حالات مرضى منظمة.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: 'محرك PDF', text: 'حوّل ملفات المحاضرات إلى مواد دراسة ومراجعة مركزة.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: 'المعلم الذكي', text: 'اطلب شرحاً واضحاً ودعماً دراسياً من المعلم الذكي.', target: '[data-nav="tutor"]', view: 'tutor' },
-{ title: 'مختبر الدراسة', text: 'تابع تقدمك وراجع نقاط الضعف وابنِ عادات دراسة أفضل.', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: 'اللغة والمظهر', text: 'غيّر اللغة والوضع الفاتح أو الداكن في أي وقت، وسيتم حفظ اختياراتك على هذا الجهاز.', target: '#themeBtn' }
+ar: { name: 'العربية', start: 'ابدأ الجولة', next: 'التالي', back: 'السابق', skip: 'تخطي', finish: 'إنهاء', voiceOn: 'الصوت مفعل', voiceOff: 'الصوت مكتوم', choose: 'اختر لغة الشرح', welcome: 'أهلاً بك في CardioraMed. هذه جولة قصيرة مرتبة من أهم أدوات الدراسة إلى إعدادات الحساب.', steps: [
+{ title: '١. الصفحة الرئيسية وخريطة المنصة', text: 'ابدأ من هنا لمشاهدة خريطة المنصة، بطاقات الوصول السريع، عرض القلب التوضيحي، والانتقال إلى كل أقسام الدراسة.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '٢. بنك الأسئلة الطبي', text: 'أنشئ جلسات أسئلة في أربعة عشر تخصصاً. اختر الصعوبة وعدد الأسئلة ونمط الامتحان والوضع المؤقت أو وضع المعلم، ثم راجع الشرح لكل إجابة.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '٣. منظومة التفكير السريري', text: 'ابحث أو أنشئ حالات سريرية، استكشف الكلمات المفتاحية السريرية، واستخدم مراجعة نقاط الضعف والأخطاء لتحديد ما يحتاج إلى مراجعة.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '٤. محرك PDF والأدلة المجانية', text: 'حوّل ملفات المحاضرات أو الملاحظات إلى ملخصات واختبارات وبطاقات ومجموعات دراسة. ويمكنك فتح أربعة عشر دليلاً طبياً مجانياً.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '٥. المعلم الذكي', text: 'اطلب من المعلم الذكي شرح المفاهيم الصعبة ومقارنة التشخيصات وبناء خطط مراجعة وتوجيه تعلمك. تحقق دائماً من المعلومات الطبية من مراجع موثوقة.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '٦. مختبر الدراسة وأدوات التدريب', text: 'استخدم مختبر الدراسة لجلسات التركيز وتتبع التقدم، والبطاقات ثلاثية الأبعاد للاستدعاء النشط، والدورات والمراجع للتعلم المنظم.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '٧. الخطط والتجربة والحساب', text: 'أنشئ حساباً لحفظ تقدمك عبر المتصفحات على جهازك المسجل الوحيد. يمكن للحساب الجديد بدء تجربة واحدة كاملة لمدة ثلاثة أيام، وبعد اثنتين وسبعين ساعة اختر خطة للمتابعة.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '٨. اللغة والمظهر والتفضيلات', text: 'غيّر لغة الواجهة، وانتقل بين الوضع الفاتح والداكن، وأعد فتح هذا التوتوريال من أدوات المنصة. يتم حفظ تفضيلاتك وإكمال الجولة على هذا الجهاز.', target: '#langSelect' }
 ]},
-es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás', skip: 'Omitir', finish: 'Finalizar', voiceOn: 'Voz activa', voiceOff: 'Voz apagada', choose: 'Elige el idioma del tutorial', welcome: 'Bienvenido a CardioraMed. Haz un recorrido rápido por las herramientas principales.', steps: [] },
-fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', skip: 'Passer', finish: 'Terminer', voiceOn: 'Voix active', voiceOff: 'Voix coupée', choose: 'Choisissez la langue du tutoriel', welcome: 'Bienvenue sur CardioraMed. Découvrez rapidement les outils principaux.', steps: [] },
-de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', skip: 'Überspringen', finish: 'Fertig', voiceOn: 'Stimme an', voiceOff: 'Stimme aus', choose: 'Tutorialsprache wählen', welcome: 'Willkommen bei CardioraMed. Lernen Sie die wichtigsten Werkzeuge kurz kennen.', steps: [] },
-ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', back: 'Назад', skip: 'Пропустить', finish: 'Завершить', voiceOn: 'Звук включён', voiceOff: 'Звук выключен', choose: 'Выберите язык тура', welcome: 'Добро пожаловать в CardioraMed. Быстро познакомьтесь с основными инструментами.', steps: [] },
-tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', skip: 'Atla', finish: 'Bitir', voiceOn: 'Ses açık', voiceOff: 'Ses kapalı', choose: 'Eğitim dili seçin', welcome: 'CardioraMed’e hoş geldiniz. Temel araçları hızlıca keşfedin.', steps: [] },
-hi: { name: 'हिन्दी', start: 'टूर शुरू करें', next: 'आगे', back: 'पीछे', skip: 'छोड़ें', finish: 'समाप्त', voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंद', choose: 'ट्यूटोरियल भाषा चुनें', welcome: 'CardioraMed में आपका स्वागत है। मुख्य टूल्स का छोटा परिचय लें।', steps: [] }
+es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás', skip: 'Omitir', finish: 'Finalizar', voiceOn: 'Voz activa', voiceOff: 'Voz apagada', choose: 'Elige el idioma del tutorial', welcome: 'Bienvenido a CardioraMed. Este recorrido breve cubre las herramientas más importantes y los controles de tu cuenta.', steps: [
+{ title: '1. Inicio y mapa de la plataforma', text: 'Comienza aquí para ver el mapa de la plataforma, los accesos rápidos y el camino hacia cada área de estudio.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Banco de preguntas médicas', text: 'Crea sesiones por especialidad, dificultad, cantidad y estilo de examen, con modo tutor o cronometrado y explicaciones completas.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Razonamiento clínico', text: 'Busca o crea casos clínicos, consulta palabras clave y revisa tus errores y puntos débiles para estudiar mejor.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '4. Motor PDF y guías gratuitas', text: 'Convierte apuntes en resúmenes, cuestionarios, tarjetas y paquetes de estudio. También tienes catorce guías médicas gratuitas.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '5. Tutor de IA', text: 'Pide explicaciones, comparaciones diagnósticas y planes de repaso. Verifica siempre la información médica con fuentes confiables.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '6. Laboratorio y práctica', text: 'Usa Study Lab, las tarjetas 3D, los cursos y las referencias para estudiar de forma estructurada.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Planes, prueba y cuenta', text: 'Guarda tu progreso en tu dispositivo registrado. Las cuentas nuevas pueden activar una prueba completa de tres días y después elegir un plan.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '8. Idioma, tema y preferencias', text: 'Cambia el idioma y el tema claro u oscuro. Tus preferencias y la finalización del tutorial se guardan en este dispositivo.', target: '#langSelect' }
+]},
+fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', skip: 'Passer', finish: 'Terminer', voiceOn: 'Voix active', voiceOff: 'Voix coupée', choose: 'Choisissez la langue du tutoriel', welcome: 'Bienvenue sur CardioraMed. Cette courte visite présente les outils essentiels et les contrôles du compte.', steps: [
+{ title: '1. Accueil et parcours', text: 'Commencez ici pour voir la feuille de route, les accès rapides et le chemin vers chaque espace d’étude.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Banque de questions médicales', text: 'Créez des sessions par spécialité, difficulté, nombre et style d’examen, avec mode tuteur ou chronométré et explications détaillées.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Raisonnement clinique', text: 'Recherchez ou créez des cas cliniques, consultez les mots-clés et révisez vos erreurs et vos points faibles.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '4. Moteur PDF et guides gratuits', text: 'Transformez vos notes en résumés, quiz, cartes et packs de révision. Quatorze guides médicaux gratuits sont aussi disponibles.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '5. Tuteur IA', text: 'Demandez des explications, des comparaisons diagnostiques et des plans de révision. Vérifiez toujours les informations médicales avec des sources fiables.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '6. Study Lab et entraînement', text: 'Utilisez Study Lab, les cartes 3D, les cours et les références pour structurer votre apprentissage.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Plans, essai et compte', text: 'Conservez votre progression sur votre appareil enregistré. Les nouveaux comptes peuvent activer un essai complet de trois jours, puis choisir un plan.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '8. Langue, thème et préférences', text: 'Changez la langue et le thème clair ou sombre. Vos préférences et la fin du tutoriel sont enregistrées sur cet appareil.', target: '#langSelect' }
+]},
+de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', skip: 'Überspringen', finish: 'Fertig', voiceOn: 'Stimme an', voiceOff: 'Stimme aus', choose: 'Tutorialsprache wählen', welcome: 'Willkommen bei CardioraMed. Diese kurze Tour zeigt die wichtigsten Lernwerkzeuge und Kontoeinstellungen.', steps: [
+{ title: '1. Übersicht und Lernweg', text: 'Beginnen Sie hier mit dem Plattformüberblick, den Schnellzugriffen und dem Weg zu jedem Lernbereich.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Medizinische Fragenbank', text: 'Erstellen Sie Sitzungen nach Fachgebiet, Schwierigkeit, Anzahl und Prüfungsstil – mit Tutor- oder Zeitmodus und Erklärungen.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Klinisches Denken', text: 'Suchen oder erstellen Sie klinische Fälle, nutzen Sie klinische Schlüsselwörter und überprüfen Sie Schwächen und Fehler.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '4. PDF-Engine und kostenlose Leitfäden', text: 'Verwandeln Sie Notizen in Zusammenfassungen, Quizfragen, Karteikarten und Lernpakete. Dazu kommen vierzehn kostenlose Leitfäden.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '5. KI-Tutor', text: 'Fordern Sie Erklärungen, Diagnosenvergleiche und Lernpläne an. Prüfen Sie medizinische Inhalte immer mit zuverlässigen Quellen.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '6. Study Lab und Übung', text: 'Nutzen Sie Study Lab, 3D-Karteikarten, Kurse und Referenzen für strukturiertes Lernen.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Pläne, Testphase und Konto', text: 'Speichern Sie Ihren Fortschritt auf Ihrem registrierten Gerät. Neue Konten können einmalig drei Tage vollen Zugriff testen und danach einen Plan wählen.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '8. Sprache, Design und Einstellungen', text: 'Wechseln Sie Sprache und helles oder dunkles Design. Ihre Einstellungen und der Abschluss des Tutorials werden auf diesem Gerät gespeichert.', target: '#langSelect' }
+]},
+ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', back: 'Назад', skip: 'Пропустить', finish: 'Завершить', voiceOn: 'Звук включён', voiceOff: 'Звук выключен', choose: 'Выберите язык тура', welcome: 'Добро пожаловать в CardioraMed. Этот короткий тур показывает главные инструменты и настройки аккаунта.', steps: [
+{ title: '1. Обзор и маршрут', text: 'Начните здесь: обзор платформы, быстрые переходы и путь ко всем учебным разделам.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Медицинский банк вопросов', text: 'Создавайте сессии по специальности, сложности, количеству и формату экзамена, с режимом наставника или таймером и объяснениями.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Клиническое мышление', text: 'Ищите или создавайте клинические случаи, изучайте ключевые слова и анализируйте ошибки и слабые места.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '4. PDF Engine и бесплатные руководства', text: 'Превращайте заметки в конспекты, тесты, карточки и учебные наборы. Доступны также четырнадцать бесплатных руководств.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '5. AI Tutor', text: 'Запрашивайте объяснения, сравнение диагнозов и планы повторения. Всегда проверяйте медицинские сведения по надёжным источникам.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '6. Study Lab и практика', text: 'Используйте Study Lab, трёхмерные карточки, курсы и справочные материалы для системного обучения.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Тарифы, пробный период и аккаунт', text: 'Прогресс сохраняется на зарегистрированном устройстве. Новые аккаунты могут один раз активировать полный доступ на три дня, затем выбрать тариф.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '8. Язык, тема и настройки', text: 'Меняйте язык и светлую или тёмную тему. Настройки и завершение тура сохраняются на этом устройстве.', target: '#langSelect' }
+]},
+tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', skip: 'Atla', finish: 'Bitir', voiceOn: 'Ses açık', voiceOff: 'Ses kapalı', choose: 'Eğitim dili seçin', welcome: 'CardioraMed’e hoş geldiniz. Bu kısa tur, en önemli çalışma araçlarını ve hesap ayarlarını gösterir.', steps: [
+{ title: '1. Genel bakış ve yol haritası', text: 'Platform genel görünümünü, hızlı erişimleri ve tüm çalışma alanlarına giden yolu burada görün.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Tıbbi soru bankası', text: 'Uzmanlık, zorluk, soru sayısı ve sınav stiline göre oturumlar oluşturun; eğitmen veya zamanlı modu ve açıklamaları kullanın.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Klinik düşünme', text: 'Klinik vakaları arayın veya oluşturun, klinik anahtar kelimeleri inceleyin ve zayıf alanlarınızı ve hatalarınızı gözden geçirin.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '4. PDF Engine ve ücretsiz rehberler', text: 'Notları özetlere, testlere, kartlara ve çalışma paketlerine dönüştürün. Ayrıca on dört ücretsiz tıp rehberi bulunur.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '5. AI Tutor', text: 'Açıklamalar, tanı karşılaştırmaları ve tekrar planları isteyin. Tıbbi bilgileri her zaman güvenilir kaynaklarla doğrulayın.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '6. Study Lab ve pratik araçları', text: 'Düzenli öğrenme için Study Lab, üç boyutlu kartlar, kurslar ve referansları kullanın.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Planlar, deneme ve hesap', text: 'İlerlemenizi kayıtlı cihazınızda saklayın. Yeni hesaplar bir kez üç günlük tam erişim denemesi başlatabilir, sonra bir plan seçebilir.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '8. Dil, tema ve tercihler', text: 'Dili ve açık veya koyu temayı değiştirin. Tercihleriniz ve tur tamamlanma durumu bu cihazda saklanır.', target: '#langSelect' }
+]},
+hi: { name: 'हिन्दी', start: 'टूर शुरू करें', next: 'आगे', back: 'पीछे', skip: 'छोड़ें', finish: 'समाप्त', voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंद', choose: 'ट्यूटोरियल भाषा चुनें', welcome: 'CardioraMed में आपका स्वागत है। यह छोटा टूर मुख्य अध्ययन टूल और अकाउंट सेटिंग्स दिखाता है।', steps: [
+{ title: '1. ओवरव्यू और रोडमैप', text: 'यहाँ से प्लेटफ़ॉर्म का रोडमैप, क्विक एक्सेस और सभी अध्ययन क्षेत्रों तक पहुँच देखें।', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. मेडिकल प्रश्न बैंक', text: 'विशेषता, कठिनाई, प्रश्नों की संख्या और परीक्षा शैली के अनुसार सत्र बनाएँ। ट्यूटर या टाइम्ड मोड और व्याख्याएँ चुनें।', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. क्लिनिकल रीजनिंग', text: 'क्लिनिकल केस खोजें या बनाएँ, क्लिनिकल कीवर्ड देखें और अपनी गलतियों व कमजोर क्षेत्रों की समीक्षा करें।', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '4. PDF Engine और मुफ्त गाइड', text: 'नोट्स को सारांश, क्विज़, फ्लैशकार्ड और स्टडी पैक में बदलें। चौदह मुफ्त मेडिकल गाइड भी उपलब्ध हैं।', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '5. AI Tutor', text: 'व्याख्या, निदान तुलना और रिविज़न प्लान माँगें। मेडिकल जानकारी को भरोसेमंद स्रोतों से ज़रूर जाँचें।', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '6. Study Lab और अभ्यास', text: 'व्यवस्थित पढ़ाई के लिए Study Lab, 3D फ्लैशकार्ड, कोर्स और रेफरेंस का उपयोग करें।', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. प्लान, ट्रायल और अकाउंट', text: 'अपनी प्रगति को पंजीकृत डिवाइस पर सुरक्षित रखें। नए अकाउंट एक बार तीन दिन का पूरा ट्रायल शुरू कर सकते हैं, फिर प्लान चुन सकते हैं।', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '8. भाषा, थीम और प्राथमिकताएँ', text: 'भाषा और लाइट या डार्क थीम बदलें। आपकी प्राथमिकताएँ और टूर पूरा होने की स्थिति इस डिवाइस पर सेव होती हैं।', target: '#langSelect' }
+]}
 };
-var fallbackSteps = labels.en.steps;
-Object.keys(labels).forEach(function (key) { if (!labels[key].steps.length) labels[key].steps = fallbackSteps; });
 var langCodes = { en: 'en-US', ar: 'ar-SA', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', tr: 'tr-TR', hi: 'hi-IN' };
 try { language = localStorage.getItem('cm_lang') || localStorage.getItem('cardioramed_tutorial_language') || 'en'; voiceOn = localStorage.getItem('cardioramed_tutorial_voice') !== 'off'; } catch (e) {}
 if (!labels[language]) language = 'en';
 Object.keys(labels).forEach(function (key) { var option = document.createElement('option'); option.value = key; option.textContent = labels[key].name; languageSelect.appendChild(option); });
 languageSelect.value = language;
+if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = function () { selectedSpeechVoice = chooseNaturalVoice(); }; }
 function copy() { return labels[language] || labels.en; }
+var selectedSpeechVoice = null;
+function chooseNaturalVoice() {
+if (!('speechSynthesis' in window)) return null;
+var voices = window.speechSynthesis.getVoices() || [];
+var code = (langCodes[language] || 'en-US').toLowerCase();
+var base = code.split('-')[0];
+var matches = voices.filter(function (v) { var lang = String(v.lang || '').toLowerCase(); return lang === code || lang.split('-')[0] === base; });
+if (!matches.length) return null;
+var preferred = matches.filter(function (v) { return /siri|natural|premium|enhanced|microsoft|google|apple/i.test(String(v.name || '')); });
+return (preferred[0] || matches.find(function (v) { return v.localService; }) || matches[0]);
+}
 function speak(value) {
 if (!voiceOn || !('speechSynthesis' in window)) return;
 window.speechSynthesis.cancel();
 var utterance = new SpeechSynthesisUtterance(value);
 utterance.lang = langCodes[language] || 'en-US';
-utterance.rate = 0.94;
+selectedSpeechVoice = chooseNaturalVoice();
+if (selectedSpeechVoice) utterance.voice = selectedSpeechVoice;
+utterance.rate = 0.88;
 utterance.pitch = 1;
+utterance.volume = 1;
 window.speechSynthesis.speak(utterance);
 }
 function clearFocus() { if (focusEl) focusEl.classList.remove('tutorial-focus'); focusEl = null; }
