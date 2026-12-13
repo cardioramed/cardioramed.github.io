@@ -1146,11 +1146,11 @@ Welcome to <strong>CardioraMed</strong>! Ask any medical question in English, Ar
 <h2 class="font-extrabold text-2xl sm:text-3xl mt-1">Upgrade Your Clinical Mastery</h2>
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-<div class="surface rounded-3xl p-6 flex flex-col justify-between">
+<div id="pricingFreeCard" data-plan-card="free" class="surface rounded-3xl p-6 flex flex-col justify-between">
 <div>
 <div class="flex justify-between items-center mb-2">
 <h3 class="font-extrabold text-xl">Free Starter</h3>
-<span class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 font-mono text-xs font-bold">FREE</span>
+<span id="pricingFreeStatus" class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-white/10 font-mono text-xs font-bold">FREE</span>
 </div>
 <div class="font-extrabold text-3xl mb-4">$0 <span class="text-xs font-normal text-slate-500">USD / forever</span></div>
 <ul class="space-y-2 text-xs sm:text-sm mb-6">
@@ -1160,13 +1160,13 @@ Welcome to <strong>CardioraMed</strong>! Ask any medical question in English, Ar
 <li>✓ Clinical Study Lab & Weakness Tracker</li>
 </ul>
 </div>
-<button type="button" data-nav="qbank" class="w-full py-3 rounded-2xl bg-blue-500/10 font-bold text-xs cursor-pointer">Active Free Tier</button>
+<button type="button" id="pricingFreeButton" data-nav="qbank" class="w-full py-3 rounded-2xl bg-blue-500/10 font-bold text-xs cursor-pointer">Active Free Tier</button>
 </div>
-<div class="surface rounded-3xl border-2 border-[#00D2FF] p-6 flex flex-col justify-between">
+<div id="pricingProCard" data-plan-card="pro" class="surface rounded-3xl border-2 border-[#00D2FF] p-6 flex flex-col justify-between">
 <div>
 <div class="flex justify-between items-center mb-2">
 <h3 class="font-extrabold text-xl">Student Pro</h3>
-<span class="px-2.5 py-0.5 rounded-full bg-[#00D2FF]/15 text-[#0284C7] dark:text-[#00D2FF] font-mono text-xs font-bold">MOST POPULAR</span>
+<span id="pricingProStatus" class="px-2.5 py-0.5 rounded-full bg-[#00D2FF]/15 text-[#0284C7] dark:text-[#00D2FF] font-mono text-xs font-bold">MOST POPULAR</span>
 </div>
 <div class="font-extrabold text-3xl mb-4">$9.99 <span class="text-xs font-normal text-slate-500">USD / month</span></div>
 <ul class="space-y-2 text-xs sm:text-sm mb-6">
@@ -1176,15 +1176,15 @@ Welcome to <strong>CardioraMed</strong>! Ask any medical question in English, Ar
 <li>✓ Cloud-Synced Weakness Tracking & Error Explainer</li>
 </ul>
 </div>
-<button type="button" onclick="openCheckout('pro')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs sm:text-sm hover:opacity-95 cursor-pointer">
+<button type="button" id="pricingProButton" onclick="openCheckout('pro')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs sm:text-sm hover:opacity-95 cursor-pointer">
 Choose Student Pro — $9.99/mo
 </button>
 </div>
-<div class="surface rounded-3xl border border-[#F59E0B]/50 p-6 flex flex-col justify-between">
+<div id="pricingMasterCard" data-plan-card="master" class="surface rounded-3xl border border-[#F59E0B]/50 p-6 flex flex-col justify-between">
 <div>
 <div class="flex justify-between items-center mb-2">
 <h3 class="font-extrabold text-xl">Clinical Master</h3>
-<span class="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] font-mono text-xs font-bold">SAVE 33%</span>
+<span id="pricingMasterStatus" class="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] font-mono text-xs font-bold">SAVE 33%</span>
 </div>
 <div class="font-extrabold text-3xl mb-4">$79.99 <span class="text-xs font-normal text-slate-500">USD / year</span></div>
 <ul class="space-y-2 text-xs sm:text-sm mb-6">
@@ -1193,7 +1193,7 @@ Choose Student Pro — $9.99/mo
 <li>✓ Priority clinical ward & specialty updates</li>
 </ul>
 </div>
-<button type="button" onclick="openCheckout('master')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF4D6D] to-[#F59E0B] text-white font-extrabold text-xs sm:text-sm hover:opacity-95 cursor-pointer">
+<button type="button" id="pricingMasterButton" onclick="openCheckout('master')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF4D6D] to-[#F59E0B] text-white font-extrabold text-xs sm:text-sm hover:opacity-95 cursor-pointer">
 Choose Clinical Master — $79.99/yr
 </button>
 </div>
@@ -1684,8 +1684,15 @@ if (window.currentCardioraUser) return;
 try { localStorage.setItem('cardioramed_guest_quota', JSON.stringify({ date: new Date().toISOString().slice(0, 10), qDailyUsed: state.qDailyUsed })); } catch (e) {}
 }
 loadGuestQuota();
+function normalizeSubscriptionPlan(planName) {
+var raw = String(planName == null ? '' : planName).trim().toLowerCase().replace(/[\s-]+/g, '_');
+if (raw === 'trial' || raw === 'free_trial' || raw === 'freetrial') return 'trial';
+if (raw === 'master' || raw === 'clinical_master' || raw === 'clinicalmaster' || raw === 'yearly' || raw === 'annual' || raw === 'paid_master') return 'master';
+if (raw === 'pro' || raw === 'student_pro' || raw === 'studentpro' || raw === 'monthly' || raw === 'paid_pro') return 'pro';
+return raw === 'free' || raw === 'starter' || raw === 'none' ? 'free' : 'pro';
+}
 function isPro() {
-return state.plan === 'pro' || state.plan === 'master' || state.plan === 'trial';
+return normalizeSubscriptionPlan(state.plan) !== 'free';
 }
 function getTrialState(data) {
 var status = String((data && data.trialStatus) || 'not_started');
@@ -3171,15 +3178,17 @@ m.classList.add('flex');
 }
 };
 window.syncCardioraPaidState = function (isPaid, planName, userObj) {
-window.cardioraUserPaid = Boolean(isPaid);
-window.cardioraAccessLocked = !Boolean(isPaid);
-var isTrial = Boolean(isPaid) && planName === 'trial';
+var normalizedPlan = normalizeSubscriptionPlan(planName);
+var paid = Boolean(isPaid) && normalizedPlan !== 'free';
+window.cardioraUserPaid = paid;
+window.cardioraAccessLocked = !paid;
+var isTrial = paid && normalizedPlan === 'trial';
 var trialBanner = document.getElementById('trialBanner');
 var accountPlanBadge = document.getElementById('accountPlanBadge');
-if (accountPlanBadge) accountPlanBadge.textContent = !isPaid ? 'Free' : planName === 'master' ? 'Master' : planName === 'pro' ? 'Pro' : 'Free Trial';
-if (trialBanner) trialBanner.classList.toggle('hidden', Boolean(isPaid) && !isTrial);
-if (isPaid) {
-state.plan = planName || 'pro';
+if (accountPlanBadge) accountPlanBadge.textContent = !paid ? 'Free' : normalizedPlan === 'master' ? 'Clinical Master' : normalizedPlan === 'pro' ? 'Student Pro' : 'Free Trial';
+if (trialBanner) trialBanner.classList.toggle('hidden', paid && !isTrial);
+if (paid) {
+state.plan = normalizedPlan;
 try { localStorage.setItem('cm_plan', state.plan); } catch (e) {}
 } else {
 state.plan = 'free';
@@ -3188,13 +3197,26 @@ try { localStorage.removeItem('cm_plan'); } catch (e) {}
 syncQuotas();
 var label = (userObj && (userObj.displayName || userObj.email)) || 'Member';
 var accountBadge = document.getElementById('userBadge');
-if (accountBadge && userObj) accountBadge.textContent = label + (isTrial ? ' • Trial Active' : isPaid ? ' • Paid' : '');
+if (accountBadge && userObj) accountBadge.textContent = label + (isTrial ? ' • Trial Active' : paid ? ' • Paid' : '');
 document.querySelectorAll('button[onclick^="openCheckout("]').forEach(function (btn) {
 if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent.trim();
 if (isTrial) btn.textContent = 'Trial active (' + label + ')';
-else if (isPaid) btn.textContent = 'Paid (' + label + ') — Active';
+else if (paid) btn.textContent = 'Paid (' + label + ') — Active';
 else btn.textContent = btn.dataset.origLabel;
 });
+var freeStatus = document.getElementById('pricingFreeStatus');
+var freeButton = document.getElementById('pricingFreeButton');
+var proStatus = document.getElementById('pricingProStatus');
+var proButton = document.getElementById('pricingProButton');
+var masterStatus = document.getElementById('pricingMasterStatus');
+var masterButton = document.getElementById('pricingMasterButton');
+var activeCard = normalizedPlan === 'master' ? 'master' : normalizedPlan === 'pro' ? 'pro' : 'free';
+if (freeStatus) freeStatus.textContent = activeCard === 'free' ? (paid ? 'AVAILABLE' : 'ACTIVE') : 'FREE';
+if (freeButton) freeButton.textContent = activeCard === 'free' ? 'Active Free Tier' : 'Free tier included';
+if (proStatus) proStatus.textContent = activeCard === 'pro' ? 'PAID • ACTIVE' : 'MOST POPULAR';
+if (proButton && activeCard === 'pro') proButton.textContent = 'Paid Student Pro — Active';
+if (masterStatus) masterStatus.textContent = activeCard === 'master' ? 'PAID • ACTIVE' : 'SAVE 33%';
+if (masterButton && activeCard === 'master') masterButton.textContent = 'Paid Clinical Master — Active';
 };
 // Calculators
 function updateCalcs() {
@@ -4768,8 +4790,8 @@ data = snap.exists() ? snap.data() : {};
 console.warn("Firestore account read unavailable; falling back to trusted subscription worker:", firestoreErr);
 firestoreReadFailed = true;
 }
-let paid = Boolean(data.hasPaid);
-let activePlan = data.plan || "pro";
+let paid = data.hasPaid === true || String(data.hasPaid).toLowerCase() === "true";
+let activePlan = normalizeSubscriptionPlan(data.plan);
 let verificationUnavailable = false;
 let verificationMessage = "We could not confirm your subscription status. Your account has not been changed and no trial has been started. Please check your connection and try Verify Payment again.";
 if (paid && data.expiresAt && typeof data.expiresAt.toDate === "function" && data.expiresAt.toDate() <= new Date()) {
@@ -4796,7 +4818,7 @@ verificationUnavailable = true;
 verificationMessage = "We could not confirm your subscription status. Please sign in again with a verified email, then retry. Your account has not been changed and no trial has been started.";
 } else if (vData.hasPaid) {
 paid = true;
-activePlan = vData.plan || "pro";
+activePlan = normalizeSubscriptionPlan(vData.plan);
 }
 } else {
 verificationUnavailable = true;
@@ -5015,7 +5037,7 @@ window.syncCardioraPaidState(false, "free", null);
 </script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-window.addEventListener('load', function () { navigator.serviceWorker.register('./service-worker.js?v=5').catch(function () {}); });
+window.addEventListener('load', function () { navigator.serviceWorker.register('./service-worker.js?v=6').catch(function () {}); });
 }
 </script>
 </body>
