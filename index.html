@@ -253,6 +253,7 @@ Sign Out
 <button type="button" id="themeBtn" aria-label="Toggle Theme" class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-[#13224A] border border-blue-200 dark:border-cyan-400/25 flex items-center justify-center text-slate-700 dark:text-amber-300 hover:border-[#00D2FF] cursor-pointer shrink-0">
 <span id="themeIcon" class="text-sm font-bold">☀</span>
 </button>
+<button type="button" id="openTutorialBtn" aria-label="Open CardioraMed tutorial" title="Open tutorial" class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-[#13224A] border border-blue-200 dark:border-cyan-400/25 flex items-center justify-center text-slate-700 dark:text-cyan-300 hover:border-[#00D2FF] cursor-pointer shrink-0">?</button>
 </div>
 </div>
 <!-- Horizontal Section Navigation -->
@@ -1383,6 +1384,7 @@ var closeBtn = document.getElementById('tutorialCloseBtn');
 var backBtn = document.getElementById('tutorialBackBtn');
 var soundBtn = document.getElementById('tutorialSoundBtn');
 var soundText = document.getElementById('tutorialSoundText');
+var replayBtn = document.getElementById('openTutorialBtn');
 var title = document.getElementById('tutorialTitle');
 var text = document.getElementById('tutorialText');
 var progress = document.getElementById('tutorialProgress');
@@ -1532,13 +1534,24 @@ modal.classList.add('hidden'); modal.classList.remove('flex');
 try { localStorage.setItem('cardioramed_tutorial_seen', 'true'); } catch (e) {}
 }
 function openTutorial() { modal.classList.remove('hidden'); modal.classList.add('flex'); step = -1; render(); }
+if (replayBtn) replayBtn.addEventListener('click', openTutorial);
 languageSelect.addEventListener('change', function () { language = languageSelect.value; try { localStorage.setItem('cardioramed_tutorial_language', language); } catch (e) {} render(); });
 soundBtn.addEventListener('click', function () { voiceOn = !voiceOn; try { localStorage.setItem('cardioramed_tutorial_voice', voiceOn ? 'on' : 'off'); } catch (e) {} if (!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel(); render(); });
 backBtn.addEventListener('click', function () { if (step > 0) { step -= 1; render(); } });
 skipBtn.addEventListener('click', closeTutorial); closeBtn.addEventListener('click', closeTutorial);
 nextBtn.addEventListener('click', function () { if (step < copy().steps.length - 1) { step += 1; render(); } else closeTutorial(); });
 window.cardioraOpenTutorial = openTutorial;
-setTimeout(function () { var seen = false; try { seen = localStorage.getItem('cardioramed_tutorial_seen') === 'true'; } catch (e) {} if (!seen) openTutorial(); }, 1450);
+var autoOpened = false;
+function maybeAutoOpenTutorial() {
+if (autoOpened || window.currentCardioraUser) return;
+var seen = false;
+try { seen = localStorage.getItem('cardioramed_tutorial_seen') === 'true'; } catch (e) {}
+if (!seen) { autoOpened = true; openTutorial(); }
+}
+window.addEventListener('cardiora-auth-ready', function () {
+if (!window.currentCardioraUser) maybeAutoOpenTutorial();
+});
+setTimeout(function () { if (!window.cardioraAuthReady) maybeAutoOpenTutorial(); }, 3500);
 })();
 // 2. Online AI Worker & Direct Checkout Configuration
 var WORKER_ENDPOINT = 'https://cardioramed-ai-api.abulawiahmad2.workers.dev';
@@ -4748,6 +4761,8 @@ window.recheckCardioraSubscriptionNow(false);
 });
 onAuthStateChanged(auth, async (user) => {
 window.currentCardioraUser = user || null;
+window.cardioraAuthReady = true;
+window.dispatchEvent(new Event('cardiora-auth-ready'));
 const isGoogle = user && user.providerData && user.providerData.some((p) => p.providerId === "google.com");
 if (user && (user.emailVerified || isGoogle)) {
 let deviceCheck;
