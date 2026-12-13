@@ -4963,7 +4963,9 @@ await window.loadQbankBlocksFromCloud();
 await window.syncAllQbankBlocksToCloud();
 }
 if (typeof window.openCardioraStudyProfile === "function") window.openCardioraStudyProfile(false);
-await checkPaidAccessInFirestore(user);
+// Always ask the trusted Worker on sign-in so a manual KV grant overrides
+// stale Firestore Free/Trial data immediately.
+await checkPaidAccessInFirestore(user, true);
 // A manual grant must activate automatically even if Firestore or the Worker
 // is briefly unavailable during the first auth callback; never require Verify Payment.
 if (!window.cardioraUserPaid) {
