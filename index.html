@@ -1,8 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// Apply the saved theme before the page paints to prevent a theme flash.
+(function () {
+var theme = 'light';
+try {
+var savedTheme = localStorage.getItem('cm_theme');
+if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
+} catch (e) {}
+if (theme === 'dark') document.documentElement.classList.add('dark');
+})();
+</script>
 <title>CardioraMed by Ahmed Abulawi | Medical Education & Study Resources</title>
 <meta name="description" content="CardioraMed by Ahmed Abulawi — Medical education resources for students. AI-assisted medical education tools and subscription checkout with educational disclaimers. Read 14 free English study guides in the Study Engine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3047,9 +3058,16 @@ executeQbankGeneration(catName, 5, state.diff, 'All');
 }
 });
 // Direct Element Listeners
-document.getElementById('themeBtn').addEventListener('click', function () {
+var themeBtn = document.getElementById('themeBtn');
+var themeIcon = document.getElementById('themeIcon');
+function updateThemeIcon() {
+themeIcon.textContent = document.documentElement.classList.contains('dark') ? '☀' : '☾';
+}
+updateThemeIcon();
+themeBtn.addEventListener('click', function () {
 var dark = document.documentElement.classList.toggle('dark');
-document.getElementById('themeIcon').textContent = dark ? '☀' : '☾';
+themeIcon.textContent = dark ? '☀' : '☾';
+try { localStorage.setItem('cm_theme', dark ? 'dark' : 'light'); } catch (e) {}
 });
 document.getElementById('langSelect').addEventListener('change', function (e) {
 applyLang(e.target.value);
