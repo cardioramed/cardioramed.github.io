@@ -241,6 +241,7 @@ Cardiora<span class="text-[#00D2FF]">Med</span>
 Sign In - Up
 </button>
 <span id="userBadge" class="hidden text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF] bg-cyan-500/12 border border-cyan-500/30 px-2.5 py-1 rounded-xl max-w-[130px] truncate"></span>
+<button id="addPasswordBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl border border-blue-300 dark:border-[#00D2FF]/40 text-slate-800 dark:text-white text-[11px] font-bold hover:border-[#00D2FF] cursor-pointer whitespace-nowrap">Add Password</button>
 <button id="signOutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/12 text-[#FF4D6D] text-[11px] font-bold hover:bg-[#FF4D6D]/20 cursor-pointer whitespace-nowrap">
 Sign Out
 </button>
@@ -1290,7 +1291,7 @@ Pay with Ko-fi ($9.99/mo)
 </svg>
 <span>Continue with Google</span>
 </button>
-<div class="text-center text-slate-400 text-xs">or with Email & Password</div>
+<div id="emailAuthDivider" class="text-center text-slate-400 text-xs">or with Email & Password</div>
 <form id="emailAuthForm" class="space-y-3">
 <input id="authEmail" name="email" type="email" required autocomplete="email" placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm">
 <input id="authPassword" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Password (min 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#00D2FF]/25 bg-[#060D1F] text-white text-sm">
@@ -1693,7 +1694,8 @@ var title = document.getElementById('trialBannerTitle');
 var message = document.getElementById('trialBannerText');
 if (!banner || !trial) return;
 banner.classList.remove('hidden');
-if (trial.available) { title.textContent = 'Start your 3-day free trial'; message.textContent = 'Get full access for 72 hours. Your progress stays saved after the trial.'; if (button) { button.disabled = false; button.textContent = 'Start 3 Days Free Trial'; } }
+if (button) button.hidden = false;
+if (trial.available) { title.textContent = 'No active paid membership found'; message.textContent = 'If you paid through Ko-fi, sign in with the same email used for payment. Your 72-hour trial starts only when you choose to activate it.'; if (button) { button.disabled = false; button.textContent = 'Start 3 Days Free Trial'; } }
 else if (trial.active) { var hours = Math.max(1, Math.ceil((trial.startedAt.getTime() + 72 * 60 * 60 * 1000 - Date.now()) / 3600000)); title.textContent = 'Free trial active'; message.textContent = hours + ' hour' + (hours === 1 ? '' : 's') + ' remaining. Full platform access is enabled.'; if (button) { button.disabled = true; button.textContent = 'Trial Active'; } }
 else { title.textContent = 'Your free trial has ended'; message.textContent = 'Your progress is saved. Choose a plan to continue using the platform.'; if (button) { button.disabled = true; button.textContent = 'Trial Ended'; } }
 }
@@ -4263,6 +4265,8 @@ getRedirectResult,
 signInWithEmailAndPassword,
 sendPasswordResetEmail,
 createUserWithEmailAndPassword,
+EmailAuthProvider,
+linkWithCredential,
 onAuthStateChanged,
 signOut,
 sendEmailVerification,
@@ -4508,11 +4512,14 @@ const authTitle = document.getElementById("authTitle");
 const authMessage = document.getElementById("authMessage");
 const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
 const toggleAuthText = document.getElementById("toggleAuthText");
+const emailAuthDivider = document.getElementById("emailAuthDivider");
 const userBadge = document.getElementById("userBadge");
 const signOutBtn = document.getElementById("signOutBtn");
+const addPasswordBtn = document.getElementById("addPasswordBtn");
 let isSignUpMode = false;
+let isSetPasswordMode = false;
 function setAuthBusy(isBusy) {
-[googleSignInBtn, emailSubmitBtn, forgotPasswordBtn, toggleAuthModeBtn].forEach((button) => {
+[googleSignInBtn, emailSubmitBtn, forgotPasswordBtn, toggleAuthModeBtn, addPasswordBtn].forEach((button) => {
 if (button) button.disabled = isBusy;
 });
 if (authEmail) authEmail.disabled = isBusy;
@@ -4520,6 +4527,18 @@ if (authPassword) authPassword.disabled = isBusy;
 if (emailSubmitBtn) emailSubmitBtn.classList.toggle("opacity-60", isBusy);
 }
 function openAuthModal(preservePendingCheckout) {
+isSetPasswordMode = false;
+isSignUpMode = false;
+authTitle.textContent = "Sign In - Up";
+emailSubmitBtn.textContent = "Sign In";
+toggleAuthText.textContent = "Don't have an account?";
+toggleAuthModeBtn.textContent = "Create Account";
+authEmail.readOnly = false;
+googleSignInBtn.classList.remove("hidden");
+emailAuthDivider.classList.remove("hidden");
+toggleAuthText.parentElement.classList.remove("hidden");
+forgotPasswordBtn.classList.remove("hidden");
+authPassword.autocomplete = "current-password";
 if (!preservePendingCheckout && typeof window.clearPendingCheckout === "function") {
 window.clearPendingCheckout();
 }
@@ -4536,6 +4555,27 @@ authModal.classList.remove("flex");
 }
 openAuthBtn.addEventListener("click", () => openAuthModal(false));
 closeAuthBtn.addEventListener("click", closeAuthModal);
+addPasswordBtn.addEventListener("click", () => {
+const user = auth.currentUser;
+if (!user || !user.email) return;
+openAuthModal(false);
+isSetPasswordMode = true;
+authTitle.textContent = "Add Email & Password Sign-In";
+authEmail.value = user.email;
+authEmail.readOnly = true;
+authPassword.value = "";
+authPassword.autocomplete = "new-password";
+emailSubmitBtn.textContent = "Set Password";
+googleSignInBtn.classList.add("hidden");
+emailAuthDivider.classList.add("hidden");
+toggleAuthText.parentElement.classList.add("hidden");
+forgotPasswordBtn.classList.add("hidden");
+authMessage.style.color = "#00D2FF";
+authMessage.textContent = "Create a password for this existing Google account. Afterwards, you can sign in with either Google or this email and password.";
+authModal.classList.remove("hidden");
+authModal.classList.add("flex");
+authPassword.focus();
+});
 toggleAuthModeBtn.addEventListener("click", () => {
 isSignUpMode = !isSignUpMode;
 authTitle.textContent = isSignUpMode ? "Create Account" : "Sign In - Up";
@@ -4548,11 +4588,14 @@ authMessage.textContent = "";
 });
 function formatFirebaseError(err) {
 const code = err && err.code ? err.code : "";
-if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-return "Incorrect email or password. If you are new, click 'Create Account' below.";
+if (code === "auth/invalid-credential" || code === "auth/invalid-login-credentials" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+return "Incorrect email or password. If you normally use Google, sign in with Google first, then choose Add Password in the header to enable email/password sign-in.";
 }
 if (code === "auth/email-already-in-use") {
-return "This email is already registered. Switch to Sign In or click 'Continue with Google'.";
+return "This email is already registered. Sign in with the existing method. For a Google-only account, use Google first, then choose Add Password.";
+}
+if (code === "auth/credential-already-in-use") {
+return "This email/password already belongs to a separate account. Sign in to that account or use Forgot password?; accounts cannot be safely merged automatically.";
 }
 if (code === "auth/weak-password") {
 return "Password must be at least 6 characters.";
@@ -4656,9 +4699,18 @@ const email = authEmail.value.trim();
 const password = authPassword.value;
 setAuthBusy(true);
 authMessage.style.color = "#00D2FF";
-authMessage.textContent = isSignUpMode ? "Creating account..." : "Signing in...";
+authMessage.textContent = isSetPasswordMode ? "Adding password sign-in..." : isSignUpMode ? "Creating account..." : "Signing in...";
 try {
-if (isSignUpMode) {
+if (isSetPasswordMode) {
+const currentUser = auth.currentUser;
+if (!currentUser || !currentUser.email) throw new Error("Sign in with Google again before adding a password.");
+await linkWithCredential(currentUser, EmailAuthProvider.credential(currentUser.email, password));
+await reload(currentUser);
+addPasswordBtn.classList.add("hidden");
+isSetPasswordMode = false;
+closeAuthModal();
+showToast("Email and password sign-in is now enabled for this account.");
+} else if (isSignUpMode) {
 const cred = await createUserWithEmailAndPassword(auth, email, password);
 await sendEmailVerification(cred.user);
 authMessage.style.color = "#10B981";
@@ -4674,6 +4726,7 @@ authMessage.textContent = "Email not verified yet. A new verification email was 
 await signOut(auth);
 return;
 }
+await cred.user.getIdToken(true);
 }
 } catch (err) {
 authMessage.style.color = "#FF4D6D";
@@ -4720,6 +4773,7 @@ if (auth.currentUser && auth.currentUser.uid === user.uid) checkPaidAccessInFire
 async function checkPaidAccessInFirestore(user, forceWorkerSync = false) {
 if (!user) {
 scheduleTrialExpiryCheck(null, null);
+window.cardioraSubscriptionCheckUnavailable = false;
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", null);
 return false;
 }
@@ -4729,15 +4783,20 @@ const snap = await getDoc(userRef);
 const data = snap.exists() ? snap.data() : {};
 let paid = Boolean(data.hasPaid);
 let activePlan = data.plan || "pro";
+let verificationUnavailable = false;
+let verificationMessage = "We could not confirm your subscription status. Your account has not been changed and no trial has been started. Please check your connection and try Verify Payment again.";
 if (paid && data.expiresAt && typeof data.expiresAt.toDate === "function" && data.expiresAt.toDate() <= new Date()) {
 paid = false;
 activePlan = "free";
 }
 // Recheck with the trusted worker whenever Firestore is not already positive,
 // and when the user explicitly presses Verify payment.
-if ((!paid || forceWorkerSync) && window.CARDIORAMED_API_BASE) {
+if (!paid || forceWorkerSync) {
+if (!window.CARDIORAMED_API_BASE) {
+verificationUnavailable = true;
+} else {
 try {
-const idToken = await user.getIdToken();
+const idToken = await user.getIdToken(true);
 const verifyRes = await fetch(window.CARDIORAMED_API_BASE.replace(/\/+$/, "") + "/verify-subscription", {
 method: "POST",
 headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
@@ -4745,17 +4804,28 @@ body: JSON.stringify({ uid: user.uid, email: user.email || "" })
 });
 if (verifyRes.ok) {
 const vData = await verifyRes.json();
-if (vData && vData.hasPaid) {
+if (!vData || typeof vData.hasPaid !== "boolean" || vData.requiresEmailVerification) {
+verificationUnavailable = true;
+verificationMessage = "We could not confirm your subscription status. Please sign in again with a verified email, then retry. Your account has not been changed and no trial has been started.";
+} else if (vData.hasPaid) {
 paid = true;
 activePlan = vData.plan || "pro";
 }
+} else {
+verificationUnavailable = true;
+verificationMessage = verifyRes.status === 401 || verifyRes.status === 403
+? "Your sign-in could not be verified for the payment check. Sign out and sign in again, then retry. No trial has been started."
+: "The payment service is temporarily unavailable. Your account has not been changed and no trial has been started; please retry shortly.";
 }
 } catch (syncErr) {
 console.warn("Trusted subscription verification unavailable:", syncErr);
+verificationUnavailable = true;
+}
 }
 }
 const trial = getTrialState(data);
 if (paid) {
+window.cardioraSubscriptionCheckUnavailable = false;
 scheduleTrialExpiryCheck(null, null);
 const banner = document.getElementById('trialBanner');
 if (banner) { banner.classList.add('hidden'); banner.classList.remove('flex'); }
@@ -4763,20 +4833,42 @@ if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidS
 return true;
 }
 if (trial.active) {
+window.cardioraSubscriptionCheckUnavailable = false;
 scheduleTrialExpiryCheck(user, trial);
 updateTrialBanner(trial);
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(true, "trial", user);
 return true;
 }
+if (verificationUnavailable) {
+window.cardioraSubscriptionCheckUnavailable = true;
+scheduleTrialExpiryCheck(null, null);
+showSubscriptionVerificationWarning(verificationMessage);
+if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", user);
+return false;
+}
+window.cardioraSubscriptionCheckUnavailable = false;
 scheduleTrialExpiryCheck(null, null);
 updateTrialBanner(trial);
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", user);
 return false;
 } catch (err) {
 console.error("Failed to check subscription:", err);
+window.cardioraSubscriptionCheckUnavailable = true;
+showSubscriptionVerificationWarning("We could not load your account or verify payment right now. Your account has not been changed and no free trial has been started. Please retry after your connection is restored.");
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", user);
 return false;
 }
+}
+function showSubscriptionVerificationWarning(message) {
+const banner = document.getElementById("trialBanner");
+const title = document.getElementById("trialBannerTitle");
+const text = document.getElementById("trialBannerText");
+const trialButton = document.getElementById("startTrialBtn");
+if (!banner || !title || !text) return;
+title.textContent = "Payment status could not be verified";
+text.textContent = message;
+if (trialButton) { trialButton.hidden = true; trialButton.disabled = true; }
+banner.classList.remove("hidden");
 }
 async function startCardioraTrial() {
 const user = auth.currentUser;
@@ -4832,7 +4924,9 @@ m.classList.add("hidden");
 m.classList.remove("flex");
 }
 } else if (statusEl && showFeedback) {
-statusEl.textContent = "Payment is still being confirmed by Ko-fi. Make sure you used the same email on Ko-fi and CardioraMed; access will activate automatically after confirmation.";
+statusEl.textContent = window.cardioraSubscriptionCheckUnavailable
+? "Payment status could not be checked. No trial was started; please check your connection and retry. If you paid with Ko-fi, use the same email for CardioraMed."
+: "No active payment was found for this sign-in yet. Make sure you used the same email on Ko-fi and CardioraMed; access will activate automatically after confirmation.";
 }
 return ok;
 };
@@ -4852,6 +4946,7 @@ window.currentCardioraUser = user || null;
 window.cardioraAuthReady = true;
 window.dispatchEvent(new Event('cardiora-auth-ready'));
 const isGoogle = user && user.providerData && user.providerData.some((p) => p.providerId === "google.com");
+const hasPasswordProvider = user && user.providerData && user.providerData.some((p) => p.providerId === "password");
 if (user && (user.emailVerified || isGoogle)) {
 let deviceCheck;
 try {
@@ -4874,6 +4969,7 @@ return;
 openAuthBtn.classList.add("hidden");
 userBadge.classList.remove("hidden");
 signOutBtn.classList.remove("hidden");
+addPasswordBtn.classList.toggle("hidden", !isGoogle || hasPasswordProvider);
 userBadge.textContent = user.displayName || user.email;
 closeAuthModal();
 
@@ -4896,6 +4992,7 @@ cloudSyncReady = false;
 openAuthBtn.classList.remove("hidden");
 userBadge.classList.add("hidden");
 signOutBtn.classList.add("hidden");
+addPasswordBtn.classList.add("hidden");
 if (typeof window.resetCardioraLocalUserState === "function") {
 window.resetCardioraLocalUserState();
 }
