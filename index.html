@@ -4298,6 +4298,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
 window.firebaseDb = db;
 
 // Question blocks are stored separately from the general progress snapshot so they
@@ -4635,10 +4636,15 @@ return /iphone|ipad|ipod|android/i.test(navigator.userAgent || "")
 }
 async function finishGoogleRedirectIfPresent() {
 try {
-await getRedirectResult(auth);
+const result = await getRedirectResult(auth);
+if (result && result.user) {
+authMessage.textContent = "Google sign-in completed. Loading your account...";
+}
 } catch (err) {
 console.error("Google redirect sign-in failed:", err);
-if (authModal && !authModal.classList.contains("hidden")) {
+if (authModal) {
+authModal.classList.remove("hidden");
+authModal.classList.add("flex");
 authMessage.style.color = "#FF4D6D";
 authMessage.textContent = formatFirebaseError(err);
 }
@@ -4657,8 +4663,10 @@ return;
 }
 await signInWithPopup(auth, googleProvider);
 } catch (err) {
-if (err && ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/internal-error"].includes(err.code)) {
+if (err && ["auth/popup-blocked", "auth/popup-closed-by-user", "auth/operation-not-supported-in-this-environment", "auth/internal-error"].includes(err.code)) {
 try {
+authMessage.style.color = "#00D2FF";
+authMessage.textContent = "Popup unavailable. Continuing with secure Google redirect...";
 await signInWithRedirect(auth, googleProvider);
 return;
 } catch (redirectErr) {
