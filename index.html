@@ -3180,6 +3180,8 @@ try { localStorage.removeItem('cm_plan'); } catch (e) {}
 }
 syncQuotas();
 var label = (userObj && (userObj.displayName || userObj.email)) || 'Member';
+var accountBadge = document.getElementById('userBadge');
+if (accountBadge && userObj) accountBadge.textContent = label + (isTrial ? ' • Trial Active' : isPaid ? ' • Paid' : '');
 document.querySelectorAll('button[onclick^="openCheckout("]').forEach(function (btn) {
 if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent.trim();
 if (isTrial) btn.textContent = 'Trial active (' + label + ')';
