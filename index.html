@@ -241,7 +241,6 @@ Cardiora<span class="text-[#00D2FF]">Med</span>
 Sign In - Up
 </button>
 <span id="userBadge" class="hidden text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF] bg-cyan-500/12 border border-cyan-500/30 px-2.5 py-1 rounded-xl max-w-[130px] truncate"></span>
-<button id="addPasswordBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl border border-blue-300 dark:border-[#00D2FF]/40 text-slate-800 dark:text-white text-[11px] font-bold hover:border-[#00D2FF] cursor-pointer whitespace-nowrap">Add Password</button>
 <button id="signOutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/12 text-[#FF4D6D] text-[11px] font-bold hover:bg-[#FF4D6D]/20 cursor-pointer whitespace-nowrap">
 Sign Out
 </button>
@@ -4266,12 +4265,9 @@ getRedirectResult,
 signInWithEmailAndPassword,
 sendPasswordResetEmail,
 createUserWithEmailAndPassword,
-EmailAuthProvider,
-linkWithCredential,
 onAuthStateChanged,
 signOut,
 sendEmailVerification,
-reload
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
 getFirestore,
@@ -4516,11 +4512,9 @@ const toggleAuthText = document.getElementById("toggleAuthText");
 const emailAuthDivider = document.getElementById("emailAuthDivider");
 const userBadge = document.getElementById("userBadge");
 const signOutBtn = document.getElementById("signOutBtn");
-const addPasswordBtn = document.getElementById("addPasswordBtn");
 let isSignUpMode = false;
-let isSetPasswordMode = false;
 function setAuthBusy(isBusy) {
-[googleSignInBtn, emailSubmitBtn, forgotPasswordBtn, toggleAuthModeBtn, addPasswordBtn].forEach((button) => {
+[googleSignInBtn, emailSubmitBtn, forgotPasswordBtn, toggleAuthModeBtn].forEach((button) => {
 if (button) button.disabled = isBusy;
 });
 if (authEmail) authEmail.disabled = isBusy;
@@ -4528,7 +4522,6 @@ if (authPassword) authPassword.disabled = isBusy;
 if (emailSubmitBtn) emailSubmitBtn.classList.toggle("opacity-60", isBusy);
 }
 function openAuthModal(preservePendingCheckout) {
-isSetPasswordMode = false;
 isSignUpMode = false;
 authTitle.textContent = "Sign In - Up";
 emailSubmitBtn.textContent = "Sign In";
@@ -4556,27 +4549,6 @@ authModal.classList.remove("flex");
 }
 openAuthBtn.addEventListener("click", () => openAuthModal(false));
 closeAuthBtn.addEventListener("click", closeAuthModal);
-addPasswordBtn.addEventListener("click", () => {
-const user = auth.currentUser;
-if (!user || !user.email) return;
-openAuthModal(false);
-isSetPasswordMode = true;
-authTitle.textContent = "Add Email & Password Sign-In";
-authEmail.value = user.email;
-authEmail.readOnly = true;
-authPassword.value = "";
-authPassword.autocomplete = "new-password";
-emailSubmitBtn.textContent = "Set Password";
-googleSignInBtn.classList.add("hidden");
-emailAuthDivider.classList.add("hidden");
-toggleAuthText.parentElement.classList.add("hidden");
-forgotPasswordBtn.classList.add("hidden");
-authMessage.style.color = "#00D2FF";
-authMessage.textContent = "Create a password for this existing Google account. Afterwards, you can sign in with either Google or this email and password.";
-authModal.classList.remove("hidden");
-authModal.classList.add("flex");
-authPassword.focus();
-});
 toggleAuthModeBtn.addEventListener("click", () => {
 isSignUpMode = !isSignUpMode;
 authTitle.textContent = isSignUpMode ? "Create Account" : "Sign In - Up";
@@ -4590,10 +4562,10 @@ authMessage.textContent = "";
 function formatFirebaseError(err) {
 const code = err && err.code ? err.code : "";
 if (code === "auth/invalid-credential" || code === "auth/invalid-login-credentials" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-return "Incorrect email or password. If you normally use Google, sign in with Google first, then choose Add Password in the header to enable email/password sign-in.";
+return "Incorrect email or password. If you created the account with Google, use Continue with Google.";
 }
 if (code === "auth/email-already-in-use") {
-return "This email is already registered. Sign in with the existing method. For a Google-only account, use Google first, then choose Add Password.";
+return "This email is already registered. Sign in with the existing method, or use Continue with Google if you created it with Google.";
 }
 if (code === "auth/credential-already-in-use") {
 return "This email/password already belongs to a separate account. Sign in to that account or use Forgot password?; accounts cannot be safely merged automatically.";
@@ -4700,18 +4672,9 @@ const email = authEmail.value.trim();
 const password = authPassword.value;
 setAuthBusy(true);
 authMessage.style.color = "#00D2FF";
-authMessage.textContent = isSetPasswordMode ? "Adding password sign-in..." : isSignUpMode ? "Creating account..." : "Signing in...";
+authMessage.textContent = isSignUpMode ? "Creating account..." : "Signing in...";
 try {
-if (isSetPasswordMode) {
-const currentUser = auth.currentUser;
-if (!currentUser || !currentUser.email) throw new Error("Sign in with Google again before adding a password.");
-await linkWithCredential(currentUser, EmailAuthProvider.credential(currentUser.email, password));
-await reload(currentUser);
-addPasswordBtn.classList.add("hidden");
-isSetPasswordMode = false;
-closeAuthModal();
-showToast("Email and password sign-in is now enabled for this account.");
-} else if (isSignUpMode) {
+if (isSignUpMode) {
 const cred = await createUserWithEmailAndPassword(auth, email, password);
 await sendEmailVerification(cred.user);
 authMessage.style.color = "#10B981";
@@ -4947,7 +4910,6 @@ window.currentCardioraUser = user || null;
 window.cardioraAuthReady = true;
 window.dispatchEvent(new Event('cardiora-auth-ready'));
 const isGoogle = user && user.providerData && user.providerData.some((p) => p.providerId === "google.com");
-const hasPasswordProvider = user && user.providerData && user.providerData.some((p) => p.providerId === "password");
 if (user && (user.emailVerified || isGoogle)) {
 let deviceCheck;
 try {
@@ -4970,7 +4932,6 @@ return;
 openAuthBtn.classList.add("hidden");
 userBadge.classList.remove("hidden");
 signOutBtn.classList.remove("hidden");
-addPasswordBtn.classList.toggle("hidden", !isGoogle || hasPasswordProvider);
 userBadge.textContent = user.displayName || user.email;
 closeAuthModal();
 
@@ -5002,7 +4963,6 @@ cloudSyncReady = false;
 openAuthBtn.classList.remove("hidden");
 userBadge.classList.add("hidden");
 signOutBtn.classList.add("hidden");
-addPasswordBtn.classList.add("hidden");
 if (typeof window.resetCardioraLocalUserState === "function") {
 window.resetCardioraLocalUserState();
 }
