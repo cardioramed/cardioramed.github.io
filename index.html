@@ -168,6 +168,21 @@ body * { visibility: hidden; }
   box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.85), 0 0 28px rgba(0, 210, 255, 0.45) !important;
   border-radius: 0.9rem;
 }
+.tutorial-focus::after {
+  content: attr(data-tutorial-hint);
+  position: absolute;
+  inset-block-start: -0.8rem;
+  inset-inline-end: -0.25rem;
+  z-index: 80;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: #00D2FF;
+  color: #06233A;
+  font: 800 10px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 12px rgba(0, 210, 255, 0.35);
+}
 
 </style>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6cf6ee26d674487d84512dfdf8638a99"}'></script>
@@ -1395,15 +1410,15 @@ var language = 'en';
 var tutorialAudio = null;
 var generatedAudio = {
 ar: [
- 'assets/tutorial/ar/welcome.wav',
- 'assets/tutorial/ar/step-1.wav',
- 'assets/tutorial/ar/step-2.wav',
- 'assets/tutorial/ar/step-3.wav',
- 'assets/tutorial/ar/step-4.wav',
- 'assets/tutorial/ar/step-5.wav',
- 'assets/tutorial/ar/step-6.wav',
- 'assets/tutorial/ar/step-7.wav',
- 'assets/tutorial/ar/step-8.wav'
+ 'assets/tutorial/ar-natural/welcome.wav',
+ 'assets/tutorial/ar-natural/step-1.wav',
+ 'assets/tutorial/ar-natural/step-2.wav',
+ 'assets/tutorial/ar-natural/step-3.wav',
+ 'assets/tutorial/ar-natural/step-4.wav',
+ 'assets/tutorial/ar-natural/step-5.wav',
+ 'assets/tutorial/ar-natural/step-6.wav',
+ 'assets/tutorial/ar-natural/step-7.wav',
+ 'assets/tutorial/ar-natural/step-8.wav'
  ]
 };
 var labels = {
@@ -1531,12 +1546,18 @@ var utterance = new SpeechSynthesisUtterance(value);
 utterance.lang = langCodes[language] || 'en-US';
 selectedSpeechVoice = chooseNaturalVoice();
 if (selectedSpeechVoice) utterance.voice = selectedSpeechVoice;
-utterance.rate = 0.88;
+utterance.rate = 0.94;
 utterance.pitch = 1;
 utterance.volume = 1;
 window.speechSynthesis.speak(utterance);
 }
-function clearFocus() { if (focusEl) focusEl.classList.remove('tutorial-focus'); focusEl = null; }
+function clearFocus() {
+if (focusEl) {
+ focusEl.classList.remove('tutorial-focus');
+ focusEl.removeAttribute('data-tutorial-hint');
+}
+focusEl = null;
+}
 function render() {
 var pack = copy();
 clearFocus();
@@ -1555,7 +1576,11 @@ document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
 if (!welcome) {
 if (pack.steps[step].view && typeof switchView === 'function') switchView(pack.steps[step].view);
 focusEl = document.querySelector(pack.steps[step].target);
-if (focusEl) { focusEl.classList.add('tutorial-focus'); focusEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); }
+if (focusEl) {
+ focusEl.classList.add('tutorial-focus');
+ focusEl.setAttribute('data-tutorial-hint', language === 'ar' ? 'اضغط هون' : 'Tap here');
+ focusEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+}
 speak(pack.steps[step].text);
 } else speak(pack.welcome);
 }
@@ -3153,8 +3178,9 @@ m.classList.add('flex');
 window.syncCardioraPaidState = function (isPaid, planName, userObj) {
 window.cardioraUserPaid = Boolean(isPaid);
 window.cardioraAccessLocked = !Boolean(isPaid);
+var isTrial = Boolean(isPaid) && planName === 'trial';
 var trialBanner = document.getElementById('trialBanner');
-if (trialBanner) trialBanner.classList.toggle('hidden', Boolean(isPaid));
+if (trialBanner) trialBanner.classList.toggle('hidden', Boolean(isPaid) && !isTrial);
 if (isPaid) {
 state.plan = planName || 'pro';
 try { localStorage.setItem('cm_plan', state.plan); } catch (e) {}
@@ -3165,14 +3191,10 @@ try { localStorage.removeItem('cm_plan'); } catch (e) {}
 syncQuotas();
 var label = (userObj && (userObj.displayName || userObj.email)) || 'Member';
 document.querySelectorAll('button[onclick^="openCheckout("]').forEach(function (btn) {
-if (!btn.dataset.origLabel) {
-btn.dataset.origLabel = btn.textContent.trim();
-}
-if (isPaid) {
-btn.textContent = 'Paid (' + label + ') — Active';
-} else {
-btn.textContent = btn.dataset.origLabel;
-}
+if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent.trim();
+if (isTrial) btn.textContent = 'Trial active (' + label + ')';
+else if (isPaid) btn.textContent = 'Paid (' + label + ') — Active';
+else btn.textContent = btn.dataset.origLabel;
 });
 };
 // Calculators
@@ -4683,8 +4705,18 @@ signOutBtn.disabled = false;
 }
 }
 });
+function scheduleTrialExpiryCheck(user, trial) {
+clearTimeout(window._cardioraTrialExpiryTimer);
+window._cardioraTrialExpiryTimer = null;
+if (!user || !trial || !trial.active || !trial.startedAt) return;
+const expiresAt = trial.startedAt.getTime() + 72 * 60 * 60 * 1000;
+window._cardioraTrialExpiryTimer = setTimeout(() => {
+if (auth.currentUser && auth.currentUser.uid === user.uid) checkPaidAccessInFirestore(user);
+}, Math.max(0, expiresAt - Date.now()) + 250);
+}
 async function checkPaidAccessInFirestore(user, forceWorkerSync = false) {
 if (!user) {
+scheduleTrialExpiryCheck(null, null);
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", null);
 return false;
 }
@@ -4719,13 +4751,21 @@ activePlan = vData.plan || "pro";
 console.warn("Trusted subscription verification unavailable:", syncErr);
 }
 }
+const trial = getTrialState(data);
 if (paid) {
+scheduleTrialExpiryCheck(null, null);
 const banner = document.getElementById('trialBanner');
 if (banner) { banner.classList.add('hidden'); banner.classList.remove('flex'); }
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(true, activePlan, user);
 return true;
 }
-const trial = getTrialState(data);
+if (trial.active) {
+scheduleTrialExpiryCheck(user, trial);
+updateTrialBanner(trial);
+if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(true, "trial", user);
+return true;
+}
+scheduleTrialExpiryCheck(null, null);
 updateTrialBanner(trial);
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", user);
 return false;
@@ -4737,7 +4777,12 @@ return false;
 }
 async function startCardioraTrial() {
 const user = auth.currentUser;
-if (!user) return;
+if (!user) {
+showToast("Please sign in before starting your free trial.");
+const authModal = document.getElementById("authModal");
+if (authModal) { authModal.classList.remove("hidden"); authModal.classList.add("flex"); }
+return;
+}
 const userRef = doc(db, "users", user.uid);
 try {
 await runTransaction(db, async (transaction) => {
