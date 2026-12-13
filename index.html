@@ -4798,7 +4798,12 @@ await checkPaidAccessInFirestore(user);
 showToast("Your 3-day free trial is now active");
 } catch (err) {
 console.error("Trial activation failed:", err);
+const errorCode = String((err && err.code) || "").toLowerCase();
+if (errorCode.indexOf("permission-denied") !== -1) {
+showToast("Trial activation blocked: the site owner must publish the updated Firestore rules.");
+} else {
 showToast(err && err.message ? err.message : "Could not start the trial. Please try again.");
+}
 }
 }
 var startTrialBtn = document.getElementById('startTrialBtn');

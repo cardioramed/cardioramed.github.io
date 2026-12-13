@@ -27,8 +27,8 @@ service cloud.firestore {
                              && request.resource.data.deviceLockVersion == 2
                              && request.auth.token.auth_time >= request.time.toMillis() / 1000 - 600)))
                     && ((!('trialStatus' in resource.data) && !('trialStatus' in request.resource.data))
-                        || resource.data.trialStatus == request.resource.data.trialStatus
-                        || (resource.data.trialStatus == 'not_started'
+                        || resource.data.get('trialStatus', 'not_started') == request.resource.data.trialStatus
+                        || (resource.data.get('trialStatus', 'not_started') == 'not_started'
                             && request.resource.data.trialStatus == 'active'
                             && request.resource.data.trialStartedAt == request.time))
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
