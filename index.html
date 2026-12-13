@@ -4569,6 +4569,21 @@ return "This email is already registered. Switch to Sign In or click 'Continue w
 if (code === "auth/weak-password") {
 return "Password must be at least 6 characters.";
 }
+if (code === "auth/invalid-email") {
+return "Enter a valid email address and try again.";
+}
+if (code === "auth/too-many-requests") {
+return "Too many attempts. Wait a few minutes, then try again or reset your password.";
+}
+if (code === "auth/network-request-failed") {
+return "Could not reach the sign-in service. Check your internet connection and try again.";
+}
+if (code === "auth/operation-not-allowed") {
+return "This sign-in method is not enabled for the site. Contact the site owner.";
+}
+if (code === "auth/user-disabled") {
+return "This account has been disabled. Contact the site owner for help.";
+}
 if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
 return "This browser does not support the Google pop-up. We will retry with secure redirect sign-in.";
 }
@@ -4778,9 +4793,11 @@ return false;
 async function startCardioraTrial() {
 const user = auth.currentUser;
 if (!user) {
-showToast("Please sign in before starting your free trial.");
-const authModal = document.getElementById("authModal");
-if (authModal) { authModal.classList.remove("hidden"); authModal.classList.add("flex"); }
+openAuthModal(false);
+authTitle.textContent = "Sign in to start your free trial";
+authMessage.style.color = "#F59E0B";
+authMessage.textContent = "Please sign in or create an account first. Your free 72-hour trial starts after you sign in and activate it.";
+authEmail.focus();
 return;
 }
 const userRef = doc(db, "users", user.uid);
