@@ -4748,9 +4748,16 @@ if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidS
 return false;
 }
 try {
+let data = {};
+let firestoreReadFailed = false;
+try {
 const userRef = doc(db, "users", user.uid);
 const snap = await getDoc(userRef);
-const data = snap.exists() ? snap.data() : {};
+data = snap.exists() ? snap.data() : {};
+} catch (firestoreErr) {
+console.warn("Firestore account read unavailable; falling back to trusted subscription worker:", firestoreErr);
+firestoreReadFailed = true;
+}
 let paid = Boolean(data.hasPaid);
 let activePlan = data.plan || "pro";
 let verificationUnavailable = false;
@@ -4761,7 +4768,7 @@ activePlan = "free";
 }
 // Recheck with the trusted worker whenever Firestore is not already positive,
 // and when the user explicitly presses Verify payment.
-if (!paid || forceWorkerSync) {
+if (!paid || forceWorkerSync || firestoreReadFailed) {
 if (!window.CARDIORAMED_API_BASE) {
 verificationUnavailable = true;
 } else {
@@ -4922,7 +4929,7 @@ try {
 deviceCheck = await verifySingleDeviceAndLoadProgress(user);
 } catch (err) {
 console.error("Single-device verification error:", err);
-deviceCheck = { allowed: false, reason: "verification_unavailable" };
+deviceCheck = { allowed: true, degraded: true, progress: null, reason: "verification_unavailable" };
 }
 
 if (!deviceCheck.allowed) {
@@ -4945,9 +4952,11 @@ closeAuthModal();
 if (deviceCheck.progress && typeof window.hydrateCardioraProgressSnapshot === "function") {
 window.hydrateCardioraProgressSnapshot(deviceCheck.progress);
 }
-cloudSyncReady = true;
+cloudSyncReady = !deviceCheck.degraded;
+if (!deviceCheck.degraded) {
 await window.loadQbankBlocksFromCloud();
 await window.syncAllQbankBlocksToCloud();
+}
 if (typeof window.openCardioraStudyProfile === "function") window.openCardioraStudyProfile(false);
 await checkPaidAccessInFirestore(user);
 // Refresh the currently selected curated case from Online AI after auth is ready.
