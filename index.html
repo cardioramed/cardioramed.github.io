@@ -153,6 +153,21 @@ body * { visibility: hidden; }
     pointer-events: none;
   }
 }
+.tutorial-backdrop {
+  background: rgba(2, 6, 23, 0.58);
+  backdrop-filter: blur(2px);
+}
+.tutorial-card { animation: tutorialCardIn 0.24s ease-out; }
+@keyframes tutorialCardIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tutorial-focus {
+  position: relative !important;
+  z-index: 71 !important;
+  box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.85), 0 0 28px rgba(0, 210, 255, 0.45) !important;
+  border-radius: 0.9rem;
+}
 
 </style>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6cf6ee26d674487d84512dfdf8638a99"}'></script>
@@ -1300,6 +1315,34 @@ Create Account
 <span class="text-[#10B981]">✓</span>
 <span id="toastText"></span>
 </div>
+<!-- ================= FIRST-VISIT PLATFORM TUTORIAL ================= -->
+<div id="tutorialModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 tutorial-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+<div class="tutorial-card w-full max-w-lg rounded-3xl surface p-5 sm:p-6 shadow-2xl border border-[#00D2FF]/35">
+<div class="flex items-start justify-between gap-4">
+<div>
+<p id="tutorialEyebrow" class="font-mono text-[10px] font-bold tracking-widest text-[#0284C7] dark:text-[#00D2FF] uppercase">QUICK TOUR</p>
+<h2 id="tutorialTitle" class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Welcome to CardioraMed</h2>
+</div>
+<button id="tutorialCloseBtn" type="button" aria-label="Skip tutorial" class="w-9 h-9 rounded-full bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-200 font-bold cursor-pointer">✕</button>
+</div>
+<p id="tutorialText" class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+<div id="tutorialLanguageRow" class="mt-4 space-y-2">
+<label id="tutorialLanguageLabel" for="tutorialLanguage" class="block text-xs font-bold text-slate-700 dark:text-slate-200">Choose your tutorial language</label>
+<select id="tutorialLanguage" class="w-full px-3 py-2.5 rounded-xl bg-blue-50 dark:bg-[#13224A] border border-blue-200 dark:border-cyan-400/25 font-bold text-sm cursor-pointer focus:outline-none focus:border-[#00D2FF]"></select>
+</div>
+<div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<button id="tutorialSkipBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer">Skip</button>
+<button id="tutorialSoundBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-blue-200 dark:border-cyan-400/25 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer">🔊 <span id="tutorialSoundText">Voice on</span></button>
+</div>
+<div class="flex items-center gap-2">
+<span id="tutorialProgress" class="text-[11px] font-mono text-slate-500 dark:text-slate-400"></span>
+<button id="tutorialBackBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl border border-blue-200 dark:border-cyan-400/25 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer">Back</button>
+<button id="tutorialNextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs cursor-pointer">Start tour</button>
+</div>
+</div>
+</div>
+</div>
 <!-- ================= MAIN PLATFORM SCRIPT ================= -->
 <script>
 (function () {
@@ -1323,6 +1366,104 @@ setTimeout(function () {
 var el = document.getElementById('introSplash');
 if (el && el.parentNode) el.parentNode.removeChild(el);
 }, 1350);
+})();
+// 1.5. First-visit guided tour with browser voice narration
+(function initPlatformTutorial() {
+var modal = document.getElementById('tutorialModal');
+if (!modal) return;
+var languageSelect = document.getElementById('tutorialLanguage');
+var languageRow = document.getElementById('tutorialLanguageRow');
+var nextBtn = document.getElementById('tutorialNextBtn');
+var skipBtn = document.getElementById('tutorialSkipBtn');
+var closeBtn = document.getElementById('tutorialCloseBtn');
+var backBtn = document.getElementById('tutorialBackBtn');
+var soundBtn = document.getElementById('tutorialSoundBtn');
+var soundText = document.getElementById('tutorialSoundText');
+var title = document.getElementById('tutorialTitle');
+var text = document.getElementById('tutorialText');
+var progress = document.getElementById('tutorialProgress');
+var focusEl = null;
+var step = -1;
+var voiceOn = true;
+var language = 'en';
+var labels = {
+en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish', voiceOn: 'Voice on', voiceOff: 'Voice off', choose: 'Choose your tutorial language', welcome: 'Welcome to CardioraMed. Take a quick tour of the main tools and learn where to start.', steps: [
+{ title: 'Q-Bank', text: 'Create medical question sessions by specialty, difficulty, and number of questions.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: 'Clinical Cases', text: 'Practice clinical reasoning with structured patient cases and diagnostic thinking.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: 'PDF Engine', text: 'Turn lecture PDFs into focused study material and revision tools.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: 'AI Tutor', text: 'Ask for clear explanations and study support from the AI Tutor.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: 'Study Lab', text: 'Track your progress, review weak areas, and build better study habits.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: 'Language and theme', text: 'Use the language selector and the theme button any time. Your choices are saved on this device.', target: '#themeBtn' }
+]},
+ar: { name: 'العربية', start: 'ابدأ الجولة', next: 'التالي', back: 'السابق', skip: 'تخطي', finish: 'إنهاء', voiceOn: 'الصوت مفعل', voiceOff: 'الصوت مكتوم', choose: 'اختر لغة الشرح', welcome: 'أهلاً بك في CardioraMed. خذ جولة سريعة للتعرف على أهم أدوات المنصة ومكان البدء.', steps: [
+{ title: 'بنك الأسئلة', text: 'أنشئ جلسات أسئلة طبية حسب التخصص والصعوبة وعدد الأسئلة.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: 'الحالات السريرية', text: 'تدرّب على التفكير السريري من خلال حالات مرضى منظمة.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: 'محرك PDF', text: 'حوّل ملفات المحاضرات إلى مواد دراسة ومراجعة مركزة.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: 'المعلم الذكي', text: 'اطلب شرحاً واضحاً ودعماً دراسياً من المعلم الذكي.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: 'مختبر الدراسة', text: 'تابع تقدمك وراجع نقاط الضعف وابنِ عادات دراسة أفضل.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: 'اللغة والمظهر', text: 'غيّر اللغة والوضع الفاتح أو الداكن في أي وقت، وسيتم حفظ اختياراتك على هذا الجهاز.', target: '#themeBtn' }
+]},
+es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás', skip: 'Omitir', finish: 'Finalizar', voiceOn: 'Voz activa', voiceOff: 'Voz apagada', choose: 'Elige el idioma del tutorial', welcome: 'Bienvenido a CardioraMed. Haz un recorrido rápido por las herramientas principales.', steps: [] },
+fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', skip: 'Passer', finish: 'Terminer', voiceOn: 'Voix active', voiceOff: 'Voix coupée', choose: 'Choisissez la langue du tutoriel', welcome: 'Bienvenue sur CardioraMed. Découvrez rapidement les outils principaux.', steps: [] },
+de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', skip: 'Überspringen', finish: 'Fertig', voiceOn: 'Stimme an', voiceOff: 'Stimme aus', choose: 'Tutorialsprache wählen', welcome: 'Willkommen bei CardioraMed. Lernen Sie die wichtigsten Werkzeuge kurz kennen.', steps: [] },
+ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', back: 'Назад', skip: 'Пропустить', finish: 'Завершить', voiceOn: 'Звук включён', voiceOff: 'Звук выключен', choose: 'Выберите язык тура', welcome: 'Добро пожаловать в CardioraMed. Быстро познакомьтесь с основными инструментами.', steps: [] },
+tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', skip: 'Atla', finish: 'Bitir', voiceOn: 'Ses açık', voiceOff: 'Ses kapalı', choose: 'Eğitim dili seçin', welcome: 'CardioraMed’e hoş geldiniz. Temel araçları hızlıca keşfedin.', steps: [] },
+hi: { name: 'हिन्दी', start: 'टूर शुरू करें', next: 'आगे', back: 'पीछे', skip: 'छोड़ें', finish: 'समाप्त', voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंद', choose: 'ट्यूटोरियल भाषा चुनें', welcome: 'CardioraMed में आपका स्वागत है। मुख्य टूल्स का छोटा परिचय लें।', steps: [] }
+};
+var fallbackSteps = labels.en.steps;
+Object.keys(labels).forEach(function (key) { if (!labels[key].steps.length) labels[key].steps = fallbackSteps; });
+var langCodes = { en: 'en-US', ar: 'ar-SA', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', tr: 'tr-TR', hi: 'hi-IN' };
+try { language = localStorage.getItem('cm_lang') || localStorage.getItem('cardioramed_tutorial_language') || 'en'; voiceOn = localStorage.getItem('cardioramed_tutorial_voice') !== 'off'; } catch (e) {}
+if (!labels[language]) language = 'en';
+Object.keys(labels).forEach(function (key) { var option = document.createElement('option'); option.value = key; option.textContent = labels[key].name; languageSelect.appendChild(option); });
+languageSelect.value = language;
+function copy() { return labels[language] || labels.en; }
+function speak(value) {
+if (!voiceOn || !('speechSynthesis' in window)) return;
+window.speechSynthesis.cancel();
+var utterance = new SpeechSynthesisUtterance(value);
+utterance.lang = langCodes[language] || 'en-US';
+utterance.rate = 0.94;
+utterance.pitch = 1;
+window.speechSynthesis.speak(utterance);
+}
+function clearFocus() { if (focusEl) focusEl.classList.remove('tutorial-focus'); focusEl = null; }
+function render() {
+var pack = copy();
+clearFocus();
+var welcome = step < 0;
+title.textContent = welcome ? 'Welcome to CardioraMed' : pack.steps[step].title;
+text.textContent = welcome ? pack.welcome : pack.steps[step].text;
+document.getElementById('tutorialLanguageLabel').textContent = pack.choose;
+languageRow.classList.toggle('hidden', !welcome);
+backBtn.classList.toggle('hidden', welcome || step === 0);
+backBtn.textContent = pack.back;
+skipBtn.textContent = pack.skip;
+soundText.textContent = voiceOn ? pack.voiceOn : pack.voiceOff;
+nextBtn.textContent = welcome ? pack.start : (step === pack.steps.length - 1 ? pack.finish : pack.next);
+progress.textContent = welcome ? '' : ((step + 1) + ' / ' + pack.steps.length);
+document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+if (!welcome) {
+if (pack.steps[step].view && typeof switchView === 'function') switchView(pack.steps[step].view);
+focusEl = document.querySelector(pack.steps[step].target);
+if (focusEl) { focusEl.classList.add('tutorial-focus'); focusEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); }
+speak(pack.steps[step].text);
+} else speak(pack.welcome);
+}
+function closeTutorial() {
+if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+clearFocus();
+modal.classList.add('hidden'); modal.classList.remove('flex');
+try { localStorage.setItem('cardioramed_tutorial_seen', 'true'); } catch (e) {}
+}
+function openTutorial() { modal.classList.remove('hidden'); modal.classList.add('flex'); step = -1; render(); }
+languageSelect.addEventListener('change', function () { language = languageSelect.value; try { localStorage.setItem('cardioramed_tutorial_language', language); } catch (e) {} render(); });
+soundBtn.addEventListener('click', function () { voiceOn = !voiceOn; try { localStorage.setItem('cardioramed_tutorial_voice', voiceOn ? 'on' : 'off'); } catch (e) {} if (!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel(); render(); });
+backBtn.addEventListener('click', function () { if (step > 0) { step -= 1; render(); } });
+skipBtn.addEventListener('click', closeTutorial); closeBtn.addEventListener('click', closeTutorial);
+nextBtn.addEventListener('click', function () { if (step < copy().steps.length - 1) { step += 1; render(); } else closeTutorial(); });
+window.cardioraOpenTutorial = openTutorial;
+setTimeout(function () { var seen = false; try { seen = localStorage.getItem('cardioramed_tutorial_seen') === 'true'; } catch (e) {} if (!seen) openTutorial(); }, 1450);
 })();
 // 2. Online AI Worker & Direct Checkout Configuration
 var WORKER_ENDPOINT = 'https://cardioramed-ai-api.abulawiahmad2.workers.dev';
