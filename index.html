@@ -240,7 +240,10 @@ Cardiora<span class="text-[#00D2FF]">Med</span>
 <button id="openAuthBtn" type="button" class="px-3 py-1.5 rounded-xl border border-blue-300 dark:border-[#00D2FF]/40 bg-blue-50 dark:bg-[#13224A] text-slate-800 dark:text-white text-xs font-bold hover:border-[#00D2FF] cursor-pointer whitespace-nowrap">
 Sign In - Up
 </button>
-<span id="userBadge" class="hidden text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF] bg-cyan-500/12 border border-cyan-500/30 px-2.5 py-1 rounded-xl max-w-[130px] truncate"></span>
+<div id="userBadgeWrap" class="hidden flex flex-col items-end gap-0.5">
+<span id="accountPlanBadge" class="text-[10px] font-extrabold uppercase tracking-wide text-slate-600 dark:text-slate-200">Free</span>
+<span id="userBadge" class="text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF] bg-cyan-500/12 border border-cyan-500/30 px-2.5 py-1 rounded-xl max-w-[130px] truncate"></span>
+</div>
 <button id="signOutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl border border-[#FF4D6D]/45 bg-[#FF4D6D]/12 text-[#FF4D6D] text-[11px] font-bold hover:bg-[#FF4D6D]/20 cursor-pointer whitespace-nowrap">
 Sign Out
 </button>
@@ -3168,6 +3171,8 @@ window.cardioraUserPaid = Boolean(isPaid);
 window.cardioraAccessLocked = !Boolean(isPaid);
 var isTrial = Boolean(isPaid) && planName === 'trial';
 var trialBanner = document.getElementById('trialBanner');
+var accountPlanBadge = document.getElementById('accountPlanBadge');
+if (accountPlanBadge) accountPlanBadge.textContent = !isPaid ? 'Free' : planName === 'master' ? 'Master' : planName === 'pro' ? 'Pro' : 'Free Trial';
 if (trialBanner) trialBanner.classList.toggle('hidden', Boolean(isPaid) && !isTrial);
 if (isPaid) {
 state.plan = planName || 'pro';
@@ -4511,6 +4516,7 @@ const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
 const toggleAuthText = document.getElementById("toggleAuthText");
 const emailAuthDivider = document.getElementById("emailAuthDivider");
 const userBadge = document.getElementById("userBadge");
+const userBadgeWrap = document.getElementById("userBadgeWrap");
 const signOutBtn = document.getElementById("signOutBtn");
 let isSignUpMode = false;
 function setAuthBusy(isBusy) {
@@ -4931,6 +4937,7 @@ return;
 
 openAuthBtn.classList.add("hidden");
 userBadge.classList.remove("hidden");
+userBadgeWrap.classList.remove("hidden");
 signOutBtn.classList.remove("hidden");
 userBadge.textContent = user.displayName || user.email;
 closeAuthModal();
@@ -4962,6 +4969,7 @@ pendingCheckoutModal.classList.add('flex');
 cloudSyncReady = false;
 openAuthBtn.classList.remove("hidden");
 userBadge.classList.add("hidden");
+userBadgeWrap.classList.add("hidden");
 signOutBtn.classList.add("hidden");
 if (typeof window.resetCardioraLocalUserState === "function") {
 window.resetCardioraLocalUserState();
