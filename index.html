@@ -4843,7 +4843,7 @@ return true;
 if (verificationUnavailable) {
 window.cardioraSubscriptionCheckUnavailable = true;
 scheduleTrialExpiryCheck(null, null);
-showSubscriptionVerificationWarning(verificationMessage);
+updateTrialBanner(trial);
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", user);
 return false;
 }
@@ -4855,7 +4855,7 @@ return false;
 } catch (err) {
 console.error("Failed to check subscription:", err);
 window.cardioraSubscriptionCheckUnavailable = true;
-showSubscriptionVerificationWarning("We could not load your account or verify payment right now. Your account has not been changed and no free trial has been started. Please retry after your connection is restored.");
+updateTrialBanner(getTrialState({}));
 if (typeof window.syncCardioraPaidState === "function") window.syncCardioraPaidState(false, "free", user);
 return false;
 }
