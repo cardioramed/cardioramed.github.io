@@ -1,5 +1,5 @@
 /* CardioraMed offline support. Offline packs are cached only after a successful online fetch. */
-var CACHE_NAME = 'cardioramed-offline-v5';
+var CACHE_NAME = 'cardioramed-offline-v6';
 var APP_SHELL = ['./', './index.html', './question-bank/manifest.json'];
 
 self.addEventListener('install', function (event) {
