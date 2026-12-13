@@ -1392,6 +1392,20 @@ var focusEl = null;
 var step = -1;
 var voiceOn = true;
 var language = 'en';
+var tutorialAudio = null;
+var generatedAudio = {
+ar: [
+ 'assets/tutorial/ar/welcome.wav',
+ 'assets/tutorial/ar/step-1.wav',
+ 'assets/tutorial/ar/step-2.wav',
+ 'assets/tutorial/ar/step-3.wav',
+ 'assets/tutorial/ar/step-4.wav',
+ 'assets/tutorial/ar/step-5.wav',
+ 'assets/tutorial/ar/step-6.wav',
+ 'assets/tutorial/ar/step-7.wav',
+ 'assets/tutorial/ar/step-8.wav'
+ ]
+};
 var labels = {
 en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish', voiceOn: 'Voice on', voiceOff: 'Voice off', choose: 'Choose your tutorial language', welcome: 'Welcome to CardioraMed. This short tour covers the platform from the highest-impact study tools to your account controls.', steps: [
 { title: '1. Overview and roadmap', text: 'Start here for the platform roadmap and quick launch cards. Tap any section in the top navigation, or use a card on this page to open it. The cardiac telemetry panel is an interactive demonstration.', target: '[data-nav="overview"]', view: 'overview' },
@@ -1493,6 +1507,24 @@ var preferred = matches.filter(function (v) { return /siri|natural|premium|enhan
 return (preferred[0] || matches.find(function (v) { return v.localService; }) || matches[0]);
 }
 function speak(value) {
+if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+if (tutorialAudio) { tutorialAudio.pause(); tutorialAudio.currentTime = 0; tutorialAudio = null; }
+if (!voiceOn) return;
+var generated = generatedAudio[language];
+var generatedIndex = step < 0 ? 0 : step + 1;
+if (generated && generated[generatedIndex]) {
+ tutorialAudio = new Audio(generated[generatedIndex] + '?v=1');
+ tutorialAudio.preload = 'auto';
+ tutorialAudio.volume = 1;
+ tutorialAudio.play().catch(function () {
+  tutorialAudio = null;
+  speakWithBrowserVoice(value);
+ });
+ return;
+}
+ speakWithBrowserVoice(value);
+}
+function speakWithBrowserVoice(value) {
 if (!voiceOn || !('speechSynthesis' in window)) return;
 window.speechSynthesis.cancel();
 var utterance = new SpeechSynthesisUtterance(value);
@@ -1529,6 +1561,7 @@ speak(pack.steps[step].text);
 }
 function closeTutorial() {
 if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+if (tutorialAudio) { tutorialAudio.pause(); tutorialAudio.currentTime = 0; tutorialAudio = null; }
 clearFocus();
 modal.classList.add('hidden'); modal.classList.remove('flex');
 try { localStorage.setItem('cardioramed_tutorial_seen', 'true'); } catch (e) {}
@@ -1536,7 +1569,7 @@ try { localStorage.setItem('cardioramed_tutorial_seen', 'true'); } catch (e) {}
 function openTutorial() { modal.classList.remove('hidden'); modal.classList.add('flex'); step = -1; render(); }
 if (replayBtn) replayBtn.addEventListener('click', openTutorial);
 languageSelect.addEventListener('change', function () { language = languageSelect.value; try { localStorage.setItem('cardioramed_tutorial_language', language); } catch (e) {} render(); });
-soundBtn.addEventListener('click', function () { voiceOn = !voiceOn; try { localStorage.setItem('cardioramed_tutorial_voice', voiceOn ? 'on' : 'off'); } catch (e) {} if (!voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel(); render(); });
+soundBtn.addEventListener('click', function () { voiceOn = !voiceOn; try { localStorage.setItem('cardioramed_tutorial_voice', voiceOn ? 'on' : 'off'); } catch (e) {} if (!voiceOn) { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); if (tutorialAudio) { tutorialAudio.pause(); tutorialAudio.currentTime = 0; tutorialAudio = null; } } render(); });
 backBtn.addEventListener('click', function () { if (step > 0) { step -= 1; render(); } });
 skipBtn.addEventListener('click', closeTutorial); closeBtn.addEventListener('click', closeTutorial);
 nextBtn.addEventListener('click', function () { if (step < copy().steps.length - 1) { step += 1; render(); } else closeTutorial(); });
