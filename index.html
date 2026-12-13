@@ -3117,7 +3117,7 @@ function setCoPlan(p) {
         }
         return;
       }
-      window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
+      window.location.assign(checkoutUrl);
     };
   }
   document.getElementById('coStatusMsg').textContent = userEmail
@@ -3142,13 +3142,12 @@ return;
 }
 var activeUser = window.currentCardioraUser;
 if (!activeUser) {
-if (typeof window.clearPendingCheckout === "function") {
-window.clearPendingCheckout();
-}
+window.pendingCheckoutPlan = targetPlan;
+try { sessionStorage.setItem('cm_pending_plan', targetPlan); } catch (e) {}
 var authM = document.getElementById('authModal');
 var authMsg = document.getElementById('authMessage');
 if (authMsg) {
-authMsg.textContent = 'Please Sign In or Create an Account first, then click your plan button again to proceed to checkout.';
+authMsg.textContent = 'Please sign in or create an account first. After sign-in, we will continue with your selected Ko-fi plan.';
 authMsg.style.color = '#F59E0B';
 }
 if (authM) {
@@ -4987,7 +4986,16 @@ await checkPaidAccessInFirestore(user);
 loadCase(0);
 
 if (typeof window.clearPendingCheckout === "function") {
+const pendingPlan = window.pendingCheckoutPlan || (function () { try { return sessionStorage.getItem('cm_pending_plan'); } catch (e) { return null; } })();
 window.clearPendingCheckout();
+if (pendingPlan && !isPro()) {
+setCoPlan(pendingPlan === 'master' ? 'master' : 'pro');
+var pendingCheckoutModal = document.getElementById('checkoutModal');
+if (pendingCheckoutModal) {
+pendingCheckoutModal.classList.remove('hidden');
+pendingCheckoutModal.classList.add('flex');
+}
+}
 }
 } else {
 cloudSyncReady = false;
