@@ -1759,7 +1759,7 @@ var plan = paid ? normalizeSubscriptionPlan(planValue) : 'free';
 if (paid && plan === 'free') plan = 'pro';
 var expiryValue = data.expiresAt;
 var expiry = expiryValue && typeof expiryValue.toDate === 'function' ? expiryValue.toDate() : (expiryValue ? new Date(expiryValue) : null);
-var expired = Boolean(paid && expiry && Number.isFinite(expiry.getTime()) && expiry.getTime() <= Date.now());
+var expired = Boolean(paid && expiry && (!Number.isFinite(expiry.getTime()) || expiry.getTime() <= Date.now()));
 paid = Boolean(paid && !expired);
 var trial = getTrialState(data);
 var hasAccess = paid || trial.active;
@@ -1785,7 +1785,7 @@ function getTrialState(data) {
 var status = String((data && data.trialStatus) || 'not_started');
 var startedValue = data && data.trialStartedAt;
 var startedAt = startedValue && typeof startedValue.toDate === 'function' ? startedValue.toDate() : (startedValue ? new Date(startedValue) : null);
-var active = status === 'active' && startedAt && (startedAt.getTime() + 72 * 60 * 60 * 1000 > Date.now());
+var active = status === 'active' && startedAt && startedAt.getTime() <= Date.now() && (startedAt.getTime() + 72 * 60 * 60 * 1000 > Date.now());
 return { status: status, startedAt: startedAt, active: Boolean(active), expired: status === 'expired' || (status === 'active' && startedAt && !active), available: status === 'not_started' };
 }
 window.getCardioraTrialState = getTrialState;
@@ -1854,6 +1854,7 @@ document.getElementById('qbankLimitBanner').classList.add('hidden');
 function switchView(viewName) {
 if (window.cardioraAccessLocked && viewName !== 'overview' && viewName !== 'pricing') {
 showToast('Preview only — start your free trial or choose a plan to use this section.');
+return;
 }
 if (!document.getElementById('view-' + viewName)) viewName = 'overview';
 state.view = viewName;
@@ -3296,7 +3297,22 @@ if (trialState.active && trialState.startedAt) {
 var remainingMs = Math.max(0, trialState.startedAt.getTime() + 72 * 60 * 60 * 1000 - Date.now());
 cardioraTrialExpiryTimer = setTimeout(function () {
 window.syncCardioraPaidState(false, 'free', userObj, Object.assign({}, subscriptionData, { trialStatus: 'expired' }));
+if (window.currentCardioraUser === userObj && typeof window.recheckCardioraSubscriptionNow === 'function') window.recheckCardioraSubscriptionNow(false);
 }, remainingMs + 50);
+}
+} else if (hasPaidAccess && subscriptionData && subscriptionData.expiresAt) {
+var paidExpiryValue = subscriptionData.expiresAt;
+var paidExpiry = paidExpiryValue && typeof paidExpiryValue.toDate === 'function' ? paidExpiryValue.toDate() : new Date(paidExpiryValue);
+var paidRemainingMs = paidExpiry.getTime() - Date.now();
+if (Number.isFinite(paidRemainingMs)) {
+cardioraTrialExpiryTimer = setTimeout(function () {
+if (paidExpiry.getTime() > Date.now()) {
+window.syncCardioraPaidState(true, normalizedPlan, userObj, subscriptionData);
+} else {
+window.syncCardioraPaidState(false, 'free', userObj, subscriptionData);
+if (window.currentCardioraUser === userObj && typeof window.recheckCardioraSubscriptionNow === 'function') window.recheckCardioraSubscriptionNow(false);
+}
+}, Math.min(Math.max(0, paidRemainingMs + 50), 2147480000));
 }
 }
 if (typeof window.updateCardioraTrialBanner === 'function') {
@@ -4639,6 +4655,7 @@ const userBadgeWrap = document.getElementById("userBadgeWrap");
 const userBadge = document.getElementById("userBadge");
 const signOutBtn = document.getElementById("signOutBtn");
 let unsubscribeSubscriptionDoc = null;
+let subscriptionCheckSequence = 0;
 let isSignUpMode = false;
 let pendingDeviceRecoveryUid = null;
 let deviceRecoveryTargetUid = null;
@@ -4846,8 +4863,7 @@ lastUpdated: serverTimestamp()
 });
 const updatedSnap = await getDoc(userRef);
 const updatedData = updatedSnap.data() || {};
-const updatedEntitlement = window.getCardioraSubscriptionState(updatedData);
-window.syncCardioraPaidState(updatedEntitlement.hasAccess, updatedEntitlement.plan, user, updatedData);
+await checkPaidAccessInFirestore(user, false, updatedData);
 if (message) message.textContent = "Your 3-day free trial is active. Full access is now unlocked.";
 } catch (err) {
 console.error("Could not start free trial:", err);
@@ -4874,13 +4890,13 @@ const trialStartedTime = trialStartedDate && Number.isFinite(trialStartedDate.ge
 const signature = [data.hasPaid === true, data.paid === true, data.plan || data.planName || data.subscriptionPlan || data.tier || "", expiryTime, data.trialStatus || "", trialStartedTime].join("|");
 if (signature === lastSignature) return;
 lastSignature = signature;
-const entitlement = window.getCardioraSubscriptionState(data);
-window.syncCardioraPaidState(entitlement.hasAccess, entitlement.plan, user, data);
+checkPaidAccessInFirestore(user, false, data);
 }, (err) => {
 console.error("Live subscription status updates failed:", err);
 });
 }
-async function checkPaidAccessInFirestore(user, forceWorkerSync = false) {
+async function checkPaidAccessInFirestore(user, forceWorkerSync = false, snapshotData) {
+const checkSequence = ++subscriptionCheckSequence;
 if (!user) {
 if (typeof window.syncCardioraPaidState === "function") {
 window.syncCardioraPaidState(false, "free", null);
@@ -4889,26 +4905,38 @@ return false;
 }
 try {
 const userRef = doc(db, "users", user.uid);
-const snap = await getDoc(userRef);
-const data = snap.exists() ? snap.data() : {};
+const snap = snapshotData === undefined ? await getDoc(userRef) : null;
+const data = snap ? (snap.exists() ? snap.data() : {}) : snapshotData;
 const firestoreEntitlement = window.getCardioraSubscriptionState(data);
 let paid = firestoreEntitlement.paid;
 let activePlan = firestoreEntitlement.plan;
 let hasAccess = firestoreEntitlement.hasAccess;
+let effectiveData = data;
+if (hasAccess && !window.cardioraUserPaid && checkSequence === subscriptionCheckSequence && auth.currentUser === user && window.currentCardioraUser === user && typeof window.syncCardioraPaidState === "function") {
+window.syncCardioraPaidState(true, activePlan, user, data);
+}
 if ((!paid || forceWorkerSync) && window.CARDIORAMED_API_BASE) {
 try {
 const idToken = await user.getIdToken();
-const verifyRes = await fetch(window.CARDIORAMED_API_BASE.replace(/\/+$/, "") + "/verify-subscription", {
+const controller = new AbortController();
+const timeoutId = setTimeout(() => controller.abort(), 10000);
+let verifyRes;
+try {
+verifyRes = await fetch(window.CARDIORAMED_API_BASE.replace(/\/+$/, "") + "/verify-subscription", {
 method: "POST",
 headers: {
 "Content-Type": "application/json",
 "Authorization": "Bearer " + idToken
 },
+signal: controller.signal,
 body: JSON.stringify({
 uid: user.uid,
 email: user.email || ""
 })
 });
+} finally {
+clearTimeout(timeoutId);
+}
 if (verifyRes.ok) {
 const vData = await verifyRes.json();
 const workerPlanText = vData && (vData.plan || vData.planName || vData.subscriptionPlan || vData.tier) || "";
@@ -4917,11 +4945,15 @@ const workerConfirmsPaid = Boolean(vData && (vData.hasPaid === true || vData.pai
 if (workerConfirmsPaid) {
 const workerEntitlement = window.getCardioraSubscriptionState(Object.assign({}, vData, {
 hasPaid: true,
-plan: workerExplicitPaidPlan || workerPlanText
+plan: workerExplicitPaidPlan || workerPlanText,
+expiresAt: vData.expiresAt || vData.paidThrough || null
 }));
-paid = workerEntitlement.paid;
-hasAccess = workerEntitlement.hasAccess;
+if (workerEntitlement.paid) {
+paid = true;
+hasAccess = true;
 activePlan = workerEntitlement.plan;
+effectiveData = Object.assign({}, data, { expiresAt: vData.expiresAt || vData.paidThrough || null });
+}
 // The trusted worker owns Firestore entitlement fields; the browser only applies the verified session state.
 }
 } else {
@@ -4931,13 +4963,14 @@ console.error("Subscription verification service returned HTTP " + verifyRes.sta
 console.error("Subscription verification request failed:", syncErr);
 }
 }
+if (checkSequence !== subscriptionCheckSequence || auth.currentUser !== user || window.currentCardioraUser !== user) return false;
 if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(hasAccess, activePlan, user, data);
+window.syncCardioraPaidState(hasAccess, activePlan, user, effectiveData);
 }
 return paid;
 } catch (err) {
 console.error("Failed to check subscription:", err);
-if (typeof window.syncCardioraPaidState === "function") {
+if (checkSequence === subscriptionCheckSequence && auth.currentUser === user && window.currentCardioraUser === user && typeof window.syncCardioraPaidState === "function") {
 window.syncCardioraPaidState(false, "free", user);
 }
 return false;
@@ -4981,6 +5014,7 @@ window.recheckCardioraSubscriptionNow(false);
 }
 });
 onAuthStateChanged(auth, async (user) => {
+subscriptionCheckSequence++;
 if (unsubscribeSubscriptionDoc) {
 unsubscribeSubscriptionDoc();
 unsubscribeSubscriptionDoc = null;
@@ -5033,8 +5067,6 @@ await window.loadQbankBlocksFromCloud();
 await window.syncAllQbankBlocksToCloud();
 if (typeof window.openCardioraStudyProfile === "function") window.openCardioraStudyProfile(false);
 await checkPaidAccessInFirestore(user);
-// Refresh the currently selected curated case from Online AI after auth is ready.
-loadCase(0);
 
 if (typeof window.clearPendingCheckout === "function") {
 window.clearPendingCheckout();
