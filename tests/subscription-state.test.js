@@ -91,6 +91,7 @@ assert.match(source, /language === 'ar' \? 'اضغط هنا' : 'Tap here'/, 'Ara
 const initialUserDoc = source.match(/if \(!docSnap\.exists\(\)\) \{[\s\S]*?await setDoc\(userRef, \{([\s\S]*?)\}, \{ merge: true \}\);/);
 assert.ok(initialUserDoc, 'new accounts must create a Firestore user document');
 assert.match(initialUserDoc[1], /trialStatus:\s*["']not_started["']/);
+assert.match(initialUserDoc[1], /deviceLockVersion:\s*2/);
 
 const firestoreRules = fs.readFileSync(require('node:path').join(__dirname, '..', 'firestore.rules'), 'utf8');
 assert.match(firestoreRules, /request\.resource\.data\.trialStatus == 'not_started'/);

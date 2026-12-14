@@ -1305,6 +1305,8 @@ Pay with Ko-fi ($9.99/mo)
 Sign In
 </button>
 </form>
+<p id="deviceRecoveryInfo" hidden class="text-xs text-center text-amber-300 leading-relaxed">If this is your device, verify your account and sign in again to move the device lock here. This keeps the one-device limit in place.</p>
+<button id="deviceRecoveryBtn" type="button" hidden class="w-full py-2.5 px-4 rounded-xl border border-amber-400/50 text-amber-200 font-bold text-xs cursor-pointer">Verify and unlock this device</button>
 <div id="authMessage" class="text-xs text-center leading-relaxed min-h-[16px]" role="status" aria-live="polite"></div>
 <div class="text-center text-xs text-slate-300">
 <span id="toggleAuthText">Don't have an account?</span>
@@ -1420,17 +1422,22 @@ ar: [
  ]
 };
 var labels = {
-en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish', voiceOn: 'Voice on', voiceOff: 'Voice off', choose: 'Choose your tutorial language', welcome: 'Welcome to CardioraMed. Follow this step-by-step tour to learn what to click, how access works, and where to find each study tool.', steps: [
-{ title: '1. Start on Overview', text: 'This is the home screen. Use the top navigation or the quick cards to open each study area. The heart telemetry panel is an interactive demonstration, not a diagnostic tool.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Sign in or create an account', text: 'Press Sign In - Up at the top. Choose Continue with Google, or switch to email and password. Sign in to save progress and unlock access. If Google opens a redirect page, finish Google sign-in and return to CardioraMed.', target: '#openAuthBtn', view: 'overview' },
-{ title: '3. Understand Free, Pro, and Master', text: 'Free accounts can preview the platform. Student Pro is the monthly plan. Clinical Master is the yearly plan. Your plan label appears above your account name after the subscription check finishes.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '4. Start the Free Trial correctly', text: 'Only a signed-in Free account that has never used the trial can start it. After signing in, press Start 3 Days Free Trial in the trial banner. The trial lasts 72 hours. Paid Pro and Master accounts do not need or use the trial.', target: '#trialBanner', view: 'pricing' },
-{ title: '5. Pay through Ko-fi', text: 'From Pricing, choose Student Pro or Clinical Master, accept the four consent boxes, then press Pay with Ko-fi. Use the same email on Ko-fi and CardioraMed. After confirmation, paid access is checked automatically; do not press Verify Payment repeatedly.', target: '#coSwitchPro', view: 'pricing' },
-{ title: '6. Use the Medical Q-Bank', text: 'Open Q-Bank, choose a specialty, topic, difficulty, and 1–40 questions. Choose Tutor or Timed mode, press Generate, answer the questions, submit, and read the full A–E explanation.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '7. Practice clinical reasoning', text: 'Clinical Cases lets you search or build a case and work through the patient story. Clinical Keywords is for quick terminology review. Weakness and Error Review helps you revisit concepts you missed.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: '8. Study from PDFs and with AI', text: 'PDF Engine turns a PDF or note into a summary, quiz, or flashcards. AI Tutor answers focused study questions and follow-ups. AI content is educational, so verify important medical information with trusted references.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '9. Use Study Lab and flashcards', text: 'Study Lab provides focused practice and a timer. 3D Flashcards flip when tapped. Courses organize topics, and References help you check source material.', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: '10. Change language and theme', text: 'Use the language menu and the sun or moon button in the header. Use Back, Next, Skip, or Finish to control this tour. Your preferences and completed tour are saved on this device.', target: '#langSelect' }
+en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish', voiceOn: 'Voice on', voiceOff: 'Voice off', choose: 'Choose your tutorial language', welcome: 'Welcome to CardioraMed. This detailed tour introduces every main study area, explains how account access works, and shows where to find useful controls.', steps: [
+{ title: '1. Explore Overview', text: 'Start here for quick links to the study tools and an overview of your learning workspace. The heart and ECG panel is an interactive demonstration: try the rhythm buttons, but do not use it to diagnose a real person.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Sign in and save progress', text: 'Choose Sign In - Up, then continue with Google or use a verified email and password. Signing in saves your study progress to your account. The account is restricted to one registered device; if your own device is mistakenly rejected, use the verification and recovery option shown on the sign-in screen.', target: '#openAuthBtn', view: 'overview' },
+{ title: '3. Start your free trial', text: 'A new, signed-in Free account can choose Start 3 Days Free Trial from the trial banner. This starts one 72-hour period of full access; it does not renew, and there is no daily free AI or Q-Bank allowance. You can still subscribe before the trial ends.', target: '#trialBanner', view: 'pricing' },
+{ title: '4. Choose a plan and pay', text: 'Pricing compares Student Pro, billed monthly, with Clinical Master, billed yearly. Select a plan, review and accept all four checkout acknowledgements, then continue to Ko-fi. Use the same email for Ko-fi and CardioraMed; payment confirmation activates the matching plan automatically.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '5. Build a Q-Bank session', text: 'Choose Online Bank for connected AI-generated questions or Cardiora Bank for its offline question packs. Set a specialty, search or select high-yield topics, choose difficulty and 1–40 questions, then pick Tutor or Timed mode and an exam style. Generate the session, answer each question, submit, and review the A–E explanations. Paused and completed blocks are saved in your history.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '6. Work through Clinical Cases', text: 'Choose a sample case or search for any disease or topic to build a case. Review the presentation, examination and available results, then select a diagnosis and immediate management before submitting your decisions. Read the debrief and use Explain My Mistake to review an incorrect choice. Cases are educational simulations, not patient-care advice.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '7. Review Clinical Keywords', text: 'Enter a disease or choose a quick topic to review high-yield clues, pathophysiology, diagnostic tests, first-line management, complications and common exam traps. Use this for study and verify clinical decisions with current guidance.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. Track weaknesses and review errors', text: 'Weakness & Error Review summarizes missed Q-Bank questions and areas to revisit. Read the rapid-review pearl, then use Practice Weakest System to open targeted Q-Bank practice. AI Error Explainer helps identify the missed clue and the reasoning behind an incorrect answer.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
+{ title: '9. Turn notes into a study pack', text: 'In PDF Engine, upload a PDF or text file, paste notes, or load a sample lecture. Generate a pack containing a high-yield summary, an A–E quiz and flashcards, then switch between the result tabs to review each part.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '10. Open the free medical guides', text: 'Browse the fourteen free English medical guides and filter them by category, such as Cardiology, Internal Medicine, Pharmacology or Emergency. Open a guide to read or save it for study.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '11. Practise with 3D Flashcards', text: 'Create a card by entering a deck or topic, a question for the front and an answer for the back. Tap the card to reveal the answer, rate your recall as Again, Good or Mastered, and use Previous or Next to move through your deck.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '12. Browse medical courses', text: 'Use Courses to browse structured medical learning by category. Open a course that interests you and follow its available learning material at your own pace.', target: '[data-nav="courses"]', view: 'courses' },
+{ title: '13. Ask the AI Tutor', text: 'Use AI Tutor to ask a focused medical-study question, request an explanation or comparison, and ask follow-up questions. AI responses can be incomplete or incorrect; check important information against trusted references and never use the tutor as a substitute for clinical care.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '14. Use the Clinical Study Lab', text: 'Set a focused study interval with the Pomodoro timer. Enter values in the MAP and anion-gap calculators, and search the reference panels for common laboratory ranges and clinical formulae. Treat results as educational aids and check them against reliable sources.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '15. Check references and preferences', text: 'Open References to review the platform’s educational scope and listed sources. Use the language selector and sun or moon control to change language and theme. Back, Next, Skip and Finish control this tour; your preferences and tour completion are saved on this device.', target: '[data-nav="references"]', view: 'references' }
 ]},
 ar: { name: 'العربية', start: 'ابدأ الجولة', next: 'التالي', back: 'السابق', skip: 'تخطي', finish: 'إنهاء', voiceOn: 'الصوت مفعل', voiceOff: 'الصوت مكتوم', choose: 'اختر لغة الشرح', welcome: 'أهلاً بك في CardioraMed. اتبع هذه الجولة خطوة بخطوة لتعرف ماذا تضغط، وكيف يعمل الدخول والخطط، وأين تجد كل أداة.', steps: [
 { title: '١. ابدأ من الصفحة الرئيسية', text: 'هذه هي شاشة البداية. استخدم شريط الأقسام العلوي أو بطاقات الوصول السريع لفتح أدوات الدراسة. لوحة القلب والتخطيط القلبي عرض تفاعلي تعليمي وليست أداة تشخيص.', target: '[data-nav="overview"]', view: 'overview' },
@@ -1444,65 +1451,107 @@ ar: { name: 'العربية', start: 'ابدأ الجولة', next: 'التال�
 { title: '٩. استخدم Study Lab والبطاقات', text: 'يوفر Study Lab مؤقت تركيز وتدريباً منظماً. اضغط بطاقات 3D لقلبها وحاول تذكر الإجابة قبل كشفها. استخدم Courses لتنظيم المواضيع وReferences لمراجعة المصادر.', target: '[data-nav="study-lab"]', view: 'study-lab' },
 { title: '١٠. غيّر اللغة والمظهر', text: 'استخدم قائمة اللغة وزر الشمس أو القمر في أعلى الصفحة. استخدم السابق أو التالي أو تخطي أو إنهاء للتحكم بالجولة. يتم حفظ تفضيلاتك وإكمال الجولة على هذا الجهاز.', target: '#langSelect' }
 ]},
-es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás', skip: 'Omitir', finish: 'Finalizar', voiceOn: 'Voz activa', voiceOff: 'Voz apagada', choose: 'Elige el idioma del tutorial', welcome: 'Bienvenido a CardioraMed. Este recorrido breve cubre las herramientas más importantes y los controles de tu cuenta.', steps: [
-{ title: '1. Inicio y mapa de la plataforma', text: 'Comienza aquí para ver el mapa de la plataforma, los accesos rápidos y el camino hacia cada área de estudio.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Banco de preguntas médicas', text: 'Crea sesiones por especialidad, dificultad, cantidad y estilo de examen, con modo tutor o cronometrado y explicaciones completas.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '3. Razonamiento clínico', text: 'Busca o crea casos clínicos, consulta palabras clave y revisa tus errores y puntos débiles para estudiar mejor.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: '4. Motor PDF y guías gratuitas', text: 'Convierte apuntes en resúmenes, cuestionarios, tarjetas y paquetes de estudio. También tienes catorce guías médicas gratuitas.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '5. Tutor de IA', text: 'Pide explicaciones, comparaciones diagnósticas y planes de repaso. Verifica siempre la información médica con fuentes confiables.', target: '[data-nav="tutor"]', view: 'tutor' },
-{ title: '6. Laboratorio y práctica', text: 'Usa Study Lab, las tarjetas 3D, los cursos y las referencias para estudiar de forma estructurada.', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: '7. Planes, prueba y cuenta', text: 'Guarda tu progreso en tu dispositivo registrado. Las cuentas nuevas pueden activar una prueba completa de tres días y después elegir un plan.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '8. Idioma, tema y preferencias', text: 'Cambia el idioma y el tema claro u oscuro. Tus preferencias y la finalización del tutorial se guardan en este dispositivo.', target: '#langSelect' }
+es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás', skip: 'Omitir', finish: 'Finalizar', voiceOn: 'Voz activa', voiceOff: 'Voz apagada', choose: 'Elige el idioma del tutorial', welcome: 'Bienvenido a CardioraMed. Este recorrido detallado presenta las principales herramientas de estudio, las funciones de la cuenta y los controles de la plataforma.', steps: [
+{ title: '1. Explora Overview', text: 'Aquí encontrarás accesos rápidos a las áreas de estudio y una vista general de la plataforma. El panel del corazón y el ECG es una demostración interactiva, no una herramienta para diagnosticar a una persona.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Inicia sesión y guarda tu progreso', text: 'Pulsa Sign In - Up y continúa con Google o con un correo verificado y una contraseña. Al iniciar sesión, tu progreso se guarda en tu cuenta. Cada cuenta está limitada a un dispositivo registrado; si se bloquea por error tu propio dispositivo, usa la opción de verificación y recuperación.', target: '#openAuthBtn', view: 'overview' },
+{ title: '3. Activa la prueba gratuita', text: 'Una cuenta Free nueva y con sesión iniciada puede elegir Start 3 Days Free Trial en el aviso de prueba. Así comienzan 72 horas de acceso completo, una sola vez. No hay una cuota diaria gratuita de IA o del banco de preguntas, y puedes suscribirte antes de que termine la prueba.', target: '#trialBanner', view: 'pricing' },
+{ title: '4. Elige un plan y paga', text: 'En Pricing puedes comparar Student Pro, con facturación mensual, y Clinical Master, con facturación anual. Elige un plan, revisa y acepta las cuatro confirmaciones del pago y continúa a Ko-fi. Usa el mismo correo en Ko-fi y CardioraMed; el acceso se activa cuando se confirma el pago.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '5. Configura una sesión de Q-Bank', text: 'Elige Online Bank para preguntas generadas con IA cuando tengas conexión o Cardiora Bank para sus paquetes sin conexión. Selecciona especialidad, tema, dificultad y entre 1 y 40 preguntas; después elige el modo Tutor o Timed y el estilo de examen. Genera la sesión, responde y revisa las explicaciones A–E. Los bloques pausados o terminados se guardan en el historial.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '6. Practica con Clinical Cases', text: 'Abre un caso de muestra o busca una enfermedad o tema para crear otro. Revisa la presentación, la exploración y los resultados disponibles; después selecciona un diagnóstico y una conducta inmediata, y envía tus decisiones. Lee la revisión final y usa Explain My Mistake para analizar un error. Son simulaciones educativas, no consejos para tratar pacientes.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '7. Repasa Clinical Keywords', text: 'Escribe una enfermedad o elige un tema rápido para revisar pistas importantes, fisiopatología, pruebas diagnósticas, manejo de primera línea, complicaciones y trampas frecuentes de examen. Comprueba las decisiones clínicas con guías actuales.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. Revisa tus puntos débiles y errores', text: 'Weakness & Error Review resume las preguntas de Q-Bank que fallaste y los temas que conviene repasar. Lee la perla de revisión y pulsa Practice Weakest System para practicar ese sistema en Q-Bank. AI Error Explainer te ayuda a identificar la pista que pasaste por alto y el razonamiento del error.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
+{ title: '9. Convierte apuntes en un paquete de estudio', text: 'En PDF Engine, sube un PDF o archivo de texto, pega apuntes o carga una clase de muestra. Genera un paquete con un resumen de alto rendimiento, un cuestionario A–E y tarjetas; cambia de pestaña para revisar cada resultado.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '10. Consulta las guías médicas gratuitas', text: 'Explora las catorce guías médicas gratuitas en inglés y fíltralas por categoría, como Cardiología, Medicina Interna, Farmacología o Urgencias. Abre una guía para leerla o guardarla para estudiar.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '11. Practica con 3D Flashcards', text: 'Crea una tarjeta con un mazo o tema, una pregunta delante y una respuesta detrás. Pulsa la tarjeta para revelar la respuesta, valora tu recuerdo como Again, Good o Mastered y usa Previous o Next para recorrer el mazo.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '12. Explora los cursos médicos', text: 'Usa Courses para explorar contenidos médicos estructurados por categoría. Abre el curso que te interese y estudia el material disponible a tu ritmo.', target: '[data-nav="courses"]', view: 'courses' },
+{ title: '13. Pregunta al AI Tutor', text: 'En AI Tutor puedes plantear una pregunta concreta de estudio, pedir una explicación o comparación y hacer preguntas de seguimiento. Las respuestas de IA pueden ser incompletas o incorrectas; contrástalas con fuentes fiables y no las uses para sustituir la atención clínica.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '14. Usa Clinical Study Lab', text: 'Organiza una sesión de concentración con el temporizador Pomodoro. Introduce valores en las calculadoras de MAP y anion gap, y busca rangos de laboratorio y fórmulas clínicas en los paneles de referencia. Comprueba los resultados con fuentes fiables.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '15. Consulta referencias y preferencias', text: 'Abre References para revisar las fuentes y el alcance educativo de la plataforma. Usa el selector de idioma y el botón del sol o la luna para cambiar el idioma y el tema. Controla el recorrido con Atrás, Siguiente, Omitir o Finalizar; tus preferencias y la finalización se guardan en este dispositivo.', target: '[data-nav="references"]', view: 'references' }
 ]},
-fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', skip: 'Passer', finish: 'Terminer', voiceOn: 'Voix active', voiceOff: 'Voix coupée', choose: 'Choisissez la langue du tutoriel', welcome: 'Bienvenue sur CardioraMed. Cette courte visite présente les outils essentiels et les contrôles du compte.', steps: [
-{ title: '1. Accueil et parcours', text: 'Commencez ici pour voir la feuille de route, les accès rapides et le chemin vers chaque espace d’étude.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Banque de questions médicales', text: 'Créez des sessions par spécialité, difficulté, nombre et style d’examen, avec mode tuteur ou chronométré et explications détaillées.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '3. Raisonnement clinique', text: 'Recherchez ou créez des cas cliniques, consultez les mots-clés et révisez vos erreurs et vos points faibles.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: '4. Moteur PDF et guides gratuits', text: 'Transformez vos notes en résumés, quiz, cartes et packs de révision. Quatorze guides médicaux gratuits sont aussi disponibles.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '5. Tuteur IA', text: 'Demandez des explications, des comparaisons diagnostiques et des plans de révision. Vérifiez toujours les informations médicales avec des sources fiables.', target: '[data-nav="tutor"]', view: 'tutor' },
-{ title: '6. Study Lab et entraînement', text: 'Utilisez Study Lab, les cartes 3D, les cours et les références pour structurer votre apprentissage.', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: '7. Plans, essai et compte', text: 'Conservez votre progression sur votre appareil enregistré. Les nouveaux comptes peuvent activer un essai complet de trois jours, puis choisir un plan.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '8. Langue, thème et préférences', text: 'Changez la langue et le thème clair ou sombre. Vos préférences et la fin du tutoriel sont enregistrées sur cet appareil.', target: '#langSelect' }
+fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', skip: 'Passer', finish: 'Terminer', voiceOn: 'Voix active', voiceOff: 'Voix coupée', choose: 'Choisissez la langue du tutoriel', welcome: 'Bienvenue sur CardioraMed. Cette visite détaillée présente les principaux outils d’étude, les fonctions du compte et les commandes de la plateforme.', steps: [
+{ title: '1. Découvrir Overview', text: 'Cette page propose des raccourcis vers les espaces d’étude et une vue d’ensemble de la plateforme. Le panneau cardiaque et l’ECG sont une démonstration interactive, pas un outil de diagnostic.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Se connecter et enregistrer sa progression', text: 'Choisissez Sign In - Up, puis connectez-vous avec Google ou une adresse e-mail vérifiée et un mot de passe. Votre progression est alors enregistrée dans votre compte. Un compte est limité à un appareil enregistré ; si votre propre appareil est bloqué par erreur, utilisez l’option de vérification et de récupération.', target: '#openAuthBtn', view: 'overview' },
+{ title: '3. Démarrer l’essai gratuit', text: 'Un nouveau compte Free connecté peut sélectionner Start 3 Days Free Trial dans la bannière. Cela lance une seule période de 72 heures avec accès complet. Il n’existe pas de quota quotidien gratuit pour l’IA ou la banque de questions ; vous pouvez vous abonner avant la fin de l’essai.', target: '#trialBanner', view: 'pricing' },
+{ title: '4. Choisir une formule et payer', text: 'Dans Pricing, comparez Student Pro, facturé chaque mois, et Clinical Master, facturé chaque année. Choisissez une formule, lisez et cochez les quatre confirmations, puis poursuivez vers Ko-fi. Utilisez la même adresse e-mail sur Ko-fi et CardioraMed ; l’accès correspondant est activé après confirmation du paiement.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '5. Préparer une session Q-Bank', text: 'Choisissez Online Bank pour des questions générées par l’IA avec connexion, ou Cardiora Bank pour ses séries hors ligne. Sélectionnez une spécialité, un thème, une difficulté et de 1 à 40 questions, puis le mode Tutor ou Timed et un style d’examen. Générez la session, répondez et consultez les explications A–E. Les blocs mis en pause ou terminés sont conservés dans l’historique.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '6. Travailler les cas cliniques', text: 'Choisissez un cas proposé ou recherchez une maladie ou un sujet pour en créer un. Étudiez la présentation, l’examen et les résultats disponibles, puis sélectionnez un diagnostic et une conduite immédiate avant d’envoyer vos décisions. Lisez le débriefing et utilisez Explain My Mistake pour analyser une erreur. Ces simulations sont pédagogiques et ne remplacent pas les soins aux patients.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '7. Réviser Clinical Keywords', text: 'Saisissez une maladie ou choisissez un sujet rapide pour revoir les indices importants, la physiopathologie, les examens diagnostiques, la prise en charge de première intention, les complications et les pièges d’examen. Vérifiez les décisions cliniques à l’aide de recommandations à jour.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. Suivre ses points faibles et ses erreurs', text: 'Weakness & Error Review récapitule les questions Q-Bank manquées et les notions à revoir. Consultez la fiche de révision, puis choisissez Practice Weakest System pour lancer un entraînement ciblé. AI Error Explainer aide à retrouver l’indice oublié et le raisonnement qui explique l’erreur.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
+{ title: '9. Transformer des notes en dossier de révision', text: 'Dans PDF Engine, importez un PDF ou un fichier texte, collez des notes ou chargez un exemple de cours. Générez un dossier comprenant un résumé à retenir, un quiz A–E et des cartes, puis passez d’un onglet à l’autre pour tout réviser.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '10. Consulter les guides médicaux gratuits', text: 'Parcourez les quatorze guides médicaux gratuits en anglais et filtrez-les par catégorie, par exemple Cardiologie, Médecine interne, Pharmacologie ou Urgences. Ouvrez un guide pour le lire ou le conserver pour vos révisions.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '11. S’entraîner avec 3D Flashcards', text: 'Créez une carte avec un paquet ou un thème, une question au recto et une réponse au verso. Touchez la carte pour révéler la réponse, évaluez votre rappel avec Again, Good ou Mastered, puis utilisez Previous ou Next pour parcourir le paquet.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '12. Parcourir les cours médicaux', text: 'Utilisez Courses pour découvrir des contenus médicaux structurés par catégorie. Ouvrez le cours qui vous intéresse et suivez les ressources proposées à votre rythme.', target: '[data-nav="courses"]', view: 'courses' },
+{ title: '13. Poser une question à AI Tutor', text: 'Dans AI Tutor, posez une question ciblée, demandez une explication ou une comparaison, puis poursuivez avec des questions complémentaires. Les réponses de l’IA peuvent être incomplètes ou erronées : vérifiez les informations importantes dans des sources fiables et ne remplacez jamais un avis clinique par le tuteur.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '14. Utiliser Clinical Study Lab', text: 'Planifiez une période de concentration avec le minuteur Pomodoro. Saisissez des valeurs dans les calculateurs MAP et anion gap, et recherchez des valeurs biologiques ou des formules cliniques dans les panneaux de référence. Vérifiez les résultats avec des sources fiables.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '15. Vérifier les références et les préférences', text: 'Ouvrez References pour consulter les sources citées et le cadre pédagogique de la plateforme. Le sélecteur de langue et le bouton soleil/lune permettent de changer de langue et de thème. Utilisez Retour, Suivant, Passer ou Terminer pour piloter la visite ; vos préférences et sa progression sont enregistrées sur cet appareil.', target: '[data-nav="references"]', view: 'references' }
 ]},
-de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', skip: 'Überspringen', finish: 'Fertig', voiceOn: 'Stimme an', voiceOff: 'Stimme aus', choose: 'Tutorialsprache wählen', welcome: 'Willkommen bei CardioraMed. Diese kurze Tour zeigt die wichtigsten Lernwerkzeuge und Kontoeinstellungen.', steps: [
-{ title: '1. Übersicht und Lernweg', text: 'Beginnen Sie hier mit dem Plattformüberblick, den Schnellzugriffen und dem Weg zu jedem Lernbereich.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Medizinische Fragenbank', text: 'Erstellen Sie Sitzungen nach Fachgebiet, Schwierigkeit, Anzahl und Prüfungsstil – mit Tutor- oder Zeitmodus und Erklärungen.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '3. Klinisches Denken', text: 'Suchen oder erstellen Sie klinische Fälle, nutzen Sie klinische Schlüsselwörter und überprüfen Sie Schwächen und Fehler.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: '4. PDF-Engine und kostenlose Leitfäden', text: 'Verwandeln Sie Notizen in Zusammenfassungen, Quizfragen, Karteikarten und Lernpakete. Dazu kommen vierzehn kostenlose Leitfäden.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '5. KI-Tutor', text: 'Fordern Sie Erklärungen, Diagnosenvergleiche und Lernpläne an. Prüfen Sie medizinische Inhalte immer mit zuverlässigen Quellen.', target: '[data-nav="tutor"]', view: 'tutor' },
-{ title: '6. Study Lab und Übung', text: 'Nutzen Sie Study Lab, 3D-Karteikarten, Kurse und Referenzen für strukturiertes Lernen.', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: '7. Pläne, Testphase und Konto', text: 'Speichern Sie Ihren Fortschritt auf Ihrem registrierten Gerät. Neue Konten können einmalig drei Tage vollen Zugriff testen und danach einen Plan wählen.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '8. Sprache, Design und Einstellungen', text: 'Wechseln Sie Sprache und helles oder dunkles Design. Ihre Einstellungen und der Abschluss des Tutorials werden auf diesem Gerät gespeichert.', target: '#langSelect' }
+de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', skip: 'Überspringen', finish: 'Fertig', voiceOn: 'Stimme an', voiceOff: 'Stimme aus', choose: 'Tutorialsprache wählen', welcome: 'Willkommen bei CardioraMed. Diese ausführliche Tour stellt die wichtigsten Lernwerkzeuge, Kontofunktionen und Plattformsteuerungen vor.', steps: [
+{ title: '1. Overview entdecken', text: 'Hier finden Sie Schnellzugriffe auf die Lernbereiche und eine Übersicht Ihrer Lernumgebung. Die Herz- und EKG-Anzeige ist eine interaktive Demonstration und kein Diagnosewerkzeug.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Anmelden und Lernfortschritt speichern', text: 'Wählen Sie Sign In - Up und melden Sie sich mit Google oder einer bestätigten E-Mail-Adresse und einem Passwort an. Ihr Lernfortschritt wird dann mit Ihrem Konto gespeichert. Jedes Konto ist auf ein registriertes Gerät beschränkt; falls Ihr eigenes Gerät irrtümlich gesperrt wird, nutzen Sie die Verifizierungs- und Wiederherstellungsoption.', target: '#openAuthBtn', view: 'overview' },
+{ title: '3. Kostenlose Testphase starten', text: 'Ein neues, angemeldetes Free-Konto kann im Testphasen-Hinweis Start 3 Days Free Trial wählen. Dadurch beginnt einmalig ein 72-stündiger Vollzugriff. Es gibt kein tägliches kostenloses KI- oder Fragenbank-Kontingent. Sie können schon während der Testphase ein Abo abschließen.', target: '#trialBanner', view: 'pricing' },
+{ title: '4. Tarif auswählen und bezahlen', text: 'Unter Pricing vergleichen Sie Student Pro mit monatlicher Abrechnung und Clinical Master mit jährlicher Abrechnung. Wählen Sie einen Tarif, lesen und bestätigen Sie alle vier Hinweise und fahren Sie zu Ko-fi fort. Verwenden Sie bei Ko-fi und CardioraMed dieselbe E-Mail-Adresse; nach der Zahlungsbestätigung wird der passende Zugriff automatisch aktiviert.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '5. Eine Q-Bank-Sitzung einrichten', text: 'Wählen Sie Online Bank für KI-generierte Fragen mit Internetverbindung oder Cardiora Bank für die gespeicherten Offline-Fragenpakete. Legen Sie Fachgebiet, Thema, Schwierigkeitsgrad und 1 bis 40 Fragen fest; wählen Sie danach Tutor- oder Zeitmodus und Prüfungsstil. Starten Sie die Sitzung, beantworten Sie die Fragen und lesen Sie die A–E-Erklärungen. Pausierte und abgeschlossene Blöcke finden Sie im Verlauf.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '6. Klinische Fälle bearbeiten', text: 'Wählen Sie einen Beispielfall oder suchen Sie nach einer Krankheit oder einem Thema, um einen Fall zu erstellen. Prüfen Sie Vorstellung, Untersuchung und verfügbare Befunde; wählen Sie anschließend Diagnose und unmittelbares Vorgehen und senden Sie Ihre Entscheidungen ab. Lesen Sie die Nachbesprechung und nutzen Sie Explain My Mistake, um Fehler zu analysieren. Die Fälle sind Lernsimulationen und keine Patientenversorgung.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '7. Clinical Keywords wiederholen', text: 'Geben Sie eine Krankheit ein oder wählen Sie ein Schnellthema, um wichtige Hinweise, Pathophysiologie, diagnostische Tests, Erstlinienbehandlung, Komplikationen und typische Prüfungsfallen zu wiederholen. Prüfen Sie klinische Entscheidungen anhand aktueller Leitlinien.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. Schwächen und Fehler überprüfen', text: 'Weakness & Error Review fasst verpasste Q-Bank-Fragen und Themen zum Wiederholen zusammen. Lesen Sie den Merksatz und starten Sie mit Practice Weakest System ein gezieltes Training. AI Error Explainer hilft Ihnen, den übersehenen Hinweis und den Denkfehler hinter einer falschen Antwort zu erkennen.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
+{ title: '9. Notizen in ein Lernpaket umwandeln', text: 'Laden Sie in PDF Engine eine PDF- oder Textdatei hoch, fügen Sie Notizen ein oder öffnen Sie eine Beispielvorlesung. Erstellen Sie ein Paket mit einer High-Yield-Zusammenfassung, einem A–E-Quiz und Karteikarten. Wechseln Sie zwischen den Ergebnisreitern, um alles durchzugehen.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '10. Kostenlose medizinische Leitfäden öffnen', text: 'Durchsuchen Sie die vierzehn kostenlosen englischen medizinischen Leitfäden und filtern Sie nach Kategorie, etwa Kardiologie, Innere Medizin, Pharmakologie oder Notfallmedizin. Öffnen Sie einen Leitfaden zum Lesen oder Wiederholen.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '11. Mit 3D Flashcards lernen', text: 'Erstellen Sie eine Karte mit Thema oder Stapel, einer Frage auf der Vorderseite und einer Antwort auf der Rückseite. Tippen Sie die Karte an, um die Antwort zu sehen, bewerten Sie Ihre Erinnerung mit Again, Good oder Mastered und blättern Sie mit Previous oder Next weiter.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '12. Medizinische Kurse durchsehen', text: 'Unter Courses finden Sie strukturierte medizinische Lerninhalte nach Kategorie. Öffnen Sie einen passenden Kurs und bearbeiten Sie die verfügbaren Materialien in Ihrem eigenen Tempo.', target: '[data-nav="courses"]', view: 'courses' },
+{ title: '13. Den AI Tutor fragen', text: 'Stellen Sie dem AI Tutor eine gezielte Lernfrage, bitten Sie um eine Erklärung oder einen Vergleich und stellen Sie Rückfragen. KI-Antworten können unvollständig oder falsch sein. Prüfen Sie wichtige Informationen anhand verlässlicher Quellen und nutzen Sie den Tutor nicht als Ersatz für medizinische Betreuung.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '14. Clinical Study Lab nutzen', text: 'Planen Sie mit dem Pomodoro-Timer eine konzentrierte Lernphase. Geben Sie Werte in die MAP- und Anionenlücken-Rechner ein und suchen Sie in den Referenzfeldern nach Laborbereichen und klinischen Formeln. Gleichen Sie Ergebnisse mit zuverlässigen Quellen ab.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '15. Quellen und Einstellungen prüfen', text: 'Unter References finden Sie die angegebenen Quellen und den Bildungsrahmen der Plattform. Über Sprachauswahl und Sonnen-/Mondsymbol ändern Sie Sprache und Design. Steuern Sie die Tour mit Zurück, Weiter, Überspringen oder Fertig; Einstellungen und Abschluss werden auf diesem Gerät gespeichert.', target: '[data-nav="references"]', view: 'references' }
 ]},
-ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', back: 'Назад', skip: 'Пропустить', finish: 'Завершить', voiceOn: 'Звук включён', voiceOff: 'Звук выключен', choose: 'Выберите язык тура', welcome: 'Добро пожаловать в CardioraMed. Этот короткий тур показывает главные инструменты и настройки аккаунта.', steps: [
-{ title: '1. Обзор и маршрут', text: 'Начните здесь: обзор платформы, быстрые переходы и путь ко всем учебным разделам.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Медицинский банк вопросов', text: 'Создавайте сессии по специальности, сложности, количеству и формату экзамена, с режимом наставника или таймером и объяснениями.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '3. Клиническое мышление', text: 'Ищите или создавайте клинические случаи, изучайте ключевые слова и анализируйте ошибки и слабые места.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: '4. PDF Engine и бесплатные руководства', text: 'Превращайте заметки в конспекты, тесты, карточки и учебные наборы. Доступны также четырнадцать бесплатных руководств.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '5. AI Tutor', text: 'Запрашивайте объяснения, сравнение диагнозов и планы повторения. Всегда проверяйте медицинские сведения по надёжным источникам.', target: '[data-nav="tutor"]', view: 'tutor' },
-{ title: '6. Study Lab и практика', text: 'Используйте Study Lab, трёхмерные карточки, курсы и справочные материалы для системного обучения.', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: '7. Тарифы, пробный период и аккаунт', text: 'Прогресс сохраняется на зарегистрированном устройстве. Новые аккаунты могут один раз активировать полный доступ на три дня, затем выбрать тариф.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '8. Язык, тема и настройки', text: 'Меняйте язык и светлую или тёмную тему. Настройки и завершение тура сохраняются на этом устройстве.', target: '#langSelect' }
+ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', back: 'Назад', skip: 'Пропустить', finish: 'Завершить', voiceOn: 'Звук включён', voiceOff: 'Звук выключен', choose: 'Выберите язык тура', welcome: 'Добро пожаловать в CardioraMed. Подробный тур знакомит с основными учебными инструментами, функциями аккаунта и управлением платформой.', steps: [
+{ title: '1. Изучите Overview', text: 'Здесь находятся быстрые ссылки на учебные разделы и обзор рабочей области. Панель сердца и ЭКГ — интерактивная демонстрация, а не инструмент диагностики.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Войдите и сохраните прогресс', text: 'Нажмите Sign In - Up и войдите через Google или подтверждённую электронную почту и пароль. Прогресс обучения будет сохранён в аккаунте. Для каждого аккаунта разрешено одно зарегистрированное устройство; если по ошибке заблокировано ваше устройство, воспользуйтесь проверкой и восстановлением доступа.', target: '#openAuthBtn', view: 'overview' },
+{ title: '3. Запустите бесплатный пробный период', text: 'Новый аккаунт Free после входа может нажать Start 3 Days Free Trial в баннере. Так один раз запускается полный доступ на 72 часа. Ежедневной бесплатной квоты AI или Q-Bank нет; оформить подписку можно и до окончания пробного периода.', target: '#trialBanner', view: 'pricing' },
+{ title: '4. Выберите план и оплатите', text: 'В разделе Pricing сравните Student Pro с ежемесячной оплатой и Clinical Master с ежегодной оплатой. Выберите план, прочитайте и подтвердите все четыре пункта, затем перейдите в Ko-fi. Используйте один и тот же адрес почты в Ko-fi и CardioraMed; доступ активируется после подтверждения платежа.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '5. Настройте сессию Q-Bank', text: 'Выберите Online Bank для вопросов, создаваемых ИИ при подключении к сети, или Cardiora Bank для готовых офлайн-пакетов. Укажите специальность, тему, сложность и от 1 до 40 вопросов, затем выберите режим Tutor или Timed и стиль экзамена. Сгенерируйте сессию, ответьте на вопросы и изучите объяснения A–E. Приостановленные и завершённые блоки сохраняются в истории.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '6. Разберите клинические случаи', text: 'Выберите пример или найдите заболевание/тему, чтобы создать случай. Изучите жалобы, осмотр и доступные результаты, затем выберите диагноз и первоочередную тактику и отправьте ответы. Прочитайте разбор и нажмите Explain My Mistake, чтобы понять ошибку. Это учебные симуляции, а не рекомендации по лечению пациентов.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '7. Повторите Clinical Keywords', text: 'Введите заболевание или выберите быструю тему, чтобы повторить важные признаки, патофизиологию, диагностические тесты, первую линию лечения, осложнения и типичные экзаменационные ловушки. Клинические решения сверяйте с актуальными рекомендациями.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. Отслеживайте слабые места и ошибки', text: 'Weakness & Error Review показывает пропущенные вопросы Q-Bank и темы для повторения. Прочитайте краткую подсказку и нажмите Practice Weakest System, чтобы потренировать нужную систему. AI Error Explainer помогает найти упущенный признак и понять ход рассуждений при неверном ответе.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
+{ title: '9. Создайте учебный набор из конспекта', text: 'В PDF Engine загрузите PDF или текстовый файл, вставьте конспект либо откройте пример лекции. Создайте набор с кратким конспектом, тестом A–E и карточками, затем переключайтесь между вкладками результатов.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '10. Откройте бесплатные медицинские руководства', text: 'Просмотрите четырнадцать бесплатных медицинских руководств на английском языке и отфильтруйте их по разделу: кардиология, внутренняя медицина, фармакология или неотложная помощь. Откройте руководство для чтения и повторения.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '11. Учитесь с 3D Flashcards', text: 'Создайте карточку: укажите колоду или тему, вопрос на лицевой стороне и ответ на обратной. Нажмите на карточку, чтобы увидеть ответ, оцените воспоминание как Again, Good или Mastered и переходите кнопками Previous или Next.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '12. Изучите медицинские курсы', text: 'В разделе Courses просматривайте структурированные медицинские материалы по категориям. Откройте подходящий курс и изучайте доступные материалы в удобном темпе.', target: '[data-nav="courses"]', view: 'courses' },
+{ title: '13. Задайте вопрос AI Tutor', text: 'В AI Tutor задайте конкретный учебный вопрос, попросите объяснение или сравнение и задавайте уточняющие вопросы. Ответы ИИ могут быть неполными или неверными: проверяйте важные сведения по надёжным источникам и не заменяйте ими медицинскую помощь.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '14. Используйте Clinical Study Lab', text: 'Запланируйте сосредоточенный учебный интервал с таймером Pomodoro. Введите значения в калькуляторы MAP и анионного интервала, а в справочных панелях найдите лабораторные диапазоны и клинические формулы. Сверяйте результаты с надёжными источниками.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '15. Проверьте источники и настройки', text: 'Откройте References, чтобы ознакомиться с указанными источниками и образовательными рамками платформы. В меню языка и кнопкой солнца/луны можно поменять язык и тему. Управляйте туром кнопками Назад, Далее, Пропустить и Завершить; настройки и отметка о прохождении сохраняются на устройстве.', target: '[data-nav="references"]', view: 'references' }
 ]},
-tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', skip: 'Atla', finish: 'Bitir', voiceOn: 'Ses açık', voiceOff: 'Ses kapalı', choose: 'Eğitim dili seçin', welcome: 'CardioraMed’e hoş geldiniz. Bu kısa tur, en önemli çalışma araçlarını ve hesap ayarlarını gösterir.', steps: [
-{ title: '1. Genel bakış ve yol haritası', text: 'Platform genel görünümünü, hızlı erişimleri ve tüm çalışma alanlarına giden yolu burada görün.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Tıbbi soru bankası', text: 'Uzmanlık, zorluk, soru sayısı ve sınav stiline göre oturumlar oluşturun; eğitmen veya zamanlı modu ve açıklamaları kullanın.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '3. Klinik düşünme', text: 'Klinik vakaları arayın veya oluşturun, klinik anahtar kelimeleri inceleyin ve zayıf alanlarınızı ve hatalarınızı gözden geçirin.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: '4. PDF Engine ve ücretsiz rehberler', text: 'Notları özetlere, testlere, kartlara ve çalışma paketlerine dönüştürün. Ayrıca on dört ücretsiz tıp rehberi bulunur.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '5. AI Tutor', text: 'Açıklamalar, tanı karşılaştırmaları ve tekrar planları isteyin. Tıbbi bilgileri her zaman güvenilir kaynaklarla doğrulayın.', target: '[data-nav="tutor"]', view: 'tutor' },
-{ title: '6. Study Lab ve pratik araçları', text: 'Düzenli öğrenme için Study Lab, üç boyutlu kartlar, kurslar ve referansları kullanın.', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: '7. Planlar, deneme ve hesap', text: 'İlerlemenizi kayıtlı cihazınızda saklayın. Yeni hesaplar bir kez üç günlük tam erişim denemesi başlatabilir, sonra bir plan seçebilir.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '8. Dil, tema ve tercihler', text: 'Dili ve açık veya koyu temayı değiştirin. Tercihleriniz ve tur tamamlanma durumu bu cihazda saklanır.', target: '#langSelect' }
+tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', skip: 'Atla', finish: 'Bitir', voiceOn: 'Ses açık', voiceOff: 'Ses kapalı', choose: 'Eğitim dili seçin', welcome: 'CardioraMed’e hoş geldiniz. Bu ayrıntılı tur; temel çalışma araçlarını, hesap özelliklerini ve platform kontrollerini tanıtır.', steps: [
+{ title: '1. Overview bölümünü keşfedin', text: 'Çalışma alanlarına hızlı bağlantıları ve platformun genel görünümünü burada bulabilirsiniz. Kalp ve EKG paneli etkileşimli bir gösterimdir; gerçek bir kişiye tanı koymak için kullanılmamalıdır.', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. Giriş yapın ve ilerlemenizi kaydedin', text: 'Sign In - Up seçeneğine basıp Google ile veya doğrulanmış e-posta ve parolanızla giriş yapın. Çalışma ilerlemeniz hesabınıza kaydedilir. Her hesap tek kayıtlı cihazla sınırlıdır; kendi cihazınız yanlışlıkla kilitlenirse doğrulama ve kurtarma seçeneğini kullanın.', target: '#openAuthBtn', view: 'overview' },
+{ title: '3. Ücretsiz denemeyi başlatın', text: 'Yeni ve oturum açmış bir Free hesap, deneme bandındaki Start 3 Days Free Trial düğmesini seçebilir. Bu, bir kez olmak üzere 72 saatlik tam erişim başlatır. Günlük ücretsiz AI veya Q-Bank kotası yoktur; deneme bitmeden de abonelik alabilirsiniz.', target: '#trialBanner', view: 'pricing' },
+{ title: '4. Plan seçip ödeme yapın', text: 'Pricing bölümünde aylık ücretli Student Pro ile yıllık ücretli Clinical Master planlarını karşılaştırın. Bir plan seçin, dört onay kutusunu okuyup işaretleyin ve Ko-fi’ye geçin. Ko-fi ve CardioraMed’de aynı e-posta adresini kullanın; ödeme doğrulanınca ilgili erişim otomatik etkinleşir.', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '5. Q-Bank oturumu oluşturun', text: 'İnternet bağlantısıyla AI tarafından üretilen sorular için Online Bank’i, çevrimdışı hazır soru paketleri için Cardiora Bank’i seçin. Uzmanlık, konu, zorluk ve 1–40 arası soru sayısını belirleyin; ardından Tutor veya Timed modu ile sınav stilini seçin. Oturumu oluşturun, soruları yanıtlayın ve A–E açıklamalarını inceleyin. Duraklatılan ve tamamlanan bloklar geçmişe kaydedilir.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '6. Clinical Cases ile vaka çözün', text: 'Örnek bir vaka seçin veya bir hastalık/konu arayarak yeni vaka oluşturun. Başvuruyu, muayeneyi ve mevcut sonuçları inceleyin; ardından tanı ile ilk yönetim adımını seçip kararlarınızı gönderin. Son değerlendirmeyi okuyun ve hatanızı incelemek için Explain My Mistake seçeneğini kullanın. Bunlar eğitim simülasyonlarıdır, hasta bakım önerisi değildir.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '7. Clinical Keywords bölümünü kullanın', text: 'Bir hastalık yazın veya hızlı konu seçin; önemli ipuçlarını, patofizyolojiyi, tanı testlerini, ilk basamak yönetimini, komplikasyonları ve sınav tuzaklarını gözden geçirin. Klinik kararları güncel kaynaklarla doğrulayın.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. Zayıf alan ve hatalarınızı izleyin', text: 'Weakness & Error Review, kaçırdığınız Q-Bank sorularını ve tekrar etmeniz gereken konuları özetler. Hızlı tekrar notunu okuyup Practice Weakest System ile hedefli soru çözümüne geçin. AI Error Explainer, gözden kaçan ipucunu ve yanlış seçimin arkasındaki düşünceyi anlamanıza yardımcı olur.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
+{ title: '9. Notlardan çalışma paketi oluşturun', text: 'PDF Engine’de PDF veya metin dosyası yükleyin, notları yapıştırın ya da örnek ders açın. Önemli noktaların özeti, A–E testi ve kartlardan oluşan bir paket üretin; sonuçları görmek için sekmeler arasında geçiş yapın.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '10. Ücretsiz tıp rehberlerini açın', text: 'İngilizce on dört ücretsiz tıp rehberine göz atın ve Kardiyoloji, Dahiliye, Farmakoloji veya Acil gibi kategorilere göre filtreleyin. Okumak ya da tekrar etmek için bir rehber açın.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '11. 3D Flashcards ile tekrar yapın', text: 'Bir deste veya konu, ön yüze bir soru ve arka yüze bir yanıt girerek kart oluşturun. Yanıtı görmek için karta dokunun, hatırlamanızı Again, Good veya Mastered olarak değerlendirin ve destede Previous ya da Next ile ilerleyin.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '12. Tıp kurslarını inceleyin', text: 'Courses bölümünde kategorilere göre düzenlenmiş tıp öğrenme içeriklerini bulun. İlginizi çeken bir kursu açın ve mevcut materyalleri kendi hızınızda takip edin.', target: '[data-nav="courses"]', view: 'courses' },
+{ title: '13. AI Tutor’a soru sorun', text: 'AI Tutor’a odaklı bir çalışma sorusu yazın, açıklama veya karşılaştırma isteyin ve takip soruları sorun. AI yanıtları eksik ya da hatalı olabilir; önemli bilgileri güvenilir kaynaklardan doğrulayın ve klinik bakım yerine kullanmayın.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '14. Clinical Study Lab’ı kullanın', text: 'Pomodoro sayacıyla odaklı çalışma aralığı planlayın. MAP ve anyon açıklığı hesaplayıcılarına değer girin; referans panellerinde laboratuvar aralıklarını ve klinik formülleri arayın. Sonuçları güvenilir kaynaklarla kontrol edin.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '15. Kaynakları ve tercihleri inceleyin', text: 'References bölümünde kaynakları ve platformun eğitim kapsamını görüntüleyin. Dil seçiciyi ve güneş/ay düğmesini kullanarak dili ve temayı değiştirin. Turu Geri, İleri, Atla veya Bitir ile yönetin; tercihleriniz ve tur durumu bu cihazda saklanır.', target: '[data-nav="references"]', view: 'references' }
 ]},
-hi: { name: 'हिन्दी', start: 'टूर शुरू करें', next: 'आगे', back: 'पीछे', skip: 'छोड़ें', finish: 'समाप्त', voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंद', choose: 'ट्यूटोरियल भाषा चुनें', welcome: 'CardioraMed में आपका स्वागत है। यह छोटा टूर मुख्य अध्ययन टूल और अकाउंट सेटिंग्स दिखाता है।', steps: [
-{ title: '1. ओवरव्यू और रोडमैप', text: 'यहाँ से प्लेटफ़ॉर्म का रोडमैप, क्विक एक्सेस और सभी अध्ययन क्षेत्रों तक पहुँच देखें।', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. मेडिकल प्रश्न बैंक', text: 'विशेषता, कठिनाई, प्रश्नों की संख्या और परीक्षा शैली के अनुसार सत्र बनाएँ। ट्यूटर या टाइम्ड मोड और व्याख्याएँ चुनें।', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '3. क्लिनिकल रीजनिंग', text: 'क्लिनिकल केस खोजें या बनाएँ, क्लिनिकल कीवर्ड देखें और अपनी गलतियों व कमजोर क्षेत्रों की समीक्षा करें।', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
-{ title: '4. PDF Engine और मुफ्त गाइड', text: 'नोट्स को सारांश, क्विज़, फ्लैशकार्ड और स्टडी पैक में बदलें। चौदह मुफ्त मेडिकल गाइड भी उपलब्ध हैं।', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '5. AI Tutor', text: 'व्याख्या, निदान तुलना और रिविज़न प्लान माँगें। मेडिकल जानकारी को भरोसेमंद स्रोतों से ज़रूर जाँचें।', target: '[data-nav="tutor"]', view: 'tutor' },
-{ title: '6. Study Lab और अभ्यास', text: 'व्यवस्थित पढ़ाई के लिए Study Lab, 3D फ्लैशकार्ड, कोर्स और रेफरेंस का उपयोग करें।', target: '[data-nav="study-lab"]', view: 'study-lab' },
-{ title: '7. प्लान, ट्रायल और अकाउंट', text: 'अपनी प्रगति को पंजीकृत डिवाइस पर सुरक्षित रखें। नए अकाउंट एक बार तीन दिन का पूरा ट्रायल शुरू कर सकते हैं, फिर प्लान चुन सकते हैं।', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '8. भाषा, थीम और प्राथमिकताएँ', text: 'भाषा और लाइट या डार्क थीम बदलें। आपकी प्राथमिकताएँ और टूर पूरा होने की स्थिति इस डिवाइस पर सेव होती हैं।', target: '#langSelect' }
+hi: { name: 'हिन्दी', start: 'टूर शुरू करें', next: 'आगे', back: 'पीछे', skip: 'छोड़ें', finish: 'समाप्त', voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंद', choose: 'ट्यूटोरियल भाषा चुनें', welcome: 'CardioraMed में आपका स्वागत है। यह विस्तृत टूर मुख्य अध्ययन टूल, अकाउंट की सुविधाएँ और प्लेटफ़ॉर्म के नियंत्रण समझाता है।', steps: [
+{ title: '1. Overview को समझें', text: 'यहाँ से अध्ययन के सभी भागों के क्विक लिंक और प्लेटफ़ॉर्म का संक्षिप्त दृश्य मिलता है। हार्ट और ECG पैनल केवल इंटरैक्टिव शैक्षिक डेमो है, निदान का साधन नहीं।', target: '[data-nav="overview"]', view: 'overview' },
+{ title: '2. साइन इन करें और प्रगति सेव करें', text: 'Sign In - Up चुनें और Google या सत्यापित ईमेल व पासवर्ड से प्रवेश करें। आपकी पढ़ाई की प्रगति अकाउंट में सेव होती है। हर अकाउंट एक रजिस्टर्ड डिवाइस तक सीमित है; अगर आपका अपना डिवाइस गलती से लॉक हो, तो वेरिफ़िकेशन और रिकवरी विकल्प चुनें।', target: '#openAuthBtn', view: 'overview' },
+{ title: '3. मुफ़्त ट्रायल शुरू करें', text: 'नया, साइन-इन किया हुआ Free अकाउंट ट्रायल बैनर में Start 3 Days Free Trial चुन सकता है। इससे एक बार के लिए 72 घंटे का पूरा एक्सेस शुरू होता है। AI या Q-Bank की रोज़ की मुफ़्त सीमा नहीं है; ट्रायल खत्म होने से पहले भी सदस्यता ली जा सकती है।', target: '#trialBanner', view: 'pricing' },
+{ title: '4. प्लान चुनें और भुगतान करें', text: 'Pricing में मासिक Student Pro और वार्षिक Clinical Master की तुलना करें। प्लान चुनें, चारों सहमति बॉक्स पढ़कर स्वीकार करें और Ko-fi पर आगे बढ़ें। Ko-fi और CardioraMed पर एक ही ईमेल इस्तेमाल करें; भुगतान की पुष्टि के बाद सही एक्सेस अपने-आप सक्रिय होगा।', target: '[data-nav="pricing"]', view: 'pricing' },
+{ title: '5. Q-Bank सत्र बनाएँ', text: 'कनेक्शन होने पर AI प्रश्नों के लिए Online Bank या ऑफ़लाइन प्रश्न-पैक के लिए Cardiora Bank चुनें। Specialty, topic, difficulty और 1–40 प्रश्न तय करें; फिर Tutor या Timed mode और exam style चुनें। सत्र बनाएँ, उत्तर दें और A–E की व्याख्याएँ पढ़ें। रोके या पूरे किए गए blocks history में सेव रहते हैं।', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '6. Clinical Cases हल करें', text: 'एक sample case चुनें या किसी बीमारी/विषय को खोजकर केस बनाएँ। रोगी की प्रस्तुति, जाँच और उपलब्ध नतीजे पढ़ें; फिर diagnosis और तुरंत की management चुनकर जवाब जमा करें। debrief पढ़ें और गलती समझने के लिए Explain My Mistake चुनें। ये शैक्षिक सिमुलेशन हैं, मरीज के इलाज की सलाह नहीं।', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '7. Clinical Keywords दोहराएँ', text: 'किसी बीमारी का नाम लिखें या quick topic चुनें। महत्वपूर्ण clues, pathophysiology, diagnostic tests, first-line management, complications और आम exam traps देखें। क्लिनिकल निर्णयों को वर्तमान और भरोसेमंद दिशानिर्देशों से जाँचें।', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. कमजोर विषय और गलतियाँ देखें', text: 'Weakness & Error Review छूटे हुए Q-Bank सवाल और दोहराने योग्य विषय दिखाता है। rapid-review pearl पढ़ें और Practice Weakest System से उस system पर अभ्यास करें। AI Error Explainer छूटा हुआ clue और गलत जवाब के पीछे की सोच समझने में मदद करता है।', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
+{ title: '9. नोट्स से study pack बनाएँ', text: 'PDF Engine में PDF या text file अपलोड करें, नोट्स पेस्ट करें या sample lecture चुनें। High-yield summary, A–E quiz और flashcards वाला pack बनाएँ; हर नतीजे को देखने के लिए tabs बदलें।', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
+{ title: '10. मुफ़्त मेडिकल गाइड खोलें', text: 'अंग्रेज़ी की चौदह मुफ़्त medical guides देखें और Cardiology, Internal Medicine, Pharmacology या Emergency जैसी category से filter करें। पढ़ने या दोहराने के लिए कोई गाइड खोलें।', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '11. 3D Flashcards से अभ्यास करें', text: 'एक deck या topic, सामने एक सवाल और पीछे उसका जवाब देकर कार्ड बनाएँ। जवाब देखने के लिए कार्ड पर टैप करें, अपनी याददाश्त को Again, Good या Mastered रेट करें और Previous या Next से आगे बढ़ें।', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '12. मेडिकल courses देखें', text: 'Courses में category के अनुसार व्यवस्थित मेडिकल सीखने की सामग्री देखें। अपनी रुचि का course खोलें और उपलब्ध सामग्री अपनी गति से पढ़ें।', target: '[data-nav="courses"]', view: 'courses' },
+{ title: '13. AI Tutor से पूछें', text: 'AI Tutor में पढ़ाई से जुड़ा स्पष्ट सवाल पूछें, explanation या comparison माँगें और follow-up सवाल करें। AI के जवाब अधूरे या गलत हो सकते हैं; महत्वपूर्ण जानकारी भरोसेमंद स्रोत से जाँचें और इसे clinical care का विकल्प न बनाएँ।', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '14. Clinical Study Lab इस्तेमाल करें', text: 'Pomodoro timer से focused study interval तय करें। MAP और anion gap calculators में मान भरें, फिर reference panels में सामान्य lab ranges और clinical formulas खोजें। नतीजों को भरोसेमंद स्रोत से सत्यापित करें।', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '15. References और सेटिंग्स देखें', text: 'References खोलकर दिए गए स्रोत और प्लेटफ़ॉर्म का शैक्षिक दायरा देखें। भाषा selector और sun/moon बटन से भाषा व theme बदलें। Back, Next, Skip या Finish से tour चलाएँ; आपकी पसंद और tour completion इसी डिवाइस पर सेव होती है।', target: '[data-nav="references"]', view: 'references' }
 ]}
 };
 var langCodes = { en: 'en-GB', ar: 'ar-SA', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', tr: 'tr-TR', hi: 'hi-IN' };
@@ -4421,14 +4470,32 @@ await Promise.all(blocks.filter((item) => item && item.id).map((item) => window.
 };
 
 function getCardioraDeviceId() {
+const sharedDomain = ["www.cardioramed.com", "cardioramed.com"].includes(window.location.hostname);
 let id = null;
+try {
+const deviceCookie = document.cookie.split(";").map((item) => item.trim()).find((item) => item.startsWith("cardioramed_device_id="));
+if (sharedDomain && deviceCookie) id = decodeURIComponent(deviceCookie.split("=").slice(1).join("="));
+} catch (e) {}
+if (!id) {
 try { id = localStorage.getItem("cardioramed_device_id"); } catch (e) {}
+}
+if (!id) {
+try {
+const deviceCookie = document.cookie.split(";").map((item) => item.trim()).find((item) => item.startsWith("cardioramed_device_id="));
+if (deviceCookie) id = decodeURIComponent(deviceCookie.split("=").slice(1).join("="));
+} catch (e) {}
+}
 if (!id) {
 id = (window.crypto && typeof window.crypto.randomUUID === "function")
 ? "dev_" + window.crypto.randomUUID()
 : "dev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
-try { localStorage.setItem("cardioramed_device_id", id); } catch (e) {}
 }
+try { localStorage.setItem("cardioramed_device_id", id); } catch (e) {}
+try {
+const cookieDomain = sharedDomain ? "; Domain=.cardioramed.com" : "";
+const secure = window.location.protocol === "https:" ? "; Secure" : "";
+document.cookie = "cardioramed_device_id=" + encodeURIComponent(id) + "; Path=/; Max-Age=31536000; SameSite=Lax" + cookieDomain + secure;
+} catch (e) {}
 return id;
 }
 
@@ -4472,6 +4539,9 @@ syncProgressToFirestoreNow();
 
 async function verifySingleDeviceAndLoadProgress(user) {
 const currentDeviceId = getCardioraDeviceId();
+if (pendingDeviceRecoveryUid && pendingDeviceRecoveryUid !== user.uid) {
+pendingDeviceRecoveryUid = null;
+}
 const userRef = doc(db, "users", user.uid);
 const docSnap = await getDoc(userRef);
 
@@ -4484,6 +4554,7 @@ email: user.email || "",
 hasPaid: false,
 plan: "free",
 trialStatus: "not_started",
+deviceLockVersion: 2,
 lockedDeviceId: currentDeviceId,
 createdAt: serverTimestamp(),
 lastUpdated: serverTimestamp(),
@@ -4494,6 +4565,27 @@ return { allowed: true, progress: initialProgress, userData: { hasPaid: false, p
 
 const userData = docSnap.data() || {};
 if (userData.lockedDeviceId && userData.lockedDeviceId !== currentDeviceId) {
+if (pendingDeviceRecoveryUid === user.uid) {
+await updateDoc(userRef, {
+lockedDeviceId: currentDeviceId,
+deviceLockVersion: 2,
+deviceLockRecoveryAt: serverTimestamp(),
+lastUpdated: serverTimestamp()
+});
+pendingDeviceRecoveryUid = null;
+userData.lockedDeviceId = currentDeviceId;
+userData.deviceLockVersion = 2;
+}
+if (userData.lockedDeviceId === currentDeviceId) {
+let savedProgress = userData.progress || null;
+if (!savedProgress) {
+try {
+const localRaw = localStorage.getItem("cardioramed_backup_" + user.uid);
+if (localRaw) savedProgress = JSON.parse(localRaw);
+} catch (e) {}
+}
+return { allowed: true, progress: savedProgress, userData };
+}
 // A browser has a different localStorage namespace on a custom domain.
 // Allow the one-time migration from GitHub Pages to the new CardioraMed domain.
 const migrationHosts = ["www.cardioramed.com", "cardioramed.com"];
@@ -4537,6 +4629,8 @@ const emailSubmitBtn = document.getElementById("emailSubmitBtn");
 const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
 const authTitle = document.getElementById("authTitle");
 const authMessage = document.getElementById("authMessage");
+const deviceRecoveryInfo = document.getElementById("deviceRecoveryInfo");
+const deviceRecoveryBtn = document.getElementById("deviceRecoveryBtn");
 const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
 const toggleAuthText = document.getElementById("toggleAuthText");
 const userBadgeWrap = document.getElementById("userBadgeWrap");
@@ -4544,10 +4638,31 @@ const userBadge = document.getElementById("userBadge");
 const signOutBtn = document.getElementById("signOutBtn");
 let unsubscribeSubscriptionDoc = null;
 let isSignUpMode = false;
+let pendingDeviceRecoveryUid = null;
+let deviceRecoveryTargetUid = null;
+function setDeviceRecoveryPrompt(enabled, uid) {
+deviceRecoveryTargetUid = enabled ? uid : null;
+if (deviceRecoveryInfo) deviceRecoveryInfo.hidden = !enabled;
+if (deviceRecoveryBtn) {
+deviceRecoveryBtn.hidden = !enabled;
+deviceRecoveryBtn.disabled = false;
+}
+if (toggleAuthText && toggleAuthText.parentElement) toggleAuthText.parentElement.hidden = enabled;
+if (toggleAuthModeBtn) toggleAuthModeBtn.hidden = enabled;
+if (enabled) {
+isSignUpMode = false;
+authTitle.textContent = "Verify Your Account";
+emailSubmitBtn.textContent = "Sign In";
+toggleAuthText.textContent = "Don't have an account?";
+toggleAuthModeBtn.textContent = "Create Account";
+forgotPasswordBtn.classList.remove("hidden");
+}
+}
 function openAuthModal(preservePendingCheckout) {
 if (!preservePendingCheckout && typeof window.clearPendingCheckout === "function") {
 window.clearPendingCheckout();
 }
+setDeviceRecoveryPrompt(false);
 authMessage.textContent = "";
 authModal.classList.remove("hidden");
 authModal.classList.add("flex");
@@ -4560,7 +4675,18 @@ authModal.classList.add("hidden");
 authModal.classList.remove("flex");
 }
 openAuthBtn.addEventListener("click", () => openAuthModal(false));
-closeAuthBtn.addEventListener("click", closeAuthModal);
+closeAuthBtn.addEventListener("click", () => {
+pendingDeviceRecoveryUid = null;
+setDeviceRecoveryPrompt(false);
+closeAuthModal();
+});
+deviceRecoveryBtn.addEventListener("click", () => {
+if (!deviceRecoveryTargetUid) return;
+pendingDeviceRecoveryUid = deviceRecoveryTargetUid;
+deviceRecoveryBtn.disabled = true;
+authMessage.style.color = "#F59E0B";
+authMessage.textContent = "Recovery selected. Sign in again with this account to verify and move the device lock here.";
+});
 toggleAuthModeBtn.addEventListener("click", () => {
 isSignUpMode = !isSignUpMode;
 authTitle.textContent = isSignUpMode ? "Create Account" : "Sign In - Up";
@@ -4865,9 +4991,11 @@ try {
 deviceCheck = await verifySingleDeviceAndLoadProgress(user);
 } catch (err) {
 console.error("Single-device verification error:", err);
+const recoveryAttempt = pendingDeviceRecoveryUid === user.uid;
+if (recoveryAttempt) pendingDeviceRecoveryUid = null;
 deviceCheck = {
 allowed: false,
-reason: err && err.code === "permission-denied" ? "verification_permission_denied" : "verification_unavailable"
+reason: recoveryAttempt ? "device_recovery_failed" : (err && err.code === "permission-denied" ? "verification_permission_denied" : "verification_unavailable")
 };
 }
 
@@ -4876,12 +5004,16 @@ cloudSyncReady = false;
 window.currentCardioraUser = null;
 await signOut(auth);
 openAuthModal(false);
-authMessage.style.color = "#FF4D6D";
+const canRecoverDevice = deviceCheck.reason === "device_locked" || deviceCheck.reason === "device_recovery_failed";
+if (canRecoverDevice) setDeviceRecoveryPrompt(true, user.uid);
+authMessage.style.color = canRecoverDevice ? "#F59E0B" : "#FF4D6D";
 authMessage.textContent = deviceCheck.reason === "verification_unavailable"
 ? "We could not verify this account right now. Please try signing in again when your connection is stable."
 : (deviceCheck.reason === "verification_permission_denied"
 ? "Account verification was denied. Please sign out and sign in again. If this continues, contact support."
-: "Security Alert: This account is locked to another device. Each CardioraMed account can only be used on one registered device.");
+: (deviceCheck.reason === "device_recovery_failed"
+? "We could not securely move the device lock. Please verify and sign in again to retry."
+: "This account is registered to a different browser or device. If this is your device, choose Verify and unlock this device, then sign in again."));
 return;
 }
 
