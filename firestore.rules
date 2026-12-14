@@ -18,6 +18,7 @@ service cloud.firestore {
       // by the browser; progress and profile synchronization can still update.
       // Legacy random browser IDs may be upgraded exactly once, during a fresh
       // authenticated session, to the stable cross-browser device ID (v2).
+      // A user-initiated recovery may move the lock only after recent auth.
       allow update: if request.auth != null
                     && request.auth.uid == userId
                     && (!('lockedDeviceId' in resource.data)
@@ -26,7 +27,15 @@ service cloud.firestore {
                               || resource.data.deviceLockVersion < 2)
                              && request.resource.data.deviceLockMigrationComplete == true
                              && request.resource.data.deviceLockVersion == 2
-                             && request.auth.token.auth_time >= request.time.toMillis() / 1000 - 600)))
+                             && request.auth.token.auth_time >= request.time.toMillis() / 1000 - 600)
+                            || (request.resource.data.deviceLockRecoveryAt == request.time
+                                && request.resource.data.deviceLockVersion == 2
+                                && request.auth.token.auth_time >= request.time.toMillis() / 1000 - 600)))
+                    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['deviceLockRecoveryAt'])
+                        || (request.resource.data.lockedDeviceId != resource.data.get('lockedDeviceId', null)
+                            && request.resource.data.deviceLockRecoveryAt == request.time
+                            && request.resource.data.deviceLockVersion == 2
+                            && request.auth.token.auth_time >= request.time.toMillis() / 1000 - 600))
                     && ((!request.resource.data.diff(resource.data).affectedKeys().hasAny(['trialStatus', 'trialStartedAt']))
                         || (resource.data.get('trialStatus', 'not_started') == 'not_started'
                             && resource.data.get('trialStartedAt', null) == null
@@ -35,6 +44,7 @@ service cloud.firestore {
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
                       'email', 'lockedDeviceId', 'progress', 'lastUpdated',
                       'deviceLockVersion', 'deviceLockMigrationComplete',
+                      'deviceLockRecoveryAt',
                       'trialStatus', 'trialStartedAt'
                     ]);
 
