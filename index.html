@@ -1872,7 +1872,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function isPreviewAllowedElement(el) {
 if (!el || !window.cardioraAccessLocked) return true;
-return Boolean(el.closest('[data-nav], #trialBanner, #authModal, #tutorialModal, #legalModal, #checkoutModal, header, footer, #openAuthBtn, #previewSignInBtn'));
+return Boolean(el.closest('[data-nav], #trialBanner, #authModal, #studyProfileModal, #tutorialModal, #legalModal, #checkoutModal, header, footer, #openAuthBtn, #previewSignInBtn'));
 }
 function showPreviewLockNotice() {
 showToast('Preview only — start your 3-day free trial or choose a paid plan to use this feature.');
@@ -4656,6 +4656,7 @@ const userBadge = document.getElementById("userBadge");
 const signOutBtn = document.getElementById("signOutBtn");
 let unsubscribeSubscriptionDoc = null;
 let subscriptionCheckSequence = 0;
+let authStateSequence = 0;
 let isSignUpMode = false;
 let pendingDeviceRecoveryUid = null;
 let deviceRecoveryTargetUid = null;
@@ -4765,7 +4766,6 @@ authMessage.style.color = "#00D2FF";
 authMessage.textContent = "Opening Google Sign-In...";
 try {
 await signInWithPopup(auth, googleProvider);
-closeAuthModal();
 } catch (err) {
 authMessage.style.color = err && (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") ? "#F59E0B" : "#FF4D6D";
 authMessage.textContent = formatFirebaseError(err);
@@ -4775,32 +4775,46 @@ googleSignInBtn.disabled = false;
 });
 emailAuthForm.addEventListener("submit", async (e) => {
 e.preventDefault();
+if (emailSubmitBtn.disabled) return;
 const email = authEmail.value.trim();
 const password = authPassword.value;
+emailSubmitBtn.disabled = true;
 authMessage.style.color = "#00D2FF";
 authMessage.textContent = isSignUpMode ? "Creating account..." : "Signing in...";
 try {
 if (isSignUpMode) {
 const cred = await createUserWithEmailAndPassword(auth, email, password);
+try {
 await sendEmailVerification(cred.user);
+} catch (err) {
+console.error("Could not send verification email:", err);
+throw new Error("Your account was created, but the verification email could not be sent. Sign in again to resend it.");
+} finally {
+await signOut(auth);
+}
 authMessage.style.color = "#10B981";
 authMessage.textContent = "Verification link sent to " + email + ". Please check your inbox and verify before signing in.";
-await signOut(auth);
 } else {
 const cred = await signInWithEmailAndPassword(auth, email, password);
+const wasVerified = cred.user.emailVerified;
 await reload(cred.user);
 if (!cred.user.emailVerified) {
+try {
 await sendEmailVerification(cred.user);
 authMessage.style.color = "#F59E0B";
 authMessage.textContent = "Email not verified yet. A new verification email was sent to " + email + ".";
+} finally {
 await signOut(auth);
+}
 return;
 }
-closeAuthModal();
+if (!wasVerified && auth.currentUser === cred.user) await handleCardioraAuthState(cred.user);
 }
 } catch (err) {
 authMessage.style.color = "#FF4D6D";
 authMessage.textContent = formatFirebaseError(err);
+} finally {
+emailSubmitBtn.disabled = false;
 }
 });
 signOutBtn.addEventListener("click", async () => {
@@ -5013,7 +5027,8 @@ if (document.visibilityState === "visible" && auth.currentUser && !window.cardio
 window.recheckCardioraSubscriptionNow(false);
 }
 });
-onAuthStateChanged(auth, async (user) => {
+async function handleCardioraAuthState(user) {
+const authSequence = ++authStateSequence;
 subscriptionCheckSequence++;
 if (unsubscribeSubscriptionDoc) {
 unsubscribeSubscriptionDoc();
@@ -5034,6 +5049,7 @@ allowed: false,
 reason: recoveryAttempt ? "device_recovery_failed" : (err && err.code === "permission-denied" ? "verification_permission_denied" : "verification_unavailable")
 };
 }
+if (authSequence !== authStateSequence || auth.currentUser !== user) return;
 
 if (!deviceCheck.allowed) {
 cloudSyncReady = false;
@@ -5053,6 +5069,7 @@ authMessage.textContent = deviceCheck.reason === "verification_unavailable"
 return;
 }
 
+closeAuthModal();
 openAuthBtn.classList.add("hidden");
 userBadgeWrap.classList.remove("hidden");
 signOutBtn.classList.remove("hidden");
@@ -5063,9 +5080,15 @@ window.hydrateCardioraProgressSnapshot(deviceCheck.progress);
 }
 cloudSyncReady = true;
 watchSubscriptionDocument(user);
-await window.loadQbankBlocksFromCloud();
-await window.syncAllQbankBlocksToCloud();
 if (typeof window.openCardioraStudyProfile === "function") window.openCardioraStudyProfile(false);
+try {
+await window.loadQbankBlocksFromCloud();
+if (authSequence !== authStateSequence || auth.currentUser !== user) return;
+await window.syncAllQbankBlocksToCloud();
+} catch (err) {
+console.error("Could not sync question blocks during sign-in:", err);
+}
+if (authSequence !== authStateSequence || auth.currentUser !== user) return;
 await checkPaidAccessInFirestore(user);
 
 if (typeof window.clearPendingCheckout === "function") {
@@ -5083,7 +5106,8 @@ if (typeof window.syncCardioraPaidState === "function") {
 window.syncCardioraPaidState(false, "free", null);
 }
 }
-});
+}
+onAuthStateChanged(auth, handleCardioraAuthState);
 </script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
