@@ -4465,9 +4465,13 @@ if (userData.lockedDeviceId && userData.lockedDeviceId !== currentDeviceId) {
 // Allow the one-time migration from GitHub Pages to the new CardioraMed domain.
 const migrationHosts = ["www.cardioramed.com", "cardioramed.com"];
 const onCustomDomain = migrationHosts.includes(window.location.hostname);
-if (onCustomDomain) {
+const deviceLockVersion = Number(userData.deviceLockVersion);
+const isLegacyDeviceLock = !Number.isFinite(deviceLockVersion) || deviceLockVersion < 2;
+if (onCustomDomain && isLegacyDeviceLock) {
 await updateDoc(userRef, {
 lockedDeviceId: currentDeviceId,
+deviceLockVersion: 2,
+deviceLockMigrationComplete: true,
 lastUpdated: serverTimestamp()
 });
 } else {
@@ -4768,7 +4772,10 @@ try {
 deviceCheck = await verifySingleDeviceAndLoadProgress(user);
 } catch (err) {
 console.error("Single-device verification error:", err);
-deviceCheck = { allowed: false, reason: "verification_unavailable" };
+deviceCheck = {
+allowed: false,
+reason: err && err.code === "permission-denied" ? "verification_permission_denied" : "verification_unavailable"
+};
 }
 
 if (!deviceCheck.allowed) {
@@ -4777,7 +4784,11 @@ window.currentCardioraUser = null;
 await signOut(auth);
 openAuthModal(false);
 authMessage.style.color = "#FF4D6D";
-authMessage.textContent = deviceCheck.reason === "verification_unavailable" ? "We could not verify this account right now. Please try signing in again when your connection is stable." : "Security Alert: This account is locked to another device. Each CardioraMed account can only be used on one registered device.";
+authMessage.textContent = deviceCheck.reason === "verification_unavailable"
+? "We could not verify this account right now. Please try signing in again when your connection is stable."
+: (deviceCheck.reason === "verification_permission_denied"
+? "Account verification was denied. Please sign out and sign in again. If this continues, contact support."
+: "Security Alert: This account is locked to another device. Each CardioraMed account can only be used on one registered device.");
 return;
 }
 

@@ -54,6 +54,12 @@ assert.match(initialUserDoc[1], /trialStatus:\s*["']not_started["']/);
 const firestoreRules = fs.readFileSync(require('node:path').join(__dirname, '..', 'firestore.rules'), 'utf8');
 assert.match(firestoreRules, /request\.resource\.data\.trialStatus == 'not_started'/);
 
+const migrationPayload = source.match(/if \(onCustomDomain && isLegacyDeviceLock\) \{[\s\S]*?await updateDoc\(userRef, \{([\s\S]*?)\}\);/);
+assert.ok(migrationPayload, 'legacy device locks should migrate only on the custom domain');
+assert.match(migrationPayload[1], /deviceLockVersion:\s*2/);
+assert.match(migrationPayload[1], /deviceLockMigrationComplete:\s*true/);
+assert.match(firestoreRules, /request\.resource\.data\.deviceLockMigrationComplete == true/);
+
 for (const marker of [
   'pricingFreeStatus', 'pricingProStatus', 'pricingMasterStatus',
   'pricingFreeButton', 'pricingProButton', 'pricingMasterButton',
