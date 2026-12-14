@@ -1305,8 +1305,6 @@ Pay with Ko-fi ($9.99/mo)
 Sign In
 </button>
 </form>
-<p id="deviceRecoveryInfo" hidden class="text-xs text-center text-amber-300 leading-relaxed">If this is your device, verify your account and sign in again to move the device lock here. This keeps the one-device limit in place.</p>
-<button id="deviceRecoveryBtn" type="button" hidden class="w-full py-2.5 px-4 rounded-xl border border-amber-400/50 text-amber-200 font-bold text-xs cursor-pointer">Verify and unlock this device</button>
 <div id="authMessage" class="text-xs text-center leading-relaxed min-h-[16px]" role="status" aria-live="polite"></div>
 <div class="text-center text-xs text-slate-300">
 <span id="toggleAuthText">Don't have an account?</span>
@@ -1314,7 +1312,6 @@ Sign In
 Create Account
 </button>
 </div>
-<p class="text-[10px] text-center text-slate-400">One student account is limited to one physical device. You may use different browsers on that same device.</p>
 </div>
 </div>
 <!-- ================= OPTIONAL STUDY PROFILE ================= -->
@@ -1424,7 +1421,7 @@ ar: [
 var labels = {
 en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish', voiceOn: 'Voice on', voiceOff: 'Voice off', choose: 'Choose your tutorial language', welcome: 'Welcome to CardioraMed. This detailed tour introduces every main study area, explains how account access works, and shows where to find useful controls.', steps: [
 { title: '1. Explore Overview', text: 'Start here for quick links to the study tools and an overview of your learning workspace. The heart and ECG panel is an interactive demonstration: try the rhythm buttons, but do not use it to diagnose a real person.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Sign in and save progress', text: 'Choose Sign In - Up, then continue with Google or use a verified email and password. Signing in saves your study progress to your account. The account is restricted to one registered device; if your own device is mistakenly rejected, use the verification and recovery option shown on the sign-in screen.', target: '#openAuthBtn', view: 'overview' },
+{ title: '2. Sign in and save progress', text: 'Choose Sign In - Up, then continue with Google or use a verified email and password. Signing in saves your study progress to your account.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Start your free trial', text: 'A new, signed-in Free account can choose Start 3 Days Free Trial from the trial banner. This starts one 72-hour period of full access; it does not renew, and there is no daily free AI or Q-Bank allowance. You can still subscribe before the trial ends.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Choose a plan and pay', text: 'Pricing compares Student Pro, billed monthly, with Clinical Master, billed yearly. Select a plan, review and accept all four checkout acknowledgements, then continue to Ko-fi. Use the same email for Ko-fi and CardioraMed; payment confirmation activates the matching plan automatically.', target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '5. Build a Q-Bank session', text: 'Choose Online Bank for connected AI-generated questions or Cardiora Bank for its offline question packs. Set a specialty, search or select high-yield topics, choose difficulty and 1–40 questions, then pick Tutor or Timed mode and an exam style. Generate the session, answer each question, submit, and review the A–E explanations. Paused and completed blocks are saved in your history.', target: '[data-nav="qbank"]', view: 'qbank' },
@@ -1453,7 +1450,7 @@ ar: { name: 'العربية', start: 'ابدأ الجولة', next: 'التال�
 ]},
 es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás', skip: 'Omitir', finish: 'Finalizar', voiceOn: 'Voz activa', voiceOff: 'Voz apagada', choose: 'Elige el idioma del tutorial', welcome: 'Bienvenido a CardioraMed. Este recorrido detallado presenta las principales herramientas de estudio, las funciones de la cuenta y los controles de la plataforma.', steps: [
 { title: '1. Explora Overview', text: 'Aquí encontrarás accesos rápidos a las áreas de estudio y una vista general de la plataforma. El panel del corazón y el ECG es una demostración interactiva, no una herramienta para diagnosticar a una persona.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Inicia sesión y guarda tu progreso', text: 'Pulsa Sign In - Up y continúa con Google o con un correo verificado y una contraseña. Al iniciar sesión, tu progreso se guarda en tu cuenta. Cada cuenta está limitada a un dispositivo registrado; si se bloquea por error tu propio dispositivo, usa la opción de verificación y recuperación.', target: '#openAuthBtn', view: 'overview' },
+{ title: '2. Inicia sesión y guarda tu progreso', text: 'Pulsa Sign In - Up y continúa con Google o con un correo verificado y una contraseña. Al iniciar sesión, tu progreso se guarda en tu cuenta.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Activa la prueba gratuita', text: 'Una cuenta Free nueva y con sesión iniciada puede elegir Start 3 Days Free Trial en el aviso de prueba. Así comienzan 72 horas de acceso completo, una sola vez. No hay una cuota diaria gratuita de IA o del banco de preguntas, y puedes suscribirte antes de que termine la prueba.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Elige un plan y paga', text: 'En Pricing puedes comparar Student Pro, con facturación mensual, y Clinical Master, con facturación anual. Elige un plan, revisa y acepta las cuatro confirmaciones del pago y continúa a Ko-fi. Usa el mismo correo en Ko-fi y CardioraMed; el acceso se activa cuando se confirma el pago.', target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '5. Configura una sesión de Q-Bank', text: 'Elige Online Bank para preguntas generadas con IA cuando tengas conexión o Cardiora Bank para sus paquetes sin conexión. Selecciona especialidad, tema, dificultad y entre 1 y 40 preguntas; después elige el modo Tutor o Timed y el estilo de examen. Genera la sesión, responde y revisa las explicaciones A–E. Los bloques pausados o terminados se guardan en el historial.', target: '[data-nav="qbank"]', view: 'qbank' },
@@ -1470,7 +1467,7 @@ es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás'
 ]},
 fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', skip: 'Passer', finish: 'Terminer', voiceOn: 'Voix active', voiceOff: 'Voix coupée', choose: 'Choisissez la langue du tutoriel', welcome: 'Bienvenue sur CardioraMed. Cette visite détaillée présente les principaux outils d’étude, les fonctions du compte et les commandes de la plateforme.', steps: [
 { title: '1. Découvrir Overview', text: 'Cette page propose des raccourcis vers les espaces d’étude et une vue d’ensemble de la plateforme. Le panneau cardiaque et l’ECG sont une démonstration interactive, pas un outil de diagnostic.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Se connecter et enregistrer sa progression', text: 'Choisissez Sign In - Up, puis connectez-vous avec Google ou une adresse e-mail vérifiée et un mot de passe. Votre progression est alors enregistrée dans votre compte. Un compte est limité à un appareil enregistré ; si votre propre appareil est bloqué par erreur, utilisez l’option de vérification et de récupération.', target: '#openAuthBtn', view: 'overview' },
+{ title: '2. Se connecter et enregistrer sa progression', text: 'Choisissez Sign In - Up, puis connectez-vous avec Google ou une adresse e-mail vérifiée et un mot de passe. Votre progression est alors enregistrée dans votre compte.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Démarrer l’essai gratuit', text: 'Un nouveau compte Free connecté peut sélectionner Start 3 Days Free Trial dans la bannière. Cela lance une seule période de 72 heures avec accès complet. Il n’existe pas de quota quotidien gratuit pour l’IA ou la banque de questions ; vous pouvez vous abonner avant la fin de l’essai.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Choisir une formule et payer', text: 'Dans Pricing, comparez Student Pro, facturé chaque mois, et Clinical Master, facturé chaque année. Choisissez une formule, lisez et cochez les quatre confirmations, puis poursuivez vers Ko-fi. Utilisez la même adresse e-mail sur Ko-fi et CardioraMed ; l’accès correspondant est activé après confirmation du paiement.', target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '5. Préparer une session Q-Bank', text: 'Choisissez Online Bank pour des questions générées par l’IA avec connexion, ou Cardiora Bank pour ses séries hors ligne. Sélectionnez une spécialité, un thème, une difficulté et de 1 à 40 questions, puis le mode Tutor ou Timed et un style d’examen. Générez la session, répondez et consultez les explications A–E. Les blocs mis en pause ou terminés sont conservés dans l’historique.', target: '[data-nav="qbank"]', view: 'qbank' },
@@ -1487,7 +1484,7 @@ fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', sk
 ]},
 de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', skip: 'Überspringen', finish: 'Fertig', voiceOn: 'Stimme an', voiceOff: 'Stimme aus', choose: 'Tutorialsprache wählen', welcome: 'Willkommen bei CardioraMed. Diese ausführliche Tour stellt die wichtigsten Lernwerkzeuge, Kontofunktionen und Plattformsteuerungen vor.', steps: [
 { title: '1. Overview entdecken', text: 'Hier finden Sie Schnellzugriffe auf die Lernbereiche und eine Übersicht Ihrer Lernumgebung. Die Herz- und EKG-Anzeige ist eine interaktive Demonstration und kein Diagnosewerkzeug.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Anmelden und Lernfortschritt speichern', text: 'Wählen Sie Sign In - Up und melden Sie sich mit Google oder einer bestätigten E-Mail-Adresse und einem Passwort an. Ihr Lernfortschritt wird dann mit Ihrem Konto gespeichert. Jedes Konto ist auf ein registriertes Gerät beschränkt; falls Ihr eigenes Gerät irrtümlich gesperrt wird, nutzen Sie die Verifizierungs- und Wiederherstellungsoption.', target: '#openAuthBtn', view: 'overview' },
+{ title: '2. Anmelden und Lernfortschritt speichern', text: 'Wählen Sie Sign In - Up und melden Sie sich mit Google oder einer bestätigten E-Mail-Adresse und einem Passwort an. Ihr Lernfortschritt wird dann mit Ihrem Konto gespeichert.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Kostenlose Testphase starten', text: 'Ein neues, angemeldetes Free-Konto kann im Testphasen-Hinweis Start 3 Days Free Trial wählen. Dadurch beginnt einmalig ein 72-stündiger Vollzugriff. Es gibt kein tägliches kostenloses KI- oder Fragenbank-Kontingent. Sie können schon während der Testphase ein Abo abschließen.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Tarif auswählen und bezahlen', text: 'Unter Pricing vergleichen Sie Student Pro mit monatlicher Abrechnung und Clinical Master mit jährlicher Abrechnung. Wählen Sie einen Tarif, lesen und bestätigen Sie alle vier Hinweise und fahren Sie zu Ko-fi fort. Verwenden Sie bei Ko-fi und CardioraMed dieselbe E-Mail-Adresse; nach der Zahlungsbestätigung wird der passende Zugriff automatisch aktiviert.', target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '5. Eine Q-Bank-Sitzung einrichten', text: 'Wählen Sie Online Bank für KI-generierte Fragen mit Internetverbindung oder Cardiora Bank für die gespeicherten Offline-Fragenpakete. Legen Sie Fachgebiet, Thema, Schwierigkeitsgrad und 1 bis 40 Fragen fest; wählen Sie danach Tutor- oder Zeitmodus und Prüfungsstil. Starten Sie die Sitzung, beantworten Sie die Fragen und lesen Sie die A–E-Erklärungen. Pausierte und abgeschlossene Blöcke finden Sie im Verlauf.', target: '[data-nav="qbank"]', view: 'qbank' },
@@ -1504,7 +1501,7 @@ de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', s
 ]},
 ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', back: 'Назад', skip: 'Пропустить', finish: 'Завершить', voiceOn: 'Звук включён', voiceOff: 'Звук выключен', choose: 'Выберите язык тура', welcome: 'Добро пожаловать в CardioraMed. Подробный тур знакомит с основными учебными инструментами, функциями аккаунта и управлением платформой.', steps: [
 { title: '1. Изучите Overview', text: 'Здесь находятся быстрые ссылки на учебные разделы и обзор рабочей области. Панель сердца и ЭКГ — интерактивная демонстрация, а не инструмент диагностики.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Войдите и сохраните прогресс', text: 'Нажмите Sign In - Up и войдите через Google или подтверждённую электронную почту и пароль. Прогресс обучения будет сохранён в аккаунте. Для каждого аккаунта разрешено одно зарегистрированное устройство; если по ошибке заблокировано ваше устройство, воспользуйтесь проверкой и восстановлением доступа.', target: '#openAuthBtn', view: 'overview' },
+{ title: '2. Войдите и сохраните прогресс', text: 'Нажмите Sign In - Up и войдите через Google или подтверждённую электронную почту и пароль. Прогресс обучения будет сохранён в аккаунте.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Запустите бесплатный пробный период', text: 'Новый аккаунт Free после входа может нажать Start 3 Days Free Trial в баннере. Так один раз запускается полный доступ на 72 часа. Ежедневной бесплатной квоты AI или Q-Bank нет; оформить подписку можно и до окончания пробного периода.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Выберите план и оплатите', text: 'В разделе Pricing сравните Student Pro с ежемесячной оплатой и Clinical Master с ежегодной оплатой. Выберите план, прочитайте и подтвердите все четыре пункта, затем перейдите в Ko-fi. Используйте один и тот же адрес почты в Ko-fi и CardioraMed; доступ активируется после подтверждения платежа.', target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '5. Настройте сессию Q-Bank', text: 'Выберите Online Bank для вопросов, создаваемых ИИ при подключении к сети, или Cardiora Bank для готовых офлайн-пакетов. Укажите специальность, тему, сложность и от 1 до 40 вопросов, затем выберите режим Tutor или Timed и стиль экзамена. Сгенерируйте сессию, ответьте на вопросы и изучите объяснения A–E. Приостановленные и завершённые блоки сохраняются в истории.', target: '[data-nav="qbank"]', view: 'qbank' },
@@ -1521,7 +1518,7 @@ ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', 
 ]},
 tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', skip: 'Atla', finish: 'Bitir', voiceOn: 'Ses açık', voiceOff: 'Ses kapalı', choose: 'Eğitim dili seçin', welcome: 'CardioraMed’e hoş geldiniz. Bu ayrıntılı tur; temel çalışma araçlarını, hesap özelliklerini ve platform kontrollerini tanıtır.', steps: [
 { title: '1. Overview bölümünü keşfedin', text: 'Çalışma alanlarına hızlı bağlantıları ve platformun genel görünümünü burada bulabilirsiniz. Kalp ve EKG paneli etkileşimli bir gösterimdir; gerçek bir kişiye tanı koymak için kullanılmamalıdır.', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. Giriş yapın ve ilerlemenizi kaydedin', text: 'Sign In - Up seçeneğine basıp Google ile veya doğrulanmış e-posta ve parolanızla giriş yapın. Çalışma ilerlemeniz hesabınıza kaydedilir. Her hesap tek kayıtlı cihazla sınırlıdır; kendi cihazınız yanlışlıkla kilitlenirse doğrulama ve kurtarma seçeneğini kullanın.', target: '#openAuthBtn', view: 'overview' },
+{ title: '2. Giriş yapın ve ilerlemenizi kaydedin', text: 'Sign In - Up seçeneğine basıp Google ile veya doğrulanmış e-posta ve parolanızla giriş yapın. Çalışma ilerlemeniz hesabınıza kaydedilir.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Ücretsiz denemeyi başlatın', text: 'Yeni ve oturum açmış bir Free hesap, deneme bandındaki Start 3 Days Free Trial düğmesini seçebilir. Bu, bir kez olmak üzere 72 saatlik tam erişim başlatır. Günlük ücretsiz AI veya Q-Bank kotası yoktur; deneme bitmeden de abonelik alabilirsiniz.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Plan seçip ödeme yapın', text: 'Pricing bölümünde aylık ücretli Student Pro ile yıllık ücretli Clinical Master planlarını karşılaştırın. Bir plan seçin, dört onay kutusunu okuyup işaretleyin ve Ko-fi’ye geçin. Ko-fi ve CardioraMed’de aynı e-posta adresini kullanın; ödeme doğrulanınca ilgili erişim otomatik etkinleşir.', target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '5. Q-Bank oturumu oluşturun', text: 'İnternet bağlantısıyla AI tarafından üretilen sorular için Online Bank’i, çevrimdışı hazır soru paketleri için Cardiora Bank’i seçin. Uzmanlık, konu, zorluk ve 1–40 arası soru sayısını belirleyin; ardından Tutor veya Timed modu ile sınav stilini seçin. Oturumu oluşturun, soruları yanıtlayın ve A–E açıklamalarını inceleyin. Duraklatılan ve tamamlanan bloklar geçmişe kaydedilir.', target: '[data-nav="qbank"]', view: 'qbank' },
@@ -1538,7 +1535,7 @@ tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', ski
 ]},
 hi: { name: 'हिन्दी', start: 'टूर शुरू करें', next: 'आगे', back: 'पीछे', skip: 'छोड़ें', finish: 'समाप्त', voiceOn: 'आवाज़ चालू', voiceOff: 'आवाज़ बंद', choose: 'ट्यूटोरियल भाषा चुनें', welcome: 'CardioraMed में आपका स्वागत है। यह विस्तृत टूर मुख्य अध्ययन टूल, अकाउंट की सुविधाएँ और प्लेटफ़ॉर्म के नियंत्रण समझाता है।', steps: [
 { title: '1. Overview को समझें', text: 'यहाँ से अध्ययन के सभी भागों के क्विक लिंक और प्लेटफ़ॉर्म का संक्षिप्त दृश्य मिलता है। हार्ट और ECG पैनल केवल इंटरैक्टिव शैक्षिक डेमो है, निदान का साधन नहीं।', target: '[data-nav="overview"]', view: 'overview' },
-{ title: '2. साइन इन करें और प्रगति सेव करें', text: 'Sign In - Up चुनें और Google या सत्यापित ईमेल व पासवर्ड से प्रवेश करें। आपकी पढ़ाई की प्रगति अकाउंट में सेव होती है। हर अकाउंट एक रजिस्टर्ड डिवाइस तक सीमित है; अगर आपका अपना डिवाइस गलती से लॉक हो, तो वेरिफ़िकेशन और रिकवरी विकल्प चुनें।', target: '#openAuthBtn', view: 'overview' },
+{ title: '2. साइन इन करें और प्रगति सेव करें', text: 'Sign In - Up चुनें और Google या सत्यापित ईमेल व पासवर्ड से प्रवेश करें। आपकी पढ़ाई की प्रगति अकाउंट में सेव होती है।', target: '#openAuthBtn', view: 'overview' },
 { title: '3. मुफ़्त ट्रायल शुरू करें', text: 'नया, साइन-इन किया हुआ Free अकाउंट ट्रायल बैनर में Start 3 Days Free Trial चुन सकता है। इससे एक बार के लिए 72 घंटे का पूरा एक्सेस शुरू होता है। AI या Q-Bank की रोज़ की मुफ़्त सीमा नहीं है; ट्रायल खत्म होने से पहले भी सदस्यता ली जा सकती है।', target: '#trialBanner', view: 'pricing' },
 { title: '4. प्लान चुनें और भुगतान करें', text: 'Pricing में मासिक Student Pro और वार्षिक Clinical Master की तुलना करें। प्लान चुनें, चारों सहमति बॉक्स पढ़कर स्वीकार करें और Ko-fi पर आगे बढ़ें। Ko-fi और CardioraMed पर एक ही ईमेल इस्तेमाल करें; भुगतान की पुष्टि के बाद सही एक्सेस अपने-आप सक्रिय होगा।', target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '5. Q-Bank सत्र बनाएँ', text: 'कनेक्शन होने पर AI प्रश्नों के लिए Online Bank या ऑफ़लाइन प्रश्न-पैक के लिए Cardiora Bank चुनें। Specialty, topic, difficulty और 1–40 प्रश्न तय करें; फिर Tutor या Timed mode और exam style चुनें। सत्र बनाएँ, उत्तर दें और A–E की व्याख्याएँ पढ़ें। रोके या पूरे किए गए blocks history में सेव रहते हैं।', target: '[data-nav="qbank"]', view: 'qbank' },
@@ -4520,10 +4517,9 @@ return id;
 let cloudSyncTimer = null;
 let cloudSyncReady = false;
 
-window.syncCardioraProgressNow = async function syncProgressToFirestoreNow() {
+async function syncProgressToFirestoreNow() {
 const user = auth.currentUser;
 if (!user || !cloudSyncReady || typeof window.exportCardioraProgressSnapshot !== "function") return;
-const currentDeviceId = getCardioraDeviceId();
 const userRef = doc(db, "users", user.uid);
 const snapshot = window.exportCardioraProgressSnapshot();
 try {
@@ -4532,7 +4528,6 @@ localStorage.setItem("cardioramed_backup_" + user.uid, JSON.stringify(snapshot))
 try {
 await setDoc(userRef, {
 email: user.email || "",
-lockedDeviceId: currentDeviceId,
 progress: snapshot,
 lastUpdated: serverTimestamp()
 }, { merge: true });
@@ -4540,6 +4535,7 @@ lastUpdated: serverTimestamp()
 console.error("Cloud progress sync failed:", err);
 }
 }
+window.syncCardioraProgressNow = syncProgressToFirestoreNow;
 
 window.triggerCardioraCloudSync = function () {
 if (!auth.currentUser || !cloudSyncReady) return;
@@ -4555,11 +4551,7 @@ syncProgressToFirestoreNow();
 }
 });
 
-async function verifySingleDeviceAndLoadProgress(user) {
-const currentDeviceId = getCardioraDeviceId();
-if (pendingDeviceRecoveryUid && pendingDeviceRecoveryUid !== user.uid) {
-pendingDeviceRecoveryUid = null;
-}
+async function loadAccountProgress(user) {
 const userRef = doc(db, "users", user.uid);
 const docSnap = await getDoc(userRef);
 
@@ -4572,8 +4564,6 @@ email: user.email || "",
 hasPaid: false,
 plan: "free",
 trialStatus: "not_started",
-deviceLockVersion: 2,
-lockedDeviceId: currentDeviceId,
 createdAt: serverTimestamp(),
 lastUpdated: serverTimestamp(),
 progress: initialProgress
@@ -4582,50 +4572,6 @@ return { allowed: true, progress: initialProgress, userData: { hasPaid: false, p
 }
 
 const userData = docSnap.data() || {};
-if (userData.lockedDeviceId && userData.lockedDeviceId !== currentDeviceId) {
-if (pendingDeviceRecoveryUid === user.uid) {
-await updateDoc(userRef, {
-lockedDeviceId: currentDeviceId,
-deviceLockVersion: 2,
-deviceLockRecoveryAt: serverTimestamp(),
-lastUpdated: serverTimestamp()
-});
-pendingDeviceRecoveryUid = null;
-userData.lockedDeviceId = currentDeviceId;
-userData.deviceLockVersion = 2;
-}
-if (userData.lockedDeviceId === currentDeviceId) {
-let savedProgress = userData.progress || null;
-if (!savedProgress) {
-try {
-const localRaw = localStorage.getItem("cardioramed_backup_" + user.uid);
-if (localRaw) savedProgress = JSON.parse(localRaw);
-} catch (e) {}
-}
-return { allowed: true, progress: savedProgress, userData };
-}
-// A browser has a different localStorage namespace on a custom domain.
-// Allow the one-time migration from GitHub Pages to the new CardioraMed domain.
-const migrationHosts = ["www.cardioramed.com", "cardioramed.com"];
-const onCustomDomain = migrationHosts.includes(window.location.hostname);
-const deviceLockVersion = Number(userData.deviceLockVersion);
-const isLegacyDeviceLock = !Number.isFinite(deviceLockVersion) || deviceLockVersion < 2;
-if (onCustomDomain && isLegacyDeviceLock) {
-await updateDoc(userRef, {
-lockedDeviceId: currentDeviceId,
-deviceLockVersion: 2,
-deviceLockMigrationComplete: true,
-lastUpdated: serverTimestamp()
-});
-} else {
-return { allowed: false, reason: "device_locked" };
-}
-}
-
-if (!userData.lockedDeviceId) {
-await updateDoc(userRef, { lockedDeviceId: currentDeviceId });
-}
-
 let savedProgress = userData.progress || null;
 if (!savedProgress) {
 try {
@@ -4647,8 +4593,6 @@ const emailSubmitBtn = document.getElementById("emailSubmitBtn");
 const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
 const authTitle = document.getElementById("authTitle");
 const authMessage = document.getElementById("authMessage");
-const deviceRecoveryInfo = document.getElementById("deviceRecoveryInfo");
-const deviceRecoveryBtn = document.getElementById("deviceRecoveryBtn");
 const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
 const toggleAuthText = document.getElementById("toggleAuthText");
 const userBadgeWrap = document.getElementById("userBadgeWrap");
@@ -4658,31 +4602,10 @@ let unsubscribeSubscriptionDoc = null;
 let subscriptionCheckSequence = 0;
 let authStateSequence = 0;
 let isSignUpMode = false;
-let pendingDeviceRecoveryUid = null;
-let deviceRecoveryTargetUid = null;
-function setDeviceRecoveryPrompt(enabled, uid) {
-deviceRecoveryTargetUid = enabled ? uid : null;
-if (deviceRecoveryInfo) deviceRecoveryInfo.hidden = !enabled;
-if (deviceRecoveryBtn) {
-deviceRecoveryBtn.hidden = !enabled;
-deviceRecoveryBtn.disabled = false;
-}
-if (toggleAuthText && toggleAuthText.parentElement) toggleAuthText.parentElement.hidden = enabled;
-if (toggleAuthModeBtn) toggleAuthModeBtn.hidden = enabled;
-if (enabled) {
-isSignUpMode = false;
-authTitle.textContent = "Verify Your Account";
-emailSubmitBtn.textContent = "Sign In";
-toggleAuthText.textContent = "Don't have an account?";
-toggleAuthModeBtn.textContent = "Create Account";
-forgotPasswordBtn.classList.remove("hidden");
-}
-}
 function openAuthModal(preservePendingCheckout) {
 if (!preservePendingCheckout && typeof window.clearPendingCheckout === "function") {
 window.clearPendingCheckout();
 }
-setDeviceRecoveryPrompt(false);
 authMessage.textContent = "";
 authModal.classList.remove("hidden");
 authModal.classList.add("flex");
@@ -4696,16 +4619,7 @@ authModal.classList.remove("flex");
 }
 openAuthBtn.addEventListener("click", () => openAuthModal(false));
 closeAuthBtn.addEventListener("click", () => {
-pendingDeviceRecoveryUid = null;
-setDeviceRecoveryPrompt(false);
 closeAuthModal();
-});
-deviceRecoveryBtn.addEventListener("click", () => {
-if (!deviceRecoveryTargetUid) return;
-pendingDeviceRecoveryUid = deviceRecoveryTargetUid;
-deviceRecoveryBtn.disabled = true;
-authMessage.style.color = "#F59E0B";
-authMessage.textContent = "Recovery selected. Sign in again with this account to verify and move the device lock here.";
 });
 toggleAuthModeBtn.addEventListener("click", () => {
 isSignUpMode = !isSignUpMode;
@@ -5037,37 +4951,23 @@ unsubscribeSubscriptionDoc = null;
 window.currentCardioraUser = user || null;
 const isGoogle = user && user.providerData && user.providerData.some((p) => p.providerId === "google.com");
 if (user && (user.emailVerified || isGoogle)) {
-let deviceCheck;
+let account;
 try {
-deviceCheck = await verifySingleDeviceAndLoadProgress(user);
+account = await loadAccountProgress(user);
 } catch (err) {
-console.error("Single-device verification error:", err);
-const recoveryAttempt = pendingDeviceRecoveryUid === user.uid;
-if (recoveryAttempt) pendingDeviceRecoveryUid = null;
-deviceCheck = {
-allowed: false,
-reason: recoveryAttempt ? "device_recovery_failed" : (err && err.code === "permission-denied" ? "verification_permission_denied" : "verification_unavailable")
-};
-}
 if (authSequence !== authStateSequence || auth.currentUser !== user) return;
-
-if (!deviceCheck.allowed) {
+console.error("Account setup error:", err);
 cloudSyncReady = false;
 window.currentCardioraUser = null;
 await signOut(auth);
 openAuthModal(false);
-const canRecoverDevice = deviceCheck.reason === "device_locked" || deviceCheck.reason === "device_recovery_failed";
-if (canRecoverDevice) setDeviceRecoveryPrompt(true, user.uid);
-authMessage.style.color = canRecoverDevice ? "#F59E0B" : "#FF4D6D";
-authMessage.textContent = deviceCheck.reason === "verification_unavailable"
-? "We could not verify this account right now. Please try signing in again when your connection is stable."
-: (deviceCheck.reason === "verification_permission_denied"
-? "Account verification was denied. Please sign out and sign in again. If this continues, contact support."
-: (deviceCheck.reason === "device_recovery_failed"
-? "We could not securely move the device lock. Please verify and sign in again to retry."
-: "This account is registered to a different browser or device. If this is your device, choose Verify and unlock this device, then sign in again."));
+authMessage.style.color = "#FF4D6D";
+authMessage.textContent = err && err.code === "permission-denied"
+? "Account setup was denied. Please sign in again. If this continues, contact support."
+: "We could not load your account right now. Please try signing in again when your connection is stable.";
 return;
 }
+if (authSequence !== authStateSequence || auth.currentUser !== user) return;
 
 closeAuthModal();
 openAuthBtn.classList.add("hidden");
@@ -5075,8 +4975,8 @@ userBadgeWrap.classList.remove("hidden");
 signOutBtn.classList.remove("hidden");
 userBadge.textContent = user.displayName || user.email;
 
-if (deviceCheck.progress && typeof window.hydrateCardioraProgressSnapshot === "function") {
-window.hydrateCardioraProgressSnapshot(deviceCheck.progress);
+if (account.progress && typeof window.hydrateCardioraProgressSnapshot === "function") {
+window.hydrateCardioraProgressSnapshot(account.progress);
 }
 cloudSyncReady = true;
 watchSubscriptionDocument(user);

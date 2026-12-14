@@ -4,33 +4,50 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const deviceIdStart = source.indexOf('function getCardioraDeviceId() {');
-const deviceIdEnd = source.indexOf('\n\nlet cloudSyncTimer', deviceIdStart);
-assert.ok(deviceIdStart >= 0 && deviceIdEnd > deviceIdStart, 'device ID helper must be present in index.html');
-const deviceIdSource = source.slice(deviceIdStart, deviceIdEnd);
-
-let cookie = 'cardioramed_device_id=shared-device';
-const localValues = new Map([['cardioramed_device_id', 'old-origin-device']]);
+const start = source.indexOf('let cloudSyncTimer = null;');
+const end = source.indexOf('\nconst openAuthBtn', start);
+assert.ok(start >= 0 && end > start);
+let savedDoc = { lockedDeviceId: 'old-browser-id', progress: { xp: 42 }, hasPaid: true, plan: 'pro' };
+const writes = [];
+const user = { uid: 'user1', email: 'user@example.test' };
 const context = {
-  window: { location: { hostname: 'www.cardioramed.com', protocol: 'https:' }, crypto: {} },
-  document: {
-    get cookie() { return cookie; },
-    set cookie(value) { cookie = value; },
+  auth: { currentUser: user },
+  db: {},
+  doc: () => ({}),
+  getDoc: async () => ({ exists: () => !!savedDoc, data: () => savedDoc }),
+  setDoc: async (ref, payload, options) => {
+    writes.push({ payload, options });
+    savedDoc = { ...savedDoc, ...payload };
   },
-  localStorage: {
-    getItem: (key) => localValues.get(key) || null,
-    setItem: (key, value) => localValues.set(key, value),
-  },
+  serverTimestamp: () => 'server-time',
+  localStorage: { getItem: () => null, setItem() {} },
+  window: { addEventListener() {}, exportCardioraProgressSnapshot: () => ({ xp: 50 }) },
+  console, setTimeout, clearTimeout,
 };
-vm.runInNewContext(`${deviceIdSource}; globalThis.getCardioraDeviceId = getCardioraDeviceId;`, context);
-assert.equal(context.getCardioraDeviceId(), 'shared-device', 'custom-domain device ID should use its shared cookie across subdomains');
-assert.equal(localValues.get('cardioramed_device_id'), 'shared-device', 'shared device ID should repair a stale localStorage value');
-assert.match(cookie, /Domain=\.cardioramed\.com/, 'custom-domain device cookie should be shared across subdomains');
+vm.runInNewContext(`${source.slice(start, end)}
+globalThis.loadAccountProgress = loadAccountProgress;
+globalThis.enableCloudSync = () => { cloudSyncReady = true; };`, context);
 
-const rules = fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8');
-assert.match(rules, /deviceLockRecoveryAt == request\.time/, 'device recovery must use a server timestamp');
-assert.match(rules, /request\.auth\.token\.auth_time >= request\.time\.toMillis\(\) \/ 1000 - 600/, 'device recovery must require recent authentication');
-assert.match(source, /pendingDeviceRecoveryUid === user\.uid/, 'only an explicitly requested recovery for this account should move the device lock');
-assert.match(source, /id="deviceRecoveryBtn"/, 'locked users must be offered the verified device recovery action');
+async function main() {
+  const existing = await context.loadAccountProgress(user);
+  assert.equal(existing.progress.xp, 42, 'an account locked to an old browser can load its saved progress');
+  assert.equal(writes.length, 0, 'sign-in must not change the legacy lock or paid fields');
+  context.enableCloudSync();
+  await context.window.syncCardioraProgressNow();
+  assert.equal(savedDoc.lockedDeviceId, 'old-browser-id', 'progress sync preserves legacy fields under existing Firestore rules');
+  assert.equal(savedDoc.hasPaid, true, 'progress sync preserves paid status');
+  assert.equal(savedDoc.progress.xp, 50, 'progress sync still works in another browser');
+  assert.ok(!('lockedDeviceId' in writes[0].payload), 'progress writes must not change the legacy lock');
 
-console.log('Device lock recovery checks passed.');
+  savedDoc = null;
+  writes.length = 0;
+  await context.loadAccountProgress(user);
+  assert.equal(savedDoc.hasPaid, false);
+  assert.equal(savedDoc.plan, 'free');
+  assert.equal(savedDoc.trialStatus, 'not_started');
+  assert.ok(!('lockedDeviceId' in writes[0].payload), 'new accounts do not acquire a device lock');
+}
+main().then(() => console.log('Account access and progress checks passed.')).catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -13,7 +13,7 @@ function extract(start, end) {
 const handlers = {};
 const user = { uid: 'user1', emailVerified: true, providerData: [] };
 let modalClosed = 0;
-let verifyDevice;
+let loadAccount;
 let onAuth;
 let sendVerification = async () => {};
 let signoutCount = 0;
@@ -38,14 +38,13 @@ const context = {
   userBadge: {},
   closeAuthModal: () => { modalClosed++; },
   openAuthModal: () => {},
-  setDeviceRecoveryPrompt: () => {},
   signInWithPopup: async () => ({}),
   signInWithEmailAndPassword: async () => ({ user }),
   createUserWithEmailAndPassword: async () => ({ user }),
   sendEmailVerification: (...args) => sendVerification(...args),
   reload: async () => {},
   signOut: async () => { signoutCount++; context.auth.currentUser = null; },
-  verifySingleDeviceAndLoadProgress: (...args) => verifyDevice(...args),
+  loadAccountProgress: (...args) => loadAccount(...args),
   watchSubscriptionDocument: () => {},
   checkPaidAccessInFirestore: async () => {},
   formatFirebaseError: (error) => error.message,
@@ -53,7 +52,6 @@ const context = {
 };
 vm.runInNewContext(`
 let isSignUpMode = false;
-let pendingDeviceRecoveryUid = null;
 let unsubscribeSubscriptionDoc = null;
 let subscriptionCheckSequence = 0;
 let authStateSequence = 0;
@@ -65,18 +63,18 @@ globalThis.setSignUp = (value) => { isSignUpMode = value; };
 
 async function main() {
   let release;
-  verifyDevice = () => new Promise(resolve => { release = resolve; });
+  loadAccount = () => new Promise((resolve, reject) => { release = reject; });
   const verifying = onAuth(user);
   await handlers.google();
   assert.equal(modalClosed, 0, 'Google popup completion must not hide verification errors');
-  release({ allowed: false, reason: 'device_locked' });
+  release(new Error('database unavailable'));
   await verifying;
   assert.equal(modalClosed, 0);
-  assert.match(context.authMessage.textContent, /different browser or device/);
+  assert.match(context.authMessage.textContent, /could not load your account/i);
 
   context.auth.currentUser = user;
   context.window.currentCardioraUser = user;
-  verifyDevice = async () => ({ allowed: true });
+  loadAccount = async () => ({ progress: null });
   user.emailVerified = false;
   context.reload = async () => { user.emailVerified = true; };
   await handlers.email({ preventDefault() {} });
@@ -93,7 +91,7 @@ async function main() {
 
   context.auth.currentUser = user;
   user.emailVerified = true;
-  verifyDevice = () => new Promise(resolve => { release = resolve; });
+  loadAccount = () => new Promise(resolve => { release = resolve; });
   const stale = onAuth(user);
   context.auth.currentUser = null;
   await onAuth(null);
