@@ -81,6 +81,10 @@ vm.runInNewContext(`${voiceFunction}; globalThis.chooseNaturalVoice = chooseNatu
 assert.equal(voiceContext.chooseNaturalVoice().lang, 'en-GB', 'English should not select an American voice when British English is available');
 assert.match(source, /window\.cardioraAccessLocked = true;/, 'full features should remain locked until paid access or a trial is confirmed');
 assert.match(source, /trialStatus: "active",\s*trialStartedAt: serverTimestamp\(\)/, 'trial activation should be explicit and timestamped');
+const checkoutStart = source.indexOf('window.openCheckout = function (p) {');
+const checkoutEnd = source.indexOf('\n};', checkoutStart);
+assert.ok(checkoutStart >= 0 && checkoutEnd > checkoutStart, 'subscription checkout handler must be present');
+assert.match(source.slice(checkoutStart, checkoutEnd), /if \(state\.plan === 'pro' \|\| state\.plan === 'master'\)/, 'active trial users must still be able to open subscription checkout');
 assert.match(source, /speak\(pack\.steps\[step\]\.text\)/, 'each spoken tutorial step should use its localized written text');
 assert.match(source, /language === 'ar' \? 'اضغط هنا' : 'Tap here'/, 'Arabic tutorial hint should use standard Arabic wording');
 

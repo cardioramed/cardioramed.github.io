@@ -3195,7 +3195,7 @@ switchView('pricing');
 return;
 }
 var targetPlan = p || 'pro';
-if (isPro()) {
+if (state.plan === 'pro' || state.plan === 'master') {
 showToast('Pro membership is already active');
 return;
 }
