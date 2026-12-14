@@ -310,7 +310,7 @@ Built for medical students worldwide. Practice Easy, Medium, and Hard Q-Bank ses
 </p>
 <div class="flex flex-wrap gap-3 pt-1">
 <button type="button" data-nav="qbank" data-i18n="ctaQbank" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-600/20 hover:opacity-95 cursor-pointer">
-Start Q-Bank (5 Free/Day)
+Start Q-Bank • 3-Day Trial
 </button>
 <button type="button" data-nav="clinical-cases" data-i18n="ctaCases" class="px-5 py-3.5 rounded-2xl surface surface-hover font-bold text-xs sm:text-sm cursor-pointer">
 Search / Build Clinical Case
@@ -422,7 +422,7 @@ Search / Build Clinical Case
 <span class="w-7 h-7 rounded-xl bg-[#00D2FF]/15 text-[#0284C7] dark:text-[#00D2FF] flex items-center justify-center font-mono text-xs font-bold">Q</span>
 </div>
 <h3 data-i18n="cardQbankTitle" class="font-extrabold text-base">Medical Q-Bank</h3>
-<p data-i18n="cardQbankDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">5 free questions/day, 14 specialties, Easy/Medium/Hard, and A–E breakdowns.</p>
+<p data-i18n="cardQbankDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Start your 3-day free trial after sign-in for full Q-Bank access across 14 specialties.</p>
 </button>
 <button type="button" data-nav="pdf-engine" class="surface surface-hover p-5 rounded-3xl text-left space-y-2 cursor-pointer">
 <div class="flex items-center justify-between">
@@ -459,7 +459,7 @@ Search / Build Clinical Case
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <button type="button" id="editStudyProfileBtn" class="px-3 py-2 rounded-xl surface text-xs font-bold">Study profile</button>
-<span id="qbankDailyBadge" hidden class="px-3.5 py-2 rounded-2xl bg-amber-500/15 border border-amber-500/40 font-mono text-xs font-bold text-amber-700 dark:text-amber-300">5 / 5 Daily Questions Left</span>
+<span id="qbankDailyBadge" hidden class="px-3.5 py-2 rounded-2xl bg-amber-500/15 border border-amber-500/40 font-mono text-xs font-bold text-amber-700 dark:text-amber-300">Sign in to start your 3-day trial</span>
 </div>
 </div>
 <div id="qbankLimitBanner" class="hidden rounded-3xl bg-[#0B1530] border-2 border-[#F59E0B] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -966,13 +966,13 @@ Diagnose My Mistake (+20 XP)
 <h2 class="font-extrabold text-2xl sm:text-3xl mt-1">Cardiora AI Medical Tutor</h2>
 </div>
 <button type="button" data-nav="pricing" id="tutorQuotaPill" hidden class="px-4 py-2 rounded-2xl bg-amber-500/15 border border-amber-500/40 font-mono text-xs font-bold text-amber-700 dark:text-amber-300 cursor-pointer">
-4 / 4 Free Messages Left
+Sign in to start your 3-day trial
 </button>
 </div>
 <div class="surface rounded-3xl overflow-hidden max-w-4xl">
 <div id="tutorChatBox" class="h-80 overflow-y-auto p-5 space-y-3 text-xs sm:text-sm">
 <div id="tutorWelcomeMsg" class="p-4 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/25 leading-relaxed">
-Welcome to <strong>CardioraMed</strong>! Ask any medical question in English, Arabic, Russian, or any of our 8 supported languages. You have <strong>4 free messages</strong> included before upgrading to Student Pro ($9.99/mo) or Clinical Master ($79.99/yr).
+Welcome to <strong>CardioraMed</strong>! Ask any medical question in English, Arabic, Russian, or any of our 8 supported languages. Sign in and start your <strong>3-day free trial</strong> for full AI Tutor access, or choose Student Pro ($9.99/mo) or Clinical Master ($79.99/yr).
 </div>
 </div>
 <form id="tutorForm" class="p-4 border-t border-blue-200/60 dark:border-white/10 flex gap-2">
@@ -1155,13 +1155,13 @@ Welcome to <strong>CardioraMed</strong>! Ask any medical question in English, Ar
 <p id="pricingFreeStatus" class="mb-3 text-[10px] font-bold uppercase tracking-wide text-slate-500" aria-live="polite">Free preview</p>
 <div class="font-extrabold text-3xl mb-4">$0 <span class="text-xs font-normal text-slate-500">USD / forever</span></div>
 <ul class="space-y-2 text-xs sm:text-sm mb-6">
-<li>✓ 4 Free AI Tutor Messages Included</li>
-<li>✓ 5 Q-Bank Questions / Day</li>
+<li>✓ 3-day full-access trial after sign-in</li>
+<li>✓ No daily free AI or Q-Bank allowance</li>
 <li>✓ 14 Free High-Yield English Medical Guides</li>
-<li>✓ Clinical Study Lab & Weakness Tracker</li>
+<li>✓ Platform preview and 14 free medical guides</li>
 </ul>
 </div>
-<button id="pricingFreeButton" type="button" data-nav="qbank" class="w-full py-3 rounded-2xl bg-blue-500/10 font-bold text-xs cursor-pointer">Active Free Tier</button>
+<button id="pricingFreeButton" type="button" data-nav="qbank" class="w-full py-3 rounded-2xl bg-blue-500/10 font-bold text-xs cursor-pointer">Preview Q-Bank • Start Trial</button>
 </div>
 <div class="surface rounded-3xl border-2 border-[#00D2FF] p-6 flex flex-col justify-between">
 <div>
@@ -1505,7 +1505,7 @@ hi: { name: 'हिन्दी', start: 'टूर शुरू करें', 
 { title: '8. भाषा, थीम और प्राथमिकताएँ', text: 'भाषा और लाइट या डार्क थीम बदलें। आपकी प्राथमिकताएँ और टूर पूरा होने की स्थिति इस डिवाइस पर सेव होती हैं।', target: '#langSelect' }
 ]}
 };
-var langCodes = { en: 'en-US', ar: 'ar-SA', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', tr: 'tr-TR', hi: 'hi-IN' };
+var langCodes = { en: 'en-GB', ar: 'ar-SA', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', tr: 'tr-TR', hi: 'hi-IN' };
 try { language = localStorage.getItem('cm_lang') || localStorage.getItem('cardioramed_tutorial_language') || 'en'; voiceOn = localStorage.getItem('cardioramed_tutorial_voice') !== 'off'; } catch (e) {}
 if (!labels[language]) language = 'en';
 Object.keys(labels).forEach(function (key) { var option = document.createElement('option'); option.value = key; option.textContent = labels[key].name; languageSelect.appendChild(option); });
@@ -1516,10 +1516,15 @@ var selectedSpeechVoice = null;
 function chooseNaturalVoice() {
 if (!('speechSynthesis' in window)) return null;
 var voices = window.speechSynthesis.getVoices() || [];
-var code = (langCodes[language] || 'en-US').toLowerCase();
+var code = (langCodes[language] || 'en-GB').toLowerCase();
 var base = code.split('-')[0];
 var matches = voices.filter(function (v) { var lang = String(v.lang || '').toLowerCase(); return lang === code || lang.split('-')[0] === base; });
+if (language === 'en') matches = matches.filter(function (v) { return String(v.lang || '').toLowerCase() === 'en-gb'; });
 if (!matches.length) return null;
+if (language === 'en') {
+var britishNatural = matches.filter(function (v) { return /google uk english|microsoft.*natural.*english \(united kingdom\)|english \(united kingdom\).*natural|siri.*united kingdom/i.test(String(v.name || '')); });
+if (britishNatural.length) return britishNatural[0];
+}
 var preferred = matches.filter(function (v) { return /siri|natural|premium|enhanced|microsoft|google|apple/i.test(String(v.name || '')); });
 return (preferred[0] || matches.find(function (v) { return v.localService; }) || matches[0]);
 }
@@ -1545,10 +1550,10 @@ function speakWithBrowserVoice(value) {
 if (!voiceOn || !('speechSynthesis' in window)) return;
 window.speechSynthesis.cancel();
 var utterance = new SpeechSynthesisUtterance(value);
-utterance.lang = langCodes[language] || 'en-US';
+utterance.lang = langCodes[language] || 'en-GB';
 selectedSpeechVoice = chooseNaturalVoice();
 if (selectedSpeechVoice) utterance.voice = selectedSpeechVoice;
-utterance.rate = 0.94;
+utterance.rate = language === 'en' ? 0.9 : 0.94;
 utterance.pitch = 1;
 utterance.volume = 1;
 window.speechSynthesis.speak(utterance);
@@ -1580,7 +1585,7 @@ if (pack.steps[step].view && typeof switchView === 'function') switchView(pack.s
 focusEl = document.querySelector(pack.steps[step].target);
 if (focusEl) {
  focusEl.classList.add('tutorial-focus');
- focusEl.setAttribute('data-tutorial-hint', language === 'ar' ? 'اضغط هون' : 'Tap here');
+ focusEl.setAttribute('data-tutorial-hint', language === 'ar' ? 'اضغط هنا' : 'Tap here');
  focusEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
 }
 speak(pack.steps[step].text);
@@ -1687,6 +1692,7 @@ if (window.currentCardioraUser) return;
 try { localStorage.setItem('cardioramed_guest_quota', JSON.stringify({ date: new Date().toISOString().slice(0, 10), qDailyUsed: state.qDailyUsed })); } catch (e) {}
 }
 loadGuestQuota();
+window.cardioraAccessLocked = true;
 function normalizeSubscriptionPlan(planName) {
 var normalized = String(planName || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 if (normalized.indexOf('trial') !== -1) return 'trial';
@@ -1706,7 +1712,9 @@ var expiryValue = data.expiresAt;
 var expiry = expiryValue && typeof expiryValue.toDate === 'function' ? expiryValue.toDate() : (expiryValue ? new Date(expiryValue) : null);
 var expired = Boolean(paid && expiry && Number.isFinite(expiry.getTime()) && expiry.getTime() <= Date.now());
 paid = Boolean(paid && !expired);
-return { paid: paid, plan: paid ? plan : 'free' };
+var trial = getTrialState(data);
+var hasAccess = paid || trial.active;
+return { paid: paid, hasAccess: hasAccess, plan: paid ? plan : (trial.active ? 'trial' : 'free'), trial: trial };
 }
 window.getCardioraSubscriptionState = getCardioraSubscriptionState;
 function updatePlanStatusUI() {
@@ -1726,22 +1734,30 @@ return state.plan === 'pro' || state.plan === 'master' || state.plan === 'trial'
 }
 function getTrialState(data) {
 var status = String((data && data.trialStatus) || 'not_started');
-var startedAt = data && data.trialStartedAt && typeof data.trialStartedAt.toDate === 'function' ? data.trialStartedAt.toDate() : null;
+var startedValue = data && data.trialStartedAt;
+var startedAt = startedValue && typeof startedValue.toDate === 'function' ? startedValue.toDate() : (startedValue ? new Date(startedValue) : null);
 var active = status === 'active' && startedAt && (startedAt.getTime() + 72 * 60 * 60 * 1000 > Date.now());
 return { status: status, startedAt: startedAt, active: Boolean(active), expired: status === 'expired' || (status === 'active' && startedAt && !active), available: status === 'not_started' };
 }
+window.getCardioraTrialState = getTrialState;
 function updateTrialBanner(trial) {
 var banner = document.getElementById('trialBanner');
 var button = document.getElementById('startTrialBtn');
 var title = document.getElementById('trialBannerTitle');
 var message = document.getElementById('trialBannerText');
-if (!banner || !trial) return;
+if (!banner) return;
+if (!trial || !window.currentCardioraUser || state.plan === 'pro' || state.plan === 'master') {
+banner.classList.add('hidden');
+return;
+}
 banner.classList.remove('hidden');
 if (button) button.hidden = false;
-if (trial.available) { title.textContent = 'No active paid membership found'; message.textContent = 'If you paid through Ko-fi, sign in with the same email used for payment. Your 72-hour trial starts only when you choose to activate it.'; if (button) { button.disabled = false; button.textContent = 'Start 3 Days Free Trial'; } }
+if (trial.available) { title.textContent = 'Your 3-day free trial is ready'; message.textContent = 'Sign in and start your 72-hour trial to unlock the full platform. It starts only when you choose to activate it.'; if (button) { button.disabled = false; button.textContent = 'Start 3 Days Free Trial'; } }
 else if (trial.active) { var hours = Math.max(1, Math.ceil((trial.startedAt.getTime() + 72 * 60 * 60 * 1000 - Date.now()) / 3600000)); title.textContent = 'Free trial active'; message.textContent = hours + ' hour' + (hours === 1 ? '' : 's') + ' remaining. Full platform access is enabled.'; if (button) { button.disabled = true; button.textContent = 'Trial Active'; } }
 else { title.textContent = 'Your free trial has ended'; message.textContent = 'Your progress is saved. Choose a plan to continue using the platform.'; if (button) { button.disabled = true; button.textContent = 'Trial Ended'; } }
 }
+window.updateCardioraTrialBanner = updateTrialBanner;
+var cardioraTrialExpiryTimer = null;
 function scheduleCloudSync() {
 if (typeof window.triggerCardioraCloudSync === 'function') {
 window.triggerCardioraCloudSync();
@@ -1773,15 +1789,15 @@ state.aiQuestionWindowStartedAt = state.aiQuestionWindowStartedAt || new Date().
 scheduleCloudSync();
 }
 function syncQuotas() {
-var qLeft = Math.max(0, 5 - state.qDailyUsed);
-var aiLeft = Math.max(0, 4 - state.aiUsed);
 var paid = isPro();
 var aiQuestionLeft = paid ? refreshAiQuestionWindow() : 0;
 document.getElementById('qbankDailyBadge').textContent = isPro()
 ? aiQuestionLeft + ' / 50 AI Questions Left • today (UTC)'
-: qLeft + ' / 5 Free Questions Left • daily limit';
-document.getElementById('tutorQuotaPill').textContent = isPro() ? 'PAID • 100 AI/DAY' : aiLeft + ' / 4 Free AI Left';
-document.getElementById('qbankLimitBanner').classList.toggle('hidden', paid || qLeft > 0);
+: (window.currentCardioraUser ? 'Start your 3-day trial for full Q-Bank access' : 'Sign in to start your 3-day trial');
+document.getElementById('tutorQuotaPill').textContent = isPro()
+? (state.plan === 'trial' ? 'FREE TRIAL • FULL AI ACCESS' : 'PAID • 100 AI/DAY')
+: (window.currentCardioraUser ? 'Start your 3-day trial for full AI Tutor access' : 'Sign in to start your 3-day trial');
+document.getElementById('qbankLimitBanner').classList.add('hidden');
 }
 // Navigation Switcher
 function switchView(viewName) {
@@ -1842,7 +1858,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • Global Medical Education',
                     heroTitle: 'Master Medicine Clearly Across <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Every Stage of Training</span>',
                     heroDesc: 'Built for medical students worldwide. Practice Easy, Medium, and Hard Q-Bank sessions (1–40 questions across 14 medical specialties) with A–E explanations, convert lecture PDFs into active study packs, build custom Clinical Cases, track personal weaknesses, and access 14 free high-yield English medical guides.',
-                    ctaQbank: 'Start Q-Bank (5 Free/Day)', ctaCases: 'Search / Build Clinical Case', ctaFreePdfs: '14 Free Medical Guides',
+                    ctaQbank: 'Start Q-Bank • 3-Day Trial', ctaCases: 'Search / Build Clinical Case', ctaFreePdfs: '14 Free Medical Guides',
                     serviceNotice: "AI-generated content may contain errors. Subscription access is verified after payment. Read the 14 free English study guides in the Study Engine.",
                 },
                 ar: {
@@ -2548,7 +2564,7 @@ if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ende
 var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
 if (!isPro()) {
 var rem = Math.max(0, 5 - state.qDailyUsed);
-if (rem <= 0) { syncQuotas(); showToast('Daily 5 free questions reached'); return; }
+if (rem <= 0) { syncQuotas(); showToast('Sign in and start your 3-day free trial for full Q-Bank access'); return; }
 if (n > rem) { n = rem; document.getElementById('qbCount').value = String(n); }
 }
 selectedTopics = Array.isArray(selectedTopics) ? selectedTopics : [];
@@ -3208,10 +3224,12 @@ m.classList.remove('hidden');
 m.classList.add('flex');
 }
 };
-window.syncCardioraPaidState = function (isPaid, planName, userObj) {
+window.syncCardioraPaidState = function (isPaid, planName, userObj, subscriptionData) {
 var normalizedPlan = normalizeSubscriptionPlan(planName);
 var hasPaidAccess = Boolean(isPaid) && normalizedPlan !== 'free';
+if (cardioraTrialExpiryTimer) clearTimeout(cardioraTrialExpiryTimer);
 window.cardioraUserPaid = hasPaidAccess;
+window.cardioraAccessLocked = !hasPaidAccess;
 if (hasPaidAccess) {
 state.plan = normalizedPlan;
 try { localStorage.setItem('cm_plan', state.plan); } catch (e) {}
@@ -3221,13 +3239,29 @@ try { localStorage.removeItem('cm_plan'); } catch (e) {}
 }
 syncQuotas();
 updatePlanStatusUI();
+if (hasPaidAccess && normalizedPlan === 'trial' && subscriptionData) {
+var trialState = getTrialState(subscriptionData);
+if (trialState.active && trialState.startedAt) {
+var remainingMs = Math.max(0, trialState.startedAt.getTime() + 72 * 60 * 60 * 1000 - Date.now());
+cardioraTrialExpiryTimer = setTimeout(function () {
+window.syncCardioraPaidState(false, 'free', userObj, Object.assign({}, subscriptionData, { trialStatus: 'expired' }));
+}, remainingMs + 50);
+}
+}
+if (typeof window.updateCardioraTrialBanner === 'function') {
+if (!hasPaidAccess || normalizedPlan === 'trial') {
+window.updateCardioraTrialBanner(window.getCardioraTrialState(subscriptionData || {}));
+} else {
+window.updateCardioraTrialBanner(null);
+}
+}
 var label = (userObj && (userObj.displayName || userObj.email)) || 'Member';
 document.querySelectorAll('button[onclick^="openCheckout("]').forEach(function (btn) {
 if (!btn.dataset.origLabel) {
 btn.dataset.origLabel = btn.textContent.trim();
 }
-if (isPaid) {
-btn.textContent = 'Paid (' + label + ') — Active';
+if (hasPaidAccess) {
+btn.textContent = normalizedPlan === 'trial' ? 'Trial active (' + label + ')' : 'Paid (' + label + ') — Active';
 } else {
 btn.textContent = btn.dataset.origLabel;
 }
@@ -3759,7 +3793,7 @@ var txt = inp.value.trim();
 if (!txt) return;
 if (!isPro() && (4 - state.aiUsed) <= 0) {
 switchView('pricing');
-showToast('Free AI messages reached — choose a plan in Pricing');
+showToast('Sign in and start your 3-day free trial for full AI Tutor access');
 return;
 }
 var box = document.getElementById('tutorChatBox');
@@ -3876,7 +3910,6 @@ showToast('Preview mode does not activate a paid plan.');
 });
 }
 document.getElementById('resetDemoBtn').addEventListener('click', function () {
-state.plan = 'free';
 state.aiUsed = 0;
 state.qDailyUsed = 0;
 try { localStorage.removeItem('cardioramed_guest_quota'); } catch (e) {}
@@ -4644,6 +4677,54 @@ signOutBtn.disabled = false;
 }
 }
 });
+const startTrialBtn = document.getElementById("startTrialBtn");
+if (startTrialBtn) {
+startTrialBtn.addEventListener("click", async () => {
+const user = auth.currentUser;
+const message = document.getElementById("trialBannerText");
+if (!user) {
+openAuthModal(false);
+authMessage.style.color = "#F59E0B";
+authMessage.textContent = "Sign in or create an account before starting your free trial.";
+return;
+}
+startTrialBtn.disabled = true;
+startTrialBtn.textContent = "Starting your trial…";
+try {
+const userRef = doc(db, "users", user.uid);
+const snap = await getDoc(userRef);
+if (!snap.exists()) throw new Error("Your account is still being set up. Please try again in a moment.");
+const data = snap.data() || {};
+const entitlement = window.getCardioraSubscriptionState(data);
+if (entitlement.paid) {
+if (message) message.textContent = "Your paid subscription is already active.";
+return;
+}
+if (!entitlement.trial.available) {
+window.updateCardioraTrialBanner(entitlement.trial);
+return;
+}
+await updateDoc(userRef, {
+trialStatus: "active",
+trialStartedAt: serverTimestamp(),
+lastUpdated: serverTimestamp()
+});
+const updatedSnap = await getDoc(userRef);
+const updatedData = updatedSnap.data() || {};
+const updatedEntitlement = window.getCardioraSubscriptionState(updatedData);
+window.syncCardioraPaidState(updatedEntitlement.hasAccess, updatedEntitlement.plan, user, updatedData);
+if (message) message.textContent = "Your 3-day free trial is active. Full access is now unlocked.";
+} catch (err) {
+console.error("Could not start free trial:", err);
+if (message) message.textContent = "We could not start your trial. Please check your connection and try again.";
+} finally {
+if (startTrialBtn.textContent === "Starting your trial…") {
+startTrialBtn.disabled = false;
+startTrialBtn.textContent = "Start 3 Days Free Trial";
+}
+}
+});
+}
 function watchSubscriptionDocument(user) {
 if (unsubscribeSubscriptionDoc) unsubscribeSubscriptionDoc();
 let lastSignature = null;
@@ -4652,11 +4733,14 @@ const data = snap.exists() ? snap.data() : {};
 const expiryValue = data.expiresAt;
 const expiryDate = expiryValue && typeof expiryValue.toDate === "function" ? expiryValue.toDate() : (expiryValue ? new Date(expiryValue) : null);
 const expiryTime = expiryDate && Number.isFinite(expiryDate.getTime()) ? expiryDate.getTime() : "";
-const signature = [data.hasPaid === true, data.paid === true, data.plan || data.planName || data.subscriptionPlan || data.tier || "", expiryTime].join("|");
+const trialStartedValue = data.trialStartedAt;
+const trialStartedDate = trialStartedValue && typeof trialStartedValue.toDate === "function" ? trialStartedValue.toDate() : (trialStartedValue ? new Date(trialStartedValue) : null);
+const trialStartedTime = trialStartedDate && Number.isFinite(trialStartedDate.getTime()) ? trialStartedDate.getTime() : "";
+const signature = [data.hasPaid === true, data.paid === true, data.plan || data.planName || data.subscriptionPlan || data.tier || "", expiryTime, data.trialStatus || "", trialStartedTime].join("|");
 if (signature === lastSignature) return;
 lastSignature = signature;
 const entitlement = window.getCardioraSubscriptionState(data);
-window.syncCardioraPaidState(entitlement.paid, entitlement.plan, user);
+window.syncCardioraPaidState(entitlement.hasAccess, entitlement.plan, user, data);
 }, (err) => {
 console.error("Live subscription status updates failed:", err);
 });
@@ -4675,6 +4759,7 @@ const data = snap.exists() ? snap.data() : {};
 const firestoreEntitlement = window.getCardioraSubscriptionState(data);
 let paid = firestoreEntitlement.paid;
 let activePlan = firestoreEntitlement.plan;
+let hasAccess = firestoreEntitlement.hasAccess;
 if ((!paid || forceWorkerSync) && window.CARDIORAMED_API_BASE) {
 try {
 const idToken = await user.getIdToken();
@@ -4700,6 +4785,7 @@ hasPaid: true,
 plan: workerExplicitPaidPlan || workerPlanText
 }));
 paid = workerEntitlement.paid;
+hasAccess = workerEntitlement.hasAccess;
 activePlan = workerEntitlement.plan;
 // The trusted worker owns Firestore entitlement fields; the browser only applies the verified session state.
 }
@@ -4711,7 +4797,7 @@ console.error("Subscription verification request failed:", syncErr);
 }
 }
 if (typeof window.syncCardioraPaidState === "function") {
-window.syncCardioraPaidState(paid, activePlan, user);
+window.syncCardioraPaidState(hasAccess, activePlan, user, data);
 }
 return paid;
 } catch (err) {

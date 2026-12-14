@@ -7,8 +7,10 @@ const match = source.match(/function normalizeSubscriptionPlan\(planName\) \{[\s
 assert.ok(match, 'normalizeSubscriptionPlan must be present in index.html');
 const entitlementMatch = source.match(/function getCardioraSubscriptionState\(data\) \{[\s\S]*?\n\}/);
 assert.ok(entitlementMatch, 'getCardioraSubscriptionState must be present in index.html');
+const trialStateMatch = source.match(/function getTrialState\(data\) \{[\s\S]*?\n\}/);
+assert.ok(trialStateMatch, 'getTrialState must be present in index.html');
 const context = {};
-vm.runInNewContext(`${match[0]}; ${entitlementMatch[0]}; globalThis.normalizeSubscriptionPlan = normalizeSubscriptionPlan; globalThis.getCardioraSubscriptionState = getCardioraSubscriptionState;`, context);
+vm.runInNewContext(`${match[0]}; ${trialStateMatch[0]}; ${entitlementMatch[0]}; globalThis.normalizeSubscriptionPlan = normalizeSubscriptionPlan; globalThis.getCardioraSubscriptionState = getCardioraSubscriptionState;`, context);
 const normalize = context.normalizeSubscriptionPlan;
 const getSubscriptionState = context.getCardioraSubscriptionState;
 
@@ -46,6 +48,41 @@ assert.equal(noPlanGrant.plan, 'pro');
 const expiredPurchase = getSubscriptionState({ hasPaid: true, plan: 'master', expiresAt: '2000-01-01T00:00:00Z' });
 assert.equal(expiredPurchase.paid, false, 'expired access should not remain active');
 assert.equal(expiredPurchase.plan, 'free');
+
+const activeTrial = getSubscriptionState({ trialStatus: 'active', trialStartedAt: new Date(Date.now() - 60 * 60 * 1000) });
+assert.equal(activeTrial.paid, false);
+assert.equal(activeTrial.hasAccess, true, 'active trial should unlock full access without being a paid subscription');
+assert.equal(activeTrial.plan, 'trial');
+
+const expiredTrial = getSubscriptionState({ trialStatus: 'active', trialStartedAt: new Date(Date.now() - 73 * 60 * 60 * 1000) });
+assert.equal(expiredTrial.hasAccess, false, 'expired trial should not unlock full access');
+assert.equal(expiredTrial.plan, 'free');
+
+assert.match(source, /langCodes = \{ en: 'en-GB'/, 'English tutorial speech should request a British English voice');
+assert.match(source, /language === 'en' \? 0\.9 : 0\.94/, 'English tutorial speech should use a measured pace');
+assert.match(source, /new SpeechSynthesisUtterance\(value\)/, 'spoken tutorial text should use the exact displayed script');
+const voiceStart = source.indexOf('function chooseNaturalVoice() {');
+const voiceEnd = source.indexOf('\nfunction speak(value) {', voiceStart);
+assert.ok(voiceStart >= 0 && voiceEnd > voiceStart, 'a speech voice chooser must be present in index.html');
+const voiceFunction = source.slice(voiceStart, voiceEnd);
+const voiceContext = {
+  language: 'en',
+  langCodes: { en: 'en-GB' },
+  window: {
+    speechSynthesis: {
+      getVoices: () => [
+        { name: 'Google US English', lang: 'en-US', localService: true },
+        { name: 'Google UK English Female', lang: 'en-GB', localService: true },
+      ],
+    },
+  },
+};
+vm.runInNewContext(`${voiceFunction}; globalThis.chooseNaturalVoice = chooseNaturalVoice;`, voiceContext);
+assert.equal(voiceContext.chooseNaturalVoice().lang, 'en-GB', 'English should not select an American voice when British English is available');
+assert.match(source, /window\.cardioraAccessLocked = true;/, 'full features should remain locked until paid access or a trial is confirmed');
+assert.match(source, /trialStatus: "active",\s*trialStartedAt: serverTimestamp\(\)/, 'trial activation should be explicit and timestamped');
+assert.match(source, /speak\(pack\.steps\[step\]\.text\)/, 'each spoken tutorial step should use its localized written text');
+assert.match(source, /language === 'ar' \? 'اضغط هنا' : 'Tap here'/, 'Arabic tutorial hint should use standard Arabic wording');
 
 const initialUserDoc = source.match(/if \(!docSnap\.exists\(\)\) \{[\s\S]*?await setDoc\(userRef, \{([\s\S]*?)\}, \{ merge: true \}\);/);
 assert.ok(initialUserDoc, 'new accounts must create a Firestore user document');
