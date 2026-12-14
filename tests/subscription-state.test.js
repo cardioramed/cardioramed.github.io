@@ -47,6 +47,13 @@ const expiredPurchase = getSubscriptionState({ hasPaid: true, plan: 'master', ex
 assert.equal(expiredPurchase.paid, false, 'expired access should not remain active');
 assert.equal(expiredPurchase.plan, 'free');
 
+const initialUserDoc = source.match(/if \(!docSnap\.exists\(\)\) \{[\s\S]*?await setDoc\(userRef, \{([\s\S]*?)\}, \{ merge: true \}\);/);
+assert.ok(initialUserDoc, 'new accounts must create a Firestore user document');
+assert.match(initialUserDoc[1], /trialStatus:\s*["']not_started["']/);
+
+const firestoreRules = fs.readFileSync(require('node:path').join(__dirname, '..', 'firestore.rules'), 'utf8');
+assert.match(firestoreRules, /request\.resource\.data\.trialStatus == 'not_started'/);
+
 for (const marker of [
   'pricingFreeStatus', 'pricingProStatus', 'pricingMasterStatus',
   'pricingFreeButton', 'pricingProButton', 'pricingMasterButton',

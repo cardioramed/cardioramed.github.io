@@ -4450,12 +4450,13 @@ await setDoc(userRef, {
 email: user.email || "",
 hasPaid: false,
 plan: "free",
+trialStatus: "not_started",
 lockedDeviceId: currentDeviceId,
 createdAt: serverTimestamp(),
 lastUpdated: serverTimestamp(),
 progress: initialProgress
 }, { merge: true });
-return { allowed: true, progress: initialProgress, userData: { hasPaid: false, plan: "free" } };
+return { allowed: true, progress: initialProgress, userData: { hasPaid: false, plan: "free", trialStatus: "not_started" } };
 }
 
 const userData = docSnap.data() || {};
