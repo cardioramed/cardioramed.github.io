@@ -81,6 +81,9 @@ vm.runInNewContext(`${voiceFunction}; globalThis.chooseNaturalVoice = chooseNatu
 assert.equal(voiceContext.chooseNaturalVoice().lang, 'en-GB', 'English should not select an American voice when British English is available');
 assert.match(source, /window\.cardioraAccessLocked = true;/, 'full features should remain locked until paid access or a trial is confirmed');
 assert.match(source, /trialStatus: "active",\s*trialStartedAt: serverTimestamp\(\)/, 'trial activation should be explicit and timestamped');
+assert.match(source, /if \(state\.plan === 'trial'\) return Number\.POSITIVE_INFINITY;/, 'active trial users should not receive an AI question limit');
+assert.match(source, /if \(state\.plan === 'trial'\) return;/, 'active trial usage should not consume a paid or daily AI quota');
+assert.match(source, /FREE TRIAL • UNLIMITED AI & Q-BANK/, 'trial quota UI should display unlimited full access');
 const checkoutStart = source.indexOf('window.openCheckout = function (p) {');
 const checkoutEnd = source.indexOf('\n};', checkoutStart);
 assert.ok(checkoutStart >= 0 && checkoutEnd > checkoutStart, 'subscription checkout handler must be present');

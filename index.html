@@ -1821,6 +1821,7 @@ scheduleCloudSync();
 var AI_QUESTION_LIMIT = 50;
 function refreshAiQuestionWindow() {
 if (!isPro()) return AI_QUESTION_LIMIT;
+if (state.plan === 'trial') return Number.POSITIVE_INFINITY;
 var utcDay = new Date().toISOString().slice(0, 10);
 var started = state.aiQuestionWindowStartedAt ? new Date(state.aiQuestionWindowStartedAt) : null;
 var recordedDay = started && Number.isFinite(started.getTime()) ? started.toISOString().slice(0, 10) : '';
@@ -1832,6 +1833,7 @@ return Math.max(0, AI_QUESTION_LIMIT - Number(state.aiQuestionWindowCount || 0))
 }
 function recordAiQuestionUsage(count) {
 if (!isPro()) return;
+if (state.plan === 'trial') return;
 refreshAiQuestionWindow();
 state.aiQuestionWindowCount = Math.min(AI_QUESTION_LIMIT, Number(state.aiQuestionWindowCount || 0) + Math.max(0, Number(count) || 0));
 state.aiQuestionWindowStartedAt = state.aiQuestionWindowStartedAt || new Date().toISOString().slice(0, 10) + 'T00:00:00.000Z';
@@ -1841,7 +1843,7 @@ function syncQuotas() {
 var paid = isPro();
 var aiQuestionLeft = paid ? refreshAiQuestionWindow() : 0;
 document.getElementById('qbankDailyBadge').textContent = isPro()
-? aiQuestionLeft + ' / 50 AI Questions Left • today (UTC)'
+? (state.plan === 'trial' ? 'FREE TRIAL • UNLIMITED AI & Q-BANK' : aiQuestionLeft + ' / 50 AI Questions Left • today (UTC)')
 : (window.currentCardioraUser ? 'Start your 3-day trial for full Q-Bank access' : 'Sign in to start your 3-day trial');
 document.getElementById('tutorQuotaPill').textContent = isPro()
 ? (state.plan === 'trial' ? 'FREE TRIAL • FULL AI ACCESS' : 'PAID • 100 AI/DAY')
