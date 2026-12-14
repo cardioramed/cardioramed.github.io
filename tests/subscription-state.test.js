@@ -5,9 +5,12 @@ const vm = require('node:vm');
 const source = fs.readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
 const match = source.match(/function normalizeSubscriptionPlan\(planName\) \{[\s\S]*?\n\}/);
 assert.ok(match, 'normalizeSubscriptionPlan must be present in index.html');
+const entitlementMatch = source.match(/function getCardioraSubscriptionState\(data\) \{[\s\S]*?\n\}/);
+assert.ok(entitlementMatch, 'getCardioraSubscriptionState must be present in index.html');
 const context = {};
-vm.runInNewContext(`${match[0]}; globalThis.normalizeSubscriptionPlan = normalizeSubscriptionPlan;`, context);
+vm.runInNewContext(`${match[0]}; ${entitlementMatch[0]}; globalThis.normalizeSubscriptionPlan = normalizeSubscriptionPlan; globalThis.getCardioraSubscriptionState = getCardioraSubscriptionState;`, context);
 const normalize = context.normalizeSubscriptionPlan;
+const getSubscriptionState = context.getCardioraSubscriptionState;
 
 const cases = [
   ['free', 'free'],
@@ -27,6 +30,22 @@ for (const [input, expected] of cases) {
   assert.equal(normalize(input), expected, `${input} should normalize to ${expected}`);
 }
 assert.equal(normalize(undefined), 'pro', 'a paid record with no plan defaults safely to Pro');
+
+const freeGrant = getSubscriptionState({ hasPaid: true, plan: 'Clinical Master' });
+assert.equal(freeGrant.paid, true, 'admin-granted Master access should be active');
+assert.equal(freeGrant.plan, 'master');
+
+const discountedPurchase = getSubscriptionState({ paid: true, plan: 'Student Pro Monthly' });
+assert.equal(discountedPurchase.paid, true, 'a verified discounted purchase should be active');
+assert.equal(discountedPurchase.plan, 'pro');
+
+const noPlanGrant = getSubscriptionState({ hasPaid: true });
+assert.equal(noPlanGrant.paid, true, 'a trusted paid grant without a plan should default to Pro');
+assert.equal(noPlanGrant.plan, 'pro');
+
+const expiredPurchase = getSubscriptionState({ hasPaid: true, plan: 'master', expiresAt: '2000-01-01T00:00:00Z' });
+assert.equal(expiredPurchase.paid, false, 'expired access should not remain active');
+assert.equal(expiredPurchase.plan, 'free');
 
 for (const marker of [
   'pricingFreeStatus', 'pricingProStatus', 'pricingMasterStatus',
