@@ -1,0 +1,37 @@
+name: Inspect AI Worker configuration
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Inspect existing Worker without changing it
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$CF_TOKEN" || -z "$CF_ACCOUNT" ]]; then
+            echo "Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets."
+            exit 1
+          fi
+          config="$(mktemp)"
+          trap 'rm -f "$config"' EXIT
+          status=$(curl --silent --show-error --output "$config" --write-out '%{http_code}' \
+            -H "Authorization: Bearer $CF_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/scripts/cardioramed-ai-api/settings")
+          if [[ "$status" != "200" ]]; then
+            echo "Cloudflare Worker settings request failed (HTTP $status). Check token permissions and account ID."
+            exit 1
+          fi
+          jq -e '.success == true and (.result | type == "object")' "$config" >/dev/null
+          echo "Worker compatibility settings:"
+          jq '{compatibility_date: .result.compatibility_date, compatibility_flags: .result.compatibility_flags}' "$config"
+          echo "Existing binding names and types (values are not shown):"
+          jq '[.result.bindings[]? | {name, type}]' "$config"
