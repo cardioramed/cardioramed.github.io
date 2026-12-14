@@ -4572,6 +4572,9 @@ authMessage.textContent = "";
 });
 function formatFirebaseError(err) {
 const code = err && err.code ? err.code : "";
+if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+return "Google sign-in was cancelled. Try again, or sign in with email and password.";
+}
 if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
 return "Incorrect email or password. If you are new, click 'Create Account' below.";
 }
@@ -4611,14 +4614,18 @@ forgotPasswordBtn.textContent = "Forgot password?";
 }
 });
 googleSignInBtn.addEventListener("click", async () => {
+if (googleSignInBtn.disabled) return;
+googleSignInBtn.disabled = true;
 authMessage.style.color = "#00D2FF";
 authMessage.textContent = "Opening Google Sign-In...";
 try {
 await signInWithPopup(auth, googleProvider);
 closeAuthModal();
 } catch (err) {
-authMessage.style.color = "#FF4D6D";
+authMessage.style.color = err && (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") ? "#F59E0B" : "#FF4D6D";
 authMessage.textContent = formatFirebaseError(err);
+} finally {
+googleSignInBtn.disabled = false;
 }
 });
 emailAuthForm.addEventListener("submit", async (e) => {
