@@ -88,4 +88,71 @@ assert.deepEqual(
 assert.match(source, /cardioramed_qb_annotations_v1:/, 'annotations should use a separate tab-scoped storage key');
 assert.match(source, /qbAnnotationCanvas\.addEventListener\('pointerdown'/, 'pencil should support pointer input');
 assert.match(source, /qbAnnotationCanvas\.addEventListener\('pointercancel'/, 'interrupted strokes should be saved');
+const toolbar = source.slice(source.indexOf('<div id="qbAnnotationToolbar"'), source.indexOf('<div id="qbAnnotationSurface"'));
+assert.equal((toolbar.match(/<(?:button|select)\b/g) || []).length, 4, 'toolbar should have four controls');
+assert.doesNotMatch(toolbar, /qbAnnotationSelect|qbAnnotationUndo/, 'toolbar should not add extra buttons');
+
+const controlsStart = source.indexOf('function setQbankAnnotationMode(mode)');
+const controlsEnd = source.indexOf("\nif (typeof ResizeObserver", controlsStart);
+assert.ok(controlsStart >= 0 && controlsEnd > controlsStart, 'annotation interaction handlers must exist');
+const handlers = {};
+const controls = {};
+for (const name of ['qbAnnotationHighlight', 'qbAnnotationPencil', 'qbAnnotationClear']) {
+  controls[name] = { addEventListener: (type, callback) => { handlers[name + ':' + type] = callback; } };
+}
+controls.qbAnnotationColor = { value: 'green' };
+const strokes = { highlights: {}, strokes: [] };
+const scrolling = [];
+const controlContext = {
+  document: {
+    getElementById: (name) => controls[name],
+    addEventListener() {},
+  },
+  window: {
+    getSelection: () => ({ isCollapsed: true }),
+    confirm: () => true,
+    scrollBy: (x, y) => scrolling.push(y),
+  },
+  qbAnnotationCanvas: {
+    addEventListener: (type, callback) => { handlers['canvas:' + type] = callback; },
+    setPointerCapture() {},
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+  },
+  qbAnnotationSurface: { addEventListener() {} },
+  qbAnnotationMode: 'select',
+  qbAnnotationTouches: new Map(),
+  qbAnnotationScrolling: false,
+  qbAnnotationScrollY: null,
+  qbAnnotationDrawing: null,
+  qbHighlightTimer: null,
+  qbSelectingText: false,
+  state: { activeBlock: { id: 'test' }, qIdx: 0 },
+  qbAnnotationData: () => strokes,
+  qbAnnotationFields: () => [],
+  qbAnnotationPoint: (event) => ({ x: event.clientX / 100, y: event.clientY / 100 }),
+  qbDrawAnnotations() {},
+  saveQbankAnnotations() {},
+  renderQbankAnnotations() {},
+  renderQuestion() {},
+  highlightQbankSelection() {},
+  clearTimeout() {},
+  setTimeout() {},
+  showToast: (message) => { throw new Error(message); },
+};
+vm.runInNewContext(source.slice(controlsStart, controlsEnd), controlContext);
+handlers['qbAnnotationPencil:click']();
+assert.equal(controlContext.qbAnnotationMode, 'pencil', 'pencil button activates drawing');
+function touch(type, id, y) {
+  handlers['canvas:' + type]({ pointerType: 'touch', pointerId: id, button: 0, clientX: 10, clientY: y, preventDefault() {} });
+}
+touch('pointerdown', 1, 80);
+touch('pointerdown', 2, 90);
+touch('pointermove', 1, 60);
+touch('pointermove', 2, 70);
+touch('pointerup', 1, 60);
+touch('pointerup', 2, 70);
+assert.equal(scrolling.reduce((a, b) => a + b, 0), 20, 'two-finger movement should scroll in pencil mode');
+assert.equal(strokes.strokes.length, 0, 'scrolling should not leave an accidental pencil mark');
+handlers['qbAnnotationPencil:click']();
+assert.equal(controlContext.qbAnnotationMode, 'select', 'tapping the active pencil should restore normal scrolling');
 console.log('Q-Bank annotation checks passed.');

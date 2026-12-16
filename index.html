@@ -598,19 +598,15 @@ Generate
 </div>
 <div id="qbPausedBanner" class="hidden rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm font-bold text-amber-700 dark:text-amber-300" role="status">Block paused. Resume when you’re ready.</div>
 <div id="qbAnnotationToolbar" class="hidden rounded-xl border border-blue-200/60 dark:border-white/10 p-3 space-y-2" role="group" aria-label="Question annotation tools">
-<div class="flex flex-wrap items-center gap-2">
-<span class="text-xs font-bold">Annotations</span>
-<button type="button" id="qbAnnotationSelect" aria-pressed="true" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Select text</button>
-<button type="button" id="qbAnnotationPencil" aria-pressed="false" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">✎ Pencil</button>
-<label for="qbAnnotationColor" class="text-xs font-semibold">Colour</label>
-<select id="qbAnnotationColor" class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs">
-<option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="pink">Pink</option>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<select id="qbAnnotationColor" aria-label="Annotation colour" class="w-full px-2 py-2 rounded-lg bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs font-bold">
+<option value="yellow">Colour: Yellow</option><option value="green">Colour: Green</option><option value="blue">Colour: Blue</option><option value="pink">Colour: Pink</option>
 </select>
-<button type="button" id="qbAnnotationHighlight" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Highlight selection</button>
-<button type="button" id="qbAnnotationUndo" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Undo pencil stroke</button>
-<button type="button" id="qbAnnotationClear" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Clear question</button>
+<button type="button" id="qbAnnotationHighlight" aria-pressed="false" class="px-3 py-2 rounded-lg surface font-bold text-xs">Highlighter</button>
+<button type="button" id="qbAnnotationPencil" aria-pressed="false" class="px-3 py-2 rounded-lg surface font-bold text-xs">✎ Pencil</button>
+<button type="button" id="qbAnnotationClear" class="px-3 py-2 rounded-lg surface font-bold text-xs">Clear</button>
 </div>
-<p id="qbAnnotationHelp" class="text-[11px] text-slate-500 dark:text-slate-400">Select text in the question or an answer, then choose Highlight selection. Pencil draws over the question. Annotations stay in this browser tab.</p>
+<p id="qbAnnotationHelp" class="text-[11px] text-slate-500 dark:text-slate-400">Choose a colour, then tap Highlighter and select text. Tap Pencil to draw. Tap the active tool again to scroll and answer normally. Marks stay in this browser tab.</p>
 </div>
 <div id="qbAnnotationSurface" class="relative space-y-2.5">
 <p id="qbStem" class="font-bold text-base sm:text-lg leading-relaxed"></p>
@@ -2235,6 +2231,11 @@ var qbAnnotationColors = {
 var qbAnnotationCache = new Map();
 var qbAnnotationMode = 'select';
 var qbAnnotationDrawing = null;
+var qbAnnotationTouches = new Map();
+var qbAnnotationScrolling = false;
+var qbAnnotationScrollY = null;
+var qbHighlightTimer = null;
+var qbSelectingText = false;
 var qbAnnotationStorageWarning = false;
 var qbAnnotationSurface = document.getElementById('qbAnnotationSurface');
 var qbAnnotationCanvas = document.getElementById('qbAnnotationCanvas');
@@ -2346,11 +2347,18 @@ var toolbar = document.getElementById('qbAnnotationToolbar');
 var annotations = qbAnnotationData();
 toolbar.classList.toggle('hidden', !annotations);
 if (annotations) qbAnnotationFields().forEach(function (field) { qbPaintHighlights(field.element, annotations.highlights[field.name]); });
-document.getElementById('qbAnnotationSelect').setAttribute('aria-pressed', String(qbAnnotationMode === 'select'));
-document.getElementById('qbAnnotationPencil').setAttribute('aria-pressed', String(qbAnnotationMode === 'pencil'));
+var highlighterButton = document.getElementById('qbAnnotationHighlight');
+var pencilButton = document.getElementById('qbAnnotationPencil');
+highlighterButton.setAttribute('aria-pressed', String(qbAnnotationMode === 'highlight'));
+pencilButton.setAttribute('aria-pressed', String(qbAnnotationMode === 'pencil'));
+highlighterButton.classList.toggle('bg-blue-500/20', qbAnnotationMode === 'highlight');
+pencilButton.classList.toggle('bg-blue-500/20', qbAnnotationMode === 'pencil');
 qbAnnotationCanvas.style.pointerEvents = annotations && qbAnnotationMode === 'pencil' ? 'auto' : 'none';
 qbAnnotationCanvas.style.touchAction = qbAnnotationMode === 'pencil' ? 'none' : '';
 qbAnnotationCanvas.style.cursor = qbAnnotationMode === 'pencil' ? 'crosshair' : '';
+document.getElementById('qbAnnotationHelp').textContent = qbAnnotationMode === 'pencil'
+ ? 'Draw with your finger, stylus or mouse. Scroll with two fingers, or tap Pencil again to scroll normally. Marks stay in this browser tab.'
+ : 'Choose a colour, then tap Highlighter and select text. Tap Pencil to draw. Tap the active tool again to scroll and answer normally. Marks stay in this browser tab.';
 requestAnimationFrame(qbDrawAnnotations);
 }
 function highlightQbankSelection() {
@@ -2393,17 +2401,44 @@ return {
  y: Math.round(Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) * 1000) / 1000
 };
 }
-document.getElementById('qbAnnotationSelect').addEventListener('click', function () { qbAnnotationMode = 'select'; renderQbankAnnotations(); });
-document.getElementById('qbAnnotationPencil').addEventListener('click', function () { qbAnnotationMode = 'pencil'; renderQbankAnnotations(); });
+function setQbankAnnotationMode(mode) {
+clearTimeout(qbHighlightTimer);
+qbAnnotationMode = qbAnnotationMode === mode ? 'select' : mode;
+renderQbankAnnotations();
+}
+document.getElementById('qbAnnotationPencil').addEventListener('click', function () { setQbankAnnotationMode('pencil'); });
 document.getElementById('qbAnnotationHighlight').addEventListener('pointerdown', function (event) { event.preventDefault(); });
-document.getElementById('qbAnnotationHighlight').addEventListener('click', highlightQbankSelection);
-document.getElementById('qbAnnotationUndo').addEventListener('click', function () {
-var annotations = qbAnnotationData();
-if (!annotations || !annotations.strokes.length) { showToast('There is no pencil stroke to undo.'); return; }
-annotations.strokes.pop();
-saveQbankAnnotations();
-qbDrawAnnotations();
+document.getElementById('qbAnnotationHighlight').addEventListener('click', function () {
+var selection = window.getSelection();
+var hasQuestionSelection = selection && !selection.isCollapsed && selection.rangeCount &&
+ qbAnnotationFields().some(function (field) {
+  var range = selection.getRangeAt(0);
+  return field.element.contains(range.startContainer) && field.element.contains(range.endContainer);
+ });
+if (hasQuestionSelection) {
+ qbAnnotationMode = 'highlight';
+ highlightQbankSelection();
+} else setQbankAnnotationMode('highlight');
 });
+function scheduleQbankHighlight() {
+clearTimeout(qbHighlightTimer);
+if (qbAnnotationMode !== 'highlight' || qbSelectingText) return;
+var selection = window.getSelection();
+if (!selection || selection.isCollapsed || !selection.rangeCount) return;
+var range = selection.getRangeAt(0);
+var withinQuestion = qbAnnotationFields().some(function (field) {
+ return field.element.contains(range.startContainer) && field.element.contains(range.endContainer);
+});
+if (withinQuestion) qbHighlightTimer = setTimeout(highlightQbankSelection, 1000);
+}
+qbAnnotationSurface.addEventListener('pointerdown', function () {
+if (qbAnnotationMode === 'highlight') { qbSelectingText = true; clearTimeout(qbHighlightTimer); }
+});
+document.addEventListener('pointerup', function () {
+if (qbSelectingText) { qbSelectingText = false; scheduleQbankHighlight(); }
+});
+document.addEventListener('pointercancel', function () { qbSelectingText = false; });
+document.addEventListener('selectionchange', scheduleQbankHighlight);
 document.getElementById('qbAnnotationClear').addEventListener('click', function () {
 var annotations = qbAnnotationData();
 if (!annotations || !window.confirm('Clear highlights and pencil marks for this question?')) return;
@@ -2415,14 +2450,42 @@ renderQuestion();
 qbAnnotationCanvas.addEventListener('pointerdown', function (event) {
 var annotations = qbAnnotationData();
 if (!annotations || qbAnnotationMode !== 'pencil' || event.button !== 0) return;
+if (event.pointerType === 'touch') {
+ qbAnnotationTouches.set(event.pointerId, event.clientY);
+ qbAnnotationCanvas.setPointerCapture(event.pointerId);
+ if (qbAnnotationTouches.size > 1) {
+  if (!qbAnnotationScrolling && qbAnnotationDrawing &&
+      qbAnnotationDrawing.blockId === state.activeBlock.id && qbAnnotationDrawing.questionIndex === state.qIdx) {
+   annotations.strokes.pop();
+   saveQbankAnnotations();
+   qbDrawAnnotations();
+  }
+  qbAnnotationDrawing = null;
+  qbAnnotationScrolling = true;
+  qbAnnotationScrollY = Array.from(qbAnnotationTouches.values()).reduce(function (sum, y) { return sum + y; }, 0) / qbAnnotationTouches.size;
+  event.preventDefault();
+  return;
+ }
+ if (qbAnnotationScrolling) return;
+}
 if (annotations.strokes.length >= 100) { showToast('This question has reached its pencil stroke limit.'); return; }
 event.preventDefault();
 qbAnnotationDrawing = { pointerId: event.pointerId, questionIndex: state.qIdx, blockId: state.activeBlock.id };
 annotations.strokes.push({ color: document.getElementById('qbAnnotationColor').value, points: [qbAnnotationPoint(event)] });
-qbAnnotationCanvas.setPointerCapture(event.pointerId);
+if (event.pointerType !== 'touch') qbAnnotationCanvas.setPointerCapture(event.pointerId);
 qbDrawAnnotations();
 });
 qbAnnotationCanvas.addEventListener('pointermove', function (event) {
+if (qbAnnotationTouches.has(event.pointerId)) {
+ qbAnnotationTouches.set(event.pointerId, event.clientY);
+ if (qbAnnotationScrolling) {
+  var currentY = Array.from(qbAnnotationTouches.values()).reduce(function (sum, y) { return sum + y; }, 0) / qbAnnotationTouches.size;
+  if (qbAnnotationTouches.size > 1 && qbAnnotationScrollY !== null) window.scrollBy(0, qbAnnotationScrollY - currentY);
+  qbAnnotationScrollY = currentY;
+  event.preventDefault();
+  return;
+ }
+}
 if (!qbAnnotationDrawing || qbAnnotationDrawing.pointerId !== event.pointerId) return;
 if (!state.activeBlock || qbAnnotationDrawing.blockId !== state.activeBlock.id || qbAnnotationDrawing.questionIndex !== state.qIdx) return;
 var annotations = qbAnnotationData();
@@ -2434,6 +2497,11 @@ stroke.points.push(qbAnnotationPoint(event));
 qbDrawAnnotations();
 });
 function finishQbankPencil(event) {
+if (qbAnnotationTouches.has(event.pointerId)) {
+ qbAnnotationTouches.delete(event.pointerId);
+ if (!qbAnnotationTouches.size) { qbAnnotationScrolling = false; qbAnnotationScrollY = null; }
+ else qbAnnotationScrollY = Array.from(qbAnnotationTouches.values()).reduce(function (sum, y) { return sum + y; }, 0) / qbAnnotationTouches.size;
+}
 if (!qbAnnotationDrawing || qbAnnotationDrawing.pointerId !== event.pointerId) return;
 var drawing = qbAnnotationDrawing;
 qbAnnotationDrawing = null;
