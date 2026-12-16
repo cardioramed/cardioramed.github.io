@@ -2429,7 +2429,7 @@ var range = selection.getRangeAt(0);
 var withinQuestion = qbAnnotationFields().some(function (field) {
  return field.element.contains(range.startContainer) && field.element.contains(range.endContainer);
 });
-if (withinQuestion) qbHighlightTimer = setTimeout(highlightQbankSelection, 1000);
+if (withinQuestion) qbHighlightTimer = setTimeout(highlightQbankSelection, 0);
 }
 qbAnnotationSurface.addEventListener('pointerdown', function () {
 if (qbAnnotationMode === 'highlight') { qbSelectingText = true; clearTimeout(qbHighlightTimer); }

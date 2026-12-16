@@ -103,13 +103,16 @@ for (const name of ['qbAnnotationHighlight', 'qbAnnotationPencil', 'qbAnnotation
 controls.qbAnnotationColor = { value: 'green' };
 const strokes = { highlights: {}, strokes: [] };
 const scrolling = [];
+let selection = { isCollapsed: true };
+let scheduled;
+let highlightsApplied = 0;
 const controlContext = {
   document: {
     getElementById: (name) => controls[name],
-    addEventListener() {},
+    addEventListener: (type, callback) => { handlers['document:' + type] = callback; },
   },
   window: {
-    getSelection: () => ({ isCollapsed: true }),
+    getSelection: () => selection,
     confirm: () => true,
     scrollBy: (x, y) => scrolling.push(y),
   },
@@ -118,7 +121,7 @@ const controlContext = {
     setPointerCapture() {},
     getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
   },
-  qbAnnotationSurface: { addEventListener() {} },
+  qbAnnotationSurface: { addEventListener: (type, callback) => { handlers['surface:' + type] = callback; } },
   qbAnnotationMode: 'select',
   qbAnnotationTouches: new Map(),
   qbAnnotationScrolling: false,
@@ -134,12 +137,25 @@ const controlContext = {
   saveQbankAnnotations() {},
   renderQbankAnnotations() {},
   renderQuestion() {},
-  highlightQbankSelection() {},
+  highlightQbankSelection() { highlightsApplied++; },
   clearTimeout() {},
-  setTimeout() {},
+  setTimeout(callback, delay) { scheduled = { callback, delay }; },
   showToast: (message) => { throw new Error(message); },
 };
 vm.runInNewContext(source.slice(controlsStart, controlsEnd), controlContext);
+handlers['qbAnnotationHighlight:click']();
+assert.equal(controlContext.qbAnnotationMode, 'highlight');
+const selectedNode = {};
+selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => ({ startContainer: selectedNode, endContainer: selectedNode }) };
+controlContext.qbAnnotationFields = () => [{ element: { contains: (node) => node === selectedNode } }];
+handlers['surface:pointerdown']();
+handlers['document:selectionchange']();
+assert.equal(scheduled, undefined, 'highlighting should wait for the user to finish selecting');
+handlers['document:pointerup']();
+assert.equal(scheduled.delay, 0, 'completed selections should be highlighted without a delay');
+scheduled.callback();
+assert.equal(highlightsApplied, 1, 'selection should be highlighted without a second click');
+selection = { isCollapsed: true };
 handlers['qbAnnotationPencil:click']();
 assert.equal(controlContext.qbAnnotationMode, 'pencil', 'pencil button activates drawing');
 function touch(type, id, y) {
