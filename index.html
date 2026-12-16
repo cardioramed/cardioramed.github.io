@@ -449,6 +449,16 @@ Search / Build Clinical Case
 <p data-i18n="cardWeakDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Track weak systems, rapid review pearls, and diagnose cognitive traps.</p>
 </button>
 </div>
+<section class="surface rounded-3xl p-5 sm:p-6 space-y-3" aria-labelledby="studyPlanOverviewTitle">
+<div class="flex flex-wrap items-start justify-between gap-3">
+<div>
+<span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">YOUR NEXT STEP</span>
+<h2 id="studyPlanOverviewTitle" class="font-extrabold text-lg sm:text-xl mt-1">Your personalised study plan</h2>
+<p id="studyPlanOverview" class="text-sm text-slate-600 dark:text-slate-300 mt-1" aria-live="polite">Answer Q-Bank questions to discover where to focus next.</p>
+</div>
+<button type="button" data-nav="weakness-tracker" class="px-4 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">View study plan →</button>
+</div>
+</section>
 </section>
 <!-- 2. AI MEDICAL Q-BANK -->
 <section id="view-qbank" class="view-panel space-y-6">
@@ -627,6 +637,7 @@ Submit Answer & Reveal A–E Explanations
 <div id="qbBreakdown" class="hidden pt-4 border-t border-blue-200/60 dark:border-white/10 space-y-4">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div id="qbVerdict" class="flex-1 p-3.5 rounded-2xl text-xs sm:text-sm font-extrabold"></div>
+<button type="button" id="qbSaveFlashcardBtn" class="px-4 py-3 rounded-2xl surface font-bold text-xs shrink-0 cursor-pointer">+ Save as flashcard</button>
 <button type="button" id="qbExplainErrBtn" class="hidden px-4 py-3 rounded-2xl bg-gradient-to-r from-[#FF4D6D] to-[#F59E0B] text-white font-extrabold text-xs shrink-0 cursor-pointer">
 Explain My Mistake →
 </button>
@@ -830,6 +841,14 @@ Practice Weakest System in Q-Bank →
 <button type="button" id="exportJsonBtn" class="px-3.5 py-2.5 rounded-2xl surface font-bold text-xs cursor-pointer">Export JSON</button>
 </div>
 </div>
+<section class="surface rounded-3xl p-5 sm:p-6 space-y-4" aria-labelledby="personalStudyPlanTitle">
+<div>
+<span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">PERSONALISED STUDY PLAN</span>
+<h3 id="personalStudyPlanTitle" class="font-extrabold text-lg sm:text-xl mt-1">Focus on what needs practice</h3>
+<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Based on up to your 200 most recent submitted Q-Bank answers across all exam styles. Topics with at least 3 answers and accuracy below 75% are prioritised.</p>
+</div>
+<div id="personalStudyPlan" class="space-y-3" aria-live="polite"></div>
+</section>
 <div class="surface rounded-3xl p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="weaknessGrid"></div>
 <div class="surface rounded-3xl p-5 space-y-3"><h3 class="font-extrabold text-base">Missed questions from your Q-Bank history</h3><div id="weaknessMissedQuestions" class="space-y-2 text-xs sm:text-sm"></div></div>
 <div class="surface rounded-3xl p-5 space-y-2 text-xs sm:text-sm border-l-4 border-l-[#00D2FF]">
@@ -938,14 +957,14 @@ Diagnose My Mistake (+20 XP)
 </div>
 <div id="fcStage" class="fc-wrap cursor-pointer select-none">
 <div id="fcInner" class="fc-inner">
-<div class="fc-face surface rounded-3xl p-6 flex flex-col justify-between">
+<div class="fc-face surface rounded-3xl p-6 flex flex-col justify-between overflow-y-auto">
 <span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">FRONT • QUESTION</span>
-<p id="fcFront" class="font-extrabold text-lg text-center my-auto"></p>
+<p id="fcFront" class="font-extrabold text-lg text-center my-auto break-words"></p>
 <span class="text-center text-xs text-slate-400">Click card to flip</span>
 </div>
-<div class="fc-face fc-back rounded-3xl bg-[#0B1530] border border-[#00D2FF]/45 p-6 flex flex-col justify-between text-white">
+<div class="fc-face fc-back rounded-3xl bg-[#0B1530] border border-[#00D2FF]/45 p-6 flex flex-col justify-between text-white overflow-y-auto">
 <span class="font-mono text-xs font-bold text-[#10B981]">BACK • ANSWER</span>
-<p id="fcBack" class="text-sm sm:text-base text-center my-auto"></p>
+<p id="fcBack" class="text-sm sm:text-base text-center my-auto break-words whitespace-pre-line"></p>
 <span class="text-center text-xs text-cyan-200/70">Rate recall below</span>
 </div>
 </div>
@@ -3338,6 +3357,50 @@ document.getElementById('caseSourceNotice').textContent = 'Curated offline case 
 });
 }
 // Weakness Tracker & Error Explainer
+function buildPersonalStudyPlan(history) {
+var topics = new Map();
+(Array.isArray(history) ? history.slice(-200) : []).forEach(function (entry) {
+ if (!entry || typeof entry.isRight !== 'boolean' || typeof entry.specialty !== 'string' || typeof entry.topic !== 'string') return;
+ var specialty = entry.specialty.trim(), topic = entry.topic.trim();
+ if (!specialty || !topic) return;
+ var key = JSON.stringify([specialty.toLowerCase(), topic.toLowerCase()]);
+ if (!topics.has(key)) topics.set(key, { specialty: specialty, topic: topic, correct: 0, total: 0 });
+ var item = topics.get(key);
+ item.total += 1;
+ if (entry.isRight) item.correct += 1;
+});
+var eligible = Array.from(topics.values()).filter(function (item) { return item.total >= 3; });
+var weak = eligible.filter(function (item) { return item.correct / item.total < 0.75; });
+weak.sort(function (a, b) { return a.correct / a.total - b.correct / b.total || b.total - a.total || a.topic.localeCompare(b.topic); });
+return { recommendations: weak.slice(0, 3), eligibleCount: eligible.length };
+}
+var personalStudyPlanRecommendations = [];
+function renderPersonalStudyPlan() {
+var plan = buildPersonalStudyPlan(state.qHistory);
+personalStudyPlanRecommendations = plan.recommendations;
+var holder = document.getElementById('personalStudyPlan');
+var overview = document.getElementById('studyPlanOverview');
+if (!holder || !overview) return;
+if (!plan.recommendations.length) {
+ var message = plan.eligibleCount
+  ? 'No topics are below the 75% target in your recent answers. Keep practising and revisit this plan as your results change.'
+  : 'Answer at least 3 questions in the same topic to build a useful starting point for your plan.';
+ overview.textContent = message;
+ holder.innerHTML = '<p class="text-sm text-slate-600 dark:text-slate-300">' + message + '</p><button type="button" data-nav="qbank" class="px-4 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">Open Q-Bank →</button>';
+ return;
+}
+var first = plan.recommendations[0];
+overview.textContent = 'Start with ' + first.topic + ' (' + first.specialty + '): ' + first.correct + ' of ' + first.total + ' correct in your recent answers.';
+holder.innerHTML = plan.recommendations.map(function (item, index) {
+ var percentage = Math.round(item.correct / item.total * 100);
+ return '<div class="rounded-2xl border border-blue-200/60 dark:border-white/10 bg-blue-500/5 p-4 flex flex-wrap items-center justify-between gap-3">' +
+ '<div class="min-w-0"><p class="text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF]">PRIORITY ' + (index + 1) + '</p>' +
+ '<h4 class="font-extrabold text-sm sm:text-base mt-1">' + escapeHtml(item.topic) + '</h4>' +
+ '<p class="text-xs text-slate-600 dark:text-slate-300 mt-1">' + escapeHtml(item.specialty) + ' • ' + percentage + '% accuracy (' + item.correct + '/' + item.total + ') • target 75%</p>' +
+ '<p class="text-[11px] text-slate-500 mt-1">Review your missed answers, then try a focused 5-question block.</p></div>' +
+ '<button type="button" data-study-plan-practice="' + index + '" class="px-4 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">Practise this topic →</button></div>';
+}).join('');
+}
 function rebuildQuestionStats() {
 var derived = {};
 (Array.isArray(state.qHistory) ? state.qHistory : []).forEach(function (entry) {
@@ -3358,6 +3421,7 @@ var weakest = keys[0];
 return { weakest: weakest, pct: Math.round(data[weakest].ok / data[weakest].tot * 100), enoughData: true };
 }
 function renderWeakness() {
+renderPersonalStudyPlan();
 var grid = document.getElementById('weaknessGrid');
 var data = rebuildQuestionStats();
 var keys = Object.keys(data).sort(function (a, b) { return data[a].ok / data[a].tot - data[b].ok / data[b].tot; });
@@ -3439,6 +3503,25 @@ document.getElementById('fcDeckTag').textContent = 'Deck: ' + c.deck;
 document.getElementById('fcCountTag').textContent = 'Card ' + (state.fcIdx + 1) + ' / ' + cards.length;
 document.getElementById('fcFront').textContent = c.front;
 document.getElementById('fcBack').textContent = c.back;
+}
+function saveAnsweredQuestionAsFlashcard() {
+var q = state.questions[state.qIdx];
+if (!q || !state.submitted[state.qIdx]) { showToast('Answer the question before saving a flashcard.'); return; }
+var correct = Array.isArray(q.options) && q.options.find(function (option) { return option.letter === q.correct; });
+if (!q.stem || !correct || !correct.text) { showToast('This question cannot be saved as a flashcard because its answer is missing.'); return; }
+var back = correct.text + (correct.why ? '\n\n' + correct.why : '');
+if (cards.some(function (card) { return card.front === q.stem && card.back === back; })) {
+showToast('This question is already in your flashcards.');
+return;
+}
+var newCards = cards.concat([{ deck: q.topic || q.specialty || 'Q-Bank', front: q.stem, back: back }]);
+try { localStorage.setItem('cm_flashcards', JSON.stringify(newCards)); }
+catch (error) { showToast('Could not save your flashcard. Check your browser storage and try again.'); return; }
+cards = newCards;
+state.fcIdx = cards.length - 1;
+renderCard();
+scheduleCloudSync();
+showToast('Flashcard saved. Continue your block or review it in Flashcards.');
 }
 // Courses
 var COURSES = [
@@ -3904,6 +3987,27 @@ document.getElementById('qbTopicSearch').addEventListener('input', renderTopicCh
 document.getElementById('qbSelectedTopics').addEventListener('click', function (e) { var remove = e.target.closest('[data-remove-topic]'); if (!remove) return; selectedTopicChoices = selectedTopicChoices.filter(function (topic) { return topic !== remove.getAttribute('data-remove-topic'); }); renderTopicChoices(); });
 document.getElementById('qbTopicChoices').addEventListener('change', function (e) { var box = e.target.closest('input[name="qbTopicChoice"]'); if (!box) return; if (box.checked && selectedTopicChoices.indexOf(box.value) === -1) selectedTopicChoices.push(box.value); else if (!box.checked) selectedTopicChoices = selectedTopicChoices.filter(function (topic) { return topic !== box.value; }); renderTopicChoices(); });
 document.getElementById('qbClearTopics').addEventListener('click', function () { selectedTopicChoices = []; renderTopicChoices(); });
+document.getElementById('personalStudyPlan').addEventListener('click', function (event) {
+var button = event.target.closest('[data-study-plan-practice]');
+if (!button) return;
+var item = personalStudyPlanRecommendations[Number(button.getAttribute('data-study-plan-practice'))];
+if (!item) return;
+if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) {
+switchView('qbank');
+showToast('Resume or End & Save your current block before starting another.');
+return;
+}
+var specialty = document.getElementById('qbSpecialty');
+var match = Array.from(specialty.options).find(function (option) { return option.value.toLowerCase() === item.specialty.toLowerCase(); });
+specialty.value = match ? match.value : 'All';
+selectedTopicChoices = [];
+document.getElementById('qbTopicSearch').value = '';
+document.getElementById('qbTopic').value = item.topic;
+document.getElementById('qbCount').value = '5';
+renderTopicChoices();
+switchView('qbank');
+showToast('Topic selected. Review your settings and generate your practice block.');
+});
 renderTopicChoices();
 document.querySelectorAll('input[name="qbBankMode"]').forEach(function (el) { el.addEventListener('change', refreshQbankModeUI); });
 document.getElementById('qbExamStyle').addEventListener('change', refreshQbankModeUI);
@@ -3977,6 +4081,7 @@ renderWeakness();
 renderQuestion();
 scheduleCloudSync();
 });
+document.getElementById('qbSaveFlashcardBtn').addEventListener('click', saveAnsweredQuestionAsFlashcard);
 document.getElementById('qbExplainErrBtn').addEventListener('click', function () {
 var q = state.questions[state.qIdx];
 var chosen = state.submitted[state.qIdx];
