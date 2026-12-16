@@ -4,16 +4,49 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const navigationStart = source.indexOf('function renderPreviewModeNotice(');
 const start = source.indexOf('function isPreviewAllowedElement(');
 const end = source.indexOf('\n// Translations', start);
-assert.ok(start >= 0 && end > start);
+assert.ok(navigationStart >= 0 && start > navigationStart && end > start);
 const listeners = {};
+function panel(id) {
+  const classes = new Set();
+  return {
+    id,
+    classList: {
+      toggle(name, enabled) { if (enabled) classes.add(name); else classes.delete(name); },
+      contains(name) { return classes.has(name); },
+    },
+  };
+}
+const notice = panel('previewModeNotice');
+const views = [panel('view-overview'), panel('view-qbank'), panel('view-pricing')];
 const context = {
-  window: { cardioraAccessLocked: true },
-  document: { addEventListener: (type, handler) => { listeners[type] = handler; } },
+  state: { view: 'overview' },
+  window: { cardioraAccessLocked: true, scrollTo() {} },
+  document: {
+    addEventListener: (type, handler) => { listeners[type] = handler; },
+    getElementById: (id) => id === 'previewModeNotice' ? notice : views.find((view) => view.id === id),
+    querySelectorAll: (selector) => selector === '.view-panel' ? views : [],
+  },
   showToast() {},
 };
-vm.runInNewContext(source.slice(start, end), context);
+vm.runInNewContext(source.slice(navigationStart, end), context);
+
+context.switchView('qbank');
+assert.equal(context.state.view, 'qbank', 'visitors can open a study section for preview');
+assert.ok(views[1].classList.contains('active'));
+assert.ok(!notice.classList.contains('hidden'), 'locked visitors see the preview notice');
+context.window.cardioraAccessLocked = false;
+context.renderPreviewModeNotice();
+assert.ok(notice.classList.contains('hidden'), 'the notice disappears when access is granted');
+context.window.cardioraAccessLocked = true;
+context.renderPreviewModeNotice();
+assert.ok(!notice.classList.contains('hidden'), 'the notice returns if access expires');
+context.switchView('pricing');
+assert.ok(notice.classList.contains('hidden'), 'pricing does not show a study preview notice');
+context.switchView('missing');
+assert.equal(context.state.view, 'overview', 'invalid destinations still return to the overview');
 
 function target(modal, isInput = false) {
   return {
