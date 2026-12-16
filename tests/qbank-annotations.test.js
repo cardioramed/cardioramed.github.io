@@ -129,6 +129,8 @@ const controlContext = {
   qbAnnotationDrawing: null,
   qbHighlightTimer: null,
   qbSelectingText: false,
+  qbHighlightTouchActive: false,
+  qbHighlightUsesTouch: false,
   state: { activeBlock: { id: 'test' }, qIdx: 0 },
   qbAnnotationData: () => strokes,
   qbAnnotationFields: () => [],
@@ -148,13 +150,29 @@ assert.equal(controlContext.qbAnnotationMode, 'highlight');
 const selectedNode = {};
 selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => ({ startContainer: selectedNode, endContainer: selectedNode }) };
 controlContext.qbAnnotationFields = () => [{ element: { contains: (node) => node === selectedNode } }];
-handlers['surface:pointerdown']();
+handlers['surface:pointerdown']({ pointerType: 'mouse' });
 handlers['document:selectionchange']();
 assert.equal(scheduled, undefined, 'highlighting should wait for the user to finish selecting');
 handlers['document:pointerup']();
 assert.equal(scheduled.delay, 0, 'completed selections should be highlighted without a delay');
 scheduled.callback();
 assert.equal(highlightsApplied, 1, 'selection should be highlighted without a second click');
+scheduled = undefined;
+handlers['surface:pointerdown']({ pointerType: 'touch' });
+handlers['document:touchstart']();
+handlers['document:selectionchange']();
+handlers['document:pointercancel']();
+handlers['document:selectionchange']();
+assert.equal(scheduled, undefined, 'touch selection should not be highlighted while the finger is down');
+handlers['document:touchend']({ touches: [] });
+assert.equal(scheduled.delay, 1500, 'touch selection should allow time to adjust selection handles');
+let previousTimer = scheduled;
+handlers['document:touchstart']();
+previousTimer.callback();
+assert.equal(highlightsApplied, 1, 'a pending highlight must not fire while adjusting touch selection');
+handlers['document:touchend']({ touches: [] });
+scheduled.callback();
+assert.equal(highlightsApplied, 2, 'the completed touch selection should be highlighted');
 selection = { isCollapsed: true };
 handlers['qbAnnotationPencil:click']();
 assert.equal(controlContext.qbAnnotationMode, 'pencil', 'pencil button activates drawing');
