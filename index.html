@@ -597,8 +597,26 @@ Generate
 </div>
 </div>
 <div id="qbPausedBanner" class="hidden rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm font-bold text-amber-700 dark:text-amber-300" role="status">Block paused. Resume when you’re ready.</div>
+<div id="qbAnnotationToolbar" class="hidden rounded-xl border border-blue-200/60 dark:border-white/10 p-3 space-y-2" role="group" aria-label="Question annotation tools">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-xs font-bold">Annotations</span>
+<button type="button" id="qbAnnotationSelect" aria-pressed="true" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Select text</button>
+<button type="button" id="qbAnnotationPencil" aria-pressed="false" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">✎ Pencil</button>
+<label for="qbAnnotationColor" class="text-xs font-semibold">Colour</label>
+<select id="qbAnnotationColor" class="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs">
+<option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="pink">Pink</option>
+</select>
+<button type="button" id="qbAnnotationHighlight" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Highlight selection</button>
+<button type="button" id="qbAnnotationUndo" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Undo pencil stroke</button>
+<button type="button" id="qbAnnotationClear" class="px-3 py-1.5 rounded-lg surface font-bold text-xs">Clear question</button>
+</div>
+<p id="qbAnnotationHelp" class="text-[11px] text-slate-500 dark:text-slate-400">Select text in the question or an answer, then choose Highlight selection. Pencil draws over the question. Annotations stay in this browser tab.</p>
+</div>
+<div id="qbAnnotationSurface" class="relative space-y-2.5">
 <p id="qbStem" class="font-bold text-base sm:text-lg leading-relaxed"></p>
 <div id="qbOptions" class="space-y-2.5"></div>
+<canvas id="qbAnnotationCanvas" aria-label="Pencil drawing area for this question" class="absolute inset-0 w-full h-full" style="pointer-events:none"></canvas>
+</div>
 <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
 <button type="button" id="qbSubmitBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#00D2FF] text-[#050B1A] font-extrabold text-xs sm:text-sm hover:opacity-95 cursor-pointer">
 Submit Answer & Reveal A–E Explanations
@@ -2147,6 +2165,7 @@ document.getElementById('qbStem').textContent = 'Choose a specialty, topic, and 
 document.getElementById('qbOptions').innerHTML = '';
 document.getElementById('qbBreakdown').classList.add('hidden');
 document.getElementById('qbSubmitBtn').disabled = true;
+renderQbankAnnotations();
 updateQbankSessionControls();
 return;
 }
@@ -2204,7 +2223,227 @@ document.getElementById('qbRefLine').textContent = q.reviewStatus === 'Cardiora 
 } else {
 bd.classList.add('hidden');
 }
+renderQbankAnnotations();
 }
+// Question annotations are kept separately from question and account data, for this tab only.
+var qbAnnotationColors = {
+ yellow: { highlight: '#fef08a', pencil: '#d97706' },
+ green: { highlight: '#bbf7d0', pencil: '#16a34a' },
+ blue: { highlight: '#bfdbfe', pencil: '#2563eb' },
+ pink: { highlight: '#fbcfe8', pencil: '#db2777' }
+};
+var qbAnnotationCache = new Map();
+var qbAnnotationMode = 'select';
+var qbAnnotationDrawing = null;
+var qbAnnotationStorageWarning = false;
+var qbAnnotationSurface = document.getElementById('qbAnnotationSurface');
+var qbAnnotationCanvas = document.getElementById('qbAnnotationCanvas');
+function qbAnnotationData() {
+var block = state.activeBlock;
+if (!block || !block.id || !state.questions[state.qIdx]) return null;
+var id = String(block.id);
+if (!qbAnnotationCache.has(id)) {
+ var data = {};
+ try {
+  var stored = JSON.parse(sessionStorage.getItem('cardioramed_qb_annotations_v1:' + id) || '{}');
+  if (stored && typeof stored === 'object' && !Array.isArray(stored)) data = stored;
+ } catch (error) {
+  if (!qbAnnotationStorageWarning) {
+   qbAnnotationStorageWarning = true;
+   showToast('Annotations could not be loaded or saved in this tab.');
+  }
+ }
+ qbAnnotationCache.set(id, data);
+}
+var blockData = qbAnnotationCache.get(id);
+var key = String(state.qIdx);
+var question = state.questions[state.qIdx];
+var signature = JSON.stringify([question.stem, question.options.map(function (option) { return option.text; })]);
+if (!blockData[key] || blockData[key].signature !== signature) blockData[key] = { signature: signature, highlights: {}, strokes: [] };
+var annotations = blockData[key];
+if (!annotations.highlights || typeof annotations.highlights !== 'object' || Array.isArray(annotations.highlights)) annotations.highlights = {};
+if (!Array.isArray(annotations.strokes)) annotations.strokes = [];
+return annotations;
+}
+function saveQbankAnnotations() {
+var block = state.activeBlock;
+if (!block || !block.id) return;
+try {
+ sessionStorage.setItem('cardioramed_qb_annotations_v1:' + String(block.id), JSON.stringify(qbAnnotationCache.get(String(block.id))));
+} catch (error) {
+ if (!qbAnnotationStorageWarning) {
+  qbAnnotationStorageWarning = true;
+  showToast('Annotations could not be saved in this tab; they may be lost on refresh.');
+ }
+}
+}
+function qbAnnotationFields() {
+var fields = [{ name: 'stem', element: document.getElementById('qbStem') }];
+document.querySelectorAll('#qbOptions [data-opt-row]').forEach(function (row) {
+ var label = row.querySelector('.qb-lbl');
+ if (label) fields.push({ name: 'option-' + row.getAttribute('data-opt-row'), element: label });
+});
+return fields;
+}
+function qbValidHighlights(highlights, length) {
+if (!Array.isArray(highlights)) return [];
+return highlights.filter(function (item) {
+ return item && Number.isInteger(item.start) && Number.isInteger(item.end) &&
+  item.start >= 0 && item.start < item.end && item.end <= length && Boolean(qbAnnotationColors[item.color]);
+}).slice(0, 500).sort(function (a, b) { return a.start - b.start; });
+}
+function qbPaintHighlights(element, highlights) {
+var value = element.textContent;
+var ranges = qbValidHighlights(highlights, value.length);
+if (!ranges.length) return;
+var fragment = document.createDocumentFragment();
+var offset = 0;
+ranges.forEach(function (range) {
+ var start = Math.max(offset, range.start);
+ if (start >= range.end) return;
+ fragment.appendChild(document.createTextNode(value.slice(offset, start)));
+ var mark = document.createElement('mark');
+ mark.style.backgroundColor = qbAnnotationColors[range.color].highlight;
+ mark.style.color = '#111827';
+ mark.textContent = value.slice(start, range.end);
+ fragment.appendChild(mark);
+ offset = range.end;
+});
+fragment.appendChild(document.createTextNode(value.slice(offset)));
+element.replaceChildren(fragment);
+}
+function qbDrawAnnotations() {
+var width = qbAnnotationSurface.clientWidth;
+var height = qbAnnotationSurface.clientHeight;
+if (!width || !height) return;
+var ratio = window.devicePixelRatio || 1;
+qbAnnotationCanvas.width = Math.round(width * ratio);
+qbAnnotationCanvas.height = Math.round(height * ratio);
+var context = qbAnnotationCanvas.getContext('2d');
+if (!context) return;
+context.setTransform(ratio, 0, 0, ratio, 0, 0);
+context.lineCap = 'round';
+context.lineJoin = 'round';
+context.lineWidth = 2.5;
+var annotations = qbAnnotationData();
+if (!annotations) return;
+annotations.strokes.slice(0, 100).forEach(function (stroke) {
+ if (!stroke || !qbAnnotationColors[stroke.color] || !Array.isArray(stroke.points) || !stroke.points.length) return;
+ var points = stroke.points.slice(0, 300).filter(function (point) {
+  return point && Number.isFinite(point.x) && Number.isFinite(point.y) && point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1;
+ });
+ if (!points.length) return;
+ context.strokeStyle = qbAnnotationColors[stroke.color].pencil;
+ context.beginPath();
+ context.moveTo(points[0].x * width, points[0].y * height);
+ if (points.length === 1) context.lineTo(points[0].x * width + 0.1, points[0].y * height + 0.1);
+ else points.slice(1).forEach(function (point) { context.lineTo(point.x * width, point.y * height); });
+ context.stroke();
+});
+}
+function renderQbankAnnotations() {
+var toolbar = document.getElementById('qbAnnotationToolbar');
+var annotations = qbAnnotationData();
+toolbar.classList.toggle('hidden', !annotations);
+if (annotations) qbAnnotationFields().forEach(function (field) { qbPaintHighlights(field.element, annotations.highlights[field.name]); });
+document.getElementById('qbAnnotationSelect').setAttribute('aria-pressed', String(qbAnnotationMode === 'select'));
+document.getElementById('qbAnnotationPencil').setAttribute('aria-pressed', String(qbAnnotationMode === 'pencil'));
+qbAnnotationCanvas.style.pointerEvents = annotations && qbAnnotationMode === 'pencil' ? 'auto' : 'none';
+qbAnnotationCanvas.style.touchAction = qbAnnotationMode === 'pencil' ? 'none' : '';
+qbAnnotationCanvas.style.cursor = qbAnnotationMode === 'pencil' ? 'crosshair' : '';
+requestAnimationFrame(qbDrawAnnotations);
+}
+function highlightQbankSelection() {
+var annotations = qbAnnotationData();
+var selection = window.getSelection();
+if (!annotations || !selection || selection.rangeCount === 0 || selection.isCollapsed) {
+ showToast('Select some question or answer text first.');
+ return;
+}
+var range = selection.getRangeAt(0);
+var field = qbAnnotationFields().find(function (item) {
+ return item.element.contains(range.startContainer) && item.element.contains(range.endContainer);
+});
+if (!field) {
+ showToast('Select text within one question or answer at a time.');
+ return;
+}
+var before = document.createRange();
+before.selectNodeContents(field.element);
+before.setEnd(range.startContainer, range.startOffset);
+var start = before.toString().length;
+var end = start + range.toString().length;
+var existing = qbValidHighlights(annotations.highlights[field.name], field.element.textContent.length);
+var next = [];
+existing.forEach(function (item) {
+ if (item.start < start) next.push({ start: item.start, end: Math.min(item.end, start), color: item.color });
+ if (item.end > end) next.push({ start: Math.max(item.start, end), end: item.end, color: item.color });
+});
+next.push({ start: start, end: end, color: document.getElementById('qbAnnotationColor').value });
+if (next.length > 500) { showToast('This question has reached its highlight limit.'); return; }
+annotations.highlights[field.name] = next;
+selection.removeAllRanges();
+saveQbankAnnotations();
+renderQuestion();
+}
+function qbAnnotationPoint(event) {
+var rect = qbAnnotationCanvas.getBoundingClientRect();
+return {
+ x: Math.round(Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * 1000) / 1000,
+ y: Math.round(Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) * 1000) / 1000
+};
+}
+document.getElementById('qbAnnotationSelect').addEventListener('click', function () { qbAnnotationMode = 'select'; renderQbankAnnotations(); });
+document.getElementById('qbAnnotationPencil').addEventListener('click', function () { qbAnnotationMode = 'pencil'; renderQbankAnnotations(); });
+document.getElementById('qbAnnotationHighlight').addEventListener('pointerdown', function (event) { event.preventDefault(); });
+document.getElementById('qbAnnotationHighlight').addEventListener('click', highlightQbankSelection);
+document.getElementById('qbAnnotationUndo').addEventListener('click', function () {
+var annotations = qbAnnotationData();
+if (!annotations || !annotations.strokes.length) { showToast('There is no pencil stroke to undo.'); return; }
+annotations.strokes.pop();
+saveQbankAnnotations();
+qbDrawAnnotations();
+});
+document.getElementById('qbAnnotationClear').addEventListener('click', function () {
+var annotations = qbAnnotationData();
+if (!annotations || !window.confirm('Clear highlights and pencil marks for this question?')) return;
+annotations.highlights = {};
+annotations.strokes = [];
+saveQbankAnnotations();
+renderQuestion();
+});
+qbAnnotationCanvas.addEventListener('pointerdown', function (event) {
+var annotations = qbAnnotationData();
+if (!annotations || qbAnnotationMode !== 'pencil' || event.button !== 0) return;
+if (annotations.strokes.length >= 100) { showToast('This question has reached its pencil stroke limit.'); return; }
+event.preventDefault();
+qbAnnotationDrawing = { pointerId: event.pointerId, questionIndex: state.qIdx, blockId: state.activeBlock.id };
+annotations.strokes.push({ color: document.getElementById('qbAnnotationColor').value, points: [qbAnnotationPoint(event)] });
+qbAnnotationCanvas.setPointerCapture(event.pointerId);
+qbDrawAnnotations();
+});
+qbAnnotationCanvas.addEventListener('pointermove', function (event) {
+if (!qbAnnotationDrawing || qbAnnotationDrawing.pointerId !== event.pointerId) return;
+if (!state.activeBlock || qbAnnotationDrawing.blockId !== state.activeBlock.id || qbAnnotationDrawing.questionIndex !== state.qIdx) return;
+var annotations = qbAnnotationData();
+var stroke = annotations && annotations.strokes[annotations.strokes.length - 1];
+if (!stroke) return;
+event.preventDefault();
+if (stroke.points.length >= 300) stroke.points = stroke.points.filter(function (_, index) { return index % 2 === 0; });
+stroke.points.push(qbAnnotationPoint(event));
+qbDrawAnnotations();
+});
+function finishQbankPencil(event) {
+if (!qbAnnotationDrawing || qbAnnotationDrawing.pointerId !== event.pointerId) return;
+var drawing = qbAnnotationDrawing;
+qbAnnotationDrawing = null;
+if (state.activeBlock && drawing.blockId === state.activeBlock.id && drawing.questionIndex === state.qIdx) saveQbankAnnotations();
+}
+qbAnnotationCanvas.addEventListener('pointerup', finishQbankPencil);
+qbAnnotationCanvas.addEventListener('pointercancel', finishQbankPencil);
+qbAnnotationCanvas.addEventListener('lostpointercapture', finishQbankPencil);
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(qbDrawAnnotations).observe(qbAnnotationSurface);
+window.addEventListener('resize', qbDrawAnnotations);
 function parseOnlineJson(text) {
 try { return JSON.parse(text); } catch (e) {}
 var fenced = String(text || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
@@ -3405,6 +3644,8 @@ return;
 }
 var pick = e.target.closest('[data-pick]');
 if (pick && !state.submitted[state.qIdx]) {
+var textSelection = window.getSelection();
+if (textSelection && !textSelection.isCollapsed && document.getElementById('qbOptions').contains(textSelection.anchorNode)) return;
 if (state.activeBlock && (state.activeBlock.paused || state.activeBlock.completed || state.activeBlock.ended)) { showToast('Resume the block before answering.'); return; }
 state.pickedOpt = pick.getAttribute('data-pick');
 renderQuestion();
