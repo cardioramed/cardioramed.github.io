@@ -8,5 +8,9 @@ const closingScripts = [...source.matchAll(/<\/script\s*>/gi)].length;
 
 assert.equal(closingScripts, openingScripts, 'every script element must be closed');
 assert.match(source, /<\/body>\s*<\/html>\s*$/i, 'the HTML document must be complete');
+const contact = source.match(/contact: \{\s*title: 'Contact Us',\s*body: '([^']*)'/);
+assert.ok(contact, 'contact content exists');
+assert.match(contact[1], /href="https:\/\/www\.instagram\.com\/cardioramed\?bqrl=aG5nbGt1Y2J3dDVt&amp;utm_source=qr"[^>]*>Instagram<\/a>/);
+assert.match(contact[1], /href="https:\/\/www\.facebook\.com\/share\/1cA8F9UMNn\/\?mibextid=wwXIfr"[^>]*>Facebook<\/a>/);
 
 console.log('HTML document structure checks passed.');
