@@ -58,27 +58,16 @@ const expiredTrial = getSubscriptionState({ trialStatus: 'active', trialStartedA
 assert.equal(expiredTrial.hasAccess, false, 'expired trial should not unlock full access');
 assert.equal(expiredTrial.plan, 'free');
 
-assert.match(source, /langCodes = \{ en: 'en-GB'/, 'English tutorial speech should request a British English voice');
-assert.match(source, /language === 'en' \? 0\.9 : 0\.94/, 'English tutorial speech should use a measured pace');
-assert.match(source, /new SpeechSynthesisUtterance\(value\)/, 'spoken tutorial text should use the exact displayed script');
-const voiceStart = source.indexOf('function chooseNaturalVoice() {');
-const voiceEnd = source.indexOf('\nfunction speak(value) {', voiceStart);
-assert.ok(voiceStart >= 0 && voiceEnd > voiceStart, 'a speech voice chooser must be present in index.html');
-const voiceFunction = source.slice(voiceStart, voiceEnd);
-const voiceContext = {
-  language: 'en',
-  langCodes: { en: 'en-GB' },
-  window: {
-    speechSynthesis: {
-      getVoices: () => [
-        { name: 'Google US English', lang: 'en-US', localService: true },
-        { name: 'Google UK English Female', lang: 'en-GB', localService: true },
-      ],
-    },
-  },
-};
-vm.runInNewContext(`${voiceFunction}; globalThis.chooseNaturalVoice = chooseNaturalVoice;`, voiceContext);
-assert.equal(voiceContext.chooseNaturalVoice().lang, 'en-GB', 'English should not select an American voice when British English is available');
+const tutorialStart = source.indexOf('// 1.5. First-visit guided tour');
+const tutorialEnd = source.indexOf('// 2. Online AI Worker', tutorialStart);
+assert.ok(tutorialStart >= 0 && tutorialEnd > tutorialStart, 'tutorial module must be present');
+const tutorialSource = source.slice(tutorialStart, tutorialEnd);
+assert.match(tutorialSource, /British English accent \(en-GB\)/, 'English narration should request a British accent');
+assert.match(tutorialSource, /Lebanese Arabic \(ar-LB\)/, 'Arabic narration should request a Lebanese accent');
+assert.match(tutorialSource, /CARDIORAMED_TUTORIAL_TTS_ENDPOINT/, 'tutorial narration should use the configurable TTS Worker endpoint');
+assert.match(tutorialSource, /response_format: 'mp3'/, 'the TTS Worker should return MP3 audio');
+assert.doesNotMatch(tutorialSource, /speechSynthesis|SpeechSynthesisUtterance/, 'tutorial should not use browser speech synthesis');
+assert.match(tutorialSource, /tutorialAudioRequest\.abort\(\)/, 'step changes should cancel pending audio requests');
 assert.match(source, /window\.cardioraAccessLocked = true;/, 'full features should remain locked until paid access or a trial is confirmed');
 assert.match(source, /trialStatus: "active",\s*trialStartedAt: serverTimestamp\(\)/, 'trial activation should be explicit and timestamped');
 assert.match(source, /if \(state\.plan === 'trial'\) return Number\.POSITIVE_INFINITY;/, 'active trial users should not receive an AI question limit');
@@ -88,7 +77,7 @@ const checkoutStart = source.indexOf('window.openCheckout = function (p) {');
 const checkoutEnd = source.indexOf('\n};', checkoutStart);
 assert.ok(checkoutStart >= 0 && checkoutEnd > checkoutStart, 'subscription checkout handler must be present');
 assert.match(source.slice(checkoutStart, checkoutEnd), /if \(state\.plan === 'pro' \|\| state\.plan === 'master'\)/, 'active trial users must still be able to open subscription checkout');
-assert.match(source, /speak\(pack\.steps\[step\]\.text\)/, 'each spoken tutorial step should use its localized written text');
+assert.match(tutorialSource, /speak\(current\.text\)/, 'tutorial narration should use the displayed localized text');
 assert.match(source, /language === 'ar' \? 'اضغط هنا' : 'Tap here'/, 'Arabic tutorial hint should use standard Arabic wording');
 
 const initialUserDoc = source.match(/if \(!docSnap\.exists\(\)\) \{[\s\S]*?await setDoc\(userRef, \{([\s\S]*?)\}, \{ merge: true \}\);/);

@@ -52,6 +52,7 @@ if (theme === 'dark') document.documentElement.classList.add('dark');
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
+<script defer src="ecg-trainer.js"></script>
 <script>
 tailwind.config = {
 darkMode: 'class',
@@ -304,6 +305,7 @@ Sign Out
 <button type="button" data-nav="qbank" data-i18n="navQbank" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Q-Bank (1–40)</button>
 <button type="button" data-nav="pdf-engine" data-i18n="navPdfEngine" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">PDF Engine</button>
 <button type="button" data-nav="clinical-cases" data-i18n="navCases" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Clinical Cases</button>
+<button type="button" data-nav="ecg-trainer" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">ECG Trainer</button>
 <button type="button" data-nav="clinical-keywords" data-i18n="navKeywords" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Clinical Keywords</button>
 <button type="button" data-nav="weakness-tracker" data-i18n="navWeakness" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Weakness & Error Review</button>
 <button type="button" data-nav="pdfs" data-i18n="navFreePdfs" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Free Guides (14)</button>
@@ -340,6 +342,7 @@ Learn Smarter. <span class="text-transparent bg-clip-text bg-gradient-to-r from-
 <p data-i18n="heroDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
 Study smarter with targeted questions, clinical cases, AI tutoring, and lecture-to-quiz tools. Track your progress and turn weak spots into strengths.
 </p>
+<button id="previewSignInBtn" type="button" data-i18n="trialSignInCta" class="inline-flex items-center gap-2 rounded-xl border border-blue-300 dark:border-cyan-400/30 bg-blue-50 dark:bg-blue-950/30 px-3.5 py-2 text-xs sm:text-sm font-bold text-blue-800 dark:text-cyan-200 hover:border-[#00D2FF] cursor-pointer">Sign in to start your 3-day free trial</button>
 <div class="flex flex-wrap gap-3 pt-1">
 <button type="button" data-nav="qbank" data-i18n="ctaQbank" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-600/20 hover:opacity-95 cursor-pointer">
 Start Q-Bank • 3-Day Trial
@@ -480,6 +483,9 @@ Search / Build Clinical Case
 <h3 data-i18n="cardWeakTitle" class="font-extrabold text-base">Weakness & Error Review</h3>
 <p data-i18n="cardWeakDesc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Track weak systems, rapid review pearls, and diagnose cognitive traps.</p>
 </button>
+</div>
+<div class="flex justify-start">
+<button type="button" data-nav="ecg-trainer" class="inline-flex items-center gap-2 rounded-xl border border-[#00D2FF]/40 bg-[#0B1530] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white hover:border-[#00D2FF] transition cursor-pointer"><span aria-hidden="true" class="text-[#00D2FF]">♥</span> ECG Trainer <span aria-hidden="true">→</span></button>
 </div>
 <section class="surface rounded-3xl p-5 sm:p-6 space-y-3" aria-labelledby="studyPlanOverviewTitle">
 <div class="flex flex-wrap items-start justify-between gap-3">
@@ -801,6 +807,42 @@ Explain My Mistake →
 </button>
 </div>
 <div id="caseDebrief" class="hidden p-4 rounded-2xl text-xs sm:text-sm space-y-1.5"></div>
+</div>
+</section>
+<!-- ECG TRAINER -->
+<section id="view-ecg-trainer" class="view-panel space-y-6">
+<div>
+<span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">ECG PRACTICE • CARDIORA AI</span>
+<h2 class="font-extrabold text-2xl sm:text-3xl mt-1">ECG Trainer</h2>
+<p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl">Upload an educational ECG, write your interpretation and receive AI feedback to guide your revision.</p>
+</div>
+<div class="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-900 dark:text-amber-200" role="note">
+<strong>Educational use only.</strong> AI can misread ECGs or miss important findings. This tool is not validated for clinical use and must not be used for diagnosis, treatment or emergencies. Have an appropriate clinician review educational interpretations.
+</div>
+<form id="ecgTrainerForm" class="surface rounded-3xl p-5 sm:p-6 space-y-4">
+<div>
+<label for="ecgTrainerFile" class="block text-sm font-bold">Educational ECG image</label>
+<p class="text-xs text-slate-500 mt-1">PNG or JPEG, up to 5 MB. Use only a synthetic or fully de-identified study ECG; remove names, dates, identifiers and other personal information first.</p>
+<input id="ecgTrainerFile" type="file" accept="image/png,image/jpeg" required class="block w-full mt-2 text-sm">
+</div>
+<div>
+<label for="ecgTrainerInterpretation" class="block text-sm font-bold">Your interpretation (optional)</label>
+<textarea id="ecgTrainerInterpretation" maxlength="1500" rows="4" placeholder="Describe the rhythm, rate and findings you would like to review. Do not include personal or patient information." class="w-full mt-2 px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm"></textarea>
+</div>
+<label class="flex items-start gap-2 text-xs sm:text-sm">
+<input id="ecgTrainerConsent" type="checkbox" required class="mt-1">
+<span>I confirm this image is synthetic or fully de-identified and contains no personal information. I understand it will be sent to CardioraMed's Cloudflare Worker and OpenAI for educational analysis.</span>
+</label>
+<div class="flex flex-wrap gap-2">
+<button id="ecgTrainerSubmit" type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm cursor-pointer">Review with Cardiora AI</button>
+<button id="ecgTrainerClear" type="button" class="px-4 py-3 rounded-xl surface font-bold text-sm cursor-pointer">Clear</button>
+</div>
+<p id="ecgTrainerStatus" role="status" aria-live="polite" class="text-xs text-slate-600 dark:text-slate-300">Images and feedback are not saved to your CardioraMed study progress.</p>
+</form>
+<div id="ecgTrainerResultWrap" class="hidden surface rounded-3xl p-5 sm:p-6 space-y-3">
+<h3 class="font-extrabold text-lg">Educational feedback</h3>
+<p class="text-xs text-amber-700 dark:text-amber-300">AI-generated and unverified. Do not use for clinical decisions.</p>
+<div id="ecgTrainerResult" class="text-sm whitespace-pre-wrap break-words"></div>
 </div>
 </section>
 <!-- 4B. CLINICAL KEYWORDS -->
@@ -1451,7 +1493,7 @@ var el = document.getElementById('introSplash');
 if (el && el.parentNode) el.parentNode.removeChild(el);
 }, 1350);
 })();
-// 1.5. First-visit guided tour with browser voice narration
+// 1.5. First-visit guided tour with neural voice narration
 (function initPlatformTutorial() {
 var modal = document.getElementById('tutorialModal');
 if (!modal) return;
@@ -1472,19 +1514,11 @@ var step = -1;
 var voiceOn = true;
 var language = 'en';
 var tutorialAudio = null;
-var generatedAudio = {
-ar: [
- 'assets/tutorial/ar-natural/welcome.wav',
- 'assets/tutorial/ar-natural/step-1.wav',
- 'assets/tutorial/ar-natural/step-2.wav',
- 'assets/tutorial/ar-natural/step-3.wav',
- 'assets/tutorial/ar-natural/step-4.wav',
- 'assets/tutorial/ar-natural/step-5.wav',
- 'assets/tutorial/ar-natural/step-6.wav',
- 'assets/tutorial/ar-natural/step-7.wav',
- 'assets/tutorial/ar-natural/step-8.wav'
- ]
-};
+var tutorialAudioUrl = null;
+var tutorialAudioRequest = null;
+var tutorialAudioCache = new Map();
+var tutorialAudioRequestId = 0;
+var warnedMissingTtsEndpoint = false;
 var labels = {
 en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'Skip', finish: 'Finish', voiceOn: 'Voice on', voiceOff: 'Voice off', choose: 'Choose your tutorial language', welcome: "Hello, and welcome to CardioraMed. Let's take a quick tour of the tools that can help you study, practise and prepare for your medical exams.", steps: [
 { title: '1. Explore Overview', text: "This is your Overview, where you can get to the main study tools quickly. The heart and ECG panel is for learning and demonstration only; it isn't designed to diagnose a real person.", target: '[data-nav="overview"]', view: 'overview' },
@@ -1618,58 +1652,236 @@ hi: { name: 'हिन्दी', start: 'टूर शुरू करें', 
 { title: '15. References और सेटिंग्स देखें', text: 'References खोलकर दिए गए स्रोत और प्लेटफ़ॉर्म का शैक्षिक दायरा देखें। भाषा selector और sun/moon बटन से भाषा व theme बदलें। Back, Next, Skip या Finish से tour चलाएँ; आपकी पसंद और tour completion इसी डिवाइस पर सेव होती है।', target: '[data-nav="references"]', view: 'references' }
 ]}
 };
-var langCodes = { en: 'en-GB', ar: 'ar-SA', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', tr: 'tr-TR', hi: 'hi-IN' };
+var localizedTutorialContent = {
+en: {
+welcomeTitle: '1. Welcome & Overview',
+welcome: "Hello, and welcome to CardioraMed. Let's take a quick look around and see how you can make the most of your medical exam preparation.",
+audioUnavailable: 'Tutorial voiceover is not configured yet. Set window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT to enable it.',
+steps: [
+{ title: '2. Q-Bank', text: "Let's start with the Q-Bank. Practise with questions for USMLE, PLAB, MBBS and MRCP, then review clear explanations to understand the reasoning behind each answer.", target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. AI Medical Tutor', text: "If a topic isn't quite clicking, ask the AI Medical Tutor. It can break down difficult ideas, explain the clinical reasoning and help you work through follow-up questions.", target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '4. Clinical Cases', text: 'Build confidence in your clinical reasoning with interactive cases based on realistic patient scenarios. Work through each one and practise reaching a diagnosis step by step.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '5. Flashcards', text: 'Use flashcards to revisit the facts you need to remember. Test yourself, reveal the answer and keep the high-yield details fresh.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '6. Study Lab', text: "The Study Lab brings useful medical calculators and quick-reference lab ranges together in one place. They're handy study aids, so check important values against trusted guidance.", target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Clinical Keywords', text: 'Clinical Keywords helps you recognise the clues that often point to a classic presentation. Use them to sharpen your pattern recognition before exam day.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. PDF-to-MCQ', text: 'Got lecture notes in a PDF? Upload them to PDF-to-MCQ and turn your own study material into practice questions for revision.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' }
+]
+},
+ar: {
+welcomeTitle: '١. أهلاً بك',
+welcome: 'أهلاً فيك بـ CardioraMed. خلينا نعمل جولة سريعة على منصتك المتكاملة للتحضير لامتحانات الطب.',
+audioUnavailable: 'التعليق الصوتي غير مهيّأ بعد. أضف عنوان خدمة الصوت إلى window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT لتفعيله.',
+steps: [
+{ title: '٢. بنك الأسئلة', text: 'أول شي عنا بنك الأسئلة. فيك تتدرب على آلاف الأسئلة المركّزة لامتحانات USMLE وPLAB وMBBS وMRCP، مع شرح مفصّل لكل سؤال.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '٣. المدرّس الطبي الذكي', text: 'إذا علقت بأي فكرة صعبة، اسأل المدرّس الطبي الذكي بأي وقت ليعطيك شرح واضح وفوري وتفكير سريري مبسّط.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '٤. الحالات السريرية', text: 'قوّي مهاراتك بالتشخيص مع الحالات السريرية التفاعلية يلي بتحاكي حالات مرضى حقيقية.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '٥. البطاقات التعليمية', text: 'استخدم البطاقات الذكية لتثبّت المعلومات المهمة بذاكرتك طويلة الأمد بسرعة وبأعلى كفاءة.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '٦. مختبر الدراسة', text: 'بمختبر الدراسة، رح تلاقي أهم الحاسبات الطبية والقيم المرجعية للتحاليل جاهزة قدامك بلمسة وحدة.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '٧. الكلمات المفتاحية السريرية', text: 'أتقن الكلمات المفتاحية للامتحانات مع ميزة Clinical Keywords، يلي بتساعدك تلقط التشخيص بثواني.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '٨. PDF-to-MCQ', text: 'وأخيراً، ارفع ملفات محاضراتك بميزة PDF-to-MCQ لتحوّلها فوراً لأسئلة تدريبية مخصصة إلك.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' }
+]
+},
+es: {
+welcomeTitle: '1. Bienvenida y descripción general',
+welcome: 'Te damos la bienvenida a CardioraMed. Hagamos un recorrido rápido por tu plataforma integral de preparación para los exámenes de medicina.',
+audioUnavailable: 'La voz del tutorial aún no está configurada. Define window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT para activarla.',
+steps: [
+{ title: '2. Banco de preguntas', text: 'Empezamos con el banco de preguntas. Practica miles de preguntas de alto valor para USMLE, PLAB, MBBS y MRCP, con explicaciones detalladas.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Tutor médico con IA', text: '¿Te cuesta entender un concepto complicado? Pregunta al tutor médico con IA cuando quieras y recibirás explicaciones claras e inmediatas y razonamiento clínico.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '4. Casos clínicos', text: 'Mejora tus habilidades diagnósticas con casos clínicos interactivos que simulan situaciones reales de pacientes.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '5. Tarjetas de estudio', text: 'Usa tarjetas inteligentes para fijar datos de alto rendimiento en la memoria a largo plazo de forma rápida y eficaz.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '6. Laboratorio de estudio', text: 'En el laboratorio de estudio encontrarás calculadoras médicas esenciales y valores de referencia de laboratorio al alcance de la mano.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Palabras clave clínicas', text: 'Domina las palabras clave de los exámenes con Clinical Keywords y reconoce presentaciones clásicas en segundos.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. PDF a preguntas tipo test', text: 'Por último, sube tus apuntes en PDF-to-MCQ y convierte al instante tus propios materiales de estudio en preguntas de práctica personalizadas.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' }
+]
+},
+fr: {
+welcomeTitle: '1. Bienvenue et aperçu',
+welcome: 'Bienvenue sur CardioraMed. Faisons un rapide tour de votre plateforme complète de préparation aux examens médicaux.',
+audioUnavailable: 'La voix du tutoriel n’est pas encore configurée. Définissez window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT pour l’activer.',
+steps: [
+{ title: '2. Banque de questions', text: 'Commençons par la banque de questions. Entraînez-vous avec des milliers de questions à fort rendement pour l’USMLE, le PLAB, le MBBS et le MRCP, accompagnées d’explications détaillées.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Tuteur médical IA', text: 'Une notion vous pose problème ? Posez vos questions au tuteur médical IA à tout moment pour obtenir des explications claires et immédiates ainsi qu’un raisonnement clinique.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '4. Cas cliniques', text: 'Affinez vos compétences diagnostiques grâce à des cas cliniques interactifs qui reproduisent des situations réelles de patients.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '5. Fiches mémoire', text: 'Utilisez les fiches mémoire pour ancrer rapidement et efficacement les notions essentielles dans votre mémoire à long terme.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '6. Laboratoire d’étude', text: 'Le laboratoire d’étude met à votre disposition des calculateurs médicaux essentiels et des valeurs de référence biologiques.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Mots-clés cliniques', text: 'Maîtrisez les mots-clés d’examen avec Clinical Keywords pour repérer les présentations classiques en quelques secondes.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. PDF vers QCM', text: 'Enfin, importez vos notes de cours dans PDF-to-MCQ pour transformer instantanément vos supports en questions d’entraînement personnalisées.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' }
+]
+},
+de: {
+welcomeTitle: '1. Willkommen und Überblick',
+welcome: 'Willkommen bei CardioraMed. Wir zeigen Ihnen kurz Ihre umfassende Plattform zur Vorbereitung auf medizinische Prüfungen.',
+audioUnavailable: 'Die Tutorial-Sprachausgabe ist noch nicht eingerichtet. Setzen Sie window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT, um sie zu aktivieren.',
+steps: [
+{ title: '2. Fragenbank', text: 'Los geht es mit der Fragenbank. Üben Sie Tausende prüfungsrelevante Fragen für USMLE, PLAB, MBBS und MRCP mit ausführlichen Erklärungen.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. KI-Medizintutor', text: 'Ein schwieriges Konzept? Fragen Sie jederzeit den KI-Medizintutor nach klaren, sofortigen Erklärungen und klinischer Entscheidungsfindung.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '4. Klinische Fälle', text: 'Verbessern Sie Ihre diagnostischen Fähigkeiten mit interaktiven klinischen Fällen, die realistische Patientensituationen nachbilden.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '5. Lernkarten', text: 'Mit intelligenten Lernkarten verankern Sie prüfungsrelevantes Wissen schnell und effizient im Langzeitgedächtnis.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '6. Study Lab', text: 'Im Study Lab stehen Ihnen wichtige medizinische Rechner und Labor-Referenzwerte direkt zur Verfügung.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Klinische Schlüsselbegriffe', text: 'Mit Clinical Keywords beherrschen Sie wichtige Prüfungsbegriffe und erkennen typische Krankheitsbilder in Sekunden.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. PDF zu MC-Fragen', text: 'Laden Sie zum Schluss Ihre Vorlesungsnotizen in PDF-to-MCQ hoch und erstellen Sie daraus sofort individuelle Übungsfragen.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' }
+]
+},
+ru: {
+welcomeTitle: '1. Добро пожаловать и обзор',
+welcome: 'Добро пожаловать в CardioraMed. Давайте быстро познакомимся с универсальной платформой для подготовки к медицинским экзаменам.',
+audioUnavailable: 'Озвучивание тура ещё не настроено. Укажите window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT, чтобы включить его.',
+steps: [
+{ title: '2. Банк вопросов', text: 'Начнём с банка вопросов. Практикуйтесь на тысячах важных для экзаменов вопросов USMLE, PLAB, MBBS и MRCP с подробными объяснениями.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. ИИ-репетитор по медицине', text: 'Сложно разобраться в теме? В любое время задайте вопрос ИИ-репетитору и получите понятное объяснение и разбор клинического мышления.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '4. Клинические случаи', text: 'Развивайте диагностические навыки на интерактивных клинических случаях, имитирующих реальные ситуации с пациентами.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '5. Карточки для запоминания', text: 'Используйте карточки, чтобы быстро и эффективно закреплять важные для экзаменов факты в долговременной памяти.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '6. Учебная лаборатория', text: 'В Study Lab собраны необходимые медицинские калькуляторы и справочные диапазоны лабораторных показателей.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Клинические ключевые слова', text: 'Освойте ключевые слова для экзаменов с помощью Clinical Keywords и распознавайте типичные клинические картины за секунды.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. Из PDF в тестовые вопросы', text: 'Наконец, загрузите конспекты лекций в PDF-to-MCQ и мгновенно превратите материалы в персональные тренировочные вопросы.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' }
+]
+},
+tr: {
+welcomeTitle: '1. Hoş geldiniz ve genel bakış',
+welcome: 'CardioraMed’e hoş geldiniz. Tıp sınavlarına hazırlık için hepsi bir arada platformunuzu kısaca tanıyalım.',
+audioUnavailable: 'Eğitim seslendirmesi henüz yapılandırılmadı. Etkinleştirmek için window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT değerini ayarlayın.',
+steps: [
+{ title: '2. Soru bankası', text: 'Önce soru bankasıyla başlayalım. USMLE, PLAB, MBBS ve MRCP sınavlarına yönelik binlerce yüksek verimli soruyu ayrıntılı açıklamalarla çalışın.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. Yapay zekâ tıp eğitmeni', text: 'Zor bir kavramda takıldınız mı? Açık ve hızlı açıklamalar ile klinik akıl yürütme için istediğiniz zaman yapay zekâ tıp eğitmenine sorun.', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '4. Klinik vakalar', text: 'Gerçek hasta senaryolarını canlandıran etkileşimli klinik vakalarla tanı koyma becerilerinizi geliştirin.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '5. Bilgi kartları', text: 'Yüksek verimli bilgileri uzun süreli belleğinize hızlı ve etkili biçimde yerleştirmek için akıllı bilgi kartlarını kullanın.', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '6. Çalışma laboratuvarı', text: 'Çalışma Laboratuvarı’nda temel tıbbi hesaplayıcıları ve laboratuvar referans aralıklarını kolayca bulabilirsiniz.', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. Klinik anahtar kelimeler', text: 'Clinical Keywords ile sınavların önemli ipuçlarını öğrenin ve klasik klinik tabloları saniyeler içinde fark edin.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. PDF’den çoktan seçmeli sorulara', text: 'Son olarak ders notlarınızı PDF-to-MCQ’ye yükleyin ve kendi çalışma materyallerinizi anında kişiselleştirilmiş alıştırma sorularına dönüştürün.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' }
+]
+},
+hi: {
+welcomeTitle: '1. स्वागत और परिचय',
+welcome: 'CardioraMed में आपका स्वागत है। आइए, मेडिकल परीक्षाओं की तैयारी के लिए आपके ऑल-इन-वन प्लेटफ़ॉर्म का छोटा-सा दौरा करें।',
+audioUnavailable: 'ट्यूटोरियल की आवाज़ अभी सेट नहीं है। इसे चालू करने के लिए window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT सेट करें।',
+steps: [
+{ title: '2. प्रश्न बैंक', text: 'सबसे पहले प्रश्न बैंक। USMLE, PLAB, MBBS और MRCP के लिए हज़ारों महत्वपूर्ण प्रश्नों का अभ्यास करें और हर प्रश्न का विस्तृत स्पष्टीकरण पाएँ।', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '3. AI मेडिकल ट्यूटर', text: 'किसी कठिन अवधारणा में अटक गए हैं? स्पष्ट और तुरंत स्पष्टीकरण तथा क्लिनिकल रीजनिंग के लिए कभी भी AI मेडिकल ट्यूटर से पूछें।', target: '[data-nav="tutor"]', view: 'tutor' },
+{ title: '4. क्लिनिकल केस', text: 'वास्तविक मरीज़ों जैसी परिस्थितियों वाले इंटरैक्टिव क्लिनिकल केस से अपनी निदान करने की क्षमता बेहतर बनाएँ।', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '5. फ़्लैशकार्ड', text: 'महत्वपूर्ण तथ्यों को जल्दी और असरदार ढंग से दीर्घकालिक स्मृति में बैठाने के लिए स्मार्ट फ़्लैशकार्ड इस्तेमाल करें।', target: '[data-nav="flashcards"]', view: 'flashcards' },
+{ title: '6. स्टडी लैब', text: 'स्टडी लैब में ज़रूरी मेडिकल कैलकुलेटर और लैब की त्वरित संदर्भ सीमाएँ आसानी से मिलेंगी।', target: '[data-nav="study-lab"]', view: 'study-lab' },
+{ title: '7. क्लिनिकल कीवर्ड', text: 'Clinical Keywords से परीक्षा के अहम संकेतों में महारत पाएँ और आम क्लिनिकल प्रस्तुतियों को कुछ ही सेकंड में पहचानें।', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
+{ title: '8. PDF से MCQ', text: 'अंत में, अपने लेक्चर नोट्स PDF-to-MCQ में अपलोड करें और अपनी पढ़ाई की सामग्री को तुरंत व्यक्तिगत अभ्यास प्रश्नों में बदलें।', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' }
+]
+}
+};
+Object.keys(localizedTutorialContent).forEach(function (key) {
+ labels[key].welcome = localizedTutorialContent[key].welcome;
+ labels[key].welcomeTitle = localizedTutorialContent[key].welcomeTitle;
+ labels[key].audioUnavailable = localizedTutorialContent[key].audioUnavailable;
+ labels[key].steps = localizedTutorialContent[key].steps;
+});
+var tutorialTtsInstructions = {
+ en: 'Speak in a natural, warm British English accent (en-GB), with clear pronunciation and a friendly, measured pace.',
+ ar: 'Speak in natural, conversational Lebanese Arabic (ar-LB), with a warm voice and clear pronunciation.',
+ es: 'Speak in a natural native Spanish accent from Spain (es-ES), with clear pronunciation and a friendly, measured pace.',
+ fr: 'Speak in a natural native French accent from France (fr-FR), with clear pronunciation and a friendly, measured pace.',
+ de: 'Speak in a natural native German accent (de-DE), with clear pronunciation and a friendly, measured pace.',
+ ru: 'Speak in a natural native Russian accent (ru-RU), with clear pronunciation and a friendly, measured pace.',
+ tr: 'Speak in a natural native Turkish accent (tr-TR), with clear pronunciation and a friendly, measured pace.',
+ hi: 'Speak in a natural native Hindi accent (hi-IN), with clear pronunciation and a friendly, measured pace.'
+};
 try { language = localStorage.getItem('cm_lang') || localStorage.getItem('cardioramed_tutorial_language') || 'en'; voiceOn = localStorage.getItem('cardioramed_tutorial_voice') !== 'off'; } catch (e) {}
 if (!labels[language]) language = 'en';
 Object.keys(labels).forEach(function (key) { var option = document.createElement('option'); option.value = key; option.textContent = labels[key].name; languageSelect.appendChild(option); });
 languageSelect.value = language;
-if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = function () { selectedSpeechVoice = chooseNaturalVoice(); }; }
 function copy() { return labels[language] || labels.en; }
-var selectedSpeechVoice = null;
-function chooseNaturalVoice() {
-if (!('speechSynthesis' in window)) return null;
-var voices = window.speechSynthesis.getVoices() || [];
-var code = (langCodes[language] || 'en-GB').toLowerCase();
-var base = code.split('-')[0];
-var matches = voices.filter(function (v) { var lang = String(v.lang || '').toLowerCase(); return lang === code || lang.split('-')[0] === base; });
-if (language === 'en') matches = matches.filter(function (v) { return String(v.lang || '').toLowerCase() === 'en-gb'; });
-if (!matches.length) return null;
-if (language === 'en') {
-var britishNatural = matches.filter(function (v) { return /google uk english|microsoft.*natural.*english \(united kingdom\)|english \(united kingdom\).*natural|siri.*united kingdom/i.test(String(v.name || '')); });
-if (britishNatural.length) return britishNatural[0];
+// Configure the Worker URL at deploy time; keep OpenAI credentials in Worker secrets.
+function configuredTtsEndpoint() {
+var endpoint = window.CARDIORAMED_TUTORIAL_TTS_ENDPOINT;
+return typeof endpoint === 'string' ? endpoint.trim() : '';
 }
-var preferred = matches.filter(function (v) { return /siri|natural|premium|enhanced|microsoft|google|apple/i.test(String(v.name || '')); });
-return (preferred[0] || matches.find(function (v) { return v.localService; }) || matches[0]);
+function releaseTutorialAudio(audio) {
+if (tutorialAudio !== audio) return;
+audio.onended = null;
+audio.onerror = null;
+audio.pause();
+audio.removeAttribute('src');
+audio.load();
+tutorialAudio = null;
+if (tutorialAudioUrl) {
+ URL.revokeObjectURL(tutorialAudioUrl);
+ tutorialAudioUrl = null;
 }
-function speak(value) {
-if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-if (tutorialAudio) { tutorialAudio.pause(); tutorialAudio.currentTime = 0; tutorialAudio = null; }
+}
+function stopTutorialAudio() {
+tutorialAudioRequestId += 1;
+if (tutorialAudioRequest) {
+ tutorialAudioRequest.abort();
+ tutorialAudioRequest = null;
+}
+if (tutorialAudio) releaseTutorialAudio(tutorialAudio);
+}
+async function speak(value) {
+stopTutorialAudio();
 if (!voiceOn) return;
-var generated = generatedAudio[language];
-var generatedIndex = step < 0 ? 0 : step + 1;
-if (generated && generated[generatedIndex]) {
- tutorialAudio = new Audio(generated[generatedIndex] + '?v=1');
- tutorialAudio.preload = 'auto';
- tutorialAudio.volume = 1;
- tutorialAudio.play().catch(function () {
-  tutorialAudio = null;
-  speakWithBrowserVoice(value);
- });
+var endpoint = configuredTtsEndpoint();
+if (!endpoint) {
+ if (!warnedMissingTtsEndpoint) {
+  showToast(copy().audioUnavailable);
+  warnedMissingTtsEndpoint = true;
+ }
  return;
 }
- speakWithBrowserVoice(value);
+var requestId = tutorialAudioRequestId;
+var cacheKey = language + ':' + (step < 0 ? 'welcome' : step);
+var audioBlob = tutorialAudioCache.get(cacheKey);
+if (!audioBlob) {
+ var controller = new AbortController();
+ tutorialAudioRequest = controller;
+ try {
+  var response = await fetch(endpoint, {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify({
+    model: 'gpt-4o-mini-tts',
+    voice: 'coral',
+    input: value,
+    instructions: tutorialTtsInstructions[language],
+    response_format: 'mp3'
+   }),
+   signal: controller.signal
+  });
+  if (!response.ok) throw new Error('Tutorial TTS request failed with status ' + response.status);
+  var contentType = response.headers.get('content-type') || '';
+  if (contentType.indexOf('application/json') !== -1) {
+   var errorPayload = await response.json();
+   throw new Error(errorPayload.error || 'Tutorial TTS endpoint must return MP3 audio.');
+  }
+  audioBlob = await response.blob();
+  if (!audioBlob.size) throw new Error('Tutorial TTS endpoint returned an empty audio file.');
+  if (controller.signal.aborted || requestId !== tutorialAudioRequestId) return;
+  tutorialAudioCache.set(cacheKey, audioBlob);
+ } catch (error) {
+  if (controller.signal.aborted || requestId !== tutorialAudioRequestId) return;
+  tutorialAudioRequest = null;
+  console.error('Tutorial voiceover could not be generated.', error);
+  showToast('Tutorial voiceover could not be loaded. Check the configured TTS Worker endpoint.');
+  return;
+ }
+ if (tutorialAudioRequest === controller) tutorialAudioRequest = null;
 }
-function speakWithBrowserVoice(value) {
-if (!voiceOn || !('speechSynthesis' in window)) return;
-window.speechSynthesis.cancel();
-var utterance = new SpeechSynthesisUtterance(value);
-utterance.lang = langCodes[language] || 'en-GB';
-selectedSpeechVoice = chooseNaturalVoice();
-if (selectedSpeechVoice) utterance.voice = selectedSpeechVoice;
-utterance.rate = language === 'en' ? 0.9 : 0.94;
-utterance.pitch = 1;
-utterance.volume = 1;
-window.speechSynthesis.speak(utterance);
+if (requestId !== tutorialAudioRequestId || !voiceOn || !modal.classList.contains('flex')) return;
+tutorialAudioUrl = URL.createObjectURL(audioBlob);
+tutorialAudio = new Audio(tutorialAudioUrl);
+tutorialAudio.preload = 'auto';
+tutorialAudio.volume = 1;
+var audio = tutorialAudio;
+audio.onended = function () { releaseTutorialAudio(audio); };
+audio.onerror = function () {
+ if (tutorialAudio === audio) {
+  releaseTutorialAudio(audio);
+  showToast('Tutorial voiceover could not be played.');
+ }
+};
+audio.play().catch(function (error) {
+ if (tutorialAudio === audio) {
+  releaseTutorialAudio(audio);
+  console.error('Tutorial audio playback failed.', error);
+  showToast('Tutorial voiceover could not be played.');
+ }
+});
 }
 function clearFocus() {
 if (focusEl) {
@@ -1682,40 +1894,41 @@ function render() {
 var pack = copy();
 clearFocus();
 var welcome = step < 0;
-title.textContent = welcome ? 'Welcome to CardioraMed' : pack.steps[step].title;
+title.textContent = welcome ? pack.welcomeTitle : pack.steps[step].title;
 text.textContent = welcome ? pack.welcome : pack.steps[step].text;
 document.getElementById('tutorialLanguageLabel').textContent = pack.choose;
 languageRow.classList.toggle('hidden', !welcome);
-backBtn.classList.toggle('hidden', welcome || step === 0);
+backBtn.classList.toggle('hidden', welcome);
 backBtn.textContent = pack.back;
 skipBtn.textContent = pack.skip;
 soundText.textContent = voiceOn ? pack.voiceOn : pack.voiceOff;
 nextBtn.textContent = welcome ? pack.start : (step === pack.steps.length - 1 ? pack.finish : pack.next);
-progress.textContent = welcome ? '' : ((step + 1) + ' / ' + pack.steps.length);
+progress.textContent = (step + 2) + ' / ' + (pack.steps.length + 1);
 document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-if (!welcome) {
-if (pack.steps[step].view && typeof switchView === 'function') switchView(pack.steps[step].view);
-focusEl = document.querySelector(pack.steps[step].target);
+var current = welcome
+ ? { view: 'overview', target: '[data-nav="overview"]', text: pack.welcome }
+ : pack.steps[step];
+if (current.view && typeof switchView === 'function') switchView(current.view);
+focusEl = document.querySelector(current.target);
 if (focusEl) {
  focusEl.classList.add('tutorial-focus');
  focusEl.setAttribute('data-tutorial-hint', language === 'ar' ? 'اضغط هنا' : 'Tap here');
  focusEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
 }
-speak(pack.steps[step].text);
-} else speak(pack.welcome);
+speak(current.text);
 }
 function closeTutorial() {
-if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-if (tutorialAudio) { tutorialAudio.pause(); tutorialAudio.currentTime = 0; tutorialAudio = null; }
+stopTutorialAudio();
+tutorialAudioCache.clear();
 clearFocus();
 modal.classList.add('hidden'); modal.classList.remove('flex');
 try { localStorage.setItem('cardioramed_tutorial_seen', 'true'); } catch (e) {}
 }
-function openTutorial() { modal.classList.remove('hidden'); modal.classList.add('flex'); step = -1; render(); }
+function openTutorial() { stopTutorialAudio(); warnedMissingTtsEndpoint = false; modal.classList.remove('hidden'); modal.classList.add('flex'); step = -1; render(); }
 if (replayBtn) replayBtn.addEventListener('click', openTutorial);
 languageSelect.addEventListener('change', function () { language = languageSelect.value; try { localStorage.setItem('cardioramed_tutorial_language', language); } catch (e) {} render(); });
-soundBtn.addEventListener('click', function () { voiceOn = !voiceOn; try { localStorage.setItem('cardioramed_tutorial_voice', voiceOn ? 'on' : 'off'); } catch (e) {} if (!voiceOn) { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); if (tutorialAudio) { tutorialAudio.pause(); tutorialAudio.currentTime = 0; tutorialAudio = null; } } render(); });
-backBtn.addEventListener('click', function () { if (step > 0) { step -= 1; render(); } });
+soundBtn.addEventListener('click', function () { voiceOn = !voiceOn; try { localStorage.setItem('cardioramed_tutorial_voice', voiceOn ? 'on' : 'off'); } catch (e) {} if (!voiceOn) stopTutorialAudio(); render(); });
+backBtn.addEventListener('click', function () { if (step >= 0) { step -= 1; render(); } });
 skipBtn.addEventListener('click', closeTutorial); closeBtn.addEventListener('click', closeTutorial);
 nextBtn.addEventListener('click', function () { if (step < copy().steps.length - 1) { step += 1; render(); } else closeTutorial(); });
 window.cardioraOpenTutorial = openTutorial;
@@ -1975,6 +2188,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • Global Medical Education',
                     heroTitle: 'Learn Smarter. <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Think Clinically.</span> Excel in Medicine.',
                     heroDesc: 'Study smarter with targeted questions, clinical cases, AI tutoring, and lecture-to-quiz tools. Track your progress and turn weak spots into strengths.',
+                    trialSignInCta: 'Sign in to start your 3-day free trial',
                     ctaQbank: 'Start Q-Bank • 3-Day Trial', ctaCases: 'Search / Build Clinical Case', ctaFreePdfs: '14 Free Medical Guides',
                     serviceNotice: "AI-generated content may contain errors. Subscription access is verified after payment. Read the 14 free English study guides in the Study Engine.",
                 },
@@ -1987,6 +2201,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • التعليم الطبي العالمي',
                     heroTitle: 'أتقن الطب بوضوح في <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">جميع مراحل تدريبك السريري</span>',
                     heroDesc: 'منصة مصممة لطلاب الطب حول العالم. تدرّب على أسئلة سريرية بمستويات سهل ومتوسط وصعب (من 1 إلى 40 سؤالاً في 14 تخصصاً طبياً) مع شرح مفصل لكل خيار A–E، وحوّل ملفات PDF إلى ملخصات واختبارات.',
+                    trialSignInCta: 'سجّل الدخول لبدء تجربتك المجانية لمدة ٣ أيام',
                     ctaQbank: 'ابدأ بنك الأسئلة', ctaCases: 'ابحث / أنشئ حالة سريرية', ctaFreePdfs: '14 ملف PDF طبي مجاني',
                     serviceNotice: "ميزات الذكاء الاصطناعي والدفع غير متاحة حاليًا. بنك الأسئلة مجموعة تجريبية ثابتة ومحدودة؛ ملفات PDF الإنجليزية متاحة للتنزيل. ترجمة الواجهة جزئية.",
                 },
@@ -1999,6 +2214,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • Глобальное медицинское образование',
                     heroTitle: 'Осваивайте медицину уверенно на <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">каждом этапе обучения</span>',
                     heroDesc: 'Создано для студентов-медиков по всему миру. Решайте тесты по 14 специальностям (от 1 до 40 вопросов) с разбором вариантов A–E, разбирайте клинические случаи и скачивайте 14 бесплатных PDF-руководств.',
+                    trialSignInCta: 'Войдите, чтобы начать бесплатный трёхдневный пробный период',
                     ctaQbank: 'Начать тесты (5 бесплатно/день)', ctaCases: 'Клинические случаи', ctaFreePdfs: '14 бесплатных PDF',
                     serviceNotice: "Функции ИИ и оплата сейчас недоступны. Банк вопросов — небольшой фиксированный демонстрационный набор; английские PDF доступны для скачивания. Перевод интерфейса частичный.",
                 },
@@ -2011,6 +2227,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • Educación Médica Global',
                     heroTitle: 'Domina la Medicina con Claridad en <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Cada Etapa Clínica</span>',
                     heroDesc: 'Diseñado para estudiantes de medicina en todo el mundo. Practica sesiones de 1 a 40 preguntas en 14 especialidades con explicaciones A–E.',
+                    trialSignInCta: 'Inicia sesión para comenzar tu prueba gratuita de 3 días',
                     ctaQbank: 'Iniciar Banco IA (5 Gratis/Día)', ctaCases: 'Crear Caso Clínico', ctaFreePdfs: '14 PDFs Médicos Gratis',
                     serviceNotice: "Las funciones de IA y los pagos no están disponibles. El banco es una pequeña demo fija; los PDF en inglés se pueden descargar. La traducción de la interfaz es parcial.",
                 },
@@ -2023,6 +2240,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • Éducation Médicale Mondiale',
                     heroTitle: 'Maîtrisez la Médecine à <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Chaque Étape de Formation</span>',
                     heroDesc: 'Conçu pour les étudiants en médecine du monde entier. Entraînez-vous sur 14 spécialités médicales avec explications détaillées A–E.',
+                    trialSignInCta: 'Connectez-vous pour commencer votre essai gratuit de 3 jours',
                     ctaQbank: 'Lancer QCM IA (5 Gratuits/Jour)', ctaCases: 'Créer un Cas Clinique', ctaFreePdfs: '14 PDF Médicaux Gratuits',
                     serviceNotice: "Les fonctions d’IA et les paiements sont indisponibles. La banque de questions est une petite démo fixe ; les PDF anglais sont téléchargeables. La traduction de l’interface est partielle.",
                 },
@@ -2035,6 +2253,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • Globale Medizinische Ausbildung',
                     heroTitle: 'Medizin Sicher Beherrschen in <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Jeder Ausbildungsphase</span>',
                     heroDesc: 'Für Medizinstudierende weltweit entwickelt. Üben Sie 1–40 Fragen aus 14 Fachgebieten mit A–E-Erklärungen und klinischen Fallsimulationen.',
+                    trialSignInCta: 'Melden Sie sich für Ihre kostenlose 3-tägige Testphase an',
                     ctaQbank: 'KI-Fragenbank starten', ctaCases: 'Klinischen Fall erstellen', ctaFreePdfs: '14 Kostenlose PDFs',
                     serviceNotice: "KI-Funktionen und Zahlungen sind derzeit nicht verfügbar. Der Fragenpool ist eine kleine feste Demo; englische PDFs können heruntergeladen werden. Die Übersetzung der Oberfläche ist teilweise.",
                 },
@@ -2047,6 +2266,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • Küresel Tıp Eğitimi',
                     heroTitle: 'Tıbbı Eğitiminizin <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Her Aşamasında Uzmanlaşın</span>',
                     heroDesc: 'Dünya çapındaki tıp öğrencileri için tasarlandı. 14 tıbbi uzmanlık alanında A–E açıklamalı sorular çözün ve klinik vakaları simüle edin.',
+                    trialSignInCta: '3 günlük ücretsiz denemenizi başlatmak için giriş yapın',
                     ctaQbank: 'Soru Bankasını Başlat', ctaCases: 'Klinik Vaka Oluştur', ctaFreePdfs: '14 Ücretsiz Tıbbi PDF',
                     serviceNotice: "Yapay zekâ özellikleri ve ödemeler şu anda kullanılamıyor. Soru bankası küçük ve sabit bir demo setidir; İngilizce PDF’ler indirilebilir. Arayüz çevirisi kısmen tamamlandı.",
                 },
@@ -2059,6 +2279,7 @@ var I18N = {
                     heroBadge: 'CardioraMed • वैश्विक चिकित्सा शिक्षा',
                     heroTitle: 'प्रशिक्षण के हर चरण में <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">चिकित्सा विज्ञान में महारत हासिल करें</span>',
                     heroDesc: 'दुनिया भर के मेडिकल छात्रों के लिए निर्मित। 14 चिकित्सा विशेषज्ञताओं में A–E व्याख्याओं के साथ अभ्यास करें।',
+                    trialSignInCta: '3 दिन का मुफ़्त ट्रायल शुरू करने के लिए साइन इन करें',
                     ctaQbank: 'AI प्रश्न बैंक शुरू करें', ctaCases: 'क्लिनिकल केस बनाएं', ctaFreePdfs: '14 मुफ़्त मेडिकल PDF',
                     serviceNotice: "AI सुविधाएँ और भुगतान अभी उपलब्ध नहीं हैं। प्रश्न बैंक एक छोटा स्थिर डेमो सेट है; अंग्रेज़ी PDF डाउनलोड किए जा सकते हैं। इंटरफ़ेस का अनुवाद आंशिक है.",
                 }
@@ -4453,7 +4674,7 @@ body: '<p><strong>Educational purpose:</strong> CardioraMed provides study tools
 },
 privacy: {
 title: 'Privacy Policy',
-body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, and study progress (XP, Q-Bank history, and flashcards) securely in Firebase.</p><p><strong>2. How We Use Data:</strong> Your data is used solely to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>3. Third-Party Services:</strong> We use Google Firebase for authentication/database storage and Ko-fi for payment processing. We never sell your personal information.</p><p><strong>4. Privacy-friendly analytics:</strong> We use Cloudflare Web Analytics to measure aggregate website usage and performance, such as page visits, device/browser categories, approximate location, and referral information. It is used for site improvement and is not intended to identify anonymous visitors by name or email. Subscription and account information is handled separately through Firebase, Ko-fi, and the CardioraMed payment-verification service.</p>'
+body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, and study progress (XP, Q-Bank history, and flashcards) securely in Firebase.</p><p><strong>2. How We Use Data:</strong> Your account data is used to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>3. Third-Party Services:</strong> We use Google Firebase for authentication/database storage and Ko-fi for payment processing. ECG Trainer images and interpretations are sent through Cloudflare to OpenAI for educational analysis. Upload only synthetic or fully de-identified material; CardioraMed does not save these submissions in study progress. Third-party retention policies may apply. We never sell your personal information.</p><p><strong>4. Privacy-friendly analytics:</strong> We use Cloudflare Web Analytics to measure aggregate website usage and performance, such as page visits, device/browser categories, approximate location, and referral information. It is used for site improvement and is not intended to identify anonymous visitors by name or email. Subscription and account information is handled separately through Firebase, Ko-fi, and the CardioraMed payment-verification service.</p>'
 },
 disclaimer: {
 title: 'Medical Disclaimer',
@@ -5140,6 +5361,8 @@ authModal.classList.add("hidden");
 authModal.classList.remove("flex");
 }
 openAuthBtn.addEventListener("click", () => openAuthModal(false));
+const previewSignInBtn = document.getElementById("previewSignInBtn");
+previewSignInBtn.addEventListener("click", () => openAuthModal(false));
 closeAuthBtn.addEventListener("click", () => {
 closeAuthModal();
 });
@@ -5493,6 +5716,7 @@ if (authSequence !== authStateSequence || auth.currentUser !== user) return;
 
 closeAuthModal();
 openAuthBtn.classList.add("hidden");
+previewSignInBtn.classList.add("hidden");
 userBadgeWrap.classList.remove("hidden");
 signOutBtn.classList.remove("hidden");
 userBadge.textContent = user.displayName || user.email;
@@ -5519,6 +5743,7 @@ window.clearPendingCheckout();
 } else {
 cloudSyncReady = false;
 openAuthBtn.classList.remove("hidden");
+previewSignInBtn.classList.remove("hidden");
 userBadgeWrap.classList.add("hidden");
 signOutBtn.classList.add("hidden");
 if (typeof window.resetCardioraLocalUserState === "function") {

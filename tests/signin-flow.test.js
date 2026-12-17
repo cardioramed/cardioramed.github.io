@@ -33,6 +33,11 @@ const context = {
   authPassword: { value: 'password' },
   authMessage: { textContent: '', style: {} },
   openAuthBtn: { classList: { add() {}, remove() {} } },
+  previewSignInBtn: { classList: {
+    hidden: false,
+    add() { this.hidden = true; },
+    remove() { this.hidden = false; },
+  } },
   userBadgeWrap: { classList: { add() {}, remove() {} } },
   signOutBtn: { classList: { add() {}, remove() {} } },
   userBadge: {},
@@ -79,6 +84,7 @@ async function main() {
   context.reload = async () => { user.emailVerified = true; };
   await handlers.email({ preventDefault() {} });
   assert.equal(modalClosed, 1, 'freshly verified email sign-in completes account setup');
+  assert.equal(context.previewSignInBtn.classList.hidden, true, 'the overview sign-in prompt hides after sign-in');
   assert.equal(context.emailSubmitBtn.disabled, false);
 
   context.auth.currentUser = user;
@@ -95,6 +101,7 @@ async function main() {
   const stale = onAuth(user);
   context.auth.currentUser = null;
   await onAuth(null);
+  assert.equal(context.previewSignInBtn.classList.hidden, false, 'the overview sign-in prompt returns after sign-out');
   release({ allowed: true });
   await stale;
   assert.equal(modalClosed, 1, 'a stale verification cannot sign in after sign-out');
