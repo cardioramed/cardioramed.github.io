@@ -35,6 +35,7 @@ for (const id of [
 assert.equal(elements.ecgCaseLead.textContent, 'II • schematic');
 assert.match(elements.ecgCaseTrace.innerHTML, /<svg/);
 assert.match(elements.ecgCaseTrace.innerHTML, /Synthetic schematic ECG trace/);
+assert.match(elements.ecgCaseTrace.innerHTML, /M 0 82 L \d+ \d+ L \d+ \d+ L \d+ \d+/);
 assert.equal(elements.ecgCaseDetails.classList.hidden, false);
 assert.match(elements.ecgCaseCaveat.textContent, /Important:/);
 assert.match(elements.ecgCaseRecognition.textContent, /P wave/);

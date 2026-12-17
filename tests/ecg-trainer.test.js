@@ -62,8 +62,8 @@ async function main() {
   assert.match(html, /data-nav="ecg-trainer"/);
   assert.match(html, /<section id="view-ecg-trainer"/);
   assert.doesNotMatch(html, /id="ecgTrainerConsent"/);
-  assert.match(html, /By selecting Confirm &amp; review, you confirm it contains no personal information and agree to send it through Cloudflare to OpenAI/);
-  assert.match(html, />Confirm &amp; review with Cardiora AI<\/button>/);
+  assert.doesNotMatch(html, /By selecting Confirm &amp; review/);
+  assert.match(html, />Review with Cardiora AI<\/button>/);
   assert.match(html, /not validated for clinical use/);
   elements.ecgTrainerFile.files = [{ type: 'application/pdf', size: 20 }];
   await submit();
