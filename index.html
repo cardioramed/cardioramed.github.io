@@ -822,6 +822,38 @@ Explain My Mistake →
 <div class="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-900 dark:text-amber-200" role="note">
 <strong>Educational use only.</strong> AI can misread ECGs or miss important findings. This tool is not validated for clinical use and must not be used for diagnosis, treatment or emergencies. Have an appropriate clinician review educational interpretations.
 </div>
+<section id="ecgLearningLibrary" class="surface rounded-3xl p-5 sm:p-6 space-y-4" aria-labelledby="ecgLibraryTitle">
+<div>
+<span class="font-mono text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF]">BUILT-IN • SYNTHETIC TEACHING EXAMPLES</span>
+<h3 id="ecgLibraryTitle" class="font-extrabold text-lg sm:text-xl mt-1">Learn common ECG patterns</h3>
+<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Choose a pattern to view a schematic tracing, recognition clues and the reasoning behind it. These simplified drawings are not real ECGs or diagnostic interpretations.</p>
+</div>
+<div>
+<label for="ecgCaseSelect" class="block text-sm font-bold">Choose a pattern</label>
+<select id="ecgCaseSelect" class="w-full mt-2 px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
+<option value="">Loading examples…</option>
+</select>
+</div>
+<article id="ecgCaseDetails" class="hidden rounded-2xl border border-blue-200 dark:border-cyan-400/25 p-4 space-y-4" aria-live="polite">
+<div>
+<div id="ecgCaseLead" class="font-mono text-[10px] font-bold text-[#0284C7] dark:text-[#00D2FF]"></div>
+<div id="ecgCaseTrace" class="mt-2 space-y-2" aria-label="Synthetic ECG pattern schematic"></div>
+<p class="mt-2 text-[10px] text-slate-500">Illustrative single-lead or paired-lead schematic; not to scale. Real ECG interpretation requires the complete tracing and clinical context.</p>
+</div>
+<p id="ecgCaseSummary" class="text-sm font-semibold"></p>
+<div class="grid sm:grid-cols-2 gap-3">
+<div class="rounded-xl bg-blue-500/5 p-3">
+<h4 class="text-xs font-extrabold uppercase tracking-wide text-[#0284C7] dark:text-[#00D2FF]">How to recognise it</h4>
+<p id="ecgCaseRecognition" class="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-200"></p>
+</div>
+<div class="rounded-xl bg-emerald-500/5 p-3">
+<h4 class="text-xs font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Why this pattern fits</h4>
+<p id="ecgCaseReasoning" class="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-200"></p>
+</div>
+</div>
+<p id="ecgCaseCaveat" class="rounded-xl bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-900 dark:text-amber-200"></p>
+</article>
+</section>
 <form id="ecgTrainerForm" class="surface rounded-3xl p-5 sm:p-6 space-y-4">
 <div>
 <label for="ecgTrainerFile" class="block text-sm font-bold">Educational ECG image</label>
@@ -2153,7 +2185,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function isPreviewAllowedElement(el) {
 if (!el || !window.cardioraAccessLocked) return true;
-return Boolean(el.closest('[data-nav], #trialBanner, #authModal, #studyProfileModal, #tutorialModal, #legalModal, #checkoutModal, header, footer, #openAuthBtn, #previewSignInBtn'));
+return Boolean(el.closest('[data-nav], #trialBanner, #authModal, #studyProfileModal, #tutorialModal, #legalModal, #checkoutModal, #ecgLearningLibrary, header, footer, #openAuthBtn, #previewSignInBtn'));
 }
 function showPreviewLockNotice() {
 showToast('Preview only — start your 3-day free trial or choose a paid plan to use this feature.');
