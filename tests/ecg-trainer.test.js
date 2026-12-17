@@ -60,7 +60,8 @@ async function submit() {
 async function main() {
   assert.match(html, /data-nav="ecg-trainer"/);
   assert.match(html, /<section id="view-ecg-trainer"/);
-  assert.match(html, /Cloudflare Worker and OpenAI/);
+  assert.match(html, /I confirm this ECG is synthetic or de-identified and agree to send it to Cloudflare and OpenAI for educational analysis\./);
+  assert.doesNotMatch(html, /I confirm this image is synthetic or fully de-identified/);
   assert.match(html, /not validated for clinical use/);
   elements.ecgTrainerFile.files = [{ type: 'application/pdf', size: 20 }];
   elements.ecgTrainerConsent.checked = true;
