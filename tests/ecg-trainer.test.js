@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'ecg-trainer.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const ids = [
-  'ecgTrainerForm', 'ecgTrainerFile', 'ecgTrainerInterpretation', 'ecgTrainerConsent',
+  'ecgTrainerForm', 'ecgTrainerFile', 'ecgTrainerInterpretation',
   'ecgTrainerSubmit', 'ecgTrainerClear', 'ecgTrainerStatus', 'ecgTrainerResultWrap',
   'ecgTrainerResult', 'signOutBtn',
 ];
@@ -24,11 +24,11 @@ const elements = Object.fromEntries(ids.map((id) => [id, {
 elements.ecgTrainerForm.reset = () => {
   elements.ecgTrainerFile.files = [];
   elements.ecgTrainerInterpretation.value = '';
-  elements.ecgTrainerConsent.checked = false;
 };
 elements.ecgTrainerForm.reset();
 const requests = [];
 let capabilityEnabled = false;
+let capabilityFailure = null;
 let capabilityWait = null;
 let reviewReply = { mode: 'ecg_vision_v1', reply: '<img onerror=alert(1)> educational feedback' };
 const user = { getIdToken: async () => 'test-token' };
@@ -47,7 +47,8 @@ const context = {
     requests.push({ url, options });
     if (url.endsWith('/ecg-capabilities')) {
       if (capabilityWait) await capabilityWait;
-      return { ok: capabilityEnabled, json: async () => ({ ecgVision: 'v1' }) };
+      if (capabilityFailure) throw capabilityFailure;
+      return { ok: capabilityEnabled, status: capabilityEnabled ? 200 : 404, json: async () => ({ ecgVision: 'v1' }) };
     }
     return { ok: true, json: async () => reviewReply };
   },
@@ -60,21 +61,17 @@ async function submit() {
 async function main() {
   assert.match(html, /data-nav="ecg-trainer"/);
   assert.match(html, /<section id="view-ecg-trainer"/);
-  assert.match(html, /I confirm this ECG is synthetic or de-identified and agree to send it to Cloudflare and OpenAI for educational analysis\./);
-  assert.doesNotMatch(html, /I confirm this image is synthetic or fully de-identified/);
+  assert.doesNotMatch(html, /id="ecgTrainerConsent"/);
+  assert.match(html, /By selecting Confirm &amp; review, you confirm it contains no personal information and agree to send it through Cloudflare to OpenAI/);
+  assert.match(html, />Confirm &amp; review with Cardiora AI<\/button>/);
   assert.match(html, /not validated for clinical use/);
   elements.ecgTrainerFile.files = [{ type: 'application/pdf', size: 20 }];
-  elements.ecgTrainerConsent.checked = true;
   await submit();
   assert.equal(requests.length, 0, 'invalid image types must not be uploaded');
   elements.ecgTrainerFile.files = [{ type: 'image/png', size: 5 * 1024 * 1024 + 1 }];
   await submit();
   assert.equal(requests.length, 0, 'oversized images must not be uploaded');
   elements.ecgTrainerFile.files = [{ type: 'image/png', size: 8 }];
-  elements.ecgTrainerConsent.checked = false;
-  await submit();
-  assert.equal(requests.length, 0, 'an image must not be sent without consent');
-  elements.ecgTrainerConsent.checked = true;
   elements.ecgTrainerInterpretation.value = 'Possible sinus rhythm';
   await submit();
   assert.equal(requests.length, 1, 'an unsupported Worker receives no image');
@@ -96,6 +93,10 @@ async function main() {
   await submit();
   assert.match(elements.ecgTrainerStatus.textContent, /unavailable/);
   assert.equal(elements.ecgTrainerResultWrap.classList.contains('hidden'), true);
+  capabilityFailure = new TypeError('Failed to fetch');
+  await submit();
+  assert.match(elements.ecgTrainerStatus.textContent, /Could not connect to the ECG service/);
+  capabilityFailure = null;
   window.cardioraAccessLocked = true;
   const previous = requests.length;
   await submit();
@@ -105,7 +106,6 @@ async function main() {
   assert.equal(elements.ecgTrainerFile.files.length, 0);
   window.cardioraAccessLocked = false;
   elements.ecgTrainerFile.files = [{ type: 'image/png', size: 8 }];
-  elements.ecgTrainerConsent.checked = true;
   let releaseCapability;
   capabilityWait = new Promise((resolve) => { releaseCapability = resolve; });
   const pending = submit();

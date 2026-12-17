@@ -118,7 +118,6 @@ var form = document.getElementById('ecgTrainerForm');
 if (!form) return;
 var fileInput = document.getElementById('ecgTrainerFile');
 var interpretation = document.getElementById('ecgTrainerInterpretation');
-var consent = document.getElementById('ecgTrainerConsent');
 var submit = document.getElementById('ecgTrainerSubmit');
 var clear = document.getElementById('ecgTrainerClear');
 var status = document.getElementById('ecgTrainerStatus');
@@ -134,7 +133,6 @@ function setBusy(busy) {
 submit.disabled = busy;
 fileInput.disabled = busy;
 interpretation.disabled = busy;
-consent.disabled = busy;
 }
 function reset() {
 requestNumber += 1;
@@ -171,7 +169,6 @@ if (!file || allowedTypes.indexOf(file.type) === -1 || file.size < 1 || file.siz
 status.textContent = 'Choose a PNG or JPEG image between 1 byte and 5 MB.';
 return;
 }
-if (!consent.checked) { status.textContent = 'Please confirm the image is de-identified and accept the processing notice.'; return; }
 var userText = interpretation.value.trim();
 if (userText.length > 1500) { status.textContent = 'Keep your interpretation under 1,500 characters.'; return; }
 var sequence = ++requestNumber;
@@ -181,17 +178,23 @@ setBusy(true);
 result.textContent = '';
 resultWrap.classList.add('hidden');
 status.textContent = 'Checking whether educational ECG analysis is available…';
-var timeout = setTimeout(function () { controller.abort(); }, 90000);
+var timedOut = false;
+var timeout = setTimeout(function () { timedOut = true; controller.abort(); }, 90000);
 try {
 var capabilityResponse = await fetch(window.CARDIORAMED_API_BASE + '/ecg-capabilities', {
 method: 'GET', cache: 'no-store', signal: controller.signal
 });
-if (!capabilityResponse.ok) throw new Error('ECG image analysis is not configured yet. Please try again later.');
-var capability = await capabilityResponse.json();
+if (capabilityResponse.status === 404) throw new Error('ECG image analysis is not configured on the server yet. Please contact support.');
+if (!capabilityResponse.ok) throw new Error('ECG image analysis is temporarily unavailable. Please try again later.');
+var capability;
+try { capability = await capabilityResponse.json(); }
+catch (error) { throw new Error('ECG image analysis is not configured on the server yet. Please contact support.'); }
 if (!capability || capability.ecgVision !== 'v1') throw new Error('ECG image analysis is not configured yet. Please try again later.');
 var dataUrl = await readImage(file);
+if (timedOut) throw new Error('The ECG review timed out. Please try again.');
 if (sequence !== requestNumber || window.currentCardioraUser !== user || window.cardioraAccessLocked) return;
 var token = await user.getIdToken();
+if (timedOut) throw new Error('The ECG review timed out. Please try again.');
 if (sequence !== requestNumber || window.currentCardioraUser !== user || window.cardioraAccessLocked) return;
 status.textContent = 'Sending the educational image for review…';
 var response = await fetch(window.CARDIORAMED_API_BASE, {
@@ -213,8 +216,10 @@ resultWrap.classList.remove('hidden');
 status.textContent = 'Educational feedback ready. Verify it with an appropriate clinician.';
 } catch (error) {
 if (sequence !== requestNumber) return;
-status.textContent = error && error.name === 'AbortError'
+status.textContent = timedOut
 ? 'The ECG review timed out. Please try again.'
+: error && error.name === 'TypeError'
+? 'Could not connect to the ECG service. Check your connection and try again.'
 : (error && error.message ? error.message : 'ECG review failed. Please try again.');
 } finally {
 clearTimeout(timeout);
