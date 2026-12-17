@@ -52,6 +52,7 @@ if (theme === 'dark') document.documentElement.classList.add('dark');
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
+<script defer src="ecg-recording-samples.js"></script>
 <script defer src="ecg-trainer.js"></script>
 <script>
 tailwind.config = {
@@ -824,9 +825,9 @@ Explain My Mistake →
 </div>
 <section id="ecgLearningLibrary" class="surface rounded-3xl p-5 sm:p-6 space-y-4" aria-labelledby="ecgLibraryTitle">
 <div>
-<span class="font-mono text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF]">BUILT-IN • SYNTHETIC TEACHING EXAMPLES</span>
+<span class="font-mono text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF]">BUILT-IN • REAL ECG RECORDINGS</span>
 <h3 id="ecgLibraryTitle" class="font-extrabold text-lg sm:text-xl mt-1">Learn common ECG patterns</h3>
-<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Choose a pattern to view a schematic tracing, recognition clues and the reasoning behind it. These simplified drawings are not real ECGs or diagnostic interpretations.</p>
+<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Explore short excerpts from real, annotated ambulatory ECG recordings, with recognition clues and explanations. This is a small rhythm library, not a collection of 12-lead ECGs for every disease.</p>
 </div>
 <div>
 <label for="ecgCaseSelect" class="block text-sm font-bold">Choose a pattern</label>
@@ -837,8 +838,9 @@ Explain My Mistake →
 <article id="ecgCaseDetails" class="hidden rounded-2xl border border-blue-200 dark:border-cyan-400/25 p-4 space-y-4" aria-live="polite">
 <div>
 <div id="ecgCaseLead" class="font-mono text-[10px] font-bold text-[#0284C7] dark:text-[#00D2FF]"></div>
-<div id="ecgCaseTrace" class="mt-2 space-y-2" aria-label="Synthetic ECG pattern schematic"></div>
-<p class="mt-2 text-[10px] text-slate-500">Illustrative single-lead or paired-lead schematic; not to scale. Real ECG interpretation requires the complete tracing and clinical context.</p>
+<div id="ecgCaseTrace" class="mt-2 space-y-2" aria-label="Real ECG recording excerpt"></div>
+<p class="mt-2 text-[10px] text-slate-500">Each large grid square represents 0.2 seconds horizontally and 0.5 mV vertically. Display size varies by screen. Real ECG interpretation requires the complete tracing and clinical context.</p>
+<p class="mt-2 text-[10px] text-slate-500">Adapted into short single-lead plots from Moody and Mark, <a class="underline" href="https://doi.org/10.13026/C2F305" target="_blank" rel="noopener noreferrer">MIT-BIH Arrhythmia Database v1.0.0, PhysioNet</a>, licensed under <a class="underline" href="https://opendatacommons.org/licenses/by/1-0/" target="_blank" rel="noopener noreferrer">ODC Attribution 1.0</a>. Source annotations identify the rhythms or beats shown; these excerpts and teaching explanations have not been independently clinically validated.</p>
 </div>
 <p id="ecgCaseSummary" class="text-sm font-semibold"></p>
 <div class="grid sm:grid-cols-2 gap-3">
