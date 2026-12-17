@@ -31,16 +31,39 @@ let capabilityEnabled = false;
 let capabilityFailure = null;
 let capabilityWait = null;
 let reviewReply = { mode: 'ecg_vision_v1', reply: '<img onerror=alert(1)> educational feedback' };
+let decodeFailure = false;
+let blobSize = 1024;
+let canvasEncodings = 0;
+let pendingEncoding = null;
+let holdEncoding = false;
+const releasedUrls = [];
 const user = { getIdToken: async () => 'test-token' };
 const window = { currentCardioraUser: user, cardioraAccessLocked: false, CARDIORAMED_API_BASE: 'https://worker.test' };
 class MockFileReader {
-  readAsDataURL() { this.result = 'data:image/png;base64,iVBORw0KGgo='; this.onload(); }
+  readAsDataURL(file) {
+    this.result = file.type === 'image/jpeg' ? 'data:image/jpeg;base64,/9j/' : 'data:image/png;base64,iVBORw0KGgo=';
+    this.onload();
+  }
 }
+class MockImage {
+  constructor() { this.naturalWidth = 5000; this.naturalHeight = 3000; }
+  set src(value) { if (decodeFailure) this.onerror(); else this.onload(); }
+}
+const canvas = {
+  getContext: () => ({ fillRect() {}, drawImage() {} }),
+  toBlob: (callback, type) => {
+    canvasEncodings += 1;
+    if (holdEncoding) pendingEncoding = () => callback({ type, size: blobSize });
+    else callback({ type, size: blobSize });
+  },
+};
 const context = {
   window,
-  document: { getElementById: (id) => elements[id] },
+  document: { getElementById: (id) => elements[id], createElement: (tag) => tag === 'canvas' ? canvas : null },
   AbortController,
   FileReader: MockFileReader,
+  Image: MockImage,
+  URL: { createObjectURL: () => 'blob:test', revokeObjectURL: (url) => releasedUrls.push(url) },
   setTimeout,
   clearTimeout,
   fetch: async (url, options) => {
@@ -68,9 +91,9 @@ async function main() {
   elements.ecgTrainerFile.files = [{ type: 'application/pdf', size: 20 }];
   await submit();
   assert.equal(requests.length, 0, 'invalid image types must not be uploaded');
-  elements.ecgTrainerFile.files = [{ type: 'image/png', size: 5 * 1024 * 1024 + 1 }];
+  elements.ecgTrainerFile.files = [{ type: 'image/png', size: 0 }];
   await submit();
-  assert.equal(requests.length, 0, 'oversized images must not be uploaded');
+  assert.equal(requests.length, 0, 'empty images must not be uploaded');
   elements.ecgTrainerFile.files = [{ type: 'image/png', size: 8 }];
   elements.ecgTrainerInterpretation.value = 'Possible sinus rhythm';
   await submit();
@@ -89,6 +112,32 @@ async function main() {
   });
   assert.equal(elements.ecgTrainerResult.textContent, reviewReply.reply, 'AI content is rendered as text, not HTML');
   assert.equal(elements.ecgTrainerResultWrap.classList.contains('hidden'), false);
+  elements.ecgTrainerFile.files = [{ type: 'image/png', size: 25 * 1024 * 1024 }];
+  await submit();
+  assert.equal(requests.length, 5);
+  assert.equal(JSON.parse(requests[4].options.body).image, 'data:image/jpeg;base64,/9j/');
+  assert.equal(canvasEncodings, 1);
+  assert.deepEqual(releasedUrls, ['blob:test']);
+  assert.match(elements.ecgTrainerStatus.textContent, /compressed.*detail may be reduced/i);
+  decodeFailure = true;
+  await submit();
+  assert.equal(requests.length, 6, 'a decoding failure must not upload an image');
+  assert.match(elements.ecgTrainerStatus.textContent, /Could not decode/);
+  decodeFailure = false;
+  blobSize = 5 * 1024 * 1024;
+  await submit();
+  assert.equal(requests.length, 7, 'images that cannot be compressed must not be sent');
+  assert.match(elements.ecgTrainerStatus.textContent, /Could not compress/);
+  blobSize = 1024;
+  holdEncoding = true;
+  const cancelledCompression = submit();
+  while (!pendingEncoding) await new Promise((resolve) => setTimeout(resolve, 0));
+  elements.signOutBtn.listeners.click();
+  pendingEncoding();
+  await cancelledCompression;
+  assert.equal(requests.length, 8, 'sign-out during compression must not send the image');
+  holdEncoding = false;
+  elements.ecgTrainerFile.files = [{ type: 'image/png', size: 8 }];
   reviewReply = { reply: 'This old Worker ignored the image.' };
   await submit();
   assert.match(elements.ecgTrainerStatus.textContent, /unavailable/);
