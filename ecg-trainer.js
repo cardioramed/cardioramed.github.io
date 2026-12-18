@@ -12,24 +12,36 @@ var realCases = [
 { id:'flutter-222', name:'Atrial flutter', record:'222', start:725, summary:'The source labels this interval as atrial flutter.', recognition:'Look for organised repetitive atrial activity and assess the ventricular response. Flutter waves can be obscured or hard to see in a single lead.', reasoning:'A rapid atrial circuit may produce organised atrial activity, with only some impulses conducted to the ventricles.', caveat:'A short modified-lead excerpt may not show the classic saw-tooth pattern; a full ECG and clinical context are needed.' },
 { id:'vt-223', name:'Bidirectional ventricular tachycardia', record:'223', start:590, summary:'The source identifies this as a slow episode of bidirectional ventricular tachycardia.', recognition:'Look for a rapid sequence of ventricular complexes with alternating morphology. This example is slower than many ventricular tachycardias.', reasoning:'Ventricular activation can alternate in direction, changing the appearance of successive QRS complexes.', caveat:'The source describes this episode as slow; other wide-complex rhythms can mimic VT. Suspected VT requires urgent professional assessment.' },
 { id:'preexcitation-230', name:'Ventricular pre-excitation (WPW pattern)', record:'230', start:6, summary:'The source labels this interval as ventricular pre-excitation.', recognition:'Look for early ventricular activation, potentially visible as a slurred QRS onset; PR and QRS measurements require a complete ECG.', reasoning:'An accessory atrioventricular pathway can activate part of the ventricle earlier than the normal conduction system.', caveat:'A pre-excitation pattern does not by itself establish WPW syndrome. A single modified lead is insufficient for diagnosis.' },
-{ id:'avblock-231', name:'Second-degree AV block (2:1)', record:'231', start:105, summary:'The source labels this interval as second-degree heart block; the record notes describe periods of 2:1 AV block.', recognition:'Look for atrial activity occurring more often than ventricular complexes, with some P waves not followed by QRS complexes.', reasoning:'Some atrial impulses do not conduct to the ventricles, producing fewer ventricular than atrial activations.', caveat:'P waves can be difficult to identify in one lead. A 2:1 pattern alone cannot reliably distinguish Mobitz I from Mobitz II.' },
+{ id:'avblock-231', name:'Second-degree AV block', record:'231', start:105, summary:'The source labels this interval as second-degree heart block. The record includes periods of 2:1 block, but its rhythm label does not specify a ratio for this excerpt.', recognition:'Look for atrial activity occurring more often than ventricular complexes, with some P waves not followed by QRS complexes.', reasoning:'Some atrial impulses do not conduct to the ventricles, producing fewer ventricular than atrial activations.', caveat:'P waves can be difficult to identify in a short strip. A 2:1 pattern alone cannot reliably distinguish Mobitz I from Mobitz II.' },
 { id:'trigeminy-201', name:'Ventricular trigeminy', record:'201', start:670, summary:'The source labels this interval as ventricular trigeminy.', recognition:'Look for a repeating pattern in which a ventricular premature beat follows two other beats; timing and QRS shape can help distinguish the premature beat.', reasoning:'An ectopic ventricular beat recurring approximately every third beat produces the trigeminy pattern.', caveat:'Ectopic beats have varied causes and appearances. Their significance requires clinical assessment.' },
 { id:'lbbb-109', name:'Left bundle branch block', record:'109', start:216, summary:'The source marks the beats in this interval as left bundle branch block.', recognition:'The QRS complexes are broad. Classification also relies on their appearance in other leads, particularly V1 and lateral leads.', reasoning:'Delayed activation through the left-sided conduction system alters the sequence and duration of ventricular depolarisation.', caveat:'This modified lead alone cannot establish left bundle branch block; review the full 12-lead ECG.' },
 { id:'rbbb-118', name:'Right bundle branch block', record:'118', start:10, summary:'The source marks the beats in this interval as right bundle branch block.', recognition:'Assess QRS duration and look for characteristic morphology across V1 and lateral leads; the defining pattern may not appear in this single lead.', reasoning:'Delayed right ventricular activation alters the terminal portion of the QRS complex.', caveat:'This modified lead alone cannot establish right bundle branch block; review the full 12-lead ECG.' },
 { id:'atrial-bigeminy-222', name:'Atrial bigeminy', record:'222', start:677, summary:'The source labels this interval as atrial bigeminy, with alternating normal and premature atrial beats.', recognition:'Look for an early atrial beat after each usual beat; the early P wave can change shape or overlap a preceding wave.', reasoning:'An early atrial impulse recurring after each sinus beat produces atrial bigeminy.', caveat:'The appearance and significance of premature atrial beats vary; a short strip is not a clinical assessment.' },
 { id:'junctional-201', name:'Junctional rhythm', record:'201', start:515, summary:'The source labels this interval as nodal (junctional) rhythm and marks junctional escape beats.', recognition:'Inspect the relationship of atrial activity to QRS complexes; P waves may be absent, inverted or occur near the QRS.', reasoning:'An impulse arising near the AV junction can activate the ventricles when sinus activity does not lead the rhythm.', caveat:'This short excerpt contains other beat types. A complete rhythm assessment requires a longer tracing and clinical context.' }
 ];
+function secondLeadName(item) {
+return item.record === '200' ? '' : item.record === '100' ? 'V5' : 'V1';
+}
 function renderRealCase(item) {
-var samples = ecgRecordingSamples[item.id];
 var lead = document.getElementById('ecgCaseLead');
 var trace = document.getElementById('ecgCaseTrace');
 var details = document.getElementById('ecgCaseDetails');
 if (!lead || !trace || !details) return;
-lead.textContent = 'MIT-BIH record ' + item.record + ' • MLII • ' + item.start + '–' + (item.start + 6) + ' seconds';
+var secondLead = secondLeadName(item);
+lead.textContent = 'MIT-BIH record ' + item.record + ' • MLII' + (secondLead ? ' + ' + secondLead : '') + ' • ' + item.start + '–' + (item.start + 6) + ' seconds';
+var sourceLink = document.getElementById('ecgCaseSource');
+if (sourceLink) sourceLink.href = 'https://physionet.org/physiobank/database/html/mitdbdir/records.htm#' + item.record;
+var strips = [{ name: 'MLII', samples: ecgRecordingSamples[item.id] }];
+if (secondLead) strips.push({ name: secondLead, samples: ecgRecordingSamples[item.id + ':second'] });
+trace.innerHTML = '<div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-white/10 bg-rose-50/70" style="overflow-x:auto">' + strips.map(function (strip, index) {
+var grid = 'ecgGrid' + index;
+var smallGrid = 'ecgSmallGrid' + index;
+var samples = strip.samples;
 var path = samples.map(function (sample, i) {
-return (i ? 'L' : 'M') + (i * 25 / 360).toFixed(3) + ' ' + (25 - sample / 20).toFixed(3);
+return (i ? 'L' : 'M') + (i * 25 / 360).toFixed(3) + ' ' + (30 - sample / 20).toFixed(3);
 }).join(' ');
-trace.innerHTML = '<div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-white/10 bg-rose-50/70"><svg viewBox="0 0 150 50" role="img" aria-label="Real MLII ECG excerpt: ' + item.name + '" style="display:block;width:100%;min-width:600px;height:auto"><defs><pattern id="ecgSmallGrid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#fda4af" stroke-width=".08"/></pattern><pattern id="ecgLargeGrid" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="url(#ecgSmallGrid)"/><path d="M5 0H0V5" fill="none" stroke="#f43f5e" stroke-opacity=".55" stroke-width=".12"/></pattern></defs><rect width="150" height="50" fill="url(#ecgLargeGrid)"/><path d="' + path + '" fill="none" stroke="#991b1b" stroke-width=".22" stroke-linejoin="round"/></svg></div>';
+return '<div style="min-width:600px"><div class="px-2 pt-1 font-mono text-[10px] font-bold text-slate-600">' + strip.name + ' (modified)</div><svg viewBox="0 0 150 60" role="img" aria-label="Real ' + strip.name + ' ECG excerpt: ' + item.name + '" style="display:block;width:100%;height:auto"><defs><pattern id="' + smallGrid + '" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#fda4af" stroke-width=".08"/></pattern><pattern id="' + grid + '" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="url(#' + smallGrid + ')"/><path d="M5 0H0V5" fill="none" stroke="#f43f5e" stroke-opacity=".55" stroke-width=".12"/></pattern></defs><rect width="150" height="60" fill="url(#' + grid + ')"/><path d="' + path + '" fill="none" stroke="#991b1b" stroke-width=".22" stroke-linejoin="round"/></svg></div>';
+}).join('') + '</div>';
 document.getElementById('ecgCaseSummary').textContent = item.summary;
 document.getElementById('ecgCaseRecognition').textContent = item.recognition;
 document.getElementById('ecgCaseReasoning').textContent = item.reasoning;
@@ -37,7 +49,10 @@ document.getElementById('ecgCaseCaveat').textContent = 'Important: ' + item.cave
 details.classList.remove('hidden');
 }
 if (typeof ecgRecordingSamples === 'undefined' || !realCases.every(function (item) {
-return Array.isArray(ecgRecordingSamples[item.id]) && ecgRecordingSamples[item.id].length === 2160;
+var primary = ecgRecordingSamples[item.id];
+var secondary = ecgRecordingSamples[item.id + ':second'];
+return Array.isArray(primary) && primary.length === 2160 &&
+(!secondLeadName(item) || (Array.isArray(secondary) && secondary.length === 2160));
 })) {
 caseSelect.innerHTML = '<option value="">Recordings unavailable — reload to try again</option>';
 caseSelect.disabled = true;
