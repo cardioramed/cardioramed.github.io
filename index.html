@@ -3200,7 +3200,7 @@ var difficultyMatch = !diff || q.diff === diff;
 return specialtyMatch && topicMatch && difficultyMatch;
 });
 for (var i = questions.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = questions[i]; questions[i] = questions[j]; questions[j] = t; }
-if (questions.length < count) throw new Error('Only ' + questions.length + ' Cardiora Bank questions match those filters; requested ' + count + '.');
+if (!questions.length) throw new Error('No Cardiora Bank questions match those filters. Try another specialty, topic, difficulty, or exam style.');
 return questions.slice(0, count);
 });
 }
@@ -3247,6 +3247,11 @@ renderQuestion();
 if (bankMode === 'cardiora') {
 showToast('Loading Cardiora Bank question pack...');
 loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, diff, n).then(function (offlineQuestions) {
+if (offlineQuestions.length < n && !window.confirm('Only ' + offlineQuestions.length + ' Cardiora Bank question' + (offlineQuestions.length === 1 ? '' : 's') + ' match those filters; you requested ' + n + '. Start with the available questions?')) {
+state.qbankGenerating = false; state.activeBlock = null; state.questions = []; renderQuestion();
+showToast('No session started. Change the filters or question count to try again.');
+return;
+}
 state.qbankGenerating = false; state.questions = balanceQbankAnswerPositions(offlineQuestions); state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
 saveCurrentBlockToHistory('In progress');
 startQbankTimer();
