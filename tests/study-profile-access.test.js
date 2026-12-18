@@ -65,7 +65,7 @@ function event(element) {
     stopImmediatePropagation() { this.stopped = true; },
   };
 }
-for (const modal of ['studyProfileModal', 'authModal', 'previewSignInBtn', 'ecgLearningLibrary']) {
+for (const modal of ['studyProfileModal', 'authModal', 'previewSignInBtn', 'ecgLearningLibrary', 'ecgTrainerForm']) {
   const control = target(modal, true);
   for (const type of ['click', 'submit', 'focusin']) {
     const e = event(control);

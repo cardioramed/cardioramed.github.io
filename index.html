@@ -2184,7 +2184,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function isPreviewAllowedElement(el) {
 if (!el || !window.cardioraAccessLocked) return true;
-return Boolean(el.closest('[data-nav], #trialBanner, #authModal, #studyProfileModal, #tutorialModal, #legalModal, #checkoutModal, #ecgLearningLibrary, header, footer, #openAuthBtn, #previewSignInBtn'));
+return Boolean(el.closest('[data-nav], #trialBanner, #authModal, #studyProfileModal, #tutorialModal, #legalModal, #checkoutModal, #ecgLearningLibrary, #ecgTrainerForm, header, footer, #openAuthBtn, #previewSignInBtn'));
 }
 function showPreviewLockNotice() {
 showToast('Preview only — start your 3-day free trial or choose a paid plan to use this feature.');
