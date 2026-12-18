@@ -12,7 +12,7 @@ function extract(start, end) {
   return source.slice(first, last);
 }
 
-async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false } = {}) {
+async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false, dailyUsed = 0, bankMode = 'cardiora' } = {}) {
   const manifest = {
     ...require(path.join(root, 'question-bank/manifest.json')),
     availableByExamStyle: { 'College/MBBS': 5 },
@@ -20,7 +20,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   const prompts = [];
   const messages = [];
   const elements = { qbStem: {}, qbCount: {}, qbTimeLimit: { value: '20' } };
-  const state = { qDailyUsed: 0 };
+  const state = { qDailyUsed: dailyUsed };
   const context = {
     state,
     document: {
@@ -55,7 +55,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
     ${extract('function qbankQuestionMatchesTopics(', '\nfunction refreshQbankModeUI(')}
     ${extract('function loadCardioraBankQuestions(', '\n// PDF Engine Presets')}
   `, context);
-  context.executeQbankGeneration('', count, difficulty, specialty, [], 'College/MBBS', 'cardiora');
+  context.executeQbankGeneration('', count, difficulty, specialty, [], 'College/MBBS', bankMode);
   await new Promise((resolve) => setImmediate(resolve));
   return { state, prompts, messages, elements };
 }
@@ -65,8 +65,16 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.match(result.prompts[0], /Only 2 Cardiora Bank questions.*requested 5/);
   assert.equal(result.state.questions.length, 2);
   assert.equal(result.state.activeBlock.total, 2);
-  assert.equal(result.state.qDailyUsed, 2);
+  assert.equal(result.state.qDailyUsed, 0, 'offline practice does not consume online AI question quota');
   assert.ok(result.state.questions.every((q) => q.diff === 'Medium'));
+
+  result = await runSession({ dailyUsed: 5 });
+  assert.equal(result.state.questions.length, 2, 'Cardiora Bank remains usable after the daily online AI quota is reached');
+  assert.equal(result.state.qDailyUsed, 5, 'offline practice does not consume online AI question quota');
+
+  result = await runSession({ dailyUsed: 5, bankMode: 'online' });
+  assert.equal(result.state.activeBlock, undefined, 'online generation remains capped by the daily quota');
+  assert.match(result.messages[0], /free trial for full Q-Bank access/);
 
   result = await runSession({ confirm: false });
   assert.equal(result.state.activeBlock, null);

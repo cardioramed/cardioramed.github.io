@@ -3216,14 +3216,14 @@ return questions.slice(0, count);
 function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode) {
 if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) { showToast('Resume or End & Save your current block before starting another.'); return; }
 var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
-if (!isPro()) {
+bankMode = bankMode || 'online';
+if (!isPro() && bankMode !== 'cardiora') {
 var rem = Math.max(0, 5 - state.qDailyUsed);
 if (rem <= 0) { syncQuotas(); showToast('Sign in and start your 3-day free trial for full Q-Bank access'); return; }
 if (n > rem) { n = rem; document.getElementById('qbCount').value = String(n); }
 }
 selectedTopics = Array.isArray(selectedTopics) ? selectedTopics : [];
 examStyle = examStyle || (document.getElementById('qbExamStyle') ? document.getElementById('qbExamStyle').value : 'College/MBBS');
-bankMode = bankMode || 'online';
 if (bankMode !== 'cardiora') {
 var aiRemaining = refreshAiQuestionWindow();
 if (aiRemaining <= 0) { syncQuotas(); showToast('50 AI questions used. Try again after your rolling 24-hour window resets.'); return; }
@@ -3264,7 +3264,6 @@ return;
 state.qbankGenerating = false; state.questions = balanceQbankAnswerPositions(offlineQuestions); state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
 saveCurrentBlockToHistory('In progress');
 startQbankTimer();
-if (!isPro()) { state.qDailyUsed += state.questions.length; persistGuestQuota(); }
 syncQuotas(); scheduleCloudSync(); showToast('Loaded ' + state.questions.length + ' Cardiora Bank pack questions');
 }).catch(function (err) {
 state.qbankGenerating = false; state.activeBlock = null; state.questions = []; renderQuestion();
