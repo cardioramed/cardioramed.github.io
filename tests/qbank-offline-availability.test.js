@@ -19,6 +19,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   };
   const prompts = [];
   const messages = [];
+  const aiRequests = [];
   const elements = { qbStem: {}, qbCount: {}, qbTimeLimit: { value: '20' } };
   const state = { qDailyUsed: dailyUsed };
   const context = {
@@ -39,6 +40,15 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
       },
     }),
     isPro: () => false,
+    refreshAiQuestionWindow: () => 50,
+    studentLearningContext: () => '',
+    EXAM_STYLE_GUIDANCE: { 'College/MBBS': 'Medical exams' },
+    queryOnlineMedicalAI: (request) => {
+      aiRequests.push(request);
+      return Promise.resolve(require(path.join(root, 'question-bank/packs/college-mbbs.json')));
+    },
+    parseOnlineJson: (reply) => reply,
+    recordAiQuestionUsage() {},
     inferQbankSpecialty: () => null,
     balanceQbankAnswerPositions: (questions) => questions,
     renderQuestion() {},
@@ -57,26 +67,28 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   `, context);
   context.executeQbankGeneration(topic, count, difficulty, specialty, [], 'College/MBBS', bankMode, exactTopic);
   await new Promise((resolve) => setImmediate(resolve));
-  return { state, prompts, messages, elements };
+  return { state, prompts, messages, elements, aiRequests };
 }
 
 (async () => {
   let result = await runSession();
-  assert.match(result.prompts[0], /Only 2 Cardiora Bank questions.*requested 5/);
-  assert.equal(result.state.questions.length, 2);
-  assert.equal(result.state.activeBlock.total, 2);
+  assert.equal(result.prompts.length, 0);
+  assert.equal(result.state.questions.length, 5);
+  assert.equal(result.state.activeBlock.total, 5);
+  assert.equal(result.state.activeBlock.diff, null);
   assert.equal(result.state.qDailyUsed, 0, 'offline practice does not consume online AI question quota');
-  assert.ok(result.state.questions.every((q) => q.diff === 'Medium'));
+  assert.deepEqual([...new Set(result.state.questions.map((q) => q.diff))].sort(), ['Easy', 'Hard', 'Medium'], 'offline selection includes all matching difficulty levels');
 
   result = await runSession({ dailyUsed: 5 });
-  assert.equal(result.state.questions.length, 2, 'Cardiora Bank remains usable after the daily online AI quota is reached');
+  assert.equal(result.state.questions.length, 5, 'Cardiora Bank remains usable after the daily online AI quota is reached');
   assert.equal(result.state.qDailyUsed, 5, 'offline practice does not consume online AI question quota');
 
   result = await runSession({ dailyUsed: 5, bankMode: 'online' });
   assert.equal(result.state.activeBlock, undefined, 'online generation remains capped by the daily quota');
   assert.match(result.messages[0], /free trial for full Q-Bank access/);
 
-  result = await runSession({ confirm: false });
+  result = await runSession({ count: 6, confirm: false });
+  assert.match(result.prompts[0], /Only 5 Cardiora Bank questions.*requested 6/);
   assert.equal(result.state.activeBlock, null);
   assert.equal(result.state.qDailyUsed, 0);
   assert.match(result.messages.at(-1), /No session started/);
@@ -85,12 +97,18 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.equal(result.prompts.length, 0);
   assert.equal(result.state.questions.length, 2);
 
-  result = await runSession({ count: 1, difficulty: 'Very Hard', veryHardFixture: true });
-  assert.equal(result.state.questions.length, 1);
-  assert.equal(result.state.questions[0].diff, 'Very Hard');
+  result = await runSession({ count: 5, difficulty: 'Very Hard', veryHardFixture: true });
+  assert.equal(result.state.questions.length, 5);
+  assert.ok(result.state.questions.some((q) => q.diff === 'Very Hard'));
+  assert.ok(result.state.questions.some((q) => q.diff !== 'Very Hard'), 'offline ignores a previously selected online difficulty');
   assert.match(source, /data-diff="Very Hard"/);
 
-  result = await runSession({ specialty: 'Cardiology' });
+  result = await runSession({ count: 2, difficulty: 'Hard', bankMode: 'online' });
+  assert.match(result.aiRequests[0].prompt, /Difficulty: Hard\./);
+  assert.equal(result.state.activeBlock.diff, 'Hard');
+  assert.ok(result.state.questions.every((q) => q.diff === 'Hard'));
+
+  result = await runSession({ specialty: 'Surgery' });
   assert.equal(result.prompts.length, 0);
   assert.equal(result.state.activeBlock, null);
   assert.equal(result.state.qDailyUsed, 0);
@@ -104,11 +122,15 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   const availability = {};
   const style = { value: 'College/MBBS' };
   const mode = { value: 'cardiora' };
+  const controls = { classList: { toggle: (name, value) => { controls.hidden = value; } } };
+  const allDifficulties = { classList: { toggle: (name, value) => { allDifficulties.hidden = value; } } };
+  const buttons = [{ disabled: false }, { disabled: false }];
   let resolveManifest;
   const uiContext = {
     document: {
       querySelector: () => mode,
-      getElementById: (id) => ({ qbExamStyle: style, qbBankAvailability: availability, qbBankModeNote: {} })[id],
+      getElementById: (id) => ({ qbExamStyle: style, qbBankAvailability: availability, qbBankModeNote: {}, qbDifficultyControls: controls, qbAllDifficulties: allDifficulties })[id],
+      querySelectorAll: () => buttons,
     },
     readCardioraManifest: () => new Promise((resolve) => { resolveManifest = resolve; }),
     cardioraBankStyleKey: (value) => value,
@@ -116,12 +138,18 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   };
   vm.runInNewContext(extract('function refreshQbankModeUI(', '\nfunction loadCardioraBankQuestions('), uiContext);
   uiContext.refreshQbankModeUI();
+  assert.equal(controls.hidden, true);
+  assert.equal(allDifficulties.hidden, false);
+  assert.ok(buttons.every((button) => button.disabled));
   resolveManifest({ availableByExamStyle: { 'College/MBBS': 5 } });
   await new Promise((resolve) => setImmediate(resolve));
   assert.match(availability.textContent, /^5 in this pack/);
   uiContext.refreshQbankModeUI();
   mode.value = 'online';
   uiContext.refreshQbankModeUI();
+  assert.equal(controls.hidden, false);
+  assert.equal(allDifficulties.hidden, true);
+  assert.ok(buttons.every((button) => !button.disabled));
   resolveManifest({ availableByExamStyle: { 'College/MBBS': 5 } });
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(availability.textContent, '', 'late pack results must not overwrite online mode');

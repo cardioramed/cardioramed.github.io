@@ -552,13 +552,14 @@ Upgrade to Student Pro ($9.99/mo)
 <input type="text" id="qbTopic" placeholder="e.g., Asthma, Stroke, STEMI, DKA..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
 </div>
 <div class="md:col-span-2">
-<label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Difficulty</label>
-<div class="grid grid-cols-2 gap-1.5">
-<button type="button" data-diff="Easy" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Easy</button>
-<button type="button" data-diff="Medium" class="diff-btn py-2.5 rounded-xl bg-[#F59E0B] text-[#050B1A] font-extrabold text-xs cursor-pointer">Medium</button>
-<button type="button" data-diff="Hard" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Hard</button>
-<button type="button" data-diff="Very Hard" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Very Hard</button>
+<label data-i18n="qbDifficulty" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Difficulty</label>
+<div id="qbDifficultyControls" class="grid grid-cols-2 gap-1.5">
+<button type="button" data-diff="Easy" data-i18n="qbEasy" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Easy</button>
+<button type="button" data-diff="Medium" data-i18n="qbMedium" class="diff-btn py-2.5 rounded-xl bg-[#F59E0B] text-[#050B1A] font-extrabold text-xs cursor-pointer">Medium</button>
+<button type="button" data-diff="Hard" data-i18n="qbHard" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Hard</button>
+<button type="button" data-diff="Very Hard" data-i18n="qbVeryHard" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Very Hard</button>
 </div>
+<p id="qbAllDifficulties" data-i18n="qbAllDifficulties" class="hidden text-xs text-slate-500 dark:text-slate-400 py-2.5">All difficulties included</p>
 </div>
 <div class="md:col-span-2">
 <div class="flex items-center justify-between mb-1">
@@ -1499,7 +1500,7 @@ en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'S
 { title: '2. Sign in and save progress', text: "To save your progress, choose Sign In - Up. Continue with Google, or sign in with a verified email address and password. Once you're signed in, your study progress is saved to your account.", target: '#openAuthBtn', view: 'overview' },
 { title: '3. Start your free trial', text: "If you've created a Free account and signed in, you can start the one-off 72-hour free trial from the banner. It gives you full access, doesn't renew, and doesn't include a daily free AI or Q-Bank allowance. You can subscribe at any time before the trial ends.", target: '#trialBanner', view: 'pricing' },
 { title: '4. Choose a plan and pay', text: "On the Pricing page, compare Student Pro, billed monthly, with Clinical Master, billed yearly. Choose a plan, review and accept the four checkout acknowledgements, then continue to Ko-fi. Use the same email address for Ko-fi and CardioraMed; your plan activates automatically once payment is confirmed.", target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '5. Build a Q-Bank session', text: "Choose Online Bank for AI-generated questions when you're connected, or Cardiora Bank for offline question packs. Pick a specialty, search or select topics, choose a difficulty and between 1 and 40 questions, then set the exam style and choose Tutor or Timed mode. Start your session, answer and submit each question, then review the explanations. Paused and completed blocks are saved in your history.", target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '5. Build a Q-Bank session', text: "Choose Online Bank for AI-generated questions when you're connected, or Cardiora Bank for offline question packs. Pick a specialty, search or select topics, and choose between 1 and 40 questions. Difficulty can be selected in Online Bank; Cardiora Bank includes all difficulties. Set the exam style and choose Tutor or Timed mode. Start your session, answer and submit each question, then review the explanations. Paused and completed blocks are saved in your history.", target: '[data-nav="qbank"]', view: 'qbank' },
 { title: '6. Work through Clinical Cases', text: "Choose a sample case, or search for a condition or topic. Review the presentation, examination and test results, then select your diagnosis and immediate management. Submit your choices to see the debrief; if you miss something, Explain My Mistake can help you understand why. These are learning simulations, not advice for caring for a real patient.", target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '7. Review Clinical Keywords', text: "Search for a condition or choose a suggested topic to review key clues, how the condition works, useful tests and first-line management. You'll also find complications and common exam pitfalls. It's a study resource, so check clinical guidance against current trusted sources.", target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Track weaknesses and review errors', text: "Weakness & Error Review brings together questions you've missed and topics to revisit. Read the quick review, then choose Practice Weakest System to start focused Q-Bank practice. AI Error Explainer can help you spot the clue you missed and understand your reasoning.", target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
@@ -1517,7 +1518,7 @@ ar: { name: 'العربية', start: 'ابدأ الجولة', next: 'التال�
 { title: '٣. افهم Free وPro وMaster', text: 'حساب Free يستطيع معاينة المنصة. Student Pro هو الاشتراك الشهري. Clinical Master هو الاشتراك السنوي. سيظهر اسم الخطة فوق اسم الحساب بعد انتهاء فحص الاشتراك.', target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '٤. فعّل Free Trial بالطريقة الصحيحة', text: 'التجربة تظهر فقط لحساب Free مسجّل الدخول ولم يستخدم التجربة سابقاً. بعد الدخول اضغط Start 3 Days Free Trial من الشريط الظاهر. التجربة مدتها 72 ساعة. حسابات Pro وMaster لا تحتاج التجربة ولا تضغطها.', target: '#trialBanner', view: 'pricing' },
 { title: '٥. ادفع عن طريق Ko-fi', text: 'من Pricing اختر Student Pro أو Clinical Master، وافق على مربعات الموافقة الأربعة، ثم اضغط Pay with Ko-fi. استخدم نفس البريد في Ko-fi وCardioraMed. بعد تأكيد الدفع يتم الفحص تلقائياً؛ لا تضغط Verify Payment بشكل متكرر.', target: '#coSwitchPro', view: 'pricing' },
-{ title: '٦. استخدم بنك الأسئلة الطبي', text: 'افتح Q-Bank، اختر التخصص والموضوع والصعوبة وعدد الأسئلة من 1 إلى 40. اختر Tutor أو Timed، اضغط Generate، أجب عن الأسئلة، ثم Submit واقرأ شرح الخيارات من A إلى E.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '٦. استخدم بنك الأسئلة الطبي', text: 'افتح Q-Bank، واختر التخصص والموضوع وعدد الأسئلة من 1 إلى 40. يمكن اختيار الصعوبة في Online Bank، أما Cardiora Bank فيشمل جميع مستويات الصعوبة. اختر Tutor أو Timed، اضغط Generate، أجب عن الأسئلة، ثم Submit واقرأ شرح الخيارات من A إلى E.', target: '[data-nav="qbank"]', view: 'qbank' },
 { title: '٧. تدرّب على التفكير السريري', text: 'من Clinical Cases ابحث عن حالة أو ابنِ حالة جديدة واقرأ قصة المريض خطوة بخطوة. Clinical Keywords للمراجعة السريعة، وWeakness and Error Review لإعادة دراسة المفاهيم التي أخطأت بها.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '٨. ادرس من PDF واستخدم الذكاء الاصطناعي', text: 'حوّل ملف PDF أو ملاحظاتك إلى ملخص أو اختبار أو بطاقات من PDF Engine. افتح AI Tutor لطرح سؤال واضح وأسئلة متابعة. محتوى الذكاء الاصطناعي تعليمي، فتحقق من المعلومات الطبية المهمة من مراجع موثوقة.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
 { title: '٩. استخدم Study Lab والبطاقات', text: 'يوفر Study Lab مؤقت تركيز وتدريباً منظماً. اضغط بطاقات 3D لقلبها وحاول تذكر الإجابة قبل كشفها. استخدم Courses لتنظيم المواضيع وReferences لمراجعة المصادر.', target: '[data-nav="study-lab"]', view: 'study-lab' },
@@ -1528,7 +1529,7 @@ es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás'
 { title: '2. Inicia sesión y guarda tu progreso', text: 'Pulsa Sign In - Up y continúa con Google o con un correo verificado y una contraseña. Al iniciar sesión, tu progreso se guarda en tu cuenta.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Activa la prueba gratuita', text: 'Una cuenta Free nueva y con sesión iniciada puede elegir Start 3 Days Free Trial en el aviso de prueba. Así comienzan 72 horas de acceso completo, una sola vez. No hay una cuota diaria gratuita de IA o del banco de preguntas, y puedes suscribirte antes de que termine la prueba.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Elige un plan y paga', text: 'En Pricing puedes comparar Student Pro, con facturación mensual, y Clinical Master, con facturación anual. Elige un plan, revisa y acepta las cuatro confirmaciones del pago y continúa a Ko-fi. Usa el mismo correo en Ko-fi y CardioraMed; el acceso se activa cuando se confirma el pago.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '5. Configura una sesión de Q-Bank', text: 'Elige Online Bank para preguntas generadas con IA cuando tengas conexión o Cardiora Bank para sus paquetes sin conexión. Selecciona especialidad, tema, dificultad y entre 1 y 40 preguntas; después elige el modo Tutor o Timed y el estilo de examen. Genera la sesión, responde y revisa las explicaciones A–E. Los bloques pausados o terminados se guardan en el historial.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '5. Configura una sesión de Q-Bank', text: 'Elige Online Bank para preguntas generadas con IA cuando tengas conexión o Cardiora Bank para sus paquetes sin conexión. Selecciona especialidad, tema y entre 1 y 40 preguntas. La dificultad se elige en Online Bank; Cardiora Bank incluye todos los niveles. Después elige el modo Tutor o Timed y el estilo de examen. Genera la sesión, responde y revisa las explicaciones A–E. Los bloques pausados o terminados se guardan en el historial.', target: '[data-nav="qbank"]', view: 'qbank' },
 { title: '6. Practica con Clinical Cases', text: 'Abre un caso de muestra o busca una enfermedad o tema para crear otro. Revisa la presentación, la exploración y los resultados disponibles; después selecciona un diagnóstico y una conducta inmediata, y envía tus decisiones. Lee la revisión final y usa Explain My Mistake para analizar un error. Son simulaciones educativas, no consejos para tratar pacientes.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '7. Repasa Clinical Keywords', text: 'Escribe una enfermedad o elige un tema rápido para revisar pistas importantes, fisiopatología, pruebas diagnósticas, manejo de primera línea, complicaciones y trampas frecuentes de examen. Comprueba las decisiones clínicas con guías actuales.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Revisa tus puntos débiles y errores', text: 'Weakness & Error Review resume las preguntas de Q-Bank que fallaste y los temas que conviene repasar. Lee la perla de revisión y pulsa Practice Weakest System para practicar ese sistema en Q-Bank. AI Error Explainer te ayuda a identificar la pista que pasaste por alto y el razonamiento del error.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
@@ -1545,7 +1546,7 @@ fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', sk
 { title: '2. Se connecter et enregistrer sa progression', text: 'Choisissez Sign In - Up, puis connectez-vous avec Google ou une adresse e-mail vérifiée et un mot de passe. Votre progression est alors enregistrée dans votre compte.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Démarrer l’essai gratuit', text: 'Un nouveau compte Free connecté peut sélectionner Start 3 Days Free Trial dans la bannière. Cela lance une seule période de 72 heures avec accès complet. Il n’existe pas de quota quotidien gratuit pour l’IA ou la banque de questions ; vous pouvez vous abonner avant la fin de l’essai.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Choisir une formule et payer', text: 'Dans Pricing, comparez Student Pro, facturé chaque mois, et Clinical Master, facturé chaque année. Choisissez une formule, lisez et cochez les quatre confirmations, puis poursuivez vers Ko-fi. Utilisez la même adresse e-mail sur Ko-fi et CardioraMed ; l’accès correspondant est activé après confirmation du paiement.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '5. Préparer une session Q-Bank', text: 'Choisissez Online Bank pour des questions générées par l’IA avec connexion, ou Cardiora Bank pour ses séries hors ligne. Sélectionnez une spécialité, un thème, une difficulté et de 1 à 40 questions, puis le mode Tutor ou Timed et un style d’examen. Générez la session, répondez et consultez les explications A–E. Les blocs mis en pause ou terminés sont conservés dans l’historique.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '5. Préparer une session Q-Bank', text: 'Choisissez Online Bank pour des questions générées par l’IA avec connexion, ou Cardiora Bank pour ses séries hors ligne. Sélectionnez une spécialité, un thème et de 1 à 40 questions. La difficulté se choisit dans Online Bank ; Cardiora Bank inclut tous les niveaux. Choisissez ensuite le mode Tutor ou Timed et un style d’examen. Générez la session, répondez et consultez les explications A–E. Les blocs mis en pause ou terminés sont conservés dans l’historique.', target: '[data-nav="qbank"]', view: 'qbank' },
 { title: '6. Travailler les cas cliniques', text: 'Choisissez un cas proposé ou recherchez une maladie ou un sujet pour en créer un. Étudiez la présentation, l’examen et les résultats disponibles, puis sélectionnez un diagnostic et une conduite immédiate avant d’envoyer vos décisions. Lisez le débriefing et utilisez Explain My Mistake pour analyser une erreur. Ces simulations sont pédagogiques et ne remplacent pas les soins aux patients.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '7. Réviser Clinical Keywords', text: 'Saisissez une maladie ou choisissez un sujet rapide pour revoir les indices importants, la physiopathologie, les examens diagnostiques, la prise en charge de première intention, les complications et les pièges d’examen. Vérifiez les décisions cliniques à l’aide de recommandations à jour.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Suivre ses points faibles et ses erreurs', text: 'Weakness & Error Review récapitule les questions Q-Bank manquées et les notions à revoir. Consultez la fiche de révision, puis choisissez Practice Weakest System pour lancer un entraînement ciblé. AI Error Explainer aide à retrouver l’indice oublié et le raisonnement qui explique l’erreur.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
@@ -1562,7 +1563,7 @@ de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', s
 { title: '2. Anmelden und Lernfortschritt speichern', text: 'Wählen Sie Sign In - Up und melden Sie sich mit Google oder einer bestätigten E-Mail-Adresse und einem Passwort an. Ihr Lernfortschritt wird dann mit Ihrem Konto gespeichert.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Kostenlose Testphase starten', text: 'Ein neues, angemeldetes Free-Konto kann im Testphasen-Hinweis Start 3 Days Free Trial wählen. Dadurch beginnt einmalig ein 72-stündiger Vollzugriff. Es gibt kein tägliches kostenloses KI- oder Fragenbank-Kontingent. Sie können schon während der Testphase ein Abo abschließen.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Tarif auswählen und bezahlen', text: 'Unter Pricing vergleichen Sie Student Pro mit monatlicher Abrechnung und Clinical Master mit jährlicher Abrechnung. Wählen Sie einen Tarif, lesen und bestätigen Sie alle vier Hinweise und fahren Sie zu Ko-fi fort. Verwenden Sie bei Ko-fi und CardioraMed dieselbe E-Mail-Adresse; nach der Zahlungsbestätigung wird der passende Zugriff automatisch aktiviert.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '5. Eine Q-Bank-Sitzung einrichten', text: 'Wählen Sie Online Bank für KI-generierte Fragen mit Internetverbindung oder Cardiora Bank für die gespeicherten Offline-Fragenpakete. Legen Sie Fachgebiet, Thema, Schwierigkeitsgrad und 1 bis 40 Fragen fest; wählen Sie danach Tutor- oder Zeitmodus und Prüfungsstil. Starten Sie die Sitzung, beantworten Sie die Fragen und lesen Sie die A–E-Erklärungen. Pausierte und abgeschlossene Blöcke finden Sie im Verlauf.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '5. Eine Q-Bank-Sitzung einrichten', text: 'Wählen Sie Online Bank für KI-generierte Fragen mit Internetverbindung oder Cardiora Bank für die gespeicherten Offline-Fragenpakete. Legen Sie Fachgebiet, Thema und 1 bis 40 Fragen fest. Der Schwierigkeitsgrad ist nur in Online Bank wählbar; Cardiora Bank umfasst alle Stufen. Wählen Sie Tutor- oder Zeitmodus und Prüfungsstil. Starten Sie die Sitzung, beantworten Sie die Fragen und lesen Sie die A–E-Erklärungen. Pausierte und abgeschlossene Blöcke finden Sie im Verlauf.', target: '[data-nav="qbank"]', view: 'qbank' },
 { title: '6. Klinische Fälle bearbeiten', text: 'Wählen Sie einen Beispielfall oder suchen Sie nach einer Krankheit oder einem Thema, um einen Fall zu erstellen. Prüfen Sie Vorstellung, Untersuchung und verfügbare Befunde; wählen Sie anschließend Diagnose und unmittelbares Vorgehen und senden Sie Ihre Entscheidungen ab. Lesen Sie die Nachbesprechung und nutzen Sie Explain My Mistake, um Fehler zu analysieren. Die Fälle sind Lernsimulationen und keine Patientenversorgung.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '7. Clinical Keywords wiederholen', text: 'Geben Sie eine Krankheit ein oder wählen Sie ein Schnellthema, um wichtige Hinweise, Pathophysiologie, diagnostische Tests, Erstlinienbehandlung, Komplikationen und typische Prüfungsfallen zu wiederholen. Prüfen Sie klinische Entscheidungen anhand aktueller Leitlinien.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Schwächen und Fehler überprüfen', text: 'Weakness & Error Review fasst verpasste Q-Bank-Fragen und Themen zum Wiederholen zusammen. Lesen Sie den Merksatz und starten Sie mit Practice Weakest System ein gezieltes Training. AI Error Explainer hilft Ihnen, den übersehenen Hinweis und den Denkfehler hinter einer falschen Antwort zu erkennen.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
@@ -1579,7 +1580,7 @@ ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', 
 { title: '2. Войдите и сохраните прогресс', text: 'Нажмите Sign In - Up и войдите через Google или подтверждённую электронную почту и пароль. Прогресс обучения будет сохранён в аккаунте.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Запустите бесплатный пробный период', text: 'Новый аккаунт Free после входа может нажать Start 3 Days Free Trial в баннере. Так один раз запускается полный доступ на 72 часа. Ежедневной бесплатной квоты AI или Q-Bank нет; оформить подписку можно и до окончания пробного периода.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Выберите план и оплатите', text: 'В разделе Pricing сравните Student Pro с ежемесячной оплатой и Clinical Master с ежегодной оплатой. Выберите план, прочитайте и подтвердите все четыре пункта, затем перейдите в Ko-fi. Используйте один и тот же адрес почты в Ko-fi и CardioraMed; доступ активируется после подтверждения платежа.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '5. Настройте сессию Q-Bank', text: 'Выберите Online Bank для вопросов, создаваемых ИИ при подключении к сети, или Cardiora Bank для готовых офлайн-пакетов. Укажите специальность, тему, сложность и от 1 до 40 вопросов, затем выберите режим Tutor или Timed и стиль экзамена. Сгенерируйте сессию, ответьте на вопросы и изучите объяснения A–E. Приостановленные и завершённые блоки сохраняются в истории.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '5. Настройте сессию Q-Bank', text: 'Выберите Online Bank для вопросов, создаваемых ИИ при подключении к сети, или Cardiora Bank для готовых офлайн-пакетов. Укажите специальность, тему и от 1 до 40 вопросов. Сложность выбирается только в Online Bank; Cardiora Bank включает все уровни. Затем выберите режим Tutor или Timed и стиль экзамена. Сгенерируйте сессию, ответьте на вопросы и изучите объяснения A–E. Приостановленные и завершённые блоки сохраняются в истории.', target: '[data-nav="qbank"]', view: 'qbank' },
 { title: '6. Разберите клинические случаи', text: 'Выберите пример или найдите заболевание/тему, чтобы создать случай. Изучите жалобы, осмотр и доступные результаты, затем выберите диагноз и первоочередную тактику и отправьте ответы. Прочитайте разбор и нажмите Explain My Mistake, чтобы понять ошибку. Это учебные симуляции, а не рекомендации по лечению пациентов.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '7. Повторите Clinical Keywords', text: 'Введите заболевание или выберите быструю тему, чтобы повторить важные признаки, патофизиологию, диагностические тесты, первую линию лечения, осложнения и типичные экзаменационные ловушки. Клинические решения сверяйте с актуальными рекомендациями.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Отслеживайте слабые места и ошибки', text: 'Weakness & Error Review показывает пропущенные вопросы Q-Bank и темы для повторения. Прочитайте краткую подсказку и нажмите Practice Weakest System, чтобы потренировать нужную систему. AI Error Explainer помогает найти упущенный признак и понять ход рассуждений при неверном ответе.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
@@ -1596,7 +1597,7 @@ tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', ski
 { title: '2. Giriş yapın ve ilerlemenizi kaydedin', text: 'Sign In - Up seçeneğine basıp Google ile veya doğrulanmış e-posta ve parolanızla giriş yapın. Çalışma ilerlemeniz hesabınıza kaydedilir.', target: '#openAuthBtn', view: 'overview' },
 { title: '3. Ücretsiz denemeyi başlatın', text: 'Yeni ve oturum açmış bir Free hesap, deneme bandındaki Start 3 Days Free Trial düğmesini seçebilir. Bu, bir kez olmak üzere 72 saatlik tam erişim başlatır. Günlük ücretsiz AI veya Q-Bank kotası yoktur; deneme bitmeden de abonelik alabilirsiniz.', target: '#trialBanner', view: 'pricing' },
 { title: '4. Plan seçip ödeme yapın', text: 'Pricing bölümünde aylık ücretli Student Pro ile yıllık ücretli Clinical Master planlarını karşılaştırın. Bir plan seçin, dört onay kutusunu okuyup işaretleyin ve Ko-fi’ye geçin. Ko-fi ve CardioraMed’de aynı e-posta adresini kullanın; ödeme doğrulanınca ilgili erişim otomatik etkinleşir.', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '5. Q-Bank oturumu oluşturun', text: 'İnternet bağlantısıyla AI tarafından üretilen sorular için Online Bank’i, çevrimdışı hazır soru paketleri için Cardiora Bank’i seçin. Uzmanlık, konu, zorluk ve 1–40 arası soru sayısını belirleyin; ardından Tutor veya Timed modu ile sınav stilini seçin. Oturumu oluşturun, soruları yanıtlayın ve A–E açıklamalarını inceleyin. Duraklatılan ve tamamlanan bloklar geçmişe kaydedilir.', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '5. Q-Bank oturumu oluşturun', text: 'İnternet bağlantısıyla AI tarafından üretilen sorular için Online Bank’i, çevrimdışı hazır soru paketleri için Cardiora Bank’i seçin. Uzmanlık, konu ve 1–40 arası soru sayısını belirleyin. Zorluk yalnızca Online Bank’te seçilir; Cardiora Bank tüm seviyeleri içerir. Ardından Tutor veya Timed modu ile sınav stilini seçin. Oturumu oluşturun, soruları yanıtlayın ve A–E açıklamalarını inceleyin. Duraklatılan ve tamamlanan bloklar geçmişe kaydedilir.', target: '[data-nav="qbank"]', view: 'qbank' },
 { title: '6. Clinical Cases ile vaka çözün', text: 'Örnek bir vaka seçin veya bir hastalık/konu arayarak yeni vaka oluşturun. Başvuruyu, muayeneyi ve mevcut sonuçları inceleyin; ardından tanı ile ilk yönetim adımını seçip kararlarınızı gönderin. Son değerlendirmeyi okuyun ve hatanızı incelemek için Explain My Mistake seçeneğini kullanın. Bunlar eğitim simülasyonlarıdır, hasta bakım önerisi değildir.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '7. Clinical Keywords bölümünü kullanın', text: 'Bir hastalık yazın veya hızlı konu seçin; önemli ipuçlarını, patofizyolojiyi, tanı testlerini, ilk basamak yönetimini, komplikasyonları ve sınav tuzaklarını gözden geçirin. Klinik kararları güncel kaynaklarla doğrulayın.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Zayıf alan ve hatalarınızı izleyin', text: 'Weakness & Error Review, kaçırdığınız Q-Bank sorularını ve tekrar etmeniz gereken konuları özetler. Hızlı tekrar notunu okuyup Practice Weakest System ile hedefli soru çözümüne geçin. AI Error Explainer, gözden kaçan ipucunu ve yanlış seçimin arkasındaki düşünceyi anlamanıza yardımcı olur.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
@@ -1613,7 +1614,7 @@ hi: { name: 'हिन्दी', start: 'टूर शुरू करें', 
 { title: '2. साइन इन करें और प्रगति सेव करें', text: 'Sign In - Up चुनें और Google या सत्यापित ईमेल व पासवर्ड से प्रवेश करें। आपकी पढ़ाई की प्रगति अकाउंट में सेव होती है।', target: '#openAuthBtn', view: 'overview' },
 { title: '3. मुफ़्त ट्रायल शुरू करें', text: 'नया, साइन-इन किया हुआ Free अकाउंट ट्रायल बैनर में Start 3 Days Free Trial चुन सकता है। इससे एक बार के लिए 72 घंटे का पूरा एक्सेस शुरू होता है। AI या Q-Bank की रोज़ की मुफ़्त सीमा नहीं है; ट्रायल खत्म होने से पहले भी सदस्यता ली जा सकती है।', target: '#trialBanner', view: 'pricing' },
 { title: '4. प्लान चुनें और भुगतान करें', text: 'Pricing में मासिक Student Pro और वार्षिक Clinical Master की तुलना करें। प्लान चुनें, चारों सहमति बॉक्स पढ़कर स्वीकार करें और Ko-fi पर आगे बढ़ें। Ko-fi और CardioraMed पर एक ही ईमेल इस्तेमाल करें; भुगतान की पुष्टि के बाद सही एक्सेस अपने-आप सक्रिय होगा।', target: '[data-nav="pricing"]', view: 'pricing' },
-{ title: '5. Q-Bank सत्र बनाएँ', text: 'कनेक्शन होने पर AI प्रश्नों के लिए Online Bank या ऑफ़लाइन प्रश्न-पैक के लिए Cardiora Bank चुनें। Specialty, topic, difficulty और 1–40 प्रश्न तय करें; फिर Tutor या Timed mode और exam style चुनें। सत्र बनाएँ, उत्तर दें और A–E की व्याख्याएँ पढ़ें। रोके या पूरे किए गए blocks history में सेव रहते हैं।', target: '[data-nav="qbank"]', view: 'qbank' },
+{ title: '5. Q-Bank सत्र बनाएँ', text: 'कनेक्शन होने पर AI प्रश्नों के लिए Online Bank या ऑफ़लाइन प्रश्न-पैक के लिए Cardiora Bank चुनें। Specialty, topic और 1–40 प्रश्न तय करें। Difficulty केवल Online Bank में चुनी जाती है; Cardiora Bank में सभी स्तर शामिल हैं। फिर Tutor या Timed mode और exam style चुनें। सत्र बनाएँ, उत्तर दें और A–E की व्याख्याएँ पढ़ें। रोके या पूरे किए गए blocks history में सेव रहते हैं।', target: '[data-nav="qbank"]', view: 'qbank' },
 { title: '6. Clinical Cases हल करें', text: 'एक sample case चुनें या किसी बीमारी/विषय को खोजकर केस बनाएँ। रोगी की प्रस्तुति, जाँच और उपलब्ध नतीजे पढ़ें; फिर diagnosis और तुरंत की management चुनकर जवाब जमा करें। debrief पढ़ें और गलती समझने के लिए Explain My Mistake चुनें। ये शैक्षिक सिमुलेशन हैं, मरीज के इलाज की सलाह नहीं।', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '7. Clinical Keywords दोहराएँ', text: 'किसी बीमारी का नाम लिखें या quick topic चुनें। महत्वपूर्ण clues, pathophysiology, diagnostic tests, first-line management, complications और आम exam traps देखें। क्लिनिकल निर्णयों को वर्तमान और भरोसेमंद दिशानिर्देशों से जाँचें।', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. कमजोर विषय और गलतियाँ देखें', text: 'Weakness & Error Review छूटे हुए Q-Bank सवाल और दोहराने योग्य विषय दिखाता है। rapid-review pearl पढ़ें और Practice Weakest System से उस system पर अभ्यास करें। AI Error Explainer छूटा हुआ clue और गलत जवाब के पीछे की सोच समझने में मदद करता है।', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
@@ -2325,6 +2326,20 @@ hi: 'एआई सारांश उपलब्ध नहीं है या 
 Object.keys(packAssociationTranslations).forEach(function (lang) {
 var words = packAssociationTranslations[lang];
 Object.assign(I18N[lang], { packAssociationNote: words[0], packSubject: words[1], packTopic: words[2], packSaveAssociation: words[3] });
+});
+var qbankDifficultyTranslations = {
+en: ['Difficulty', 'Easy', 'Medium', 'Hard', 'Very Hard', 'All difficulties included'],
+ar: ['الصعوبة', 'سهل', 'متوسط', 'صعب', 'صعب جداً', 'تشمل جميع مستويات الصعوبة'],
+es: ['Dificultad', 'Fácil', 'Media', 'Difícil', 'Muy difícil', 'Incluye todos los niveles de dificultad'],
+fr: ['Difficulté', 'Facile', 'Moyen', 'Difficile', 'Très difficile', 'Tous les niveaux de difficulté sont inclus'],
+de: ['Schwierigkeit', 'Leicht', 'Mittel', 'Schwer', 'Sehr schwer', 'Alle Schwierigkeitsgrade enthalten'],
+ru: ['Сложность', 'Легко', 'Средне', 'Сложно', 'Очень сложно', 'Включены все уровни сложности'],
+tr: ['Zorluk', 'Kolay', 'Orta', 'Zor', 'Çok zor', 'Tüm zorluk seviyeleri dahil'],
+hi: ['कठिनाई', 'आसान', 'मध्यम', 'कठिन', 'बहुत कठिन', 'सभी कठिनाई स्तर शामिल हैं']
+};
+Object.keys(qbankDifficultyTranslations).forEach(function (lang) {
+var words = qbankDifficultyTranslations[lang];
+Object.assign(I18N[lang], { qbDifficulty: words[0], qbEasy: words[1], qbMedium: words[2], qbHard: words[3], qbVeryHard: words[4], qbAllDifficulties: words[5] });
 });
 var progressSyncErrors = {
 en: 'Progress could not be synced. Your latest changes may not be available on other devices.',
@@ -3240,6 +3255,10 @@ return fetch('./question-bank/manifest.json', { cache: 'no-cache' }).then(functi
 function refreshQbankModeUI() {
 var modeEl = document.querySelector('input[name="qbBankMode"]:checked');
 var mode = modeEl ? modeEl.value : 'online';
+var isCardiora = mode === 'cardiora';
+document.getElementById('qbDifficultyControls').classList.toggle('hidden', isCardiora);
+document.getElementById('qbAllDifficulties').classList.toggle('hidden', !isCardiora);
+document.querySelectorAll('.diff-btn').forEach(function (button) { button.disabled = isCardiora; });
 var style = document.getElementById('qbExamStyle').value;
 var note = document.getElementById('qbBankModeNote');
 var availability = document.getElementById('qbBankAvailability');
@@ -3264,7 +3283,7 @@ if (currentMode && currentMode.value === 'cardiora' && document.getElementById('
 note.textContent = 'Cardiora Question Bank: Accuracy and references are under review. For educational purposes only.';
 updateQbankSessionControls();
 }
-function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, diff, count, exactTopic) {
+function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, count, exactTopic) {
 return readCardioraManifest().then(function (manifest) {
 var style = cardioraBankStyleKey(examStyle);
 var file = (manifest.packFiles || {})[style] || ('./question-bank/packs/' + CARDIORA_BANK_FILES[style]);
@@ -3293,11 +3312,10 @@ var terms = (selectedTopics || []).concat(topicQuery ? [topicQuery] : []).map(fu
 questions = questions.filter(function (q) {
 var specialtyMatch = !specialty || specialty === 'All' || q.specialty === specialty;
 var topicMatch = exactTopic ? terms.length === 1 && String(q.topic || '').trim().toLowerCase() === terms[0] : qbankQuestionMatchesTopics(q, terms);
-var difficultyMatch = !diff || q.diff === diff;
-return specialtyMatch && topicMatch && difficultyMatch;
+return specialtyMatch && topicMatch;
 });
 for (var i = questions.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = questions[i]; questions[i] = questions[j]; questions[j] = t; }
-if (!questions.length) throw new Error('No Cardiora Bank questions match those filters. Try another specialty, topic, difficulty, or exam style.');
+if (!questions.length) throw new Error('No Cardiora Bank questions match those filters. Try another specialty, topic, or exam style.');
 return questions.slice(0, count);
 });
 }
@@ -3305,6 +3323,7 @@ function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopic
 if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) { showToast('Resume or End & Save your current block before starting another.'); return; }
 var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
 bankMode = bankMode || 'online';
+if (bankMode === 'cardiora') diff = null;
 if (!isPro() && bankMode !== 'cardiora') {
 var rem = Math.max(0, 5 - state.qDailyUsed);
 if (rem <= 0) { syncQuotas(); showToast('Sign in and start your 3-day free trial for full Q-Bank access'); return; }
@@ -3343,7 +3362,7 @@ state.qIdx = 0; state.pickedOpt = null; state.submitted = {};
 renderQuestion();
 if (bankMode === 'cardiora') {
 showToast('Loading Cardiora Bank question pack...');
-loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, diff, n, exactTopic).then(function (offlineQuestions) {
+loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, n, exactTopic).then(function (offlineQuestions) {
 if (offlineQuestions.length < n && !window.confirm('Only ' + offlineQuestions.length + ' Cardiora Bank question' + (offlineQuestions.length === 1 ? '' : 's') + ' match those filters; you requested ' + n + '. Start with the available questions?')) {
 state.qbankGenerating = false; state.activeBlock = null; state.questions = []; renderQuestion();
 showToast('No session started. Change the filters or question count to try again.');
@@ -3747,20 +3766,19 @@ button.className = active
 : 'diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer';
 });
 }
-function verifyStudyPractice(item, style, difficulty) {
+function verifyStudyPractice(item, style) {
 var select = document.getElementById('qbSpecialty');
 var option = Array.from(select.options).find(function (entry) { return entry.value.toLowerCase() === String(item.specialty).toLowerCase(); });
 var specialty = option ? option.value : 'All';
 var inferred = inferQbankSpecialty([item.topic]);
 if (inferred && specialty !== 'All' && specialty !== inferred) return Promise.resolve(null);
 if (specialty === 'All' && inferred) specialty = inferred;
-var key = JSON.stringify([style, specialty, item.topic, difficulty]);
+var key = JSON.stringify([style, specialty, item.topic]);
 if (studyPracticeCache.has(key)) return studyPracticeCache.get(key);
 if (studyPracticeCache.size >= 40) studyPracticeCache.delete(studyPracticeCache.keys().next().value);
-var result = loadCardioraBankQuestions(style, specialty, [], item.topic, null, 40, true).then(function (matches) {
+var result = loadCardioraBankQuestions(style, specialty, [], item.topic, 40, true).then(function (matches) {
 if (!matches.length) return null;
-var preferred = matches.find(function (question) { return question.diff === difficulty; }) || matches[0];
-return { specialty: specialty, style: style, difficulty: preferred.diff || difficulty };
+return { specialty: specialty, style: style };
 }).catch(function (error) {
 studyPracticeCache.delete(key);
 throw error;
@@ -3796,9 +3814,8 @@ holder.innerHTML = personalStudyPlanRecommendations.map(function (item, index) {
  '</div><span id="personalPlanAvailability' + index + '" class="text-xs text-slate-500">' + escapeHtml(labels[12]) + '</span></div>';
 }).join('');
 var style = document.getElementById('qbExamStyle').value;
-var difficulty = state.diff;
 personalStudyPlanRecommendations.forEach(function (item, index) {
-verifyStudyPractice(item, style, difficulty).then(function (match) {
+verifyStudyPractice(item, style).then(function (match) {
 if (renderId !== personalStudyPlanRenderId) return;
 var status = document.getElementById('personalPlanAvailability' + index);
 if (!status) return;
@@ -4291,6 +4308,7 @@ return;
 }
 var diffBtn = e.target.closest('.diff-btn');
 if (diffBtn) {
+if (diffBtn.disabled || (document.querySelector('input[name="qbBankMode"]:checked') || {}).value === 'cardiora') return;
 setQbankDifficulty(diffBtn.getAttribute('data-diff'));
 executeQbankGeneration(document.getElementById('qbTopic').value.trim(), document.getElementById('qbCount').value, state.diff, document.getElementById('qbSpecialty').value, selectedQbankTopics(), document.getElementById('qbExamStyle').value, (document.querySelector('input[name="qbBankMode"]:checked') || {}).value || 'online');
 return;
@@ -4467,13 +4485,12 @@ selectedTopicChoices = [];
 document.getElementById('qbTopicSearch').value = '';
 document.getElementById('qbTopic').value = item.topic;
 document.getElementById('qbCount').value = '5';
-setQbankDifficulty(item.practice.difficulty);
 renderTopicChoices();
 switchView('qbank');
 var mode = document.querySelector('input[name="qbBankMode"][value="cardiora"]');
 if (mode) mode.checked = true;
 refreshQbankModeUI();
-executeQbankGeneration(item.topic, 5, item.practice.difficulty, item.practice.specialty, [], item.practice.style, 'cardiora', true);
+executeQbankGeneration(item.topic, 5, null, item.practice.specialty, [], item.practice.style, 'cardiora', true);
 });
 renderTopicChoices();
 document.querySelectorAll('input[name="qbBankMode"]').forEach(function (el) { el.addEventListener('change', refreshQbankModeUI); });
@@ -5419,16 +5436,14 @@ holder.innerHTML = '<h4 class="font-extrabold text-lg">' + escapeHtml(labels[0])
 '<h5 class="font-bold text-sm">' + escapeHtml(labels[7]) + '</h5><div class="space-y-2 text-xs">' + (data.weak.length ? data.weak.map(function (item) { return itemRow(item, false); }).join('') : escapeHtml(labels[8])) + '</div>' +
 '<h5 class="font-bold text-sm">' + escapeHtml(labels[9]) + '</h5><div class="space-y-2 text-xs">' + (data.missed.length ? data.missed.map(function (item) { return itemRow(item, true); }).join('') : escapeHtml(labels[10])) + '</div>';
 var style = document.getElementById('qbExamStyle').value;
-var difficulty = state.diff;
 studyProgressPractice.forEach(function (item, index) {
 var status = document.getElementById('studyPracticeStatus' + index);
 if (!status) return;
-verifyStudyPractice(item, style, difficulty).then(function (match) {
+verifyStudyPractice(item, style).then(function (match) {
 if (renderId !== studyProgressRenderId) return;
 if (!match) { status.textContent = labels[13]; return; }
 item.practiceSpecialty = match.specialty;
 item.practiceStyle = match.style;
-item.practiceDifficulty = match.difficulty;
 status.innerHTML = '<button type="button" data-progress-practice="' + index + '" class="px-3 py-2 rounded-xl bg-[#2563EB] text-white font-bold">' + escapeHtml(labels[11]) + '</button>';
 }).catch(function (error) {
 console.warn('Unable to verify focused practice availability:', error);
@@ -5461,7 +5476,6 @@ document.getElementById('qbSpecialty').value = item.practiceSpecialty;
 document.getElementById('qbTopic').value = item.topic;
 document.getElementById('qbTopicSearch').value = '';
 document.getElementById('qbCount').value = '5';
-setQbankDifficulty(item.practiceDifficulty);
 selectedTopicChoices = [];
 var mode = document.querySelector('input[name="qbBankMode"][value="cardiora"]');
 if (mode) mode.checked = true;
@@ -5469,7 +5483,7 @@ renderTopicChoices();
 refreshQbankModeUI();
 closeStudyProfileModal();
 switchView('qbank');
-executeQbankGeneration(item.topic, 5, item.practiceDifficulty, item.practiceSpecialty, [], item.practiceStyle, 'cardiora', true);
+executeQbankGeneration(item.topic, 5, null, item.practiceSpecialty, [], item.practiceStyle, 'cardiora', true);
 });
 document.getElementById('studyProfileForm').addEventListener('submit', function (e) {
 e.preventDefault();

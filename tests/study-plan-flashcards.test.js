@@ -18,6 +18,7 @@ function element(value = '') {
 }
 const elements = {
   personalStudyPlan: element(),
+  studyProgress: element(),
   studyPlanOverview: element(),
   qbSpecialty: Object.assign(element('Neurology'), { options: [{ value: 'All' }, { value: 'Cardiology' }] }),
   qbTopicSearch: element('old search'),
@@ -46,18 +47,25 @@ let view = '';
 let generated = null;
 const context = {
   state, cards: [], selectedTopicChoices: ['old choice'],
+  studyProgressPractice: [{ topic: 'Heart failure', practiceStyle: 'College/MBBS', practiceSpecialty: 'Cardiology' }],
+  window: { cardioraAccessLocked: false },
   document: { getElementById: (id) => elements[id], querySelector: () => ({}), querySelectorAll: () => [] },
   localStorage: { setItem(key, value) { storage[key] = value; } },
   escapeHtml: (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;'),
   studyProgressLabels: { en: ['', '', '', '', '', '', '', 'Weak topics', '', '', '', 'Practice', 'Checking', 'Unavailable', 'correct'] },
   studyProgressSources: { en: ['Q-Bank', 'Clinical Cases'] },
   inferQbankSpecialty: () => 'Cardiology',
-  loadCardioraBankQuestions: () => Promise.resolve([{}]),
+  loadCardioraBankQuestions: (...args) => {
+    assert.equal(args[4], 40);
+    assert.equal(args[5], true);
+    return Promise.resolve([{ diff: 'Easy' }]);
+  },
   showToast: (message) => messages.push(message),
   renderCard: () => { rendered++; },
   scheduleCloudSync: () => { synced++; },
   renderTopicChoices: () => { topicRenders++; },
   refreshQbankModeUI: () => {},
+  closeStudyProfileModal: () => {},
   executeQbankGeneration: (...args) => { generated = args; },
   switchView: (name) => { view = name; },
 };
@@ -65,6 +73,7 @@ vm.runInNewContext(`
 ${extract('function buildPersonalStudyPlan(', '\nfunction rebuildQuestionStats')}
 ${extract('function saveAnsweredQuestionAsFlashcard(', '\n// Courses')}
 ${extract("document.getElementById('personalStudyPlan').addEventListener", '\nrenderTopicChoices();\ndocument.querySelectorAll')}
+${extract("document.getElementById('studyProgress').addEventListener", "\ndocument.getElementById('studyProfileForm').addEventListener")}
 `, context);
 
 async function main() {
@@ -102,7 +111,17 @@ assert.equal(elements.qbTopicSearch.value, '');
 assert.equal(context.selectedTopicChoices.length, 0);
 assert.equal(topicRenders, 1);
 assert.equal(generated[0], 'Heart failure');
+assert.equal(generated[2], null, 'focused offline practice does not select a difficulty');
 assert.equal(generated[6], 'cardiora');
+assert.equal(state.diff, 'Medium', 'focused offline practice preserves the online difficulty');
+
+state.diff = 'Hard';
+elements.studyProgress.click({ target: { closest: () => ({ getAttribute: () => '0' }) } });
+assert.equal(generated[0], 'Heart failure');
+assert.equal(generated[2], null, 'study profile focused practice does not select a difficulty');
+assert.equal(generated[6], 'cardiora');
+assert.equal(generated[7], true, 'study profile focused practice requires an exact topic match');
+assert.equal(state.diff, 'Hard', 'study profile focused practice preserves the online difficulty');
 
 context.saveAnsweredQuestionAsFlashcard();
 assert.equal(context.cards.length, 0, 'unanswered questions cannot be saved');
