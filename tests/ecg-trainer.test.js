@@ -118,11 +118,11 @@ async function main() {
   assert.equal(JSON.parse(requests[4].options.body).image, 'data:image/jpeg;base64,/9j/');
   assert.equal(canvasEncodings, 1);
   assert.deepEqual(releasedUrls, ['blob:test']);
-  assert.match(elements.ecgTrainerStatus.textContent, /compressed.*detail may be reduced/i);
+  assert.match(elements.ecgTrainerStatus.textContent, /converted or compressed.*detail may be reduced/i);
   decodeFailure = true;
   await submit();
   assert.equal(requests.length, 6, 'a decoding failure must not upload an image');
-  assert.match(elements.ecgTrainerStatus.textContent, /Could not decode/);
+  assert.match(elements.ecgTrainerStatus.textContent, /could not open.*PNG or JPEG/i);
   decodeFailure = false;
   blobSize = 5 * 1024 * 1024;
   await submit();
@@ -165,6 +165,24 @@ async function main() {
   assert.equal(requests.length, previous + 1, 'sign-out cancels before an image can be sent');
   assert.equal(elements.ecgTrainerSubmit.disabled, false);
   assert.equal(elements.ecgTrainerResultWrap.classList.contains('hidden'), true);
+  capabilityWait = null;
+  reviewReply = { mode: 'ecg_vision_v1', reply: 'Educational feedback' };
+  for (const type of ['image/webp', 'image/heic', '']) {
+    elements.ecgTrainerFile.files = [{ type, size: 100 }];
+    const before = requests.length;
+    await submit();
+    assert.equal(requests.length, before + 2, `${type || 'unknown'} must be converted and sent`);
+    assert.equal(JSON.parse(requests[before + 1].options.body).image, 'data:image/jpeg;base64,/9j/');
+    assert.match(elements.ecgTrainerStatus.textContent, /converted or compressed/);
+  }
+  decodeFailure = true;
+  elements.ecgTrainerFile.files = [{ type: 'image/heic', size: 100 }];
+  const before = requests.length;
+  await submit();
+  assert.equal(requests.length, before + 1, 'unsupported format must not be sent');
+  assert.match(elements.ecgTrainerStatus.textContent, /could not open.*PNG or JPEG/i);
+  assert.match(html, /accept="image\/\*"/);
+  assert.match(html, /animated images use one frame/);
   console.log('ECG trainer checks passed.');
 }
 main().catch((error) => { console.error(error); process.exitCode = 1; });

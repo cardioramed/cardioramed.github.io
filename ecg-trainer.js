@@ -113,7 +113,7 @@ return new Promise(function (resolve, reject) {
 var image = new Image();
 var url = URL.createObjectURL(file);
 image.onload = function () { URL.revokeObjectURL(url); resolve(image); };
-image.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Could not decode this image. Try another PNG or JPEG.')); };
+image.onerror = function () { URL.revokeObjectURL(url); reject(new Error('This device could not open this image. Convert it to PNG or JPEG and try again.')); };
 image.src = url;
 });
 }
@@ -154,8 +154,8 @@ if (window.cardioraAccessLocked) { status.textContent = 'Start your free trial o
 var user = window.currentCardioraUser;
 if (!user) { status.textContent = 'Please sign in before using Cardiora AI.'; return; }
 var file = fileInput.files && fileInput.files[0];
-if (!file || allowedTypes.indexOf(file.type) === -1 || file.size < 1) {
-status.textContent = 'Choose a non-empty PNG or JPEG image.';
+if (!file || (file.type && file.type.indexOf('image/') !== 0) || file.size < 1) {
+status.textContent = 'Choose a non-empty image file.';
 return;
 }
 var userText = interpretation.value.trim();
@@ -180,8 +180,10 @@ try { capability = await capabilityResponse.json(); }
 catch (error) { throw new Error('ECG image analysis is not configured on the server yet. Please contact support.'); }
 if (!capability || capability.ecgVision !== 'v1') throw new Error('ECG image analysis is not configured yet. Please try again later.');
 var wasCompressed = file.size > maxBytes;
-if (wasCompressed) status.textContent = 'Compressing the image on your device; small ECG details may be reduced…';
-var imageToUpload = wasCompressed ? await compressImage(file) : file;
+var needsConversion = allowedTypes.indexOf(file.type) === -1;
+var needsProcessing = wasCompressed || needsConversion;
+if (needsProcessing) status.textContent = 'Preparing the image on your device; small ECG details may be reduced…';
+var imageToUpload = needsProcessing ? await compressImage(file) : file;
 if (timedOut) throw new Error('The ECG review timed out. Please try again.');
 if (sequence !== requestNumber || window.currentCardioraUser !== user || window.cardioraAccessLocked) return;
 var dataUrl = await readImage(imageToUpload);
@@ -207,7 +209,7 @@ throw new Error('ECG image analysis is unavailable. No interpretation was genera
 if (sequence !== requestNumber || window.currentCardioraUser !== user || window.cardioraAccessLocked) return;
 result.textContent = payload.reply;
 resultWrap.classList.remove('hidden');
-status.textContent = (wasCompressed ? 'Image compressed; some detail may be reduced. ' : '') + 'Educational feedback ready. Verify it with an appropriate clinician.';
+status.textContent = (needsProcessing ? 'Image converted or compressed; some detail may be reduced. ' : '') + 'Educational feedback ready. Verify it with an appropriate clinician.';
 } catch (error) {
 if (sequence !== requestNumber) return;
 status.textContent = timedOut
