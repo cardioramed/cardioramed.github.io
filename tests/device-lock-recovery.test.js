@@ -10,17 +10,23 @@ assert.ok(start >= 0 && end > start);
 let savedDoc = { lockedDeviceId: 'old-browser-id', progress: { xp: 42 }, hasPaid: true, plan: 'pro' };
 const writes = [];
 const user = { uid: 'user1', email: 'user@example.test' };
+let shouldFail = false;
+let noticeHidden = true;
 const context = {
   auth: { currentUser: user },
   db: {},
   doc: () => ({}),
   getDoc: async () => ({ exists: () => !!savedDoc, data: () => savedDoc }),
   setDoc: async (ref, payload, options) => {
+    if (shouldFail) throw new Error('offline');
     writes.push({ payload, options });
     savedDoc = { ...savedDoc, ...payload };
   },
   serverTimestamp: () => 'server-time',
   localStorage: { getItem: () => null, setItem() {} },
+  document: { getElementById: () => ({ classList: {
+    add() { noticeHidden = true; }, remove() { noticeHidden = false; },
+  } }) },
   window: { addEventListener() {}, exportCardioraProgressSnapshot: () => ({ xp: 50 }) },
   console, setTimeout, clearTimeout,
 };
@@ -38,6 +44,12 @@ async function main() {
   assert.equal(savedDoc.hasPaid, true, 'progress sync preserves paid status');
   assert.equal(savedDoc.progress.xp, 50, 'progress sync still works in another browser');
   assert.ok(!('lockedDeviceId' in writes[0].payload), 'progress writes must not change the legacy lock');
+  shouldFail = true;
+  await context.window.syncCardioraProgressNow();
+  assert.equal(noticeHidden, false, 'sync failures are visible');
+  shouldFail = false;
+  await context.window.syncCardioraProgressNow();
+  assert.equal(noticeHidden, true, 'a successful sync clears the warning');
 
   savedDoc = null;
   writes.length = 0;

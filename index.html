@@ -326,6 +326,7 @@ Sign Out
 <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 hidden"><div class="rounded-xl border border-amber-400/50 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-xs font-semibold text-amber-900 dark:text-amber-200" role="status" data-i18n="serviceNotice">AI-generated content may contain errors. Subscription access is verified after payment. Read the 14 free English study guides in the Study Engine.</div></div>
 <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-h-[75vh]">
 <p id="previewModeNotice" class="hidden mb-5 rounded-2xl border border-blue-200/60 dark:border-cyan-400/25 bg-blue-500/5 p-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300" role="status">You are viewing a preview. Sign in and start your free trial or choose a plan to use the study tools.</p>
+<p id="progressSyncError" data-i18n="progressSyncError" class="hidden mb-5 rounded-2xl border border-amber-400/50 bg-amber-500/10 p-4 text-xs sm:text-sm text-amber-900 dark:text-amber-200" role="alert">Progress could not be synced. Your latest changes may not be available on other devices.</p>
 <!-- 1. OVERVIEW -->
 <section id="view-overview" class="view-panel active space-y-8">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -728,6 +729,14 @@ Generate Study Pack (+30 XP)
 <button type="button" data-eng-tab="quiz" class="eng-tab px-3 py-1.5 rounded-xl bg-blue-500/10 font-bold cursor-pointer">2. A–E Quiz</button>
 <button type="button" data-eng-tab="cards" class="eng-tab px-3 py-1.5 rounded-xl bg-blue-500/10 font-bold cursor-pointer">3. Flashcards</button>
 </div>
+</div>
+<div id="engStudyAssociation" class="hidden rounded-2xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 p-3 space-y-2">
+<p data-i18n="packAssociationNote" class="text-xs text-slate-600 dark:text-slate-300">Label this pack for your own reference. This does not measure mastery.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<label class="text-xs font-bold"><span data-i18n="packSubject">Subject</span><input id="engStudySubject" maxlength="80" class="mt-1 w-full p-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25"></label>
+<label class="text-xs font-bold"><span data-i18n="packTopic">Topic</span><input id="engStudyTopic" maxlength="80" class="mt-1 w-full p-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25"></label>
+</div>
+<button type="button" id="engSaveAssociation" data-i18n="packSaveAssociation" class="px-3 py-2 rounded-xl bg-blue-500/10 font-bold text-xs">Save labels</button>
 </div>
 <div id="engTabSum" class="space-y-3 text-xs sm:text-sm"></div>
 <div id="engTabQuiz" class="hidden space-y-3"></div>
@@ -1398,6 +1407,7 @@ Create Account
 <div class="flex flex-wrap gap-2 pt-1"><button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-sm">Save profile</button><button id="skipStudyProfileBtn" type="button" class="px-4 py-3 rounded-xl bg-white/10 text-slate-200 font-bold text-sm">Skip for now</button></div>
 </form>
 <p class="text-[10px] text-slate-400">Your study profile is used for educational personalization only</p>
+<section id="studyProgress" class="space-y-3 border-t border-white/10 pt-4" aria-live="polite"></section>
 </div>
 </div>
 <!-- Toast Notification -->
@@ -1981,7 +1991,49 @@ function persistGuestQuota() {
 if (window.currentCardioraUser) return;
 try { localStorage.setItem('cardioramed_guest_quota', JSON.stringify({ date: new Date().toISOString().slice(0, 10), qDailyUsed: state.qDailyUsed })); } catch (e) {}
 }
+var guestHistoryMessages = {
+en: ['Guest learning history could not be loaded from browser storage.', 'Guest progress could not be saved in browser storage.'],
+ar: ['تعذر تحميل سجل تعلم الضيف من تخزين المتصفح.', 'تعذر حفظ تقدم الضيف في تخزين المتصفح.'],
+es: ['No se pudo cargar el historial de invitado del navegador.', 'No se pudo guardar el progreso de invitado en el navegador.'],
+fr: ['Impossible de charger l’historique invité du navigateur.', 'Impossible d’enregistrer la progression invitée dans le navigateur.'],
+de: ['Der Gastverlauf konnte nicht aus dem Browserspeicher geladen werden.', 'Der Gastfortschritt konnte nicht im Browser gespeichert werden.'],
+ru: ['Не удалось загрузить историю гостя из браузера.', 'Не удалось сохранить прогресс гостя в браузере.'],
+tr: ['Misafir öğrenme geçmişi tarayıcıdan yüklenemedi.', 'Misafir ilerlemesi tarayıcıya kaydedilemedi.'],
+hi: ['अतिथि अध्ययन इतिहास ब्राउज़र से लोड नहीं हो सका।', 'अतिथि प्रगति ब्राउज़र में सहेजी नहीं जा सकी।']
+};
+function guestHistoryMessage(index) {
+var lang = state.lang;
+try { lang = localStorage.getItem('cm_lang') || lang; } catch (error) { console.error('Language preference could not be read:', error); }
+return (guestHistoryMessages[lang] || guestHistoryMessages.en)[index];
+}
+function loadGuestLearningHistory() {
+try {
+var saved = JSON.parse(localStorage.getItem('cm_guest_learning_history') || '{}');
+state.qHistory = Array.isArray(saved.qHistory) ? saved.qHistory.slice(-200) : [];
+state.caseHistory = Array.isArray(saved.caseHistory) ? saved.caseHistory.slice(-100) : [];
+state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory.slice(-100) : [];
+} catch (error) {
+console.error('Guest learning history could not be loaded:', error);
+showToast(guestHistoryMessage(0));
+}
+}
+var guestHistorySaveFailed = false;
+function saveGuestLearningHistory() {
+try {
+localStorage.setItem('cm_guest_learning_history', JSON.stringify({
+qHistory: (state.qHistory || []).slice(-200),
+caseHistory: (state.caseHistory || []).slice(-100),
+blockHistory: (state.blockHistory || []).slice(-100)
+}));
+guestHistorySaveFailed = false;
+} catch (error) {
+console.error('Guest learning history could not be saved:', error);
+if (!guestHistorySaveFailed) showToast(guestHistoryMessage(1));
+guestHistorySaveFailed = true;
+}
+}
 loadGuestQuota();
+loadGuestLearningHistory();
 window.cardioraAccessLocked = true;
 function normalizeSubscriptionPlan(planName) {
 var normalized = String(planName || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
@@ -2049,6 +2101,7 @@ else { title.textContent = 'Your free trial has ended'; message.textContent = 'Y
 window.updateCardioraTrialBanner = updateTrialBanner;
 var cardioraTrialExpiryTimer = null;
 function scheduleCloudSync() {
+if (!window.currentCardioraUser) saveGuestLearningHistory();
 if (typeof window.triggerCardioraCloudSync === 'function') {
 window.triggerCardioraCloudSync();
 }
@@ -2249,6 +2302,41 @@ var I18N = {
                 }
             };
 
+            var packAssociationTranslations = {
+en: ['Label this pack for your own reference. This does not measure mastery.', 'Subject', 'Topic', 'Save labels', 'Enter a subject and topic first.', 'Pack labels updated; syncing.', 'Labels apply to this session only. Guest study packs do not persist after refresh.'],
+ar: ['أضف تصنيفاً لهذه الحزمة للرجوع إليه. هذا لا يقيس إتقانك.', 'المادة', 'الموضوع', 'حفظ التصنيف', 'أدخل المادة والموضوع أولاً.', 'تم تحديث التصنيف؛ جارٍ المزامنة.', 'التصنيف لهذه الجلسة فقط. لا تُحفظ حزم الضيف بعد تحديث الصفحة.'],
+es: ['Etiqueta este paquete como referencia. Esto no mide el dominio.', 'Asignatura', 'Tema', 'Guardar etiquetas', 'Introduce primero la asignatura y el tema.', 'Etiquetas actualizadas; sincronizando.', 'Las etiquetas solo duran esta sesión. Los paquetes de invitado no persisten al recargar.'],
+fr: ['Étiquetez ce paquet pour vous repérer. Cela ne mesure pas la maîtrise.', 'Matière', 'Sujet', 'Enregistrer', 'Indiquez d’abord la matière et le sujet.', 'Étiquettes mises à jour ; synchronisation en cours.', 'Ces étiquettes ne durent que cette session. Les paquets invités ne persistent pas après actualisation.'],
+de: ['Beschriften Sie dieses Paket zur Orientierung. Dies misst keine Beherrschung.', 'Fach', 'Thema', 'Beschriftung speichern', 'Geben Sie zuerst Fach und Thema ein.', 'Beschriftung aktualisiert; Synchronisierung läuft.', 'Die Beschriftung gilt nur für diese Sitzung. Gastpakete bleiben nach dem Neuladen nicht erhalten.'],
+ru: ['Добавьте метки для справки. Это не измеряет уровень знаний.', 'Предмет', 'Тема', 'Сохранить метки', 'Сначала укажите предмет и тему.', 'Метки обновлены; выполняется синхронизация.', 'Метки действуют только в этом сеансе. Гостевые наборы не сохраняются после обновления страницы.'],
+tr: ['Paketi kendiniz için etiketleyin. Bu, konudaki yeterliliği ölçmez.', 'Ders', 'Konu', 'Etiketleri kaydet', 'Önce ders ve konu girin.', 'Etiketler güncellendi; eşitleniyor.', 'Etiketler yalnızca bu oturum için geçerlidir. Misafir paketleri sayfa yenilenince korunmaz.'],
+hi: ['अपनी जानकारी के लिए इस पैक पर लेबल लगाएँ। इससे दक्षता नहीं मापी जाती।', 'विषय', 'उपविषय', 'लेबल सहेजें', 'पहले विषय और उपविषय दर्ज करें।', 'लेबल अपडेट हुए; सिंक हो रहे हैं।', 'लेबल केवल इस सत्र के लिए हैं। पेज रीफ़्रेश करने पर अतिथि पैक नहीं रहता।']
+};
+var packSummaryFailure = {
+en: 'AI summary unavailable or too large; your existing study pack was kept.',
+ar: 'ملخص الذكاء الاصطناعي غير متاح أو كبير جداً؛ احتُفظ بالحزمة الحالية.',
+es: 'El resumen de IA no está disponible o es demasiado largo; se conservó el paquete.',
+fr: 'Le résumé IA est indisponible ou trop long ; le paquet existant a été conservé.',
+de: 'Die KI-Zusammenfassung ist nicht verfügbar oder zu groß; das bestehende Paket bleibt erhalten.',
+ru: 'Сводка ИИ недоступна или слишком велика; текущий учебный набор сохранён.',
+tr: 'Yapay zekâ özeti kullanılamıyor veya çok büyük; mevcut paket korundu.',
+hi: 'एआई सारांश उपलब्ध नहीं है या बहुत बड़ा है; मौजूदा अध्ययन पैक सुरक्षित रखा गया है।'
+};
+Object.keys(packAssociationTranslations).forEach(function (lang) {
+var words = packAssociationTranslations[lang];
+Object.assign(I18N[lang], { packAssociationNote: words[0], packSubject: words[1], packTopic: words[2], packSaveAssociation: words[3] });
+});
+var progressSyncErrors = {
+en: 'Progress could not be synced. Your latest changes may not be available on other devices.',
+ar: 'تعذرت مزامنة التقدم. قد لا تتوفر أحدث تغييراتك على الأجهزة الأخرى.',
+es: 'No se pudo sincronizar el progreso. Los últimos cambios podrían no estar disponibles en otros dispositivos.',
+fr: 'La progression n’a pas pu être synchronisée. Les dernières modifications pourraient manquer sur les autres appareils.',
+de: 'Der Fortschritt konnte nicht synchronisiert werden. Die letzten Änderungen sind möglicherweise auf anderen Geräten nicht verfügbar.',
+ru: 'Не удалось синхронизировать прогресс. Последние изменения могут быть недоступны на других устройствах.',
+tr: 'İlerleme eşitlenemedi. Son değişiklikleriniz diğer cihazlarda bulunmayabilir.',
+hi: 'प्रगति सिंक नहीं हो सकी। आपके नवीनतम बदलाव अन्य डिवाइस पर उपलब्ध नहीं हो सकते।'
+};
+Object.keys(progressSyncErrors).forEach(function (lang) { I18N[lang].progressSyncError = progressSyncErrors[lang]; });
             function applyLang(code) {
 state.lang = code;
 var pack = I18N[code] || I18N.en;
@@ -3176,7 +3264,7 @@ if (currentMode && currentMode.value === 'cardiora' && document.getElementById('
 note.textContent = 'Cardiora Question Bank: Accuracy and references are under review. For educational purposes only.';
 updateQbankSessionControls();
 }
-function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, diff, count) {
+function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, diff, count, exactTopic) {
 return readCardioraManifest().then(function (manifest) {
 var style = cardioraBankStyleKey(examStyle);
 var file = (manifest.packFiles || {})[style] || ('./question-bank/packs/' + CARDIORA_BANK_FILES[style]);
@@ -3204,7 +3292,7 @@ if (questions.length !== raw.length) throw new Error('The Cardiora Bank pack fai
 var terms = (selectedTopics || []).concat(topicQuery ? [topicQuery] : []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(Boolean);
 questions = questions.filter(function (q) {
 var specialtyMatch = !specialty || specialty === 'All' || q.specialty === specialty;
-var topicMatch = qbankQuestionMatchesTopics(q, terms);
+var topicMatch = exactTopic ? terms.length === 1 && String(q.topic || '').trim().toLowerCase() === terms[0] : qbankQuestionMatchesTopics(q, terms);
 var difficultyMatch = !diff || q.diff === diff;
 return specialtyMatch && topicMatch && difficultyMatch;
 });
@@ -3213,7 +3301,7 @@ if (!questions.length) throw new Error('No Cardiora Bank questions match those f
 return questions.slice(0, count);
 });
 }
-function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode) {
+function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode, exactTopic) {
 if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) { showToast('Resume or End & Save your current block before starting another.'); return; }
 var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
 bankMode = bankMode || 'online';
@@ -3255,7 +3343,7 @@ state.qIdx = 0; state.pickedOpt = null; state.submitted = {};
 renderQuestion();
 if (bankMode === 'cardiora') {
 showToast('Loading Cardiora Bank question pack...');
-loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, diff, n).then(function (offlineQuestions) {
+loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, diff, n, exactTopic).then(function (offlineQuestions) {
 if (offlineQuestions.length < n && !window.confirm('Only ' + offlineQuestions.length + ' Cardiora Bank question' + (offlineQuestions.length === 1 ? '' : 's') + ' match those filters; you requested ' + n + '. Start with the available questions?')) {
 state.qbankGenerating = false; state.activeBlock = null; state.questions = []; renderQuestion();
 showToast('No session started. Change the filters or question count to try again.');
@@ -3358,7 +3446,14 @@ cards: [
 }
 };
 var currentPack = null;
+var renderedEnginePack = null;
+var currentPackOwner = null;
+function currentLearningOwner() {
+var user = window.currentCardioraUser;
+return user && user.uid ? user.uid : 'guest';
+}
 function buildEnginePack(title, rawText) {
+currentPackOwner = currentLearningOwner();
 var clean = String(rawText || '').replace(/\s+/g, ' ').trim();
 var low = clean.toLowerCase();
 var isPreset = (clean.length < 60 && (low === 'adhf' || low === 'rta' || low === 'sepsis')) ||
@@ -3414,6 +3509,12 @@ renderEnginePack();
 function renderEnginePack() {
 if (!currentPack) return;
 document.getElementById('engTitleBadge').textContent = currentPack.title.toUpperCase();
+document.getElementById('engStudyAssociation').classList.remove('hidden');
+if (renderedEnginePack !== currentPack) {
+document.getElementById('engStudySubject').value = currentPack.studySubject || '';
+document.getElementById('engStudyTopic').value = currentPack.studyTopic || '';
+renderedEnginePack = currentPack;
+}
 document.getElementById('engTabSum').innerHTML = '<ul class="space-y-2">' + currentPack.summary.map(function (s) {
 return '<li class="p-3 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/20">• ' + escapeHtml(s) + '</li>';
 }).join('') + '</ul>';
@@ -3439,6 +3540,17 @@ return '<div class="p-4 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/25 sp
 '<div class="text-xs text-[#10B981] font-semibold pt-1 border-t border-white/10">' + escapeHtml(c.b) + '</div></div>';
 }).join('');
 }
+document.getElementById('engSaveAssociation').addEventListener('click', function () {
+if (!currentPack) return;
+var words = packAssociationTranslations[state.lang] || packAssociationTranslations.en;
+var subject = document.getElementById('engStudySubject').value.trim();
+var topic = document.getElementById('engStudyTopic').value.trim();
+if (!subject || !topic) { showToast(words[4]); return; }
+currentPack.studySubject = subject;
+currentPack.studyTopic = topic;
+scheduleCloudSync();
+showToast(window.currentCardioraUser ? words[5] : words[6]);
+});
 // Clinical Cases
 var CASES = [
 {
@@ -3515,6 +3627,13 @@ pearl: 'Norepinephrine is the first-line vasopressor for fluid-refractory septic
 var activeCaseObj = CASES[0];
 var pickedDiag = null;
 var pickedMgmt = null;
+var caseAttemptId = '';
+var curatedCaseTopics = [
+{ specialty: 'Cardiology', topic: 'Acute coronary syndromes (STEMI/NSTEMI)' },
+{ specialty: 'Pulmonology', topic: 'Acute pulmonary embolism' },
+{ specialty: 'Emergency & ICU', topic: 'Diabetic ketoacidosis and hypokalemia' },
+{ specialty: 'Emergency & ICU', topic: 'Septic shock and first-line vasopressor' }
+];
 function buildCustomCaseFromTopic(topic) {
 var hit = TOPICS_DB.find(function (t) {
 return (t.topic + ' ' + t.specialty).toLowerCase().indexOf(topic.toLowerCase()) !== -1;
@@ -3539,6 +3658,7 @@ pearl: hit.topic + ': ' + hit.clue + ' → ' + hit.mgmt
 }
 function renderActiveCaseObj(c, isCustom) {
 activeCaseObj = c;
+caseAttemptId = 'case-' + Date.now() + '-' + Math.random().toString(36).slice(2);
 pickedDiag = null;
 pickedMgmt = null;
 document.getElementById('caseSystemBadge').textContent = c.system;
@@ -3586,16 +3706,28 @@ document.getElementById('caseSourceNotice').textContent = 'Curated offline case 
 });
 }
 // Weakness Tracker & Error Explainer
-function buildPersonalStudyPlan(history) {
+function buildPersonalStudyPlan(history, caseHistory) {
 var topics = new Map();
-(Array.isArray(history) ? history.slice(-200) : []).forEach(function (entry) {
+var entries = (Array.isArray(history) ? history.slice(-200) : []).map(function (entry) {
+return { value: entry, source: 'qbank' };
+});
+var seenCases = new Set();
+(Array.isArray(caseHistory) ? caseHistory.slice(-100) : []).forEach(function (entry) {
+if (!entry || entry.topicVerified !== true || !entry.attemptId || seenCases.has(entry.attemptId)) return;
+seenCases.add(entry.attemptId);
+entries.push({ value: entry, source: 'case' });
+});
+entries.forEach(function (record) {
+ var entry = record.value;
  if (!entry || typeof entry.isRight !== 'boolean' || typeof entry.specialty !== 'string' || typeof entry.topic !== 'string') return;
  var specialty = entry.specialty.trim(), topic = entry.topic.trim();
  if (!specialty || !topic) return;
  var key = JSON.stringify([specialty.toLowerCase(), topic.toLowerCase()]);
- if (!topics.has(key)) topics.set(key, { specialty: specialty, topic: topic, correct: 0, total: 0 });
+ if (!topics.has(key)) topics.set(key, { specialty: specialty, topic: topic, correct: 0, total: 0, qbankTotal: 0, caseTotal: 0 });
  var item = topics.get(key);
  item.total += 1;
+ if (record.source === 'case') item.caseTotal += 1;
+ else item.qbankTotal += 1;
  if (entry.isRight) item.correct += 1;
 });
 var eligible = Array.from(topics.values()).filter(function (item) { return item.total >= 3; });
@@ -3604,9 +3736,44 @@ weak.sort(function (a, b) { return a.correct / a.total - b.correct / b.total || 
 return { recommendations: weak.slice(0, 3), eligibleCount: eligible.length };
 }
 var personalStudyPlanRecommendations = [];
+var personalStudyPlanRenderId = 0;
+var studyPracticeCache = new Map();
+function setQbankDifficulty(difficulty) {
+state.diff = difficulty;
+document.querySelectorAll('.diff-btn').forEach(function (button) {
+var active = button.getAttribute('data-diff') === difficulty;
+button.className = active
+? 'diff-btn py-2.5 rounded-xl bg-[#F59E0B] text-[#050B1A] font-extrabold text-xs cursor-pointer'
+: 'diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer';
+});
+}
+function verifyStudyPractice(item, style, difficulty) {
+var select = document.getElementById('qbSpecialty');
+var option = Array.from(select.options).find(function (entry) { return entry.value.toLowerCase() === String(item.specialty).toLowerCase(); });
+var specialty = option ? option.value : 'All';
+var inferred = inferQbankSpecialty([item.topic]);
+if (inferred && specialty !== 'All' && specialty !== inferred) return Promise.resolve(null);
+if (specialty === 'All' && inferred) specialty = inferred;
+var key = JSON.stringify([style, specialty, item.topic, difficulty]);
+if (studyPracticeCache.has(key)) return studyPracticeCache.get(key);
+if (studyPracticeCache.size >= 40) studyPracticeCache.delete(studyPracticeCache.keys().next().value);
+var result = loadCardioraBankQuestions(style, specialty, [], item.topic, null, 40, true).then(function (matches) {
+if (!matches.length) return null;
+var preferred = matches.find(function (question) { return question.diff === difficulty; }) || matches[0];
+return { specialty: specialty, style: style, difficulty: preferred.diff || difficulty };
+}).catch(function (error) {
+studyPracticeCache.delete(key);
+throw error;
+});
+studyPracticeCache.set(key, result);
+return result;
+}
 function renderPersonalStudyPlan() {
-var plan = buildPersonalStudyPlan(state.qHistory);
-personalStudyPlanRecommendations = plan.recommendations;
+var plan = buildPersonalStudyPlan(state.qHistory, state.caseHistory);
+var labels = studyProgressLabels[state.lang] || studyProgressLabels.en;
+var sources = studyProgressSources[state.lang] || studyProgressSources.en;
+personalStudyPlanRecommendations = plan.recommendations.map(function (item) { return Object.assign({}, item); });
+var renderId = ++personalStudyPlanRenderId;
 var holder = document.getElementById('personalStudyPlan');
 var overview = document.getElementById('studyPlanOverview');
 if (!holder || !overview) return;
@@ -3618,17 +3785,33 @@ if (!plan.recommendations.length) {
  holder.innerHTML = '<p class="text-sm text-slate-600 dark:text-slate-300">' + message + '</p><button type="button" data-nav="qbank" class="px-4 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">Open Q-Bank →</button>';
  return;
 }
-var first = plan.recommendations[0];
-overview.textContent = 'Start with ' + first.topic + ' (' + first.specialty + '): ' + first.correct + ' of ' + first.total + ' correct in your recent answers.';
-holder.innerHTML = plan.recommendations.map(function (item, index) {
+var first = personalStudyPlanRecommendations[0];
+overview.textContent = labels[7] + ': ' + first.topic + ' (' + first.specialty + '): ' + first.correct + '/' + first.total + ' ' + labels[14];
+holder.innerHTML = personalStudyPlanRecommendations.map(function (item, index) {
  var percentage = Math.round(item.correct / item.total * 100);
  return '<div class="rounded-2xl border border-blue-200/60 dark:border-white/10 bg-blue-500/5 p-4 flex flex-wrap items-center justify-between gap-3">' +
  '<div class="min-w-0"><p class="text-[11px] font-bold text-[#0284C7] dark:text-[#00D2FF]">PRIORITY ' + (index + 1) + '</p>' +
  '<h4 class="font-extrabold text-sm sm:text-base mt-1">' + escapeHtml(item.topic) + '</h4>' +
- '<p class="text-xs text-slate-600 dark:text-slate-300 mt-1">' + escapeHtml(item.specialty) + ' • ' + percentage + '% accuracy (' + item.correct + '/' + item.total + ') • target 75%</p>' +
- '<p class="text-[11px] text-slate-500 mt-1">Review your missed answers, then try a focused 5-question block.</p></div>' +
- '<button type="button" data-study-plan-practice="' + index + '" class="px-4 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">Practise this topic →</button></div>';
+ '<p class="text-xs text-slate-600 dark:text-slate-300 mt-1">' + escapeHtml(item.specialty) + ' • ' + percentage + '% (' + item.correct + '/' + item.total + ') • ' + escapeHtml(sources[0]) + ': ' + item.qbankTotal + ' • ' + escapeHtml(sources[1]) + ': ' + item.caseTotal + ' • 75%</p>' +
+ '</div><span id="personalPlanAvailability' + index + '" class="text-xs text-slate-500">' + escapeHtml(labels[12]) + '</span></div>';
 }).join('');
+var style = document.getElementById('qbExamStyle').value;
+var difficulty = state.diff;
+personalStudyPlanRecommendations.forEach(function (item, index) {
+verifyStudyPractice(item, style, difficulty).then(function (match) {
+if (renderId !== personalStudyPlanRenderId) return;
+var status = document.getElementById('personalPlanAvailability' + index);
+if (!status) return;
+if (!match) { status.textContent = labels[13]; return; }
+item.practice = match;
+status.innerHTML = '<button type="button" data-study-plan-practice="' + index + '" class="px-4 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">' + escapeHtml(labels[11]) + '</button>';
+}).catch(function (error) {
+console.warn('Unable to verify focused practice availability:', error);
+if (renderId !== personalStudyPlanRenderId) return;
+var status = document.getElementById('personalPlanAvailability' + index);
+if (status) status.textContent = labels[13];
+});
+});
 }
 function rebuildQuestionStats() {
 var derived = {};
@@ -3722,6 +3905,60 @@ if (Array.isArray(savedCards) && savedCards.length > 0) cards = savedCards;
 function saveCards() {
 try { localStorage.setItem('cm_flashcards', JSON.stringify(cards)); } catch (e) {}
 scheduleCloudSync();
+}
+function flashcardReviewStorageKey() {
+var user = window.currentCardioraUser;
+return 'cm_flashcard_reviews_' + (user && user.uid ? user.uid : 'guest');
+}
+function loadFlashcardReviews() {
+try {
+var saved = JSON.parse(localStorage.getItem(flashcardReviewStorageKey()) || '[]');
+return Array.isArray(saved) ? saved.slice(-100) : [];
+} catch (error) {
+console.error('Flashcard review history could not be loaded:', error);
+return [];
+}
+}
+var flashcardReviews = loadFlashcardReviews();
+function mergeFlashcardReviews(remote, local) {
+var unique = new Map();
+(Array.isArray(remote) ? remote : []).concat(Array.isArray(local) ? local : []).forEach(function (entry) {
+if (!entry || ['again', 'good', 'mastered'].indexOf(entry.rating) === -1 || !Number.isFinite(Date.parse(entry.reviewedAt))) return;
+var key = entry.id || JSON.stringify([entry.reviewedAt, entry.rating, entry.deck, entry.front]);
+unique.set(key, entry);
+});
+return Array.from(unique.values()).sort(function (a, b) { return Date.parse(a.reviewedAt) - Date.parse(b.reviewedAt); }).slice(-100);
+}
+function recordFlashcardRecall(index, rating) {
+if (!Number.isInteger(index) || !cards[index] || ['again', 'good', 'mastered'].indexOf(rating) === -1) return false;
+var updated = flashcardReviews.slice(-99);
+updated.push({
+id: 'review-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+rating: rating,
+reviewedAt: new Date().toISOString(),
+deck: String(cards[index].deck || '').slice(0, 80),
+front: String(cards[index].front || '').slice(0, 120)
+});
+try {
+localStorage.setItem(flashcardReviewStorageKey(), JSON.stringify(updated));
+} catch (error) {
+console.error('Flashcard review could not be saved:', error);
+var messages = {
+en: 'Could not save your flashcard review. Check browser storage and try again.',
+ar: 'تعذر حفظ مراجعة البطاقة. تحقق من مساحة التخزين في المتصفح وحاول مرة أخرى.',
+es: 'No se pudo guardar la revisión. Comprueba el almacenamiento del navegador e inténtalo de nuevo.',
+fr: 'Impossible d’enregistrer la révision. Vérifiez le stockage du navigateur et réessayez.',
+de: 'Die Kartenbewertung konnte nicht gespeichert werden. Prüfen Sie den Browserspeicher und versuchen Sie es erneut.',
+ru: 'Не удалось сохранить оценку карточки. Проверьте хранилище браузера и попробуйте снова.',
+tr: 'Kart değerlendirmeniz kaydedilemedi. Tarayıcı depolamasını kontrol edip tekrar deneyin.',
+hi: 'फ़्लैशकार्ड समीक्षा सहेजी नहीं जा सकी। ब्राउज़र स्टोरेज जाँचें और फिर प्रयास करें।'
+};
+showToast(messages[state.lang] || messages.en);
+return false;
+}
+flashcardReviews = updated;
+scheduleCloudSync();
+return true;
 }
 function renderCard() {
 if (state.fcIdx >= cards.length) state.fcIdx = 0;
@@ -4054,13 +4291,7 @@ return;
 }
 var diffBtn = e.target.closest('.diff-btn');
 if (diffBtn) {
-state.diff = diffBtn.getAttribute('data-diff');
-document.querySelectorAll('.diff-btn').forEach(function (b) {
-var act = b === diffBtn;
-b.className = act
-? 'diff-btn py-2.5 rounded-xl bg-[#F59E0B] text-[#050B1A] font-extrabold text-xs cursor-pointer'
-: 'diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer';
-});
+setQbankDifficulty(diffBtn.getAttribute('data-diff'));
 executeQbankGeneration(document.getElementById('qbTopic').value.trim(), document.getElementById('qbCount').value, state.diff, document.getElementById('qbSpecialty').value, selectedQbankTopics(), document.getElementById('qbExamStyle').value, (document.querySelector('input[name="qbBankMode"]:checked') || {}).value || 'online');
 return;
 }
@@ -4182,7 +4413,10 @@ return;
 }
 var fcRate = e.target.closest('.fc-rate');
 if (fcRate) {
-addXP(Number(fcRate.getAttribute('data-fc-rate')), 'Flashcard Reviewed');
+var ratingPoints = Number(fcRate.getAttribute('data-fc-rate'));
+var rating = { 5: 'again', 15: 'good', 25: 'mastered' }[ratingPoints];
+if (!recordFlashcardRecall(state.fcIdx, rating)) return;
+addXP(ratingPoints, 'Flashcard Reviewed');
 state.fcIdx = (state.fcIdx + 1) % cards.length;
 renderCard();
 return;
@@ -4221,22 +4455,25 @@ document.getElementById('personalStudyPlan').addEventListener('click', function 
 var button = event.target.closest('[data-study-plan-practice]');
 if (!button) return;
 var item = personalStudyPlanRecommendations[Number(button.getAttribute('data-study-plan-practice'))];
-if (!item) return;
+if (!item || !item.practice) return;
 if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) {
 switchView('qbank');
 showToast('Resume or End & Save your current block before starting another.');
 return;
 }
-var specialty = document.getElementById('qbSpecialty');
-var match = Array.from(specialty.options).find(function (option) { return option.value.toLowerCase() === item.specialty.toLowerCase(); });
-specialty.value = match ? match.value : 'All';
+document.getElementById('qbSpecialty').value = item.practice.specialty;
+document.getElementById('qbExamStyle').value = item.practice.style;
 selectedTopicChoices = [];
 document.getElementById('qbTopicSearch').value = '';
 document.getElementById('qbTopic').value = item.topic;
 document.getElementById('qbCount').value = '5';
+setQbankDifficulty(item.practice.difficulty);
 renderTopicChoices();
 switchView('qbank');
-showToast('Topic selected. Review your settings and generate your practice block.');
+var mode = document.querySelector('input[name="qbBankMode"][value="cardiora"]');
+if (mode) mode.checked = true;
+refreshQbankModeUI();
+executeQbankGeneration(item.topic, 5, item.practice.difficulty, item.practice.specialty, [], item.practice.style, 'cardiora', true);
 });
 renderTopicChoices();
 document.querySelectorAll('input[name="qbBankMode"]').forEach(function (el) { el.addEventListener('change', refreshQbankModeUI); });
@@ -4409,6 +4646,7 @@ var txt = document.getElementById('pdfNotesInput').value.trim() || 'Acute Decomp
 var fileTitle = document.getElementById('pdfFileLabel').textContent;
 var packTitle = (fileTitle && fileTitle !== 'Choose PDF / Lecture File') ? fileTitle : 'Custom Study Pack';
 buildEnginePack(packTitle, txt);
+var requestedPack = currentPack;
 addXP(30, 'Study Pack Generated');
 if (txt.length >= 40) {
 document.getElementById('engTitleBadge').textContent = 'AI ANALYZING LECTURE...';
@@ -4418,16 +4656,23 @@ prompt: 'Summarize these medical lecture notes into 4 concise high-yield bullet 
 message: 'Summarize these medical lecture notes into 4 concise high-yield bullet points:\n\n' + txt.slice(0, 3000),
 lang: state.lang
 }).then(function (reply) {
+if (currentPack !== requestedPack) return;
+if (reply.length > 8000) throw new Error('AI summary exceeds the study pack size limit.');
 var bullets = reply.split(/\n+/).map(function (line) {
 return line.replace(/^[-*•\d.)\s]+/, '').trim();
 }).filter(function (line) { return line.length > 10; }).slice(0, 5);
-if (bullets.length > 0 && currentPack) {
+if (!bullets.length) throw new Error('AI summary contained no usable bullet points.');
+if (bullets.length > 0) {
 currentPack.summary = bullets;
 renderEnginePack();
+scheduleCloudSync();
 }
 document.getElementById('engTitleBadge').textContent = packTitle.toUpperCase() + ' • AI ENHANCED';
-}).catch(function () {
+}).catch(function (error) {
+if (currentPack !== requestedPack) return;
+console.error('AI study-pack summary failed:', error);
 document.getElementById('engTitleBadge').textContent = packTitle.toUpperCase();
+showToast(packSummaryFailure[state.lang] || packSummaryFailure.en);
 });
 }
 });
@@ -4473,13 +4718,22 @@ d.innerHTML = '<div class="font-extrabold">' + (right ? '✓ Optimal Clinical Ma
 '<div><strong>Management:</strong> ' + escapeHtml(c.mgmts[c.okMgmt]) + '</div>' +
 '<div><strong>Pearl:</strong> ' + escapeHtml(c.pearl) + '</div>';
 if (!Array.isArray(state.caseHistory)) state.caseHistory = [];
-state.caseHistory.push({
+var caseRecord = {
 title: c.title,
 system: c.system,
 isRight: right,
-completedAt: new Date().toISOString()
-});
+completedAt: new Date().toISOString(),
+attemptId: caseAttemptId
+};
+var caseMetadata = curatedCaseTopics[CASES.indexOf(c)];
+if (caseMetadata) {
+caseRecord.specialty = caseMetadata.specialty;
+caseRecord.topic = caseMetadata.topic;
+caseRecord.topicVerified = true;
+}
+if (!state.caseHistory.some(function (entry) { return entry && entry.attemptId === caseAttemptId; })) state.caseHistory.push(caseRecord);
 if (state.caseHistory.length > 100) state.caseHistory = state.caseHistory.slice(-100);
+renderWeakness();
 if (right) addXP(40, 'Clinical Case Solved');
 else scheduleCloudSync();
 });
@@ -4726,6 +4980,7 @@ qHistory: Array.isArray(state.qHistory) ? state.qHistory : [],
 caseHistory: Array.isArray(state.caseHistory) ? state.caseHistory : [],
 stats: stats,
 cards: cards,
+flashcardReviews: flashcardReviews.slice(-100),
 fcIdx: state.fcIdx || 0,
 currentPack: currentPack || null,
 tutorChatHtml: chatHtml
@@ -4757,8 +5012,10 @@ state.quotaDate = todayKey;
 if (typeof saved.aiQuestionWindowCount === 'number') state.aiQuestionWindowCount = saved.aiQuestionWindowCount;
 if (typeof saved.aiQuestionWindowStartedAt === 'string') state.aiQuestionWindowStartedAt = saved.aiQuestionWindowStartedAt;
 refreshAiQuestionWindow();
-if (Array.isArray(saved.blockHistory)) { state.blockHistory = saved.blockHistory.slice(-100); window.__cardioraBlockHistory = state.blockHistory.slice(); }
-if (saved.activeBlock && typeof saved.activeBlock === 'object') state.activeBlock = saved.activeBlock;
+state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory.slice(-100) : [];
+window.__cardioraBlockHistory = state.blockHistory.slice();
+stopQbankTimer();
+state.activeBlock = saved.activeBlock && typeof saved.activeBlock === 'object' ? saved.activeBlock : null;
 if (saved.studentProfile && typeof saved.studentProfile === 'object') { state.studentProfile = Object.assign({}, state.studentProfile, saved.studentProfile); saveLocalStudyProfile(state.studentProfile); }
 renderBlockHistory();
 if (state.studentProfile && state.studentProfile.targetExam && document.getElementById('qbExamStyle')) document.getElementById('qbExamStyle').value = state.studentProfile.targetExam;
@@ -4768,11 +5025,16 @@ state.questions = saved.questions;
 state.qIdx = Math.min(saved.qIdx || 0, state.questions.length - 1);
 state.pickedOpt = saved.pickedOpt || null;
 state.submitted = saved.submitted || {};
+} else {
+state.questions = [];
+state.qIdx = 0;
+state.pickedOpt = null;
+state.submitted = {};
 }
-if (typeof saved.score === 'number') state.score = saved.score;
-if (typeof saved.attempted === 'number') state.attempted = saved.attempted;
-if (Array.isArray(saved.qHistory)) state.qHistory = saved.qHistory;
-if (Array.isArray(saved.caseHistory)) state.caseHistory = saved.caseHistory;
+state.score = typeof saved.score === 'number' ? saved.score : 0;
+state.attempted = typeof saved.attempted === 'number' ? saved.attempted : 0;
+state.qHistory = Array.isArray(saved.qHistory) ? saved.qHistory : [];
+state.caseHistory = Array.isArray(saved.caseHistory) ? saved.caseHistory : [];
 if (saved.stats && typeof saved.stats === 'object') {
 Object.keys(saved.stats).forEach(function (k) {
 if (saved.stats[k] && typeof saved.stats[k].ok === 'number' && typeof saved.stats[k].tot === 'number') {
@@ -4785,8 +5047,12 @@ cards = saved.cards;
 try { localStorage.setItem('cm_flashcards', JSON.stringify(cards)); } catch (e) {}
 state.fcIdx = Math.min(saved.fcIdx || 0, cards.length - 1);
 }
+flashcardReviews = mergeFlashcardReviews(saved.flashcardReviews, loadFlashcardReviews());
+try { localStorage.setItem(flashcardReviewStorageKey(), JSON.stringify(flashcardReviews)); }
+catch (error) { console.error('Flashcard review history could not be saved locally:', error); }
 if (saved.currentPack && typeof saved.currentPack === 'object') {
 currentPack = saved.currentPack;
+currentPackOwner = currentLearningOwner();
 renderEnginePack();
 }
 if (typeof saved.tutorChatHtml === 'string' && saved.tutorChatHtml.trim()) {
@@ -4820,6 +5086,8 @@ state.attempted = 0;
 state.qHistory = [];
 state.caseHistory = [];
 state.blockHistory = [];
+loadGuestLearningHistory();
+window.__cardioraBlockHistory = state.blockHistory.slice();
 state.activeBlock = null;
 state.studentProfile = { year: '', curriculum: '', targetExam: '', completed: false, dismissed: false };
 stats = {};
@@ -4829,6 +5097,7 @@ state.pickedOpt = null;
 state.qIdx = 0;
 state.questions = [];
 cards = DEFAULT_CARDS.slice();
+flashcardReviews = loadFlashcardReviews();
 state.fcIdx = 0;
 try { localStorage.removeItem('cm_flashcards'); } catch (e) {}
 var xpEl = document.getElementById('xpBadge');
@@ -5048,15 +5317,160 @@ try {
 localStorage.setItem(getStudyProfileStorageKey(), JSON.stringify(profileObj));
 } catch (e) {}
 }
-function closeStudyProfileModal() { var modal = document.getElementById('studyProfileModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
+var studyProgressLabels = {
+en: ['Learning progress', 'Recent Q-Bank answers (up to 200)', 'Answered', 'Accuracy', 'Recent block scores', 'Not enough data yet.', 'Score over time', 'Weak topics', 'No weak topics with at least 3 answers.', 'Recent missed questions', 'No missed questions recorded.', 'Practice this topic', 'Checking the selected question pack…', 'No matching question available or pack unavailable.', 'correct', 'Q-Bank score: correct / all questions', 'Finish or save your current block first.'],
+ar: ['تقدم التعلم', 'إجابات بنك الأسئلة الأخيرة (حتى ٢٠٠)', 'الإجابات', 'الدقة', 'نتائج المجموعات الأخيرة', 'لا توجد بيانات كافية بعد.', 'النتائج مع مرور الوقت', 'المواضيع الضعيفة', 'لا توجد مواضيع ضعيفة لها ٣ إجابات على الأقل.', 'الأسئلة المخطئة مؤخراً', 'لم تُسجل أسئلة خاطئة.', 'تدرّب على هذا الموضوع', 'جارٍ التحقق من حزمة الأسئلة المختارة…', 'لا يوجد سؤال مطابق أو الحزمة غير متاحة.', 'صحيحة', 'نتيجة بنك الأسئلة: الصحيحة / جميع الأسئلة', 'أكمل المجموعة الحالية أو احفظها أولاً.'],
+es: ['Progreso de aprendizaje', 'Respuestas recientes del banco (hasta 200)', 'Respondidas', 'Precisión', 'Resultados recientes', 'Aún no hay datos suficientes.', 'Resultados a lo largo del tiempo', 'Temas débiles', 'No hay temas débiles con al menos 3 respuestas.', 'Preguntas falladas recientemente', 'No hay errores registrados.', 'Practicar este tema', 'Comprobando el paquete seleccionado…', 'No hay preguntas coincidentes o el paquete no está disponible.', 'correctas', 'Puntuación: correctas / todas las preguntas', 'Termina o guarda el bloque actual primero.'],
+fr: ['Progression', 'Réponses récentes à la banque (200 maximum)', 'Répondues', 'Précision', 'Résultats récents', 'Pas encore assez de données.', 'Résultats dans le temps', 'Sujets à revoir', 'Aucun sujet faible avec au moins 3 réponses.', 'Questions récemment manquées', 'Aucune erreur enregistrée.', 'Pratiquer ce sujet', 'Vérification du paquet sélectionné…', 'Aucune question correspondante ou paquet indisponible.', 'correctes', 'Score : réponses correctes / toutes les questions', 'Terminez ou enregistrez le bloc actuel avant de continuer.'],
+de: ['Lernfortschritt', 'Letzte Antworten aus der Fragenbank (bis zu 200)', 'Beantwortet', 'Genauigkeit', 'Letzte Blockergebnisse', 'Noch nicht genügend Daten.', 'Ergebnisse im Zeitverlauf', 'Schwache Themen', 'Keine schwachen Themen mit mindestens 3 Antworten.', 'Zuletzt falsch beantwortet', 'Keine Fehler gespeichert.', 'Dieses Thema üben', 'Das gewählte Fragenpaket wird geprüft…', 'Keine passende Frage oder Paket nicht verfügbar.', 'richtig', 'Ergebnis: richtig / alle Fragen', 'Beenden oder speichern Sie zuerst den aktuellen Block.'],
+ru: ['Учебный прогресс', 'Последние ответы банка вопросов (до 200)', 'Отвечено', 'Точность', 'Последние результаты блоков', 'Пока недостаточно данных.', 'Результаты во времени', 'Слабые темы', 'Нет слабых тем с минимум 3 ответами.', 'Последние ошибки', 'Ошибок пока нет.', 'Практиковать тему', 'Проверяем выбранный набор вопросов…', 'Нет подходящего вопроса или набор недоступен.', 'верно', 'Результат: верно / все вопросы', 'Сначала завершите или сохраните текущий блок.'],
+tr: ['Öğrenme ilerlemesi', 'Son soru bankası yanıtları (en fazla 200)', 'Yanıtlanan', 'Doğruluk', 'Son blok sonuçları', 'Henüz yeterli veri yok.', 'Zaman içindeki sonuçlar', 'Zayıf konular', 'En az 3 yanıtı olan zayıf konu yok.', 'Son yanlış sorular', 'Kayıtlı yanlış soru yok.', 'Bu konuyu çalış', 'Seçilen soru paketi kontrol ediliyor…', 'Eşleşen soru yok veya paket kullanılamıyor.', 'doğru', 'Puan: doğru / tüm sorular', 'Önce mevcut bloğu bitirin veya kaydedin.'],
+hi: ['सीखने की प्रगति', 'प्रश्न बैंक के हाल के उत्तर (अधिकतम 200)', 'उत्तर दिए', 'सटीकता', 'हाल के ब्लॉक परिणाम', 'अभी पर्याप्त डेटा नहीं है।', 'समय के साथ परिणाम', 'कमज़ोर विषय', 'कम से कम 3 उत्तरों वाला कोई कमज़ोर विषय नहीं है।', 'हाल में गलत प्रश्न', 'कोई गलत उत्तर दर्ज नहीं है।', 'इस विषय का अभ्यास करें', 'चुने हुए प्रश्न पैक की जाँच हो रही है…', 'मिलता प्रश्न नहीं है या पैक उपलब्ध नहीं है।', 'सही', 'स्कोर: सही / सभी प्रश्न', 'पहले वर्तमान ब्लॉक पूरा करें या सहेजें।']
+};
+var studyProgressRenderId = 0;
+var studyProgressPractice = [];
+var studyProgressSources = {
+en: ['Q-Bank', 'Clinical Cases'], ar: ['بنك الأسئلة', 'الحالات السريرية'],
+es: ['Banco de preguntas', 'Casos clínicos'], fr: ['Banque de questions', 'Cas cliniques'],
+de: ['Fragenbank', 'Klinische Fälle'], ru: ['Банк вопросов', 'Клинические случаи'],
+tr: ['Soru bankası', 'Klinik vakalar'], hi: ['प्रश्न बैंक', 'नैदानिक मामले']
+};
+var studyProgressCaseLabels = {
+en: 'Clinical case submissions (up to 100)', ar: 'إجابات الحالات السريرية (حتى ١٠٠)',
+es: 'Respuestas de casos clínicos (hasta 100)', fr: 'Réponses aux cas cliniques (100 maximum)',
+de: 'Antworten auf klinische Fälle (bis zu 100)', ru: 'Ответы по клиническим случаям (до 100)',
+tr: 'Klinik vaka yanıtları (en fazla 100)', hi: 'नैदानिक मामले के उत्तर (अधिकतम 100)'
+};
+var studyProgressContextLabels = {
+en: ['Recent flashcard ratings (up to 100)', 'Again', 'Good', 'Mastered', 'Current study-pack labels (not mastery)'],
+ar: ['تقييمات البطاقات الأخيرة (حتى ١٠٠)', 'مرة أخرى', 'جيد', 'متقن', 'تصنيف حزمة الدراسة الحالية (لا يقيس الإتقان)'],
+es: ['Valoraciones recientes de tarjetas (hasta 100)', 'Otra vez', 'Bien', 'Dominada', 'Etiquetas del paquete actual (no miden dominio)'],
+fr: ['Évaluations récentes des fiches (100 maximum)', 'À revoir', 'Bien', 'Maîtrisée', 'Étiquettes du paquet actuel (sans mesure de maîtrise)'],
+de: ['Letzte Kartenbewertungen (bis zu 100)', 'Nochmal', 'Gut', 'Beherrscht', 'Aktuelle Paketbeschriftung (kein Leistungsnachweis)'],
+ru: ['Последние оценки карточек (до 100)', 'Снова', 'Хорошо', 'Усвоено', 'Метки текущего набора (не оценка знаний)'],
+tr: ['Son kart değerlendirmeleri (en fazla 100)', 'Tekrar', 'İyi', 'Öğrenildi', 'Mevcut paket etiketleri (yeterlilik ölçümü değildir)'],
+hi: ['हाल की फ़्लैशकार्ड रेटिंग (अधिकतम 100)', 'फिर से', 'अच्छा', 'याद है', 'मौजूदा पैक के लेबल (दक्षता का माप नहीं)']
+};
+function buildStudyProgressData(history, blocks, caseHistory, reviews) {
+var answers = (Array.isArray(history) ? history.slice(-200) : []).filter(function (entry) {
+return entry && typeof entry.isRight === 'boolean';
+});
+var completed = (Array.isArray(blocks) ? blocks : []).filter(function (block) {
+return block && (block.status === 'Completed' || block.status === 'Ended early') &&
+typeof block.score === 'number' && typeof block.total === 'number' &&
+Number.isFinite(block.score) && Number.isFinite(block.total) &&
+Number(block.total) > 0 && Number(block.score) >= 0 && Number(block.score) <= Number(block.total) &&
+Number.isFinite(Date.parse(block.completedAt || block.endedAt || ''));
+}).slice().sort(function (a, b) {
+return Date.parse(a.completedAt || a.endedAt) - Date.parse(b.completedAt || b.endedAt);
+});
+var caseIds = new Set();
+var cases = (Array.isArray(caseHistory) ? caseHistory.slice(-100) : []).filter(function (entry) {
+if (!entry || typeof entry.isRight !== 'boolean') return false;
+if (!entry.attemptId) return true;
+if (caseIds.has(entry.attemptId)) return false;
+caseIds.add(entry.attemptId);
+return true;
+});
+var recall = { again: 0, good: 0, mastered: 0 };
+(Array.isArray(reviews) ? reviews.slice(-100) : []).forEach(function (entry) {
+if (entry && Object.prototype.hasOwnProperty.call(recall, entry.rating)) recall[entry.rating]++;
+});
+return {
+answered: answers.length,
+correct: answers.filter(function (entry) { return entry.isRight; }).length,
+caseTotal: cases.length,
+caseCorrect: cases.filter(function (entry) { return entry.isRight; }).length,
+recall: recall,
+blocks: completed.slice(-10),
+weak: buildPersonalStudyPlan(history, caseHistory).recommendations,
+missed: answers.filter(function (entry) { return !entry.isRight; }).slice(-6).reverse()
+};
+}
+function renderStudyProgress() {
+var holder = document.getElementById('studyProgress');
+if (!holder) return;
+var labels = studyProgressLabels[state.lang] || studyProgressLabels.en;
+var sources = studyProgressSources[state.lang] || studyProgressSources.en;
+var contextLabels = studyProgressContextLabels[state.lang] || studyProgressContextLabels.en;
+var data = buildStudyProgressData(state.qHistory, state.blockHistory, state.caseHistory, flashcardReviews);
+var renderId = ++studyProgressRenderId;
+studyProgressPractice = [];
+function itemRow(item, showStem) {
+var index = studyProgressPractice.length;
+studyProgressPractice.push(Object.assign({}, item));
+return '<div class="rounded-xl bg-white/5 p-3 space-y-1"><div class="font-bold">' + escapeHtml(item.topic || item.specialty || '') + ' • ' + escapeHtml(item.specialty || '') + '</div>' +
+(showStem ? '<p class="text-slate-300">' + escapeHtml(item.stem || '') + '</p>' : '<p>' + item.correct + '/' + item.total + ' ' + escapeHtml(labels[14]) + ' (' + Math.round(item.correct * 100 / item.total) + '%) • ' + escapeHtml(sources[0]) + ': ' + item.qbankTotal + ' • ' + escapeHtml(sources[1]) + ': ' + item.caseTotal + '</p>') +
+((item.topic && item.specialty) ? '<span id="studyPracticeStatus' + index + '" class="text-[11px] text-slate-400">' + escapeHtml(labels[12]) + '</span>' : '') + '</div>';
+}
+var blockRows = data.blocks.slice().reverse().map(function (block) {
+return '<li><time>' + escapeHtml(new Date(block.completedAt || block.endedAt).toLocaleDateString(state.lang)) + '</time> • ' +
+Number(block.score) + '/' + Number(block.total) + ' (' + Math.round(Number(block.score) * 100 / Number(block.total)) + '%)</li>';
+}).join('');
+holder.innerHTML = '<h4 class="font-extrabold text-lg">' + escapeHtml(labels[0]) + '</h4>' +
+'<p class="text-xs text-slate-300">' + escapeHtml(labels[1]) + '</p>' +
+'<div class="grid grid-cols-2 gap-2 text-sm"><div class="rounded-xl bg-white/5 p-3">' + escapeHtml(labels[2]) + ': <strong>' + data.answered + '</strong></div>' +
+'<div class="rounded-xl bg-white/5 p-3">' + escapeHtml(labels[3]) + ': <strong>' + (data.answered ? Math.round(data.correct * 100 / data.answered) + '%' : '—') + '</strong></div></div>' +
+'<p class="text-xs text-slate-300">' + escapeHtml(studyProgressCaseLabels[state.lang] || studyProgressCaseLabels.en) + ': ' + (data.caseTotal ? data.caseCorrect + '/' + data.caseTotal + ' ' + escapeHtml(labels[14]) : escapeHtml(labels[5])) + '</p>' +
+'<p class="text-xs text-slate-300">' + escapeHtml(contextLabels[0]) + ': ' + escapeHtml(contextLabels[1]) + ' ' + data.recall.again + ' • ' + escapeHtml(contextLabels[2]) + ' ' + data.recall.good + ' • ' + escapeHtml(contextLabels[3]) + ' ' + data.recall.mastered + '</p>' +
+(currentPack && currentPackOwner === currentLearningOwner() && currentPack.studySubject && currentPack.studyTopic ? '<p class="text-xs text-slate-300">' + escapeHtml(contextLabels[4]) + ': ' + escapeHtml(currentPack.studySubject) + ' • ' + escapeHtml(currentPack.studyTopic) + '</p>' : '') +
+'<h5 class="font-bold text-sm">' + escapeHtml(labels[4]) + '</h5><p class="text-[11px] text-slate-400">' + escapeHtml(labels[15]) + '</p><ul class="text-xs space-y-1">' + (blockRows || '<li>' + escapeHtml(labels[5]) + '</li>') + '</ul>' +
+'<h5 class="font-bold text-sm">' + escapeHtml(labels[6]) + '</h5><p class="text-xs text-slate-300">' + (data.blocks.length < 2 ? escapeHtml(labels[5]) : escapeHtml(new Date(data.blocks[0].completedAt || data.blocks[0].endedAt).toLocaleDateString(state.lang)) + ' → ' + escapeHtml(new Date(data.blocks[data.blocks.length - 1].completedAt || data.blocks[data.blocks.length - 1].endedAt).toLocaleDateString(state.lang)) + ': ' + data.blocks.map(function (b) { return Math.round(Number(b.score) * 100 / Number(b.total)) + '%'; }).join(' → ')) + '</p>' +
+'<h5 class="font-bold text-sm">' + escapeHtml(labels[7]) + '</h5><div class="space-y-2 text-xs">' + (data.weak.length ? data.weak.map(function (item) { return itemRow(item, false); }).join('') : escapeHtml(labels[8])) + '</div>' +
+'<h5 class="font-bold text-sm">' + escapeHtml(labels[9]) + '</h5><div class="space-y-2 text-xs">' + (data.missed.length ? data.missed.map(function (item) { return itemRow(item, true); }).join('') : escapeHtml(labels[10])) + '</div>';
+var style = document.getElementById('qbExamStyle').value;
+var difficulty = state.diff;
+studyProgressPractice.forEach(function (item, index) {
+var status = document.getElementById('studyPracticeStatus' + index);
+if (!status) return;
+verifyStudyPractice(item, style, difficulty).then(function (match) {
+if (renderId !== studyProgressRenderId) return;
+if (!match) { status.textContent = labels[13]; return; }
+item.practiceSpecialty = match.specialty;
+item.practiceStyle = match.style;
+item.practiceDifficulty = match.difficulty;
+status.innerHTML = '<button type="button" data-progress-practice="' + index + '" class="px-3 py-2 rounded-xl bg-[#2563EB] text-white font-bold">' + escapeHtml(labels[11]) + '</button>';
+}).catch(function (error) {
+console.warn('Unable to verify focused practice availability:', error);
+if (renderId === studyProgressRenderId) status.textContent = labels[13];
+});
+});
+}
+function closeStudyProfileModal() { studyProgressRenderId++; var modal = document.getElementById('studyProfileModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
 window.openCardioraStudyProfile = function (force) {
 var profile = loadLocalStudyProfile();
 if (!force && (profile.askedOnce || profile.completed || profile.dismissed)) return;
 document.getElementById('studyYear').value = profile.year || '';
 document.getElementById('studyCurriculum').value = profile.curriculum || '';
 document.getElementById('studyExam').value = profile.targetExam || '';
+renderStudyProgress();
 var modal = document.getElementById('studyProfileModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
 };
+document.getElementById('studyProgress').addEventListener('click', function (event) {
+var button = event.target.closest('[data-progress-practice]');
+if (!button) return;
+if (window.cardioraAccessLocked) { showPreviewLockNotice(); return; }
+var item = studyProgressPractice[Number(button.getAttribute('data-progress-practice'))];
+if (!item || !item.practiceStyle || !item.practiceSpecialty) return;
+if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) {
+showToast((studyProgressLabels[state.lang] || studyProgressLabels.en)[16]);
+return;
+}
+document.getElementById('qbExamStyle').value = item.practiceStyle;
+document.getElementById('qbSpecialty').value = item.practiceSpecialty;
+document.getElementById('qbTopic').value = item.topic;
+document.getElementById('qbTopicSearch').value = '';
+document.getElementById('qbCount').value = '5';
+setQbankDifficulty(item.practiceDifficulty);
+selectedTopicChoices = [];
+var mode = document.querySelector('input[name="qbBankMode"][value="cardiora"]');
+if (mode) mode.checked = true;
+renderTopicChoices();
+refreshQbankModeUI();
+closeStudyProfileModal();
+switchView('qbank');
+executeQbankGeneration(item.topic, 5, item.practiceDifficulty, item.practiceSpecialty, [], item.practiceStyle, 'cardiora', true);
+});
 document.getElementById('studyProfileForm').addEventListener('submit', function (e) {
 e.preventDefault();
 state.studentProfile = {
@@ -5234,10 +5648,12 @@ return id;
 
 let cloudSyncTimer = null;
 let cloudSyncReady = false;
+let cloudSyncSequence = 0;
 
 async function syncProgressToFirestoreNow() {
 const user = auth.currentUser;
 if (!user || !cloudSyncReady || typeof window.exportCardioraProgressSnapshot !== "function") return;
+const syncSequence = ++cloudSyncSequence;
 const userRef = doc(db, "users", user.uid);
 const snapshot = window.exportCardioraProgressSnapshot();
 try {
@@ -5249,8 +5665,16 @@ email: user.email || "",
 progress: snapshot,
 lastUpdated: serverTimestamp()
 }, { merge: true });
+if (auth.currentUser === user && syncSequence === cloudSyncSequence) {
+const notice = document.getElementById("progressSyncError");
+if (notice) notice.classList.add("hidden");
+}
 } catch (err) {
 console.error("Cloud progress sync failed:", err);
+if (auth.currentUser === user && syncSequence === cloudSyncSequence) {
+const notice = document.getElementById("progressSyncError");
+if (notice) notice.classList.remove("hidden");
+}
 }
 }
 window.syncCardioraProgressNow = syncProgressToFirestoreNow;
@@ -5717,6 +6141,9 @@ window.clearPendingCheckout();
 }
 } else {
 cloudSyncReady = false;
+cloudSyncSequence++;
+const progressNotice = document.getElementById("progressSyncError");
+if (progressNotice) progressNotice.classList.add("hidden");
 openAuthBtn.classList.remove("hidden");
 previewSignInBtn.classList.remove("hidden");
 userBadgeWrap.classList.add("hidden");

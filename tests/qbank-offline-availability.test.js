@@ -12,7 +12,7 @@ function extract(start, end) {
   return source.slice(first, last);
 }
 
-async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false, dailyUsed = 0, bankMode = 'cardiora' } = {}) {
+async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false, dailyUsed = 0, bankMode = 'cardiora', topic = '', exactTopic = false } = {}) {
   const manifest = {
     ...require(path.join(root, 'question-bank/manifest.json')),
     availableByExamStyle: { 'College/MBBS': 5 },
@@ -55,7 +55,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
     ${extract('function qbankQuestionMatchesTopics(', '\nfunction refreshQbankModeUI(')}
     ${extract('function loadCardioraBankQuestions(', '\n// PDF Engine Presets')}
   `, context);
-  context.executeQbankGeneration('', count, difficulty, specialty, [], 'College/MBBS', bankMode);
+  context.executeQbankGeneration(topic, count, difficulty, specialty, [], 'College/MBBS', bankMode, exactTopic);
   await new Promise((resolve) => setImmediate(resolve));
   return { state, prompts, messages, elements };
 }
@@ -95,6 +95,11 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.equal(result.state.activeBlock, null);
   assert.equal(result.state.qDailyUsed, 0);
   assert.match(result.elements.qbStem.textContent, /No Cardiora Bank questions match.*another specialty/);
+
+  result = await runSession({ topic: 'coronary', difficulty: 'Easy', exactTopic: true });
+  assert.equal(result.state.activeBlock, null, 'focused practice does not match partial topic names');
+  result = await runSession({ topic: 'Acute coronary syndromes (STEMI/NSTEMI)', difficulty: 'Easy', exactTopic: true });
+  assert.equal(result.state.questions.length, 1, 'focused practice accepts exact topic names');
 
   const availability = {};
   const style = { value: 'College/MBBS' };

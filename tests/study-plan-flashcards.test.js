@@ -23,8 +23,11 @@ const elements = {
   qbTopicSearch: element('old search'),
   qbTopic: element('old topic'),
   qbCount: element('20'),
+  qbExamStyle: element('College/MBBS'),
+  personalPlanAvailability0: element(),
 };
 const state = {
+  lang: 'en', diff: 'Medium',
   qHistory: [],
   questions: [{ stem: 'Question stem', topic: 'Heart failure', specialty: 'Cardiology', correct: 'B', options: [
     { letter: 'A', text: 'Wrong' },
@@ -40,15 +43,22 @@ let synced = 0;
 let rendered = 0;
 let topicRenders = 0;
 let view = '';
+let generated = null;
 const context = {
   state, cards: [], selectedTopicChoices: ['old choice'],
-  document: { getElementById: (id) => elements[id] },
+  document: { getElementById: (id) => elements[id], querySelector: () => ({}), querySelectorAll: () => [] },
   localStorage: { setItem(key, value) { storage[key] = value; } },
   escapeHtml: (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;'),
+  studyProgressLabels: { en: ['', '', '', '', '', '', '', 'Weak topics', '', '', '', 'Practice', 'Checking', 'Unavailable', 'correct'] },
+  studyProgressSources: { en: ['Q-Bank', 'Clinical Cases'] },
+  inferQbankSpecialty: () => 'Cardiology',
+  loadCardioraBankQuestions: () => Promise.resolve([{}]),
   showToast: (message) => messages.push(message),
   renderCard: () => { rendered++; },
   scheduleCloudSync: () => { synced++; },
   renderTopicChoices: () => { topicRenders++; },
+  refreshQbankModeUI: () => {},
+  executeQbankGeneration: (...args) => { generated = args; },
   switchView: (name) => { view = name; },
 };
 vm.runInNewContext(`
@@ -57,6 +67,7 @@ ${extract('function saveAnsweredQuestionAsFlashcard(', '\n// Courses')}
 ${extract("document.getElementById('personalStudyPlan').addEventListener", '\nrenderTopicChoices();\ndocument.querySelectorAll')}
 `, context);
 
+async function main() {
 const answers = [
   ...Array.from({ length: 3 }, (_, i) => ({ specialty: i ? 'cardiology' : 'Cardiology', topic: 'Heart failure', isRight: i === 0 })),
   ...Array.from({ length: 4 }, () => ({ specialty: 'Neurology', topic: 'Stroke', isRight: true })),
@@ -74,6 +85,7 @@ assert.equal(context.buildPersonalStudyPlan([...answers, ...Array(200).fill(null
 
 state.qHistory = answers;
 context.renderPersonalStudyPlan();
+await new Promise((resolve) => setImmediate(resolve));
 assert.match(elements.studyPlanOverview.textContent, /Heart failure/);
 const click = () => elements.personalStudyPlan.click({ target: { closest: () => ({ getAttribute: () => '0' }) } });
 state.activeBlock = { completed: false, ended: false };
@@ -89,6 +101,8 @@ assert.equal(elements.qbCount.value, '5');
 assert.equal(elements.qbTopicSearch.value, '');
 assert.equal(context.selectedTopicChoices.length, 0);
 assert.equal(topicRenders, 1);
+assert.equal(generated[0], 'Heart failure');
+assert.equal(generated[6], 'cardiora');
 
 context.saveAnsweredQuestionAsFlashcard();
 assert.equal(context.cards.length, 0, 'unanswered questions cannot be saved');
@@ -112,3 +126,5 @@ assert.match(source, /id="qbBreakdown"[^>]*hidden/, 'flashcard button is within 
 assert.match(source, /if \(sub\) \{\s*bd\.classList\.remove\('hidden'\)/);
 assert.match(source, /id="qbSaveFlashcardBtn"/);
 console.log('Study plan and Q-Bank flashcard checks passed.');
+}
+main().catch((error) => { console.error(error); process.exitCode = 1; });

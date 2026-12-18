@@ -20,6 +20,7 @@ let signoutCount = 0;
 const context = {
   console,
   auth: { currentUser: user },
+  document: { getElementById: () => null },
   window: {
     currentCardioraUser: user,
     loadQbankBlocksFromCloud: async () => {},
@@ -61,6 +62,7 @@ let unsubscribeSubscriptionDoc = null;
 let subscriptionCheckSequence = 0;
 let authStateSequence = 0;
 let cloudSyncReady = false;
+let cloudSyncSequence = 0;
 ${extract('googleSignInBtn.addEventListener("click"', '\nsignOutBtn.addEventListener')}
 ${extract('async function handleCardioraAuthState(user)', '\n</script>')}
 globalThis.setSignUp = (value) => { isSignUpMode = value; };
