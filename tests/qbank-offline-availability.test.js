@@ -12,8 +12,11 @@ function extract(start, end) {
   return source.slice(first, last);
 }
 
-async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true } = {}) {
-  const manifest = require(path.join(root, 'question-bank/manifest.json'));
+async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false } = {}) {
+  const manifest = {
+    ...require(path.join(root, 'question-bank/manifest.json')),
+    availableByExamStyle: { 'College/MBBS': 5 },
+  };
   const prompts = [];
   const messages = [];
   const elements = { qbStem: {}, qbCount: {}, qbTimeLimit: { value: '20' } };
@@ -27,7 +30,13 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
     window: { confirm: (message) => { prompts.push(message); return confirm; } },
     fetch: async (url) => ({
       ok: true,
-      json: async () => url.includes('manifest') ? manifest : require(path.join(root, url)),
+      json: async () => {
+        if (url.includes('manifest')) return manifest;
+        const pack = require(path.join(root, url));
+        const questions = pack.questions.slice(0, 5);
+        if (veryHardFixture) questions[0] = { ...questions[0], difficulty: 'Very Hard' };
+        return { ...pack, questions };
+      },
     }),
     isPro: () => false,
     inferQbankSpecialty: () => null,
@@ -68,10 +77,40 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.equal(result.prompts.length, 0);
   assert.equal(result.state.questions.length, 2);
 
+  result = await runSession({ count: 1, difficulty: 'Very Hard', veryHardFixture: true });
+  assert.equal(result.state.questions.length, 1);
+  assert.equal(result.state.questions[0].diff, 'Very Hard');
+  assert.match(source, /data-diff="Very Hard"/);
+
   result = await runSession({ specialty: 'Cardiology' });
   assert.equal(result.prompts.length, 0);
   assert.equal(result.state.activeBlock, null);
   assert.equal(result.state.qDailyUsed, 0);
   assert.match(result.elements.qbStem.textContent, /No Cardiora Bank questions match.*another specialty/);
+
+  const availability = {};
+  const style = { value: 'College/MBBS' };
+  const mode = { value: 'cardiora' };
+  let resolveManifest;
+  const uiContext = {
+    document: {
+      querySelector: () => mode,
+      getElementById: (id) => ({ qbExamStyle: style, qbBankAvailability: availability, qbBankModeNote: {} })[id],
+    },
+    readCardioraManifest: () => new Promise((resolve) => { resolveManifest = resolve; }),
+    cardioraBankStyleKey: (value) => value,
+    updateQbankSessionControls() {},
+  };
+  vm.runInNewContext(extract('function refreshQbankModeUI(', '\nfunction loadCardioraBankQuestions('), uiContext);
+  uiContext.refreshQbankModeUI();
+  resolveManifest({ availableByExamStyle: { 'College/MBBS': 5 } });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.match(availability.textContent, /^5 in this pack/);
+  uiContext.refreshQbankModeUI();
+  mode.value = 'online';
+  uiContext.refreshQbankModeUI();
+  resolveManifest({ availableByExamStyle: { 'College/MBBS': 5 } });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(availability.textContent, '', 'late pack results must not overwrite online mode');
   console.log('Offline question availability checks passed.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

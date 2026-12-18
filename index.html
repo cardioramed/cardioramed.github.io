@@ -551,10 +551,11 @@ Upgrade to Student Pro ($9.99/mo)
 </div>
 <div class="md:col-span-2">
 <label class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Difficulty</label>
-<div class="grid grid-cols-3 gap-1.5">
+<div class="grid grid-cols-2 gap-1.5">
 <button type="button" data-diff="Easy" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Easy</button>
 <button type="button" data-diff="Medium" class="diff-btn py-2.5 rounded-xl bg-[#F59E0B] text-[#050B1A] font-extrabold text-xs cursor-pointer">Medium</button>
 <button type="button" data-diff="Hard" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Hard</button>
+<button type="button" data-diff="Very Hard" class="diff-btn py-2.5 rounded-xl surface font-bold text-xs cursor-pointer">Very Hard</button>
 </div>
 </div>
 <div class="md:col-span-2">
@@ -3159,12 +3160,19 @@ note.textContent = 'AI Bank: Online Question Bank: AI-generated content may cont
 updateQbankSessionControls();
 return;
 }
-var embeddedPacks = (typeof CARDIORA_EMBEDDED_PACKS === 'object' && CARDIORA_EMBEDDED_PACKS) ? CARDIORA_EMBEDDED_PACKS : {};
-var embeddedCounts = Object.keys(embeddedPacks).map(function (key) { return Array.isArray(embeddedPacks[key].questions) ? embeddedPacks[key].questions.length : 0; });
-var totalEmbeddedCount = embeddedCounts.reduce(function (sum, count) { return sum + count; }, 0);
-var sameCountPerStyle = embeddedCounts.length > 0 && embeddedCounts.every(function (count) { return count === embeddedCounts[0]; });
-if (availability && totalEmbeddedCount > 0) availability.textContent = totalEmbeddedCount.toLocaleString() + ' questions available offline' + (sameCountPerStyle ? ' • ' + embeddedCounts[0] + ' per exam style' : '');
-note.textContent = 'Cardiora Question Bank: Content under review. For educational purposes only.';
+if (availability) {
+availability.textContent = 'Checking pack availability...';
+readCardioraManifest().then(function (manifest) {
+var currentMode = document.querySelector('input[name="qbBankMode"]:checked');
+if (!currentMode || currentMode.value !== 'cardiora' || document.getElementById('qbExamStyle').value !== style) return;
+var count = Number((manifest.availableByExamStyle || {})[cardioraBankStyleKey(style)]) || 0;
+availability.textContent = count.toLocaleString() + ' in this pack • filters may reduce matches';
+}).catch(function () {
+var currentMode = document.querySelector('input[name="qbBankMode"]:checked');
+if (currentMode && currentMode.value === 'cardiora' && document.getElementById('qbExamStyle').value === style) availability.textContent = 'Pack availability unavailable; connect once to check.';
+});
+}
+note.textContent = 'Cardiora Question Bank: Accuracy and references are under review. For educational purposes only.';
 updateQbankSessionControls();
 }
 function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, diff, count) {

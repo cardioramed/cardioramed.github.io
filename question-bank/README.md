@@ -4,7 +4,7 @@
 
 The requested target is **2,000 questions total**: 500 College/MBBS, 500 USMLE, 500 PLAB, and 500 MRCP. The manifest reports the current number actually available; target counts must never be presented as completed content.
 
-Current published draft availability: **20 total** — 5 questions per exam style. Generation is paused; this is not the full 2,000-question target.
+The manifest records the current draft availability for each exam style. Counts below the target must not be presented as complete.
 
 The question packs are original AI-authored study drafts created using exam blueprints and general assessment conventions, not copied or closely paraphrased from proprietary exam banks. Every item should include five distinct options, the answer, a case-specific explanation for each option, a reasoning pearl, specialty/topic, difficulty, and a suggested source when confidently identified.
 
@@ -15,7 +15,7 @@ The student-facing status is **“Accuracy under review.”** Questions can be u
 - Exact requested question count and correct exam-style pack.
 - Stable, unique IDs and no duplicate stems.
 - Five distinct answer choices; a valid A–E key; substantive, non-duplicated rationale for each choice; non-empty pearl and source field.
-- Assignment to the requested specialty/topic and balanced difficulty.
+- Assignment to the requested specialty/topic and balanced Easy, Medium, Hard, and Very Hard difficulty.
 - Original scenarios and wording; no copied, quoted, recalled, or closely paraphrased proprietary question-bank items.
 
 Automated structure and duplicate checks do not prove medical accuracy. Correctness and references remain under review by the site owner and should be revised when needed.
