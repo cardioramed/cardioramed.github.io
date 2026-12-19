@@ -10,10 +10,10 @@
     "MRCP": 500
   },
   "availableByExamStyle": {
-    "College/MBBS": 229,
-    "USMLE": 188,
-    "PLAB": 273,
-    "MRCP": 149
+    "College/MBBS": 234,
+    "USMLE": 193,
+    "PLAB": 278,
+    "MRCP": 154
   },
   "packFiles": {
     "College/MBBS": "./question-bank/packs/college-mbbs.json",

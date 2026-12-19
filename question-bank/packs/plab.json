@@ -10654,7 +10654,102 @@
       "difficulty": "Very Hard",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
       "reviewStatus": "Under review"
+    },
+    {
+      "id": "3-0297",
+      "specialty": "Rheumatology",
+      "topic": "Giant cell arteritis with threatened vision",
+      "stem": "A 76-year-old reports a new temporal headache, scalp tenderness and jaw fatigue when chewing. This morning she had transient loss of vision in one eye. ESR and CRP are markedly raised. What should happen next?",
+      "options": [
+        {"letter":"A","text":"Start high-dose glucocorticoid treatment immediately and arrange urgent same-day specialist assessment; do not wait for biopsy or ultrasound","why":"The clinical picture strongly suggests giant cell arteritis with threatened vision; treatment delay risks irreversible blindness, while confirmatory assessment should proceed urgently in parallel."},
+        {"letter":"B","text":"Wait for temporal artery biopsy confirmation before prescribing glucocorticoids","why":"Biopsy is useful diagnostically but must not delay treatment when visual ischaemia is suspected."},
+        {"letter":"C","text":"Treat with aspirin alone and review symptoms in one week","why":"Antiplatelet therapy does not adequately treat arterial inflammation or prevent imminent visual loss; urgent glucocorticoids and specialist care are required."},
+        {"letter":"D","text":"Reassure because transient visual loss is not associated with giant cell arteritis","why":"Transient monocular visual symptoms can precede permanent visual loss in giant cell arteritis and are a medical emergency."},
+        {"letter":"E","text":"Arrange routine ophthalmology review and start low-dose glucocorticoids only if vision becomes permanently impaired","why":"Waiting for permanent visual damage is unsafe; treatment should begin immediately when suspicion is high and vision is threatened."}
+      ],
+      "correct":"A",
+      "pearl":"Suspected giant cell arteritis with visual symptoms requires immediate glucocorticoids and urgent specialist assessment; arrange diagnostic testing without delaying treatment.",
+      "ref":"NICE guideline NG100, Giant cell arteritis; verify current local steroid and referral protocol.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0298",
+      "specialty": "Emergency & ICU",
+      "topic": "Severe hyperkalaemia with ECG changes",
+      "stem": "A 59-year-old with end-stage kidney disease missed dialysis and is weak. Potassium is 7.2 mmol/L; ECG shows broad QRS complexes and peaked T waves. Which immediate treatment should be given first while definitive potassium removal is arranged?",
+      "options": [
+        {"letter":"A","text":"Intravenous calcium to stabilise the myocardium, followed promptly by potassium-shifting therapy and urgent dialysis assessment","why":"ECG changes indicate immediate risk of lethal arrhythmia; IV calcium stabilises cardiac membranes but does not lower potassium, so shifting and removal must follow."},
+        {"letter":"B","text":"Sodium zirconium cyclosilicate alone and repeat the ECG in four hours","why":"A potassium binder is not rapid enough to stabilise the myocardium in ECG-toxic hyperkalaemia and should not delay emergency treatment."},
+        {"letter":"C","text":"Insulin with glucose as the only initial intervention, without cardiac stabilisation","why":"Insulin shifts potassium intracellularly but does not immediately stabilise the cardiac membrane; ECG changes require prompt IV calcium as well."},
+        {"letter":"D","text":"Intravenous calcium as the sole treatment, then discharge if the QRS narrows","why":"Calcium's protective effect is temporary and does not reduce serum potassium; ongoing shifting and definitive removal are essential."},
+        {"letter":"E","text":"Give a potassium-containing balanced fluid bolus to improve renal excretion","why":"A potassium-containing fluid is inappropriate in severe hyperkalaemia with kidney failure and could worsen the biochemical emergency."}
+      ],
+      "correct":"A",
+      "pearl":"In hyperkalaemia with ECG toxicity, stabilise the myocardium first with IV calcium, then shift potassium and arrange definitive removal; calcium does not lower potassium.",
+      "ref":"Resuscitation Council UK emergency treatment of hyperkalaemia; verify current local protocol.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0299",
+      "specialty": "Neurology",
+      "topic": "Suspected cauda equina syndrome",
+      "stem": "A 44-year-old with acute severe low-back pain reports new saddle numbness, difficulty initiating urination and bilateral leg paraesthesia. Bladder scan shows a large post-void residual. What is the most appropriate next step?",
+      "options": [
+        {"letter":"A","text":"Arrange emergency MRI of the lumbar spine and immediate spinal surgical assessment","why":"New saddle sensory change, urinary retention and bilateral symptoms are red flags for cauda equina compression; urgent imaging and specialist assessment are required to prevent permanent disability."},
+        {"letter":"B","text":"Treat with analgesia and physiotherapy, with routine imaging if symptoms persist for six weeks","why":"Conservative management is inappropriate when acute sphincter dysfunction and saddle sensory loss suggest compressive cauda equina syndrome."},
+        {"letter":"C","text":"Arrange outpatient nerve-conduction studies before spinal imaging","why":"Electrophysiology does not rapidly identify a compressive lesion and must not delay emergency MRI."},
+        {"letter":"D","text":"Insert a urinary catheter and discharge if the residual volume improves","why":"Catheterisation may relieve retention but does not treat the underlying compression; discharge without urgent imaging risks irreversible neurologic injury."},
+        {"letter":"E","text":"Order plain lumbar radiographs as the definitive test","why":"Plain radiographs cannot adequately assess cauda equina compression; MRI is the urgent imaging modality when available."}
+      ],
+      "correct":"A",
+      "pearl":"Acute urinary retention with saddle sensory change is cauda equina syndrome until excluded; arrange emergency MRI and spinal review rather than routine back-pain care.",
+      "ref":"NICE guideline NG59, Low back pain and sciatica; verify current emergency referral pathway.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0300",
+      "specialty": "OB/GYN",
+      "topic": "Primary postpartum haemorrhage from uterine atony",
+      "stem": "Ten minutes after vaginal birth, a woman has ongoing heavy bleeding. The uterus is enlarged and boggy; the placenta appears complete. She is tachycardic but conscious. What is the best immediate response?",
+      "options": [
+        {"letter":"A","text":"Call for obstetric help, start the postpartum haemorrhage response, massage the uterus and give first-line uterotonic treatment while resuscitation and tranexamic acid are arranged","why":"A boggy uterus suggests atony, a common cause of primary postpartum haemorrhage; simultaneous uterine massage, uterotonics, resuscitation and timely tranexamic acid address the emergency."},
+        {"letter":"B","text":"Wait for a full blood count before intervening because the placenta is complete","why":"A complete placenta does not exclude life-threatening atonic haemorrhage; treatment and resuscitation must begin immediately rather than await laboratory results."},
+        {"letter":"C","text":"Give a tocolytic to relax the uterus and reduce bleeding","why":"Uterine relaxation worsens atony; uterotonic treatment is indicated when the uterus is boggy."},
+        {"letter":"D","text":"Perform uterine curettage immediately without examination or senior assistance","why":"Atony is suggested by the boggy uterus, and unplanned curettage risks harm; escalate and follow the haemorrhage protocol while assessing the cause."},
+        {"letter":"E","text":"Use observation alone because bleeding in the first minutes after birth is expected","why":"Ongoing heavy bleeding with tachycardia is postpartum haemorrhage until proven otherwise and requires immediate coordinated management."}
+      ],
+      "correct":"A",
+      "pearl":"Treat postpartum haemorrhage as a simultaneous resuscitation and source-control emergency; a boggy uterus points to atony, but continue assessing for other causes.",
+      "ref":"RCOG Green-top Guideline No. 52, Prevention and Management of Postpartum Haemorrhage; verify current local protocol.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0301",
+      "specialty": "OB/GYN",
+      "topic": "Ruptured ectopic pregnancy with haemodynamic instability",
+      "stem": "A 29-year-old with a positive pregnancy test presents with sudden unilateral pelvic pain and collapse. Blood pressure is 78/46 mm Hg, pulse 132/min, and bedside ultrasound shows free intraperitoneal fluid. What is the most appropriate management?",
+      "options": [
+        {"letter":"A","text":"Immediate resuscitation and urgent operative management with senior gynaecology involvement; do not wait for serial hCG or formal imaging","why":"Shock, positive pregnancy testing and free intraperitoneal fluid strongly suggest ruptured ectopic pregnancy with haemorrhage; resuscitation and urgent surgical control are time-critical."},
+        {"letter":"B","text":"Give methotrexate and arrange outpatient hCG monitoring","why":"Methotrexate is for selected stable patients with an unruptured ectopic pregnancy; haemodynamic instability and suspected haemoperitoneum require emergency operative management."},
+        {"letter":"C","text":"Wait 48 hours for a second hCG value before deciding on intervention","why":"Serial hCG is used in selected stable pregnancies of unknown location, not in a patient with shock and suspected internal bleeding."},
+        {"letter":"D","text":"Discharge for routine early-pregnancy assessment because the pregnancy location is not yet known","why":"The location is uncertain, but the combination of shock and free fluid makes discharge unsafe and demands emergency treatment."},
+        {"letter":"E","text":"Obtain MRI before calling the gynaecology team","why":"MRI would delay urgent haemorrhage control; the clinical instability itself warrants immediate specialist escalation and operative assessment."}
+      ],
+      "correct":"A",
+      "pearl":"In early pregnancy, shock with abdominal pain and free fluid is a ruptured ectopic pregnancy until excluded; resuscitate and obtain urgent operative specialist care.",
+      "ref":"NICE guideline NG126, Ectopic pregnancy and miscarriage; verify current emergency pathway.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
     }
   ],
-  "questionCount": 273
+  "questionCount": 278
 }

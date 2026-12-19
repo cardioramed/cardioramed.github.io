@@ -5818,7 +5818,102 @@
       "id": "4-0149",
       "contentOrigin": "AI-authored draft; not intentionally copied or paraphrased; originality not independently verified",
       "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0150",
+      "specialty": "Cardiology",
+      "topic": "Anticoagulation for atrial fibrillation with moderate-to-severe mitral stenosis",
+      "stem": "A 58-year-old with rheumatic moderate-to-severe mitral stenosis has persistent atrial fibrillation and a previous embolic stroke. Renal and hepatic function are normal. Which long-term oral anticoagulation strategy is best supported?",
+      "options": [
+        {"letter":"A","text":"Vitamin K antagonist anticoagulation with an appropriate INR target and structured monitoring","why":"Atrial fibrillation associated with moderate-to-severe rheumatic mitral stenosis has traditionally been treated with a vitamin K antagonist; direct oral anticoagulant trial evidence does not support substituting a DOAC in this group."},
+        {"letter":"B","text":"Apixaban at standard dose because renal function is normal","why":"Normal renal function does not remove the evidence gap and guideline distinction for moderate-to-severe mitral stenosis; a DOAC is not the preferred strategy in this setting."},
+        {"letter":"C","text":"Aspirin alone because the previous stroke occurred before anticoagulation","why":"Antiplatelet therapy is inadequate prevention of cardioembolic stroke in atrial fibrillation with significant mitral stenosis."},
+        {"letter":"D","text":"No anticoagulation because mitral stenosis reduces left-atrial flow velocity","why":"Mitral stenosis and atrial fibrillation increase left-atrial stasis and thromboembolic risk rather than providing protection."},
+        {"letter":"E","text":"Low-dose rivaroxaban plus clopidogrel as an equivalent substitute","why":"This combination is not an evidence-based substitute for vitamin K antagonist anticoagulation in rheumatic mitral stenosis with atrial fibrillation."}
+      ],
+      "correct":"A",
+      "pearl":"Do not treat atrial fibrillation with moderate-to-severe rheumatic mitral stenosis as routine non-valvular AF when selecting oral anticoagulation.",
+      "ref":"2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation; verify current local guidance.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0151",
+      "specialty": "Gastroenterology",
+      "topic": "Acute severe ulcerative colitis not responding to intravenous corticosteroids",
+      "stem": "A 34-year-old with acute severe ulcerative colitis remains febrile with frequent bloody stools after three days of intravenous corticosteroids. Stool testing for C. difficile is negative, abdominal radiography shows no megacolon, and colorectal surgery has reviewed the patient. What is the most appropriate next step?",
+      "options": [
+        {"letter":"A","text":"Make a timely decision about rescue therapy with infliximab or ciclosporin, while continuing close monitoring and surgical planning","why":"Failure to respond after an appropriate steroid trial calls for prompt rescue-treatment assessment in a specialist team; delaying escalation increases complications and does not remove the need for colectomy if deterioration occurs."},
+        {"letter":"B","text":"Continue the same intravenous corticosteroid regimen for several more weeks before reassessment","why":"Prolonged ineffective corticosteroids increase harm and delay needed rescue therapy or surgery in acute severe colitis."},
+        {"letter":"C","text":"Start loperamide and discharge once stool frequency temporarily falls","why":"Antimotility treatment may worsen colonic dilatation and is inappropriate in severe active colitis; systemic illness requires inpatient specialist care."},
+        {"letter":"D","text":"Give broad-spectrum antibiotics as the sole treatment despite negative infection assessment","why":"Antibiotics do not treat steroid-refractory immune-mediated colitis in the absence of a demonstrated infection and cannot replace rescue therapy."},
+        {"letter":"E","text":"Wait for toxic megacolon to develop before discussing colectomy","why":"Surgical involvement should remain active before catastrophic deterioration; colectomy is considered for refractory disease or complications, not delayed until megacolon develops."}
+      ],
+      "correct":"A",
+      "pearl":"In acute severe ulcerative colitis, assess steroid response early and coordinate rescue therapy with colorectal surgery; do not allow sequential medical trials to delay necessary colectomy.",
+      "ref":"British Society of Gastroenterology consensus guidelines on inflammatory bowel disease; verify current acute severe colitis pathway.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0152",
+      "specialty": "Infectious Diseases",
+      "topic": "Invasive pulmonary aspergillosis with breakthrough infection during azole prophylaxis",
+      "stem": "A patient with acute leukaemia develops persistent fever and pleuritic pain during profound neutropenia despite posaconazole prophylaxis. CT shows new nodular lesions with surrounding ground-glass change. A serum galactomannan is positive. Which management principle is most appropriate?",
+      "options": [
+        {"letter":"A","text":"Urgently obtain infectious-disease and haematology input, investigate for breakthrough invasive fungal disease and change antifungal class while checking drug exposure and resistance","why":"Breakthrough disease during azole prophylaxis requires prompt specialist reassessment, confirmation where feasible, review of absorption and interactions, and consideration of a different antifungal class rather than assuming prophylaxis is protective."},
+        {"letter":"B","text":"Continue the same prophylactic dose unchanged because the galactomannan confirms adequate antifungal coverage","why":"A positive biomarker with compatible imaging during prophylaxis suggests possible breakthrough infection; unchanged prophylaxis alone is inadequate management."},
+        {"letter":"C","text":"Stop antifungal treatment and wait for neutrophil recovery before further investigation","why":"Invasive fungal infection in profound neutropenia can progress rapidly; treatment and diagnostic evaluation should not be deferred solely for expected count recovery."},
+        {"letter":"D","text":"Use fluconazole monotherapy because it has reliable activity against invasive Aspergillus","why":"Fluconazole does not provide reliable treatment for invasive aspergillosis and is not an appropriate substitute."},
+        {"letter":"E","text":"Perform bronchoscopy and withhold all antifungal therapy until cultures are final","why":"Respiratory sampling may help diagnosis if safe, but waiting for final culture results before treating probable invasive disease can cause dangerous delay."}
+      ],
+      "correct":"A",
+      "pearl":"Suspected breakthrough mould infection on azole prophylaxis requires urgent specialist review, diagnostic sampling when feasible, interaction/exposure assessment and empiric strategy reassessment.",
+      "ref":"IDSA Practice Guidelines for the Diagnosis and Management of Aspergillosis; verify current guidance.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0153",
+      "specialty": "Endocrinology",
+      "topic": "Adrenal crisis after abrupt glucocorticoid withdrawal",
+      "stem": "A 52-year-old stopped long-term prednisolone abruptly one week ago and now presents with vomiting, abdominal pain, profound weakness and blood pressure of 78/44 mm Hg. Sodium is 126 mmol/L, potassium 4.2 mmol/L and glucose 3.1 mmol/L. What is the immediate management?",
+      "options": [
+        {"letter":"A","text":"Give immediate parenteral hydrocortisone and isotonic intravenous fluid, with glucose support and monitoring as indicated","why":"Recent prolonged glucocorticoid exposure followed by shock and hypoglycaemia is consistent with adrenal crisis from HPA-axis suppression; treatment must not wait for confirmatory cortisol testing."},
+        {"letter":"B","text":"Wait for a morning cortisol and ACTH measurement before giving steroid treatment","why":"Diagnostic blood can be drawn first if this causes no delay, but waiting for results in suspected adrenal crisis risks death."},
+        {"letter":"C","text":"Give fludrocortisone alone because the normal potassium excludes adrenal insufficiency","why":"Secondary adrenal insufficiency after exogenous steroid withdrawal usually preserves aldosterone and may have normal potassium; mineralocorticoid alone does not replace urgent glucocorticoid and fluid treatment."},
+        {"letter":"D","text":"Treat only with oral prednisolone after the vomiting resolves","why":"Shock and vomiting require immediate parenteral glucocorticoid and resuscitation; oral therapy may not be absorbed and is inadequate initially."},
+        {"letter":"E","text":"Restrict fluid because the sodium is low","why":"Hyponatraemia in adrenal crisis does not justify fluid restriction in a hypotensive, volume-depleted patient; isotonic resuscitation is needed with careful monitoring."}
+      ],
+      "correct":"A",
+      "pearl":"Suspected adrenal crisis is a clinical emergency: obtain cortisol/ACTH first only if immediately feasible, then give parenteral hydrocortisone and resuscitate without waiting.",
+      "ref":"Endocrine Society guideline on primary adrenal insufficiency and emergency adrenal crisis guidance; verify local protocol.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0154",
+      "specialty": "Nephrology",
+      "topic": "Severe symptomatic hypotonic hyponatraemia",
+      "stem": "A 67-year-old with small-cell lung cancer becomes confused and has a generalised seizure. Sodium is 112 mmol/L with low serum osmolality; glucose is normal. There is no evidence of hypovolaemia. What is the immediate sodium-directed treatment goal?",
+      "options": [
+        {"letter":"A","text":"Give monitored boluses of hypertonic saline to achieve an initial modest rise that controls severe symptoms, then prevent overly rapid correction","why":"Seizure with profound hypotonic hyponatraemia is a neurologic emergency; hypertonic saline is used for a controlled initial rise, followed by close sodium monitoring and limits to reduce osmotic demyelination risk."},
+        {"letter":"B","text":"Restrict all fluid and recheck sodium the next morning before treating the seizure-related hyponatraemia","why":"Fluid restriction may be part of later SIADH management but is too slow for severe neurologic symptoms and must not replace emergency hypertonic saline treatment."},
+        {"letter":"C","text":"Infuse 3% saline continuously until sodium reaches 140 mmol/L within six hours","why":"Rapid normalisation risks osmotic demyelination; the immediate aim is only a modest symptom-relieving increase with strict correction limits."},
+        {"letter":"D","text":"Give isotonic saline rapidly despite the euvolaemic presentation","why":"Isotonic saline may fail to correct or can worsen SIADH-associated hyponatraemia; severe symptoms call for controlled hypertonic saline and monitored management."},
+        {"letter":"E","text":"Start a vasopressin antagonist as the sole emergency treatment during the seizure","why":"A vasopressin antagonist is not the immediate treatment for seizure with profound hyponatraemia and may cause unpredictable rapid correction."}
+      ],
+      "correct":"A",
+      "pearl":"Treat severe neurologic symptoms from hypotonic hyponatraemia with carefully monitored hypertonic saline; aim for an initial modest rise, not normalisation, and prevent overcorrection.",
+      "ref":"European Clinical Practice Guideline on diagnosis and treatment of hyponatraemia; verify current local correction limits.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
     }
   ],
-  "questionCount": 149
+  "questionCount": 154
 }

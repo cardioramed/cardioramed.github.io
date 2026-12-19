@@ -8938,7 +8938,202 @@
       "difficulty": "Very Hard",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
       "reviewStatus": "under review"
+    },
+    {
+      "id": "1-0230",
+      "specialty": "Cardiology",
+      "topic": "Mechanical complications after myocardial infarction",
+      "stem": "Four days after an inferoposterior myocardial infarction, a 68-year-old man suddenly becomes hypotensive and develops pulmonary oedema. A new harsh holosystolic murmur is loudest at the lower left sternal border. Right-heart catheterisation shows an oxygen-saturation step-up from the right atrium to the right ventricle. Which complication best explains the findings?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Acute papillary-muscle rupture causing severe mitral regurgitation",
+          "why": "This can cause abrupt pulmonary oedema after infarction, but it usually produces a murmur best heard at the apex and does not explain an oxygen-saturation step-up in the right ventricle."
+        },
+        {
+          "letter": "B",
+          "text": "Post-infarction ventricular septal rupture",
+          "why": "A new lower-sternal holosystolic murmur, shock and a right-ventricular oxygen-saturation step-up indicate a left-to-right shunt through a ventricular septal defect."
+        },
+        {
+          "letter": "C",
+          "text": "Free-wall rupture with cardiac tamponade",
+          "why": "Free-wall rupture causes haemopericardium and tamponade physiology; it does not create a new left-to-right intracardiac shunt or the described saturation step-up."
+        },
+        {
+          "letter": "D",
+          "text": "Right-ventricular infarction with isolated preload dependence",
+          "why": "Right-ventricular infarction can cause hypotension, but it does not account for a new holosystolic murmur and a ventricular-level oxygen-saturation increase."
+        },
+        {
+          "letter": "E",
+          "text": "Dressler syndrome with inflammatory pericardial effusion",
+          "why": "Dressler syndrome is a later immune-mediated pericarditis and would not explain acute cardiogenic shock with a new shunt murmur several days after infarction."
+        }
+      ],
+      "correct": "B",
+      "pearl": "After myocardial infarction, sudden shock with a new murmur requires urgent echocardiography and specialist intervention; a ventricular-level oxygen-saturation step-up supports septal rupture.",
+      "ref": "Braunwald's Heart Disease; verify current guidance and local emergency pathways.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0231",
+      "specialty": "Endocrinology",
+      "topic": "SGLT2 inhibitor-associated euglycaemic diabetic ketoacidosis",
+      "stem": "A 54-year-old woman with type 2 diabetes taking empagliflozin has had vomiting and minimal intake for two days. She is tachypnoeic and dehydrated. Glucose is 9.2 mmol/L, venous pH 7.18, bicarbonate 10 mmol/L, anion gap 25 mmol/L, and serum beta-hydroxybutyrate is markedly elevated. What is the most appropriate initial disease-specific treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Withhold empagliflozin and give intravenous insulin with dextrose-containing fluid, alongside protocol-based fluid and electrolyte management",
+          "why": "The raised anion gap and ketonaemia establish euglycaemic DKA; insulin is needed to suppress ketogenesis, while dextrose permits insulin to continue safely despite the modest glucose."
+        },
+        {
+          "letter": "B",
+          "text": "Give intravenous bicarbonate as sole therapy because the glucose is not markedly elevated",
+          "why": "Bicarbonate does not stop ketone production and is not routine sole treatment for DKA; the near-normal glucose does not exclude this SGLT2-associated emergency."
+        },
+        {
+          "letter": "C",
+          "text": "Treat with isotonic fluid alone and restart empagliflozin once oral intake resumes",
+          "why": "Fluids address volume depletion but do not suppress ongoing ketogenesis; the SGLT2 inhibitor should be withheld during the acute illness and reviewed before any restart."
+        },
+        {
+          "letter": "D",
+          "text": "Give subcutaneous rapid-acting insulin only when glucose exceeds 13.9 mmol/L",
+          "why": "Waiting for marked hyperglycaemia risks worsening acidosis; euglycaemic DKA requires treatment guided by ketones, acid-base status and a monitored DKA protocol."
+        },
+        {
+          "letter": "E",
+          "text": "Start intravenous insulin without glucose and stop it as soon as glucose falls below 10 mmol/L",
+          "why": "Stopping insulin when glucose falls can leave ketogenesis untreated; add dextrose as needed so insulin can continue until ketoacidosis resolves."
+        }
+      ],
+      "correct": "A",
+      "pearl": "SGLT2 inhibitor-associated DKA may occur without substantial hyperglycaemia; diagnose from ketonaemia and acidosis, stop the precipitating drug and continue insulin with glucose as required.",
+      "ref": "Current diabetes ketoacidosis consensus guidance and the relevant SGLT2 inhibitor product information; verify locally.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0232",
+      "specialty": "Emergency & ICU",
+      "topic": "Acetaminophen (paracetamol) toxicity with an uncertain ingestion time",
+      "stem": "A 22-year-old is brought to hospital drowsy after an intentional ingestion of an unknown number of paracetamol tablets. The timing is unreliable, the first concentration is detectable, and AST is elevated. Which approach is safest while toxicology advice and serial assessment are arranged?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use the standard treatment nomogram with the reported time and withhold antidote if the plotted point is below its treatment line",
+          "why": "The nomogram is not reliable when ingestion time is uncertain, and established liver injury further increases concern; a reassuring plot based on an unreliable time could delay antidote."
+        },
+        {
+          "letter": "B",
+          "text": "Begin N-acetylcysteine promptly and continue assessment with poison-centre or toxicology guidance",
+          "why": "With an unreliable ingestion time, detectable drug and biochemical liver injury, treatment should not be delayed for nomogram interpretation based on uncertain history."
+        },
+        {
+          "letter": "C",
+          "text": "Wait for a second paracetamol concentration before deciding whether to treat",
+          "why": "Waiting risks avoidable delay when liver injury is already present; obtain further tests in parallel with prompt treatment and specialist advice."
+        },
+        {
+          "letter": "D",
+          "text": "Give activated charcoal as the only intervention because the patient is still within the absorption window",
+          "why": "Charcoal may have a role in selected early presentations if airway safety permits, but it does not replace antidotal treatment in a patient with evidence of liver injury."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange immediate liver transplantation before starting antidote",
+          "why": "Transplant assessment may be needed if severe acute liver failure develops, but it is not a substitute for immediate N-acetylcysteine and appropriate specialist evaluation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Do not apply a time-based paracetamol nomogram to an unreliable ingestion time; when toxicity is plausible, start antidote promptly and seek poison-centre guidance.",
+      "ref": "National toxicology guidance for paracetamol poisoning; verify the current local protocol.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0233",
+      "specialty": "Nephrology",
+      "topic": "Rapidly progressive glomerulonephritis with pulmonary haemorrhage",
+      "stem": "A 41-year-old presents with haemoptysis, falling haemoglobin and rapidly rising creatinine. Urine microscopy shows dysmorphic erythrocytes and red-cell casts. CT demonstrates bilateral alveolar opacities. Anti-GBM antibody is strongly positive. Which intervention most directly addresses the pathogenic circulating antibody while definitive immunosuppression is initiated?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent plasma exchange together with specialist-directed immunosuppressive treatment",
+          "why": "Pulmonary haemorrhage with rapidly progressive glomerulonephritis and anti-GBM antibodies is a life-threatening syndrome; plasma exchange removes circulating antibody while immunosuppression limits further production."
+        },
+        {
+          "letter": "B",
+          "text": "High-dose loop diuretic therapy as the sole disease-modifying treatment",
+          "why": "Diuresis may be needed for fluid overload but does not remove anti-GBM antibody or control the immune-mediated pulmonary-renal process."
+        },
+        {
+          "letter": "C",
+          "text": "Start an ACE inhibitor and repeat renal function in one week",
+          "why": "Renin-angiotensin system blockade may be useful in stable proteinuric kidney disease, but it is inadequate and unsafe as sole management of rapidly progressive disease with pulmonary haemorrhage."
+        },
+        {
+          "letter": "D",
+          "text": "Give antibiotics alone for presumed atypical pneumonia",
+          "why": "Infection must be assessed, but the serology and active urinary sediment indicate an urgent pulmonary-renal immune syndrome that antibiotics alone do not treat."
+        },
+        {
+          "letter": "E",
+          "text": "Perform isolated haemodialysis and defer immunologic therapy until creatinine stabilises",
+          "why": "Dialysis can support complications of kidney failure but does not remove enough pathogenic antibody or prevent ongoing pulmonary injury; urgent specialist therapy is required."
+        }
+      ],
+      "correct": "A",
+      "pearl": "The combination of alveolar haemorrhage, rapidly progressive glomerulonephritis and anti-GBM antibodies is an emergency requiring immediate nephrology and respiratory involvement.",
+      "ref": "KDIGO Clinical Practice Guideline for the Management of Glomerular Diseases; verify the current edition and local protocol.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0234",
+      "specialty": "Hematology/Oncology",
+      "topic": "Thrombotic thrombocytopenic purpura",
+      "stem": "A 36-year-old has confusion, fever, petechiae and acute kidney injury. Haemoglobin is low with schistocytes, platelets are 14 × 10⁹/L, coagulation times are normal, and the PLASMIC score is high. A pretreatment ADAMTS13 sample has been sent but will not return today. What is the most appropriate immediate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start urgent plasma exchange and corticosteroid-based treatment without waiting for ADAMTS13 results",
+          "why": "The presentation is highly concerning for immune TTP, where treatment delay is dangerous; draw ADAMTS13 before plasma therapy if feasible, then begin urgent specialist-directed treatment."
+        },
+        {
+          "letter": "B",
+          "text": "Transfuse platelets to normalise the count before obtaining specialist advice",
+          "why": "Prophylactic platelet transfusion is generally avoided in suspected TTP because it may worsen microvascular thrombosis; reserve it for exceptional life-threatening bleeding or procedures under expert direction."
+        },
+        {
+          "letter": "C",
+          "text": "Wait for ADAMTS13 activity below 10% before initiating treatment",
+          "why": "Although severe ADAMTS13 deficiency supports TTP, waiting for a delayed result can be fatal when clinical probability is high."
+        },
+        {
+          "letter": "D",
+          "text": "Treat as disseminated intravascular coagulation with plasma and platelets guided by the INR",
+          "why": "Normal coagulation studies and marked thrombocytopenia with microangiopathic haemolysis favour a thrombotic microangiopathy over typical consumptive coagulopathy; DIC treatment would not replace plasma exchange for TTP."
+        },
+        {
+          "letter": "E",
+          "text": "Give iron and folate and arrange outpatient haematology review",
+          "why": "This is an acute thrombotic microangiopathy with neurologic and renal involvement, not an uncomplicated nutritional anaemia suitable for outpatient follow-up."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In suspected TTP, obtain pretreatment ADAMTS13 testing when possible but do not delay urgent plasma exchange for a send-out result.",
+      "ref": "ISTH Guidelines for the Diagnosis of Thrombotic Thrombocytopenic Purpura; verify the current recommendations.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
-  "questionCount": 229
+  "questionCount": 234
 }

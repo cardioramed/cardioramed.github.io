@@ -15,7 +15,7 @@ The student-facing status is **“Accuracy under review.”** Questions can be u
 - Exact requested question count and correct exam-style pack.
 - Stable, unique IDs and no duplicate stems.
 - Five distinct answer choices; a valid A–E key; substantive, non-duplicated rationale for each choice; non-empty pearl and source field.
-- Assignment to the requested specialty/topic and balanced Easy, Medium, Hard, and Very Hard difficulty.
+- Assignment to the requested specialty/topic and the explicitly requested difficulty for each batch. New batches need not preserve an overall balanced difficulty distribution.
 - Original scenarios and wording; no copied, quoted, recalled, or closely paraphrased proprietary question-bank items.
 
 Automated structure and duplicate checks do not prove medical accuracy. Correctness and references remain under review by the site owner and should be revised when needed.

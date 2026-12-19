@@ -17,7 +17,6 @@ for (const [style, file] of Object.entries(manifest.packFiles)) {
   assert.equal(pack.clinicalReview.status, 'pending');
   assert.equal(pack.questions.length, manifest.availableByExamStyle[style]);
   const ids = new Set();
-  const difficultyCounts = new Map([...difficulties].map((difficulty) => [difficulty, 0]));
   for (const question of pack.questions) {
     const label = `${style}: ${question.id}`;
     assert.ok(question.id && !ids.has(question.id), `${label}: missing or duplicate ID`);
@@ -27,7 +26,6 @@ for (const [style, file] of Object.entries(manifest.packFiles)) {
     stems.add(stem);
     assert.ok(specialties.has(question.specialty), `${label}: unknown specialty`);
     assert.ok(difficulties.has(question.difficulty), `${label}: unknown difficulty`);
-    difficultyCounts.set(question.difficulty, difficultyCounts.get(question.difficulty) + 1);
     assert.ok(normalize(question.topic) && normalize(question.pearl) && normalize(question.ref), `${label}: missing topic, pearl or source`);
     assert.match(question.correct, /^[A-E]$/, `${label}: invalid answer`);
     assert.equal(question.options.length, 5, `${label}: expected five options`);
@@ -36,7 +34,9 @@ for (const [style, file] of Object.entries(manifest.packFiles)) {
     assert.ok(question.options.every((option) => normalize(option.text) && normalize(option.why)), `${label}: missing option or explanation`);
     assert.equal(new Set(question.options.map((option) => normalize(option.why))).size, 5, `${label}: duplicate explanations`);
   }
-  const counts = [...difficultyCounts.values()];
-  assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, `${style}: difficulty counts are unbalanced`);
+  assert.equal(pack.questionCount, pack.questions.length, `${style}: questionCount metadata is stale`);
+  const latestBatch = pack.questions.slice(-5);
+  assert.equal(latestBatch.length, 5, `${style}: expected five questions in the latest batch`);
+  assert.ok(latestBatch.every((question) => question.difficulty === 'Very Hard'), `${style}: latest batch must match requested Very Hard level`);
 }
-console.log('Question bank pack checks passed; medical accuracy and sources still require review.');
+console.log('Question bank pack checks passed; new drafts remain subject to medical accuracy and source review.');

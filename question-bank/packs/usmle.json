@@ -7339,7 +7339,102 @@
       "id": "2-0188",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
       "reviewStatus": "under review"
+    },
+    {
+      "id": "2-0189",
+      "specialty": "Hematology/Oncology",
+      "topic": "Heparin-induced thrombocytopenia with thrombosis",
+      "stem": "A 63-year-old develops a proximal deep-vein thrombosis on day 7 of unfractionated heparin treatment. Platelets have fallen from 248 to 82 × 10⁹/L, and a PF4 immunoassay is positive. There is no active bleeding. Which immediate treatment strategy is most appropriate?",
+      "options": [
+        {"letter":"A","text":"Stop all heparin and begin a therapeutic non-heparin anticoagulant while confirmatory testing proceeds","why":"The substantial platelet fall, timing and new thrombosis make HIT with thrombosis highly likely; anticoagulation must continue using a non-heparin agent because thrombosis risk remains high."},
+        {"letter":"B","text":"Continue heparin and add warfarin immediately","why":"Continuing heparin sustains the trigger, and starting warfarin before platelet recovery can worsen protein C depletion and precipitate venous limb gangrene."},
+        {"letter":"C","text":"Stop heparin but give no anticoagulation until the serotonin-release assay returns","why":"A positive screening assay with high clinical probability and acute thrombosis warrants prompt alternative anticoagulation; waiting leaves the patient at substantial thrombotic risk."},
+        {"letter":"D","text":"Transfuse platelets to restore the baseline count before changing anticoagulants","why":"Routine platelet transfusion is not recommended in HIT without severe bleeding or an urgent procedure and does not address the antibody-mediated thrombotic process."},
+        {"letter":"E","text":"Switch to low-molecular-weight heparin because its platelet effect is weaker","why":"HIT antibodies commonly cross-react with low-molecular-weight heparin, so it is not a safe substitute in acute HIT."}
+      ],
+      "correct":"A",
+      "pearl":"When clinical probability of HIT is high, stop every source of heparin and use a therapeutic non-heparin anticoagulant; defer vitamin K antagonist initiation until platelet recovery.",
+      "ref":"American Society of Hematology guidelines for management of HIT; verify the current guideline.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0190",
+      "specialty": "Neurology",
+      "topic": "Acute large-vessel ischaemic stroke during direct oral anticoagulant use",
+      "stem": "A 71-year-old with atrial fibrillation develops disabling aphasia and right hemiplegia 90 minutes ago. CT shows no haemorrhage; CT angiography demonstrates a proximal left middle cerebral artery occlusion. He took apixaban three hours earlier and has normal renal function. What is the best reperfusion approach?",
+      "options": [
+        {"letter":"A","text":"Proceed urgently to assess for mechanical thrombectomy; do not give intravenous thrombolysis on the basis of the recent apixaban dose","why":"A proximal large-vessel occlusion may benefit from thrombectomy, while recent apixaban with likely therapeutic activity generally precludes routine intravenous thrombolysis unless validated testing and local protocol establish eligibility."},
+        {"letter":"B","text":"Give standard-dose alteplase because the non-contrast CT excludes intracranial haemorrhage","why":"A normal CT excludes visible haemorrhage but does not remove anticoagulant-associated bleeding risk; recent apixaban use is a separate thrombolysis exclusion unless specific criteria are met."},
+        {"letter":"C","text":"Reverse apixaban and then give alteplase without consulting the stroke team","why":"Reversal followed by thrombolysis is not a routine established strategy and may increase thrombotic risk; urgent specialist assessment for thrombectomy is the appropriate pathway."},
+        {"letter":"D","text":"Give aspirin and observe because all reperfusion therapy is contraindicated by apixaban","why":"Recent anticoagulation affects intravenous thrombolysis decisions but does not automatically exclude mechanical thrombectomy for an eligible large-vessel occlusion."},
+        {"letter":"E","text":"Delay vascular intervention until apixaban has cleared and repeat CT angiography tomorrow","why":"Time-sensitive salvage of threatened brain tissue is lost with delay; apixaban does not justify postponing thrombectomy assessment."}
+      ],
+      "correct":"A",
+      "pearl":"Recent factor Xa inhibitor use changes intravenous thrombolysis eligibility but does not itself rule out endovascular thrombectomy for an eligible large-vessel occlusion.",
+      "ref":"AHA/ASA acute ischaemic stroke guidance and local thrombectomy protocol; verify current eligibility criteria.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0191",
+      "specialty": "Emergency & ICU",
+      "topic": "Pre-excited atrial fibrillation in Wolff-Parkinson-White syndrome",
+      "stem": "A 28-year-old with known Wolff-Parkinson-White syndrome presents with palpitations. ECG shows an irregular, very rapid wide-complex tachycardia with varying QRS morphology. Blood pressure is 72/40 mm Hg and he is confused. What is the immediate treatment?",
+      "options": [
+        {"letter":"A","text":"Immediate synchronised electrical cardioversion","why":"The patient is haemodynamically unstable with pre-excited atrial fibrillation; prompt electrical cardioversion is required and avoids delaying treatment for drug administration."},
+        {"letter":"B","text":"Intravenous adenosine followed by repeated doses until the rhythm terminates","why":"Adenosine blocks the AV node and can accelerate conduction down the accessory pathway in pre-excited atrial fibrillation, risking ventricular fibrillation."},
+        {"letter":"C","text":"Intravenous diltiazem to slow ventricular response","why":"AV-nodal blockers such as diltiazem can preferentially promote accessory-pathway conduction and precipitate ventricular fibrillation in this rhythm."},
+        {"letter":"D","text":"Intravenous digoxin because it shortens the accessory-pathway refractory period","why":"Digoxin is contraindicated in pre-excited atrial fibrillation because AV-nodal slowing may enhance conduction through the accessory pathway."},
+        {"letter":"E","text":"Oral flecainide and outpatient electrophysiology follow-up","why":"Oral therapy and outpatient follow-up are inappropriate for shock and altered consciousness; immediate cardioversion takes priority."}
+      ],
+      "correct":"A",
+      "pearl":"An irregular wide-complex tachycardia in WPW may be pre-excited atrial fibrillation; instability calls for immediate cardioversion, not AV-nodal blockade.",
+      "ref":"AHA/ACC/HRS guideline for management of supraventricular tachycardia; verify current recommendations.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0192",
+      "specialty": "Endocrinology",
+      "topic": "ACTH-dependent Cushing syndrome with an indeterminate pituitary lesion",
+      "stem": "A 46-year-old has proximal weakness, easy bruising, hypertension and hypokalaemic metabolic alkalosis. Cortisol fails to suppress with low-dose dexamethasone, and ACTH is elevated. Pituitary MRI shows a 4-mm lesion; high-dose dexamethasone gives no clear suppression. Which test best distinguishes a pituitary ACTH source from ectopic ACTH secretion before surgery is considered?",
+      "options": [
+        {"letter":"A","text":"Infer the source from the 4-mm MRI lesion and proceed directly to pituitary surgery","why":"Small pituitary incidentalomas are common and MRI alone cannot establish that the lesion is secreting ACTH; biochemical source localisation is needed before surgery."},
+        {"letter":"B","text":"Bilateral inferior petrosal sinus sampling with central-to-peripheral ACTH measurements, performed by an experienced centre","why":"In ACTH-dependent disease with nondiagnostic or discordant non-invasive testing and a small pituitary lesion, petrosal sinus sampling can distinguish pituitary from ectopic secretion."},
+        {"letter":"C","text":"Repeat a single random serum cortisol measurement","why":"Random cortisol does not localise ACTH secretion and is not an appropriate confirmatory or source-localising test for Cushing syndrome."},
+        {"letter":"D","text":"Order adrenal CT as the sole localisation test","why":"Adrenal imaging may identify an adrenal lesion, but elevated ACTH indicates ACTH-dependent disease and adrenal CT does not distinguish pituitary from ectopic ACTH."},
+        {"letter":"E","text":"Use a normal potassium concentration after replacement to exclude ectopic ACTH secretion","why":"Potassium is affected by treatment and disease severity; its correction cannot localise the ACTH source or exclude ectopic secretion."}
+      ],
+      "correct":"B",
+      "pearl":"A small pituitary lesion may be incidental. In ACTH-dependent hypercortisolism with uncertain non-invasive localisation, specialist petrosal sinus sampling may prevent inappropriate surgery.",
+      "ref":"Endocrine Society clinical practice guideline on diagnosis of Cushing syndrome; verify current source-localisation pathway.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0193",
+      "specialty": "Infectious Diseases",
+      "topic": "Neutropenic sepsis with haemodynamic instability",
+      "stem": "A patient receiving induction chemotherapy for acute leukaemia has a temperature of 39.2°C, an absolute neutrophil count of 0.1 × 10⁹/L and blood pressure of 82/48 mm Hg. Blood cultures can be collected immediately. Which antimicrobial approach should be started while resuscitation and source assessment proceed?",
+      "options": [
+        {"letter":"A","text":"Prompt intravenous antipseudomonal broad-spectrum antibiotics after cultures if this causes no meaningful delay, with additional coverage guided by instability and suspected source","why":"Neutropenic sepsis with shock is an emergency; give an appropriate antipseudomonal regimen promptly and tailor additional agents to local resistance patterns, likely source and instability."},
+        {"letter":"B","text":"Wait for culture and susceptibility results before starting antibiotics to preserve diagnostic yield","why":"Cultures are useful but treatment must not be delayed in septic shock; obtain samples rapidly and begin empiric therapy."},
+        {"letter":"C","text":"Use oral amoxicillin alone because the fever is the only confirmed infection sign","why":"The patient is profoundly neutropenic and haemodynamically unstable; oral narrow-spectrum therapy is inadequate for life-threatening neutropenic sepsis."},
+        {"letter":"D","text":"Give vancomycin monotherapy because a central venous catheter is present","why":"Vancomycin alone lacks reliable antipseudomonal Gram-negative coverage; catheter presence may affect added coverage but does not replace the core regimen."},
+        {"letter":"E","text":"Start antifungal monotherapy as the initial empiric treatment for any chemotherapy-associated fever","why":"Empiric antifungal therapy may be considered in selected persistent febrile neutropenia, but it does not replace immediate antibacterial coverage for septic shock."}
+      ],
+      "correct":"A",
+      "pearl":"In neutropenic shock, obtain cultures promptly without delaying empiric IV antipseudomonal antibiotics, resuscitation and urgent senior/oncology review.",
+      "ref":"IDSA guideline for antimicrobial agents in neutropenic patients with cancer; verify local antimicrobial policy.",
+      "difficulty":"Very Hard",
+      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus":"Cardiora Bank • accuracy under review"
     }
   ],
-  "questionCount": 188
+  "questionCount": 193
 }
