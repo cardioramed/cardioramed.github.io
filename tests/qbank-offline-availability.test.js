@@ -153,5 +153,49 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   resolveManifest({ availableByExamStyle: { 'College/MBBS': 5 } });
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(availability.textContent, '', 'late pack results must not overwrite online mode');
+
+  const renderElements = {};
+  function renderElement(id) {
+    if (!renderElements[id]) {
+      const classes = new Set();
+      renderElements[id] = {
+        classList: {
+          add: (name) => classes.add(name),
+          remove: (name) => classes.delete(name),
+          toggle: (name, value) => value ? classes.add(name) : classes.delete(name),
+          contains: (name) => classes.has(name),
+        },
+      };
+    }
+    return renderElements[id];
+  }
+  const renderState = {
+    questions: [{ diff: 'Easy', specialty: 'Cardiology', topic: 'Heart failure', stem: 'Question', options: [] }],
+    qIdx: 0, submitted: {}, activeBlock: { bankMode: 'Cardiora Bank' },
+  };
+  const renderContext = {
+    state: renderState,
+    document: { getElementById: renderElement },
+    renderQbankFlags() {},
+    renderQbankAnnotations() {},
+    updateQbankSessionControls() {},
+    escapeHtml: String,
+  };
+  vm.runInNewContext(extract('function renderQuestion()', '\nfunction qbankFlaggedIndexes('), renderContext);
+  renderContext.renderQuestion();
+  assert.ok(renderElement('qbDiffTag').classList.contains('hidden'), 'Cardiora Bank hides question difficulty');
+  assert.equal(renderElement('qbDiffTag').textContent, '');
+  renderState.questions[0].diff = 'Hard';
+  renderState.activeBlock.paused = true;
+  renderContext.renderQuestion();
+  assert.ok(renderElement('qbDiffTag').classList.contains('hidden'), 'paused or resumed Cardiora Bank blocks stay unlabeled');
+  renderState.activeBlock = { bankMode: 'Online Bank' };
+  renderContext.renderQuestion();
+  assert.equal(renderElement('qbDiffTag').classList.contains('hidden'), false, 'Online Bank still shows question difficulty');
+  assert.equal(renderElement('qbDiffTag').textContent, 'HARD');
+  renderState.questions = [];
+  renderContext.renderQuestion();
+  assert.ok(renderElement('qbDiffTag').classList.contains('hidden'), 'empty sessions do not show a stale difficulty');
+  assert.equal(renderElement('qbDiffTag').textContent, '');
   console.log('Offline question availability checks passed.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });
