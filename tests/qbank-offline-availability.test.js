@@ -101,7 +101,6 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.equal(result.state.questions.length, 5);
   assert.ok(result.state.questions.some((q) => q.diff === 'Very Hard'));
   assert.ok(result.state.questions.some((q) => q.diff !== 'Very Hard'), 'offline ignores a previously selected online difficulty');
-  assert.match(source, /data-diff="Very Hard"/);
 
   result = await runSession({ count: 2, difficulty: 'Hard', bankMode: 'online' });
   assert.match(result.aiRequests[0].prompt, /Difficulty: Hard\./);

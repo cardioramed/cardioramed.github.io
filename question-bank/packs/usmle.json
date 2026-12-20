@@ -7346,18 +7346,38 @@
       "topic": "Heparin-induced thrombocytopenia with thrombosis",
       "stem": "A 63-year-old develops a proximal deep-vein thrombosis on day 7 of unfractionated heparin treatment. Platelets have fallen from 248 to 82 × 10⁹/L, and a PF4 immunoassay is positive. There is no active bleeding. Which immediate treatment strategy is most appropriate?",
       "options": [
-        {"letter":"A","text":"Stop all heparin and begin a therapeutic non-heparin anticoagulant while confirmatory testing proceeds","why":"The substantial platelet fall, timing and new thrombosis make HIT with thrombosis highly likely; anticoagulation must continue using a non-heparin agent because thrombosis risk remains high."},
-        {"letter":"B","text":"Continue heparin and add warfarin immediately","why":"Continuing heparin sustains the trigger, and starting warfarin before platelet recovery can worsen protein C depletion and precipitate venous limb gangrene."},
-        {"letter":"C","text":"Stop heparin but give no anticoagulation until the serotonin-release assay returns","why":"A positive screening assay with high clinical probability and acute thrombosis warrants prompt alternative anticoagulation; waiting leaves the patient at substantial thrombotic risk."},
-        {"letter":"D","text":"Transfuse platelets to restore the baseline count before changing anticoagulants","why":"Routine platelet transfusion is not recommended in HIT without severe bleeding or an urgent procedure and does not address the antibody-mediated thrombotic process."},
-        {"letter":"E","text":"Switch to low-molecular-weight heparin because its platelet effect is weaker","why":"HIT antibodies commonly cross-react with low-molecular-weight heparin, so it is not a safe substitute in acute HIT."}
+        {
+          "letter": "A",
+          "text": "Stop all heparin and begin a therapeutic non-heparin anticoagulant while confirmatory testing proceeds",
+          "why": "The substantial platelet fall, timing and new thrombosis make HIT with thrombosis highly likely; anticoagulation must continue using a non-heparin agent because thrombosis risk remains high."
+        },
+        {
+          "letter": "B",
+          "text": "Continue heparin and add warfarin immediately",
+          "why": "Continuing heparin sustains the trigger, and starting warfarin before platelet recovery can worsen protein C depletion and precipitate venous limb gangrene."
+        },
+        {
+          "letter": "C",
+          "text": "Stop heparin but give no anticoagulation until the serotonin-release assay returns",
+          "why": "A positive screening assay with high clinical probability and acute thrombosis warrants prompt alternative anticoagulation; waiting leaves the patient at substantial thrombotic risk."
+        },
+        {
+          "letter": "D",
+          "text": "Transfuse platelets to restore the baseline count before changing anticoagulants",
+          "why": "Routine platelet transfusion is not recommended in HIT without severe bleeding or an urgent procedure and does not address the antibody-mediated thrombotic process."
+        },
+        {
+          "letter": "E",
+          "text": "Switch to low-molecular-weight heparin because its platelet effect is weaker",
+          "why": "HIT antibodies commonly cross-react with low-molecular-weight heparin, so it is not a safe substitute in acute HIT."
+        }
       ],
-      "correct":"A",
-      "pearl":"When clinical probability of HIT is high, stop every source of heparin and use a therapeutic non-heparin anticoagulant; defer vitamin K antagonist initiation until platelet recovery.",
-      "ref":"American Society of Hematology guidelines for management of HIT; verify the current guideline.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "When clinical probability of HIT is high, stop every source of heparin and use a therapeutic non-heparin anticoagulant; defer vitamin K antagonist initiation until platelet recovery.",
+      "ref": "American Society of Hematology guidelines for management of HIT; verify the current guideline.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "2-0190",
@@ -7365,18 +7385,38 @@
       "topic": "Acute large-vessel ischaemic stroke during direct oral anticoagulant use",
       "stem": "A 71-year-old with atrial fibrillation develops disabling aphasia and right hemiplegia 90 minutes ago. CT shows no haemorrhage; CT angiography demonstrates a proximal left middle cerebral artery occlusion. He took apixaban three hours earlier and has normal renal function. What is the best reperfusion approach?",
       "options": [
-        {"letter":"A","text":"Proceed urgently to assess for mechanical thrombectomy; do not give intravenous thrombolysis on the basis of the recent apixaban dose","why":"A proximal large-vessel occlusion may benefit from thrombectomy, while recent apixaban with likely therapeutic activity generally precludes routine intravenous thrombolysis unless validated testing and local protocol establish eligibility."},
-        {"letter":"B","text":"Give standard-dose alteplase because the non-contrast CT excludes intracranial haemorrhage","why":"A normal CT excludes visible haemorrhage but does not remove anticoagulant-associated bleeding risk; recent apixaban use is a separate thrombolysis exclusion unless specific criteria are met."},
-        {"letter":"C","text":"Reverse apixaban and then give alteplase without consulting the stroke team","why":"Reversal followed by thrombolysis is not a routine established strategy and may increase thrombotic risk; urgent specialist assessment for thrombectomy is the appropriate pathway."},
-        {"letter":"D","text":"Give aspirin and observe because all reperfusion therapy is contraindicated by apixaban","why":"Recent anticoagulation affects intravenous thrombolysis decisions but does not automatically exclude mechanical thrombectomy for an eligible large-vessel occlusion."},
-        {"letter":"E","text":"Delay vascular intervention until apixaban has cleared and repeat CT angiography tomorrow","why":"Time-sensitive salvage of threatened brain tissue is lost with delay; apixaban does not justify postponing thrombectomy assessment."}
+        {
+          "letter": "A",
+          "text": "Proceed urgently to assess for mechanical thrombectomy; do not give intravenous thrombolysis on the basis of the recent apixaban dose",
+          "why": "A proximal large-vessel occlusion may benefit from thrombectomy, while recent apixaban with likely therapeutic activity generally precludes routine intravenous thrombolysis unless validated testing and local protocol establish eligibility."
+        },
+        {
+          "letter": "B",
+          "text": "Give standard-dose alteplase because the non-contrast CT excludes intracranial haemorrhage",
+          "why": "A normal CT excludes visible haemorrhage but does not remove anticoagulant-associated bleeding risk; recent apixaban use is a separate thrombolysis exclusion unless specific criteria are met."
+        },
+        {
+          "letter": "C",
+          "text": "Reverse apixaban and then give alteplase without consulting the stroke team",
+          "why": "Reversal followed by thrombolysis is not a routine established strategy and may increase thrombotic risk; urgent specialist assessment for thrombectomy is the appropriate pathway."
+        },
+        {
+          "letter": "D",
+          "text": "Give aspirin and observe because all reperfusion therapy is contraindicated by apixaban",
+          "why": "Recent anticoagulation affects intravenous thrombolysis decisions but does not automatically exclude mechanical thrombectomy for an eligible large-vessel occlusion."
+        },
+        {
+          "letter": "E",
+          "text": "Delay vascular intervention until apixaban has cleared and repeat CT angiography tomorrow",
+          "why": "Time-sensitive salvage of threatened brain tissue is lost with delay; apixaban does not justify postponing thrombectomy assessment."
+        }
       ],
-      "correct":"A",
-      "pearl":"Recent factor Xa inhibitor use changes intravenous thrombolysis eligibility but does not itself rule out endovascular thrombectomy for an eligible large-vessel occlusion.",
-      "ref":"AHA/ASA acute ischaemic stroke guidance and local thrombectomy protocol; verify current eligibility criteria.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "Recent factor Xa inhibitor use changes intravenous thrombolysis eligibility but does not itself rule out endovascular thrombectomy for an eligible large-vessel occlusion.",
+      "ref": "AHA/ASA acute ischaemic stroke guidance and local thrombectomy protocol; verify current eligibility criteria.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "2-0191",
@@ -7384,18 +7424,38 @@
       "topic": "Pre-excited atrial fibrillation in Wolff-Parkinson-White syndrome",
       "stem": "A 28-year-old with known Wolff-Parkinson-White syndrome presents with palpitations. ECG shows an irregular, very rapid wide-complex tachycardia with varying QRS morphology. Blood pressure is 72/40 mm Hg and he is confused. What is the immediate treatment?",
       "options": [
-        {"letter":"A","text":"Immediate synchronised electrical cardioversion","why":"The patient is haemodynamically unstable with pre-excited atrial fibrillation; prompt electrical cardioversion is required and avoids delaying treatment for drug administration."},
-        {"letter":"B","text":"Intravenous adenosine followed by repeated doses until the rhythm terminates","why":"Adenosine blocks the AV node and can accelerate conduction down the accessory pathway in pre-excited atrial fibrillation, risking ventricular fibrillation."},
-        {"letter":"C","text":"Intravenous diltiazem to slow ventricular response","why":"AV-nodal blockers such as diltiazem can preferentially promote accessory-pathway conduction and precipitate ventricular fibrillation in this rhythm."},
-        {"letter":"D","text":"Intravenous digoxin because it shortens the accessory-pathway refractory period","why":"Digoxin is contraindicated in pre-excited atrial fibrillation because AV-nodal slowing may enhance conduction through the accessory pathway."},
-        {"letter":"E","text":"Oral flecainide and outpatient electrophysiology follow-up","why":"Oral therapy and outpatient follow-up are inappropriate for shock and altered consciousness; immediate cardioversion takes priority."}
+        {
+          "letter": "A",
+          "text": "Immediate synchronised electrical cardioversion",
+          "why": "The patient is haemodynamically unstable with pre-excited atrial fibrillation; prompt electrical cardioversion is required and avoids delaying treatment for drug administration."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous adenosine followed by repeated doses until the rhythm terminates",
+          "why": "Adenosine blocks the AV node and can accelerate conduction down the accessory pathway in pre-excited atrial fibrillation, risking ventricular fibrillation."
+        },
+        {
+          "letter": "C",
+          "text": "Intravenous diltiazem to slow ventricular response",
+          "why": "AV-nodal blockers such as diltiazem can preferentially promote accessory-pathway conduction and precipitate ventricular fibrillation in this rhythm."
+        },
+        {
+          "letter": "D",
+          "text": "Intravenous digoxin because it shortens the accessory-pathway refractory period",
+          "why": "Digoxin is contraindicated in pre-excited atrial fibrillation because AV-nodal slowing may enhance conduction through the accessory pathway."
+        },
+        {
+          "letter": "E",
+          "text": "Oral flecainide and outpatient electrophysiology follow-up",
+          "why": "Oral therapy and outpatient follow-up are inappropriate for shock and altered consciousness; immediate cardioversion takes priority."
+        }
       ],
-      "correct":"A",
-      "pearl":"An irregular wide-complex tachycardia in WPW may be pre-excited atrial fibrillation; instability calls for immediate cardioversion, not AV-nodal blockade.",
-      "ref":"AHA/ACC/HRS guideline for management of supraventricular tachycardia; verify current recommendations.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "An irregular wide-complex tachycardia in WPW may be pre-excited atrial fibrillation; instability calls for immediate cardioversion, not AV-nodal blockade.",
+      "ref": "AHA/ACC/HRS guideline for management of supraventricular tachycardia; verify current recommendations.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "2-0192",
@@ -7403,18 +7463,38 @@
       "topic": "ACTH-dependent Cushing syndrome with an indeterminate pituitary lesion",
       "stem": "A 46-year-old has proximal weakness, easy bruising, hypertension and hypokalaemic metabolic alkalosis. Cortisol fails to suppress with low-dose dexamethasone, and ACTH is elevated. Pituitary MRI shows a 4-mm lesion; high-dose dexamethasone gives no clear suppression. Which test best distinguishes a pituitary ACTH source from ectopic ACTH secretion before surgery is considered?",
       "options": [
-        {"letter":"A","text":"Infer the source from the 4-mm MRI lesion and proceed directly to pituitary surgery","why":"Small pituitary incidentalomas are common and MRI alone cannot establish that the lesion is secreting ACTH; biochemical source localisation is needed before surgery."},
-        {"letter":"B","text":"Bilateral inferior petrosal sinus sampling with central-to-peripheral ACTH measurements, performed by an experienced centre","why":"In ACTH-dependent disease with nondiagnostic or discordant non-invasive testing and a small pituitary lesion, petrosal sinus sampling can distinguish pituitary from ectopic secretion."},
-        {"letter":"C","text":"Repeat a single random serum cortisol measurement","why":"Random cortisol does not localise ACTH secretion and is not an appropriate confirmatory or source-localising test for Cushing syndrome."},
-        {"letter":"D","text":"Order adrenal CT as the sole localisation test","why":"Adrenal imaging may identify an adrenal lesion, but elevated ACTH indicates ACTH-dependent disease and adrenal CT does not distinguish pituitary from ectopic ACTH."},
-        {"letter":"E","text":"Use a normal potassium concentration after replacement to exclude ectopic ACTH secretion","why":"Potassium is affected by treatment and disease severity; its correction cannot localise the ACTH source or exclude ectopic secretion."}
+        {
+          "letter": "A",
+          "text": "Infer the source from the 4-mm MRI lesion and proceed directly to pituitary surgery",
+          "why": "Small pituitary incidentalomas are common and MRI alone cannot establish that the lesion is secreting ACTH; biochemical source localisation is needed before surgery."
+        },
+        {
+          "letter": "B",
+          "text": "Bilateral inferior petrosal sinus sampling with central-to-peripheral ACTH measurements, performed by an experienced centre",
+          "why": "In ACTH-dependent disease with nondiagnostic or discordant non-invasive testing and a small pituitary lesion, petrosal sinus sampling can distinguish pituitary from ectopic secretion."
+        },
+        {
+          "letter": "C",
+          "text": "Repeat a single random serum cortisol measurement",
+          "why": "Random cortisol does not localise ACTH secretion and is not an appropriate confirmatory or source-localising test for Cushing syndrome."
+        },
+        {
+          "letter": "D",
+          "text": "Order adrenal CT as the sole localisation test",
+          "why": "Adrenal imaging may identify an adrenal lesion, but elevated ACTH indicates ACTH-dependent disease and adrenal CT does not distinguish pituitary from ectopic ACTH."
+        },
+        {
+          "letter": "E",
+          "text": "Use a normal potassium concentration after replacement to exclude ectopic ACTH secretion",
+          "why": "Potassium is affected by treatment and disease severity; its correction cannot localise the ACTH source or exclude ectopic secretion."
+        }
       ],
-      "correct":"B",
-      "pearl":"A small pituitary lesion may be incidental. In ACTH-dependent hypercortisolism with uncertain non-invasive localisation, specialist petrosal sinus sampling may prevent inappropriate surgery.",
-      "ref":"Endocrine Society clinical practice guideline on diagnosis of Cushing syndrome; verify current source-localisation pathway.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "B",
+      "pearl": "A small pituitary lesion may be incidental. In ACTH-dependent hypercortisolism with uncertain non-invasive localisation, specialist petrosal sinus sampling may prevent inappropriate surgery.",
+      "ref": "Endocrine Society clinical practice guideline on diagnosis of Cushing syndrome; verify current source-localisation pathway.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "2-0193",
@@ -7422,20 +7502,39 @@
       "topic": "Neutropenic sepsis with haemodynamic instability",
       "stem": "A patient receiving induction chemotherapy for acute leukaemia has a temperature of 39.2°C, an absolute neutrophil count of 0.1 × 10⁹/L and blood pressure of 82/48 mm Hg. Blood cultures can be collected immediately. Which antimicrobial approach should be started while resuscitation and source assessment proceed?",
       "options": [
-        {"letter":"A","text":"Prompt intravenous antipseudomonal broad-spectrum antibiotics after cultures if this causes no meaningful delay, with additional coverage guided by instability and suspected source","why":"Neutropenic sepsis with shock is an emergency; give an appropriate antipseudomonal regimen promptly and tailor additional agents to local resistance patterns, likely source and instability."},
-        {"letter":"B","text":"Wait for culture and susceptibility results before starting antibiotics to preserve diagnostic yield","why":"Cultures are useful but treatment must not be delayed in septic shock; obtain samples rapidly and begin empiric therapy."},
-        {"letter":"C","text":"Use oral amoxicillin alone because the fever is the only confirmed infection sign","why":"The patient is profoundly neutropenic and haemodynamically unstable; oral narrow-spectrum therapy is inadequate for life-threatening neutropenic sepsis."},
-        {"letter":"D","text":"Give vancomycin monotherapy because a central venous catheter is present","why":"Vancomycin alone lacks reliable antipseudomonal Gram-negative coverage; catheter presence may affect added coverage but does not replace the core regimen."},
-        {"letter":"E","text":"Start antifungal monotherapy as the initial empiric treatment for any chemotherapy-associated fever","why":"Empiric antifungal therapy may be considered in selected persistent febrile neutropenia, but it does not replace immediate antibacterial coverage for septic shock."}
+        {
+          "letter": "A",
+          "text": "Prompt intravenous antipseudomonal broad-spectrum antibiotics after cultures if this causes no meaningful delay, with additional coverage guided by instability and suspected source",
+          "why": "Neutropenic sepsis with shock is an emergency; give an appropriate antipseudomonal regimen promptly and tailor additional agents to local resistance patterns, likely source and instability."
+        },
+        {
+          "letter": "B",
+          "text": "Wait for culture and susceptibility results before starting antibiotics to preserve diagnostic yield",
+          "why": "Cultures are useful but treatment must not be delayed in septic shock; obtain samples rapidly and begin empiric therapy."
+        },
+        {
+          "letter": "C",
+          "text": "Use oral amoxicillin alone because the fever is the only confirmed infection sign",
+          "why": "The patient is profoundly neutropenic and haemodynamically unstable; oral narrow-spectrum therapy is inadequate for life-threatening neutropenic sepsis."
+        },
+        {
+          "letter": "D",
+          "text": "Give vancomycin monotherapy because a central venous catheter is present",
+          "why": "Vancomycin alone lacks reliable antipseudomonal Gram-negative coverage; catheter presence may affect added coverage but does not replace the core regimen."
+        },
+        {
+          "letter": "E",
+          "text": "Start antifungal monotherapy as the initial empiric treatment for any chemotherapy-associated fever",
+          "why": "Empiric antifungal therapy may be considered in selected persistent febrile neutropenia, but it does not replace immediate antibacterial coverage for septic shock."
+        }
       ],
-      "correct":"A",
-      "pearl":"In neutropenic shock, obtain cultures promptly without delaying empiric IV antipseudomonal antibiotics, resuscitation and urgent senior/oncology review.",
-      "ref":"IDSA guideline for antimicrobial agents in neutropenic patients with cancer; verify local antimicrobial policy.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
-    }
-,
+      "correct": "A",
+      "pearl": "In neutropenic shock, obtain cultures promptly without delaying empiric IV antipseudomonal antibiotics, resuscitation and urgent senior/oncology review.",
+      "ref": "IDSA guideline for antimicrobial agents in neutropenic patients with cancer; verify local antimicrobial policy.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
     {
       "id": "2-0194",
       "sourceId": "usmle-002",
@@ -7955,6 +8054,1527 @@
       "difficulty": "Very Hard",
       "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
       "reviewStatus": "Cardiora Bank • accuracy under review"
-    }  ],
-  "questionCount": 206
+    },
+    {
+      "id": "2-0207",
+      "sourceId": "usmle-015",
+      "specialty": "Cardiology",
+      "topic": "Cardiology & Physiology",
+      "stem": "A 49-year-old man with severe septic shock receives high-dose norepinephrine. Which change in his systemic vascular function and venous return curve occurs immediately when mean systemic filling pressure rises more than right atrial pressure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Decreased pressure gradient for venous return and decreased cardiac output",
+          "why": "Decreased pressure gradient for venous return and decreased cardiac output is not supported by the vignette. Assuming arterial vasoconstriction (afterload) is the only hemodynamic effect of norepinephrine."
+        },
+        {
+          "letter": "B",
+          "text": "Increased pressure gradient for venous return shifting the venous return curve rightward",
+          "why": "Alpha-1 venoconstriction decreases venous capacitance and raises mean systemic filling pressure (Pmsf). When Pmsf rises more than right atrial pressure (Pra), the driving gradient (Pmsf - Pra) increases, shifting the venous return curve rightward."
+        },
+        {
+          "letter": "C",
+          "text": "Leftward shift of the left ventricular end-systolic pressure-volume line with lower contractility",
+          "why": "Leftward shift of the left ventricular end-systolic pressure-volume line with lower contractility is not supported by the vignette. Assuming arterial vasoconstriction (afterload) is the only hemodynamic effect of norepinephrine."
+        },
+        {
+          "letter": "D",
+          "text": "Elimination of the slope of the venous return curve",
+          "why": "Elimination of the slope of the venous return curve is not supported by the vignette. Assuming arterial vasoconstriction (afterload) is the only hemodynamic effect of norepinephrine."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Assuming arterial vasoconstriction (afterload) is the only hemodynamic effect of norepinephrine.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0208",
+      "sourceId": "usmle-016",
+      "specialty": "Nephrology",
+      "topic": "Renal & Acid-Base",
+      "stem": "A 33-year-old woman presents with muscle cramps, weakness, and BP 112/70 mmHg. Labs: K+ 2.5 mEq/L, HCO3- 32 mEq/L, arterial pH 7.49, urine Cl- 42 mEq/L, urine Ca2+/Cr ratio markedly reduced. Which renal transporter defect best explains her condition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NKCC2 in the thick ascending limb",
+          "why": "NKCC2 in the thick ascending limb is not supported by the vignette. Confusing Gitelman syndrome (NCC defect, hypocalciuria) with Bartter syndrome (NKCC2 defect, hypercalciuria)."
+        },
+        {
+          "letter": "B",
+          "text": "NCC (Na+/Cl- cotransporter) in the early distal convoluted tubule",
+          "why": "Gitelman syndrome mimics chronic thiazide diuretic use: hypokalemic metabolic alkalosis, normotension, high urine Cl-, and hypocalciuria (unlike Bartter syndrome, which affects NKCC2 and causes hypercalciuria)."
+        },
+        {
+          "letter": "C",
+          "text": "ENaC gain-of-function in the collecting duct",
+          "why": "ENaC gain-of-function in the collecting duct is not supported by the vignette. Confusing Gitelman syndrome (NCC defect, hypocalciuria) with Bartter syndrome (NKCC2 defect, hypercalciuria)."
+        },
+        {
+          "letter": "D",
+          "text": "SGLT2 in the proximal convoluted tubule",
+          "why": "SGLT2 in the proximal convoluted tubule is not supported by the vignette. Confusing Gitelman syndrome (NCC defect, hypocalciuria) with Bartter syndrome (NKCC2 defect, hypercalciuria)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing Gitelman syndrome (NCC defect, hypocalciuria) with Bartter syndrome (NKCC2 defect, hypercalciuria).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0209",
+      "sourceId": "usmle-017",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 38-year-old woman with Graves disease has TSH <0.01 mIU/L and free T4 4.1 ng/dL. Which effect of excess thyroid hormone directly accounts for her widened pulse pressure and bounding pulses?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Downregulation of myocardial beta-1 adrenergic receptors",
+          "why": "Downregulation of myocardial beta-1 adrenergic receptors is not supported by the vignette. Assuming both systolic and diastolic pressures rise equally in hyperthyroidism."
+        },
+        {
+          "letter": "B",
+          "text": "Upregulation of beta-1 receptors and decreased systemic vascular resistance via T3-mediated vasodilation",
+          "why": "T3 increases cardiac output (upregulating beta-1 receptors and SERCA, raising systolic BP) while inducing peripheral vasodilation via increased nitric oxide and metabolic demand (lowering diastolic BP), widening pulse pressure."
+        },
+        {
+          "letter": "C",
+          "text": "Decreased Na+/K+-ATPase activity in skeletal muscle",
+          "why": "Decreased Na+/K+-ATPase activity in skeletal muscle is not supported by the vignette. Assuming both systolic and diastolic pressures rise equally in hyperthyroidism."
+        },
+        {
+          "letter": "D",
+          "text": "Direct inhibition of hepatic cholesterol synthesis",
+          "why": "Direct inhibition of hepatic cholesterol synthesis is not supported by the vignette. Assuming both systolic and diastolic pressures rise equally in hyperthyroidism."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Assuming both systolic and diastolic pressures rise equally in hyperthyroidism.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0210",
+      "sourceId": "usmle-018",
+      "specialty": "Pulmonology",
+      "topic": "Pulmonology",
+      "stem": "A 27-year-old man develops sudden-onset dyspnea and pleuritic chest pain. Arterial blood gas on room air shows pH 7.47, PaCO2 30 mmHg, PaO2 62 mmHg. What is his approximate alveolar-arterial (A-a) O2 gradient at sea level (PAO2 = 150 - PaCO2/0.8)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10 mmHg (normal)",
+          "why": "10 mmHg (normal) is not supported by the vignette. Forgetting to divide PaCO2 by the respiratory quotient (0.8) when computing PAO2."
+        },
+        {
+          "letter": "B",
+          "text": "25 mmHg (mildly elevated)",
+          "why": "25 mmHg (mildly elevated) is not supported by the vignette. Forgetting to divide PaCO2 by the respiratory quotient (0.8) when computing PAO2."
+        },
+        {
+          "letter": "C",
+          "text": "50.5 mmHg (markedly elevated)",
+          "why": "PAO2 = 150 - (30 / 0.8) = 150 - 37.5 = 112.5 mmHg. A-a gradient = PAO2 - PaO2 = 112.5 - 62 = 50.5 mmHg, confirming significant V/Q mismatch or shunt (e.g., pulmonary embolism)."
+        },
+        {
+          "letter": "D",
+          "text": "88 mmHg (incompatible with life)",
+          "why": "88 mmHg (incompatible with life) is not supported by the vignette. Forgetting to divide PaCO2 by the respiratory quotient (0.8) when computing PAO2."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Forgetting to divide PaCO2 by the respiratory quotient (0.8) when computing PAO2.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0211",
+      "sourceId": "usmle-019",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 64-year-old man presents with acute right-sided hemiplegia sparing the face and upper extremity, accompanied by abulia and urinary incontinence. Which artery is most likely occluded?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Left middle cerebral artery (superior division)",
+          "why": "Left middle cerebral artery (superior division) is not supported by the vignette. Confusing MCA (face/arm > leg) with ACA (leg > arm + abulia/incontinence)."
+        },
+        {
+          "letter": "B",
+          "text": "Left anterior cerebral artery",
+          "why": "The anterior cerebral artery (ACA) supplies the medial frontal and parietal lobes, representing the contralateral lower extremity and micturition/motivational centers (abulia, urinary incontinence)."
+        },
+        {
+          "letter": "C",
+          "text": "Left posterior cerebral artery",
+          "why": "Left posterior cerebral artery is not supported by the vignette. Confusing MCA (face/arm > leg) with ACA (leg > arm + abulia/incontinence)."
+        },
+        {
+          "letter": "D",
+          "text": "Basilar artery",
+          "why": "Basilar artery is not supported by the vignette. Confusing MCA (face/arm > leg) with ACA (leg > arm + abulia/incontinence)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing MCA (face/arm > leg) with ACA (leg > arm + abulia/incontinence).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0212",
+      "sourceId": "usmle-020",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology & Oncology",
+      "stem": "A 61-year-old man presents with fatigue, splenomegaly, and pruritus after a hot shower. Labs show Hct 61%, WBC 14,500/mm3, platelets 580,000/mm3, and low serum erythropoietin. Which signaling molecule is constitutively activated by the classic mutation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BCR-ABL tyrosine kinase",
+          "why": "BCR-ABL tyrosine kinase is not supported by the vignette. Confusing primary polycythemia vera (low EPO, JAK2+) with secondary polycythemia (high EPO)."
+        },
+        {
+          "letter": "B",
+          "text": "JAK2 (V617F)",
+          "why": "Polycythemia vera presents with trilineage hyperplasia, low EPO, and aquagenic pruritus. Over 95% harbor the JAK2 V617F gain-of-function mutation, causing EPO-independent STAT phosphorylation."
+        },
+        {
+          "letter": "C",
+          "text": "BTK (Bruton tyrosine kinase)",
+          "why": "BTK (Bruton tyrosine kinase) is not supported by the vignette. Confusing primary polycythemia vera (low EPO, JAK2+) with secondary polycythemia (high EPO)."
+        },
+        {
+          "letter": "D",
+          "text": "ALK receptor tyrosine kinase",
+          "why": "ALK receptor tyrosine kinase is not supported by the vignette. Confusing primary polycythemia vera (low EPO, JAK2+) with secondary polycythemia (high EPO)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing primary polycythemia vera (low EPO, JAK2+) with secondary polycythemia (high EPO).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0213",
+      "sourceId": "usmle-021",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology",
+      "stem": "A 45-year-old woman with bipolar disorder on lithium begins lisinopril for hypertension. Two weeks later she develops coarse tremor, ataxia, and confusion. Which renal mechanism explains her toxicity?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Decreased glomerular filtration and increased proximal tubular reabsorption of lithium",
+          "why": "ACE inhibitors reduce efferent arteriolar tone (lowering GFR) and induce mild natriuresis, prompting compensatory proximal tubular reabsorption of Na+ and Li+ (since Li+ follows Na+)."
+        },
+        {
+          "letter": "B",
+          "text": "Induction of hepatic CYP3A4 enzymes",
+          "why": "Induction of hepatic CYP3A4 enzymes is not supported by the vignette. Assuming lithium is hepatically metabolized (it is exclusively renally cleared)."
+        },
+        {
+          "letter": "C",
+          "text": "Competitive blockade of aldosterone in the collecting duct",
+          "why": "Competitive blockade of aldosterone in the collecting duct is not supported by the vignette. Assuming lithium is hepatically metabolized (it is exclusively renally cleared)."
+        },
+        {
+          "letter": "D",
+          "text": "Accelerated secretion of lithium via OAT1 transporters",
+          "why": "Accelerated secretion of lithium via OAT1 transporters is not supported by the vignette. Assuming lithium is hepatically metabolized (it is exclusively renally cleared)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Assuming lithium is hepatically metabolized (it is exclusively renally cleared).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0214",
+      "sourceId": "usmle-022",
+      "specialty": "Infectious Diseases",
+      "topic": "Microbiology",
+      "stem": "A 22-year-old man develops watery diarrhea 12 hours after eating reheated fried rice. The causative organism produces a heat-stable emetic toxin (cereulide). Which feature best characterizes this organism?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gram-negative, lactose-fermenting rod",
+          "why": "Gram-negative, lactose-fermenting rod is not supported by the vignette. Confusing rapid emetic B. cereus (preformed toxin) with late-onset diarrheal B. cereus (enterotoxin)."
+        },
+        {
+          "letter": "B",
+          "text": "Spore-forming, Gram-positive aerobic/facultative anaerobic rod",
+          "why": "Bacillus cereus spores survive boiling/cooking and germinate when rice cools slowly, producing preformed heat-stable emetic toxin (cereulide) causing rapid-onset nausea/vomiting."
+        },
+        {
+          "letter": "C",
+          "text": "Catalase-negative, beta-hemolytic coccus",
+          "why": "Catalase-negative, beta-hemolytic coccus is not supported by the vignette. Confusing rapid emetic B. cereus (preformed toxin) with late-onset diarrheal B. cereus (enterotoxin)."
+        },
+        {
+          "letter": "D",
+          "text": "Obligate intracellular bacterium lacking peptidoglycan",
+          "why": "Obligate intracellular bacterium lacking peptidoglycan is not supported by the vignette. Confusing rapid emetic B. cereus (preformed toxin) with late-onset diarrheal B. cereus (enterotoxin)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing rapid emetic B. cereus (preformed toxin) with late-onset diarrheal B. cereus (enterotoxin).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0215",
+      "sourceId": "usmle-023",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 56-year-old woman with primary biliary cholangitis develops steatorrhea and bone pain. Which vitamin deficiency triad is most directly caused by impaired bile salt emulsification?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamins B1, B6, and B12",
+          "why": "Vitamins B1, B6, and B12 is not supported by the vignette. Forgetting to screen PBC patients for osteomalacia/osteoporosis and coagulopathy."
+        },
+        {
+          "letter": "B",
+          "text": "Vitamins A, D, E, and K",
+          "why": "Cholestatic liver disease reduces luminal bile acids needed to form micelles for absorbing fat-soluble vitamins (A, D, E, K), leading to osteomalacia (D), coagulopathy (K), night blindness (A), and ataxia/hemolysis (E)."
+        },
+        {
+          "letter": "C",
+          "text": "Vitamins C, B2, and B3",
+          "why": "Vitamins C, B2, and B3 is not supported by the vignette. Forgetting to screen PBC patients for osteomalacia/osteoporosis and coagulopathy."
+        },
+        {
+          "letter": "D",
+          "text": "Folate and iron only",
+          "why": "Folate and iron only is not supported by the vignette. Forgetting to screen PBC patients for osteomalacia/osteoporosis and coagulopathy."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Forgetting to screen PBC patients for osteomalacia/osteoporosis and coagulopathy.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0216",
+      "sourceId": "usmle-024",
+      "specialty": "Pharmacology",
+      "topic": "Biochemistry",
+      "stem": "A 1-year-old boy presents with developmental delay, hyperuricemia, orange 'sand' in his diaper, choreoathetosis, and compulsive self-mutilation. Which metabolic pathway is directly impaired?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Purine salvage pathway (HGPRT deficiency)",
+          "why": "Lesch-Nyhan syndrome is an X-linked recessive deficiency of HGPRT, preventing salvage of hypoxanthine and guanine back to IMP/GMP, shunting them into uric acid."
+        },
+        {
+          "letter": "B",
+          "text": "Urea cycle (ornithine transcarbamylase deficiency)",
+          "why": "Urea cycle (ornithine transcarbamylase deficiency) is not supported by the vignette. Confusing HGPRT deficiency (Lesch-Nyhan, hyperuricemia + self-mutilation) with adenosine deaminase deficiency (SCID)."
+        },
+        {
+          "letter": "C",
+          "text": "Pyrimidine de novo synthesis (UMP synthase deficiency)",
+          "why": "Pyrimidine de novo synthesis (UMP synthase deficiency) is not supported by the vignette. Confusing HGPRT deficiency (Lesch-Nyhan, hyperuricemia + self-mutilation) with adenosine deaminase deficiency (SCID)."
+        },
+        {
+          "letter": "D",
+          "text": "Fatty acid beta-oxidation (MCAD deficiency)",
+          "why": "Fatty acid beta-oxidation (MCAD deficiency) is not supported by the vignette. Confusing HGPRT deficiency (Lesch-Nyhan, hyperuricemia + self-mutilation) with adenosine deaminase deficiency (SCID)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing HGPRT deficiency (Lesch-Nyhan, hyperuricemia + self-mutilation) with adenosine deaminase deficiency (SCID).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0217",
+      "sourceId": "usmle-025",
+      "specialty": "Rheumatology",
+      "topic": "Immunology",
+      "stem": "A 3-year-old boy experiences recurrent severe infections with catalase-positive organisms (Staphylococcus aureus, Serratia, Aspergillus). Dihydrorhodamine (DHR) flow cytometry shows absent fluorescence. Which enzyme is defective?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Myeloperoxidase",
+          "why": "Myeloperoxidase is not supported by the vignette. Confusing NADPH oxidase deficiency (abnormal DHR, catalase+ infections) with MPO deficiency (normal DHR, usually mild Candida)."
+        },
+        {
+          "letter": "B",
+          "text": "NADPH oxidase",
+          "why": "Chronic granulomatous disease (CGD) results from NADPH oxidase deficiency, impairing the respiratory burst (O2 -> O2•-). Catalase-negative organisms supply their own H2O2 for MPO to use, whereas catalase-positive organisms destroy it."
+        },
+        {
+          "letter": "C",
+          "text": "Superoxide dismutase",
+          "why": "Superoxide dismutase is not supported by the vignette. Confusing NADPH oxidase deficiency (abnormal DHR, catalase+ infections) with MPO deficiency (normal DHR, usually mild Candida)."
+        },
+        {
+          "letter": "D",
+          "text": "Catalase",
+          "why": "Catalase is not supported by the vignette. Confusing NADPH oxidase deficiency (abnormal DHR, catalase+ infections) with MPO deficiency (normal DHR, usually mild Candida)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing NADPH oxidase deficiency (abnormal DHR, catalase+ infections) with MPO deficiency (normal DHR, usually mild Candida).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0218",
+      "sourceId": "usmle-026",
+      "specialty": "Pharmacology",
+      "topic": "Biostatistics",
+      "stem": "A randomized controlled trial compares a new antiplatelet drug to placebo for MI prevention. Five-year MI incidence is 6% in the treatment group and 10% in the placebo group. What is the number needed to treat (NNT)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "4",
+          "why": "4 is not supported by the vignette. Using relative risk reduction (40%) instead of absolute risk reduction (4%) to compute NNT."
+        },
+        {
+          "letter": "B",
+          "text": "10",
+          "why": "10 is not supported by the vignette. Using relative risk reduction (40%) instead of absolute risk reduction (4%) to compute NNT."
+        },
+        {
+          "letter": "C",
+          "text": "25",
+          "why": "Absolute risk reduction (ARR) = 10% - 6% = 4% (0.04). NNT = 1 / ARR = 1 / 0.04 = 25 patients."
+        },
+        {
+          "letter": "D",
+          "text": "40",
+          "why": "40 is not supported by the vignette. Using relative risk reduction (40%) instead of absolute risk reduction (4%) to compute NNT."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Using relative risk reduction (40%) instead of absolute risk reduction (4%) to compute NNT.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0219",
+      "sourceId": "usmle-027",
+      "specialty": "Gastroenterology",
+      "topic": "Pathology",
+      "stem": "A 66-year-old man with chronic gastroesophageal reflux undergoes distal esophageal biopsy showing non-ciliated columnar epithelium with goblet cells. Which cellular adaptation has occurred?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hyperplasia",
+          "why": "Hyperplasia is not supported by the vignette. Labeling uncomplicated Barrett esophagus as dysplasia or neoplasia without architectural/cytologic atypia."
+        },
+        {
+          "letter": "B",
+          "text": "Hypertrophy",
+          "why": "Hypertrophy is not supported by the vignette. Labeling uncomplicated Barrett esophagus as dysplasia or neoplasia without architectural/cytologic atypia."
+        },
+        {
+          "letter": "C",
+          "text": "Metaplasia",
+          "why": "Barrett esophagus is intestinal metaplasia: reversible replacement of non-keratinized stratified squamous epithelium by columnar epithelium with mucin-producing goblet cells due to chronic acid injury."
+        },
+        {
+          "letter": "D",
+          "text": "Anaplasia",
+          "why": "Anaplasia is not supported by the vignette. Labeling uncomplicated Barrett esophagus as dysplasia or neoplasia without architectural/cytologic atypia."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Labeling uncomplicated Barrett esophagus as dysplasia or neoplasia without architectural/cytologic atypia.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0220",
+      "sourceId": "usmle-028",
+      "specialty": "Cardiology",
+      "topic": "Cardiology & Physiology",
+      "stem": "A patient with atrial fibrillation begins sotalol and subsequently develops polymorphic ventricular tachycardia with a twisting QRS morphology and QTc of 560 ms. Which electrolyte infusion is first-line to stabilize the myocardium?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Intravenous calcium gluconate",
+          "why": "Intravenous calcium gluconate is not supported by the vignette. Giving amiodarone or sotalol for Torsades, which further prolongs QT and worsens the arrhythmia."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous magnesium sulfate",
+          "why": "Torsades de pointes (polymorphic VT with prolonged QTc) is treated acutely with IV magnesium sulfate, even when serum magnesium is normal, to suppress early afterdepolarizations (EADs)."
+        },
+        {
+          "letter": "C",
+          "text": "Intravenous potassium chloride alone",
+          "why": "Intravenous potassium chloride alone is not supported by the vignette. Giving amiodarone or sotalol for Torsades, which further prolongs QT and worsens the arrhythmia."
+        },
+        {
+          "letter": "D",
+          "text": "Intravenous sodium bicarbonate",
+          "why": "Intravenous sodium bicarbonate is not supported by the vignette. Giving amiodarone or sotalol for Torsades, which further prolongs QT and worsens the arrhythmia."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Giving amiodarone or sotalol for Torsades, which further prolongs QT and worsens the arrhythmia.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0221",
+      "sourceId": "usmle-029",
+      "specialty": "Nephrology",
+      "topic": "Renal & Acid-Base",
+      "stem": "A 54-year-old man receives IV contrast for CT angiography. Three days later his creatinine rises from 1.0 to 2.2 mg/dL. Urinalysis reveals muddy brown granular casts. Which tubular segment is most vulnerable to ischemic/hypoxic injury?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Distal convoluted tubule",
+          "why": "Distal convoluted tubule is not supported by the vignette. Choosing the cortical collecting duct as the most hypoxia-sensitive region."
+        },
+        {
+          "letter": "B",
+          "text": "Straight segment of the proximal tubule (S3) and medullary thick ascending limb",
+          "why": "The S3 segment of the PCT and the medullary thick ascending limb (mTAL) reside in the relatively hypoxic outer medulla and have high ATP demand, making them most susceptible to acute tubular necrosis (ATN)."
+        },
+        {
+          "letter": "C",
+          "text": "Inner medullary collecting duct",
+          "why": "Inner medullary collecting duct is not supported by the vignette. Choosing the cortical collecting duct as the most hypoxia-sensitive region."
+        },
+        {
+          "letter": "D",
+          "text": "Macula densa",
+          "why": "Macula densa is not supported by the vignette. Choosing the cortical collecting duct as the most hypoxia-sensitive region."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Choosing the cortical collecting duct as the most hypoxia-sensitive region.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0222",
+      "sourceId": "usmle-030",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 24-year-old man with tall stature, disproportionately long extremities, and a thyroid nodule has a family history of sudden hypertensive crises. Genetic testing reveals a RET proto-oncogene mutation. Which constellation is most likely?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MEN 1",
+          "why": "MEN 1 is not supported by the vignette. Confusing MEN 2A (hyperparathyroidism) with MEN 2B (Marfanoid habitus + mucosal neuromas)."
+        },
+        {
+          "letter": "B",
+          "text": "MEN 2A",
+          "why": "MEN 2A is not supported by the vignette. Confusing MEN 2A (hyperparathyroidism) with MEN 2B (Marfanoid habitus + mucosal neuromas)."
+        },
+        {
+          "letter": "C",
+          "text": "MEN 2B",
+          "why": "MEN 2B (RET mutation) features medullary thyroid carcinoma, pheochromocytoma, mucosal neuromas, and a Marfanoid habitus (without primary hyperparathyroidism, which is in MEN 2A)."
+        },
+        {
+          "letter": "D",
+          "text": "Von Hippel-Lindau disease",
+          "why": "Von Hippel-Lindau disease is not supported by the vignette. Confusing MEN 2A (hyperparathyroidism) with MEN 2B (Marfanoid habitus + mucosal neuromas)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Confusing MEN 2A (hyperparathyroidism) with MEN 2B (Marfanoid habitus + mucosal neuromas).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0223",
+      "sourceId": "usmle-031",
+      "specialty": "Pulmonology",
+      "topic": "Pulmonology",
+      "stem": "A 38-year-old nonsmoking man presents with progressive dyspnea and panacinar emphysema predominantly involving the lower lobes. Liver biopsy shows PAS-positive, diastase-resistant globules in hepatocytes. Which mechanism causes the hepatic injury?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Autoimmune destruction of intrahepatic bile ducts",
+          "why": "Autoimmune destruction of intrahepatic bile ducts is not supported by the vignette. Confusing panacinar lower-lobe emphysema (A1AT) with centriacinar upper-lobe emphysema (smoking)."
+        },
+        {
+          "letter": "B",
+          "text": "Polymerization and retention of misfolded alpha-1 antitrypsin in the hepatocyte ER",
+          "why": "Alpha-1 antitrypsin (A1AT) deficiency (PiZZ) causes uninhibited neutrophil elastase in the lungs (panacinar emphysema) and intracellular accumulation of misfolded A1AT protein in the hepatocyte ER (PAS+, diastase-resistant globules)."
+        },
+        {
+          "letter": "C",
+          "text": "Copper accumulation from ATP7B failure",
+          "why": "Copper accumulation from ATP7B failure is not supported by the vignette. Confusing panacinar lower-lobe emphysema (A1AT) with centriacinar upper-lobe emphysema (smoking)."
+        },
+        {
+          "letter": "D",
+          "text": "Iron overload from HFE C282Y mutation",
+          "why": "Iron overload from HFE C282Y mutation is not supported by the vignette. Confusing panacinar lower-lobe emphysema (A1AT) with centriacinar upper-lobe emphysema (smoking)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing panacinar lower-lobe emphysema (A1AT) with centriacinar upper-lobe emphysema (smoking).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0224",
+      "sourceId": "usmle-032",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 68-year-old woman presents with resting pill-rolling tremor, bradykinesia, and cogwheel rigidity. Which dopaminergic pathway degeneration is directly responsible for these motor manifestations?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mesolimbic pathway",
+          "why": "Mesolimbic pathway is not supported by the vignette. Mixing up nigrostriatal (motor/Parkinson) with tuberoinfundibular (prolactin regulation)."
+        },
+        {
+          "letter": "B",
+          "text": "Mesocortical pathway",
+          "why": "Mesocortical pathway is not supported by the vignette. Mixing up nigrostriatal (motor/Parkinson) with tuberoinfundibular (prolactin regulation)."
+        },
+        {
+          "letter": "C",
+          "text": "Nigrostriatal pathway",
+          "why": "Parkinson disease results from loss of dopaminergic neurons in the substantia nigra pars compacta projecting via the nigrostriatal pathway to the striatum (caudate/putamen)."
+        },
+        {
+          "letter": "D",
+          "text": "Tuberoinfundibular pathway",
+          "why": "Tuberoinfundibular pathway is not supported by the vignette. Mixing up nigrostriatal (motor/Parkinson) with tuberoinfundibular (prolactin regulation)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Mixing up nigrostriatal (motor/Parkinson) with tuberoinfundibular (prolactin regulation).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0225",
+      "sourceId": "usmle-033",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology & Oncology",
+      "stem": "A 65-year-old woman with breast cancer presents with acute dyspnea and back pain. Labs show Hgb 9.4 g/dL, platelets 42,000/mm3, elevated D-dimer, prolonged PT and aPTT, low fibrinogen, and schistocytes on peripheral smear. What is the primary initiating trigger?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Anti-platelet factor 4 IgG antibodies",
+          "why": "Anti-platelet factor 4 IgG antibodies is not supported by the vignette. Confusing DIC (prolonged PT/aPTT, low fibrinogen) with TTP/HUS (normal PT/aPTT, normal fibrinogen)."
+        },
+        {
+          "letter": "B",
+          "text": "ADAMTS13 deficiency",
+          "why": "ADAMTS13 deficiency is not supported by the vignette. Confusing DIC (prolonged PT/aPTT, low fibrinogen) with TTP/HUS (normal PT/aPTT, normal fibrinogen)."
+        },
+        {
+          "letter": "C",
+          "text": "Widespread tissue factor release activating systemic coagulation (DIC)",
+          "why": "Disseminated intravascular coagulation (DIC) presents with simultaneous microthrombosis (schistocytes) and consumptive coagulopathy (low platelets, low fibrinogen, elevated PT/aPTT, high D-dimer)."
+        },
+        {
+          "letter": "D",
+          "text": "Isolated factor VIII inhibitor",
+          "why": "Isolated factor VIII inhibitor is not supported by the vignette. Confusing DIC (prolonged PT/aPTT, low fibrinogen) with TTP/HUS (normal PT/aPTT, normal fibrinogen)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Confusing DIC (prolonged PT/aPTT, low fibrinogen) with TTP/HUS (normal PT/aPTT, normal fibrinogen).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0226",
+      "sourceId": "usmle-034",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology",
+      "stem": "A 50-year-old man with chronic gout starts a drug that inhibits xanthine oxidase. He is also taking azathioprine for Crohn disease. Two weeks later he develops severe pancytopenia. Why did this happen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Allopurinol inhibits xanthine oxidase, blocking 6-mercaptopurine degradation",
+          "why": "Azathioprine is converted to 6-mercaptopurine (6-MP), which is metabolized by xanthine oxidase. Co-administration of allopurinol or febuxostat causes toxic 6-MP accumulation and severe myelosuppression."
+        },
+        {
+          "letter": "B",
+          "text": "Azathioprine directly chelates allopurinol in the gut",
+          "why": "Azathioprine directly chelates allopurinol in the gut is not supported by the vignette. Forgetting to cut the azathioprine/6-MP dose by 66–75% if a xanthine oxidase inhibitor is required."
+        },
+        {
+          "letter": "C",
+          "text": "Allopurinol accelerates hepatic conversion of azathioprine to inactive metabolites",
+          "why": "Allopurinol accelerates hepatic conversion of azathioprine to inactive metabolites is not supported by the vignette. Forgetting to cut the azathioprine/6-MP dose by 66–75% if a xanthine oxidase inhibitor is required."
+        },
+        {
+          "letter": "D",
+          "text": "Azathioprine induces bone marrow fibrosis via JAK2",
+          "why": "Azathioprine induces bone marrow fibrosis via JAK2 is not supported by the vignette. Forgetting to cut the azathioprine/6-MP dose by 66–75% if a xanthine oxidase inhibitor is required."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Forgetting to cut the azathioprine/6-MP dose by 66–75% if a xanthine oxidase inhibitor is required.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0227",
+      "sourceId": "usmle-035",
+      "specialty": "Infectious Diseases",
+      "topic": "Microbiology",
+      "stem": "A 30-year-old immunocompromised man presents with fever, headache, and neck stiffness. CSF shows India ink stain revealing encapsulated yeasts with wide halos. Which virulence factor protects this organism from phagocytosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mycolic acid cell wall",
+          "why": "Mycolic acid cell wall is not supported by the vignette. Confusing Cryptococcus (round budding yeast with capsule) with Histoplasma (intracellular yeast within macrophages)."
+        },
+        {
+          "letter": "B",
+          "text": "Polysaccharide capsule (glucuronoxylomannan)",
+          "why": "Cryptococcus neoformans possesses a thick polysaccharide capsule visualized by India ink and latex agglutination (CrAg), resisting phagocytosis and complement deposition."
+        },
+        {
+          "letter": "C",
+          "text": "M protein",
+          "why": "M protein is not supported by the vignette. Confusing Cryptococcus (round budding yeast with capsule) with Histoplasma (intracellular yeast within macrophages)."
+        },
+        {
+          "letter": "D",
+          "text": "Protein A",
+          "why": "Protein A is not supported by the vignette. Confusing Cryptococcus (round budding yeast with capsule) with Histoplasma (intracellular yeast within macrophages)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing Cryptococcus (round budding yeast with capsule) with Histoplasma (intracellular yeast within macrophages).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0228",
+      "sourceId": "usmle-036",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 40-year-old man presents with refractory peptic ulcer disease and diarrhea. Endoscopy shows multiple ulcers extending into the jejunum. Fasting serum gastrin is 1,200 pg/mL. Following IV secretin administration, serum gastrin rises further by 350 pg/mL. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chronic atrophic gastritis",
+          "why": "Chronic atrophic gastritis is not supported by the vignette. Assuming all hypergastrinemia with high gastric pH is gastrinoma (atrophic gastritis has high pH, low acid; ZE has low pH, high acid)."
+        },
+        {
+          "letter": "B",
+          "text": "Zollinger-Ellison syndrome (gastrinoma)",
+          "why": "Normally, secretin inhibits gastrin release. In gastrinoma (Zollinger-Ellison syndrome), secretin paradoxically stimulates a sharp rise in serum gastrin (>120–200 pg/mL increase)."
+        },
+        {
+          "letter": "C",
+          "text": "VIPoma",
+          "why": "VIPoma is not supported by the vignette. Assuming all hypergastrinemia with high gastric pH is gastrinoma (atrophic gastritis has high pH, low acid; ZE has low pH, high acid)."
+        },
+        {
+          "letter": "D",
+          "text": "G-cell hyperplasia",
+          "why": "G-cell hyperplasia is not supported by the vignette. Assuming all hypergastrinemia with high gastric pH is gastrinoma (atrophic gastritis has high pH, low acid; ZE has low pH, high acid)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Assuming all hypergastrinemia with high gastric pH is gastrinoma (atrophic gastritis has high pH, low acid; ZE has low pH, high acid).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0229",
+      "sourceId": "usmle-037",
+      "specialty": "Pharmacology",
+      "topic": "Biochemistry",
+      "stem": "A newborn presents with lethargy, poor feeding, vomiting, and cerebral edema. Labs show severe hyperammonemia, respiratory alkalosis, elevated urine orotic acid, and low BUN. Which enzyme is deficient?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carbamoyl phosphate synthetase I (CPS I)",
+          "why": "Carbamoyl phosphate synthetase I (CPS I) is not supported by the vignette. Confusing OTC deficiency (hyperammonemia + high orotic acid) with CPS I deficiency (hyperammonemia + normal/low orotic acid)."
+        },
+        {
+          "letter": "B",
+          "text": "Ornithine transcarbamylase (OTC)",
+          "why": "OTC deficiency (X-linked recessive) blocks conversion of carbamoyl phosphate + ornithine to citrulline. Excess carbamoyl phosphate spills into pyrimidine synthesis, producing elevated orotic acid (distinguishing it from CPS I deficiency)."
+        },
+        {
+          "letter": "C",
+          "text": "Arginase",
+          "why": "Arginase is not supported by the vignette. Confusing OTC deficiency (hyperammonemia + high orotic acid) with CPS I deficiency (hyperammonemia + normal/low orotic acid)."
+        },
+        {
+          "letter": "D",
+          "text": "Phenylalanine hydroxylase",
+          "why": "Phenylalanine hydroxylase is not supported by the vignette. Confusing OTC deficiency (hyperammonemia + high orotic acid) with CPS I deficiency (hyperammonemia + normal/low orotic acid)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing OTC deficiency (hyperammonemia + high orotic acid) with CPS I deficiency (hyperammonemia + normal/low orotic acid).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0230",
+      "sourceId": "usmle-038",
+      "specialty": "Rheumatology",
+      "topic": "Immunology",
+      "stem": "Two hours after receiving a renal allograft, a recipient develops mottled cyanosis and thrombosis of the graft. Biopsy reveals fibrin thrombi in arterioles and neutrophils within capillaries. Which mechanism mediated this rejection?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Preformed anti-donor ABO/HLA antibodies activating complement (hyperacute)",
+          "why": "Hyperacute rejection occurs within minutes to hours due to preformed recipient antibodies (ABO or anti-HLA) binding graft endothelium, fixing complement, and triggering widespread thrombosis."
+        },
+        {
+          "letter": "B",
+          "text": "CD8+ cytotoxic T-cell infiltration (acute cellular)",
+          "why": "CD8+ cytotoxic T-cell infiltration (acute cellular) is not supported by the vignette. Confusing hyperacute (preformed Ab, minutes–hours) with acute cellular rejection (T-cell mediated, weeks–months)."
+        },
+        {
+          "letter": "C",
+          "text": "Donor dendritic cells driving fibrosis (chronic)",
+          "why": "Donor dendritic cells driving fibrosis (chronic) is not supported by the vignette. Confusing hyperacute (preformed Ab, minutes–hours) with acute cellular rejection (T-cell mediated, weeks–months)."
+        },
+        {
+          "letter": "D",
+          "text": "Mast cell degranulation via IgE",
+          "why": "Mast cell degranulation via IgE is not supported by the vignette. Confusing hyperacute (preformed Ab, minutes–hours) with acute cellular rejection (T-cell mediated, weeks–months)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing hyperacute (preformed Ab, minutes–hours) with acute cellular rejection (T-cell mediated, weeks–months).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0231",
+      "sourceId": "usmle-039",
+      "specialty": "Pharmacology",
+      "topic": "Biostatistics",
+      "stem": "A study finds that coffee drinkers have a higher incidence of lung cancer. After stratifying by smoking status, the association between coffee and lung cancer disappears completely. Which bias or phenomenon explains the initial finding?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lead-time bias",
+          "why": "Lead-time bias is not supported by the vignette. Confusing confounding (eliminated by stratification) with effect modification (differs across strata)."
+        },
+        {
+          "letter": "B",
+          "text": "Length-time bias",
+          "why": "Length-time bias is not supported by the vignette. Confusing confounding (eliminated by stratification) with effect modification (differs across strata)."
+        },
+        {
+          "letter": "C",
+          "text": "Confounding",
+          "why": "Smoking is associated with both coffee drinking (exposure) and lung cancer (outcome), creating a spurious association that disappears after stratification/adjustment."
+        },
+        {
+          "letter": "D",
+          "text": "Recall bias",
+          "why": "Recall bias is not supported by the vignette. Confusing confounding (eliminated by stratification) with effect modification (differs across strata)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Confusing confounding (eliminated by stratification) with effect modification (differs across strata).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0232",
+      "sourceId": "usmle-040",
+      "specialty": "Cardiology",
+      "topic": "Pathology",
+      "stem": "A 62-year-old man dies of a massive myocardial infarction. Autopsy of the left ventricle 3 days post-MI shows dense neutrophilic infiltration with loss of nuclei and cross-striations but preserved cell outlines. What type of necrosis is present?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Liquefactive necrosis",
+          "why": "Liquefactive necrosis is not supported by the vignette. Confusing coagulative necrosis (heart/kidney infarcts) with liquefactive necrosis (CNS infarcts/abscesses)."
+        },
+        {
+          "letter": "B",
+          "text": "Coagulative necrosis",
+          "why": "Myocardial ischemia produces coagulative necrosis (protein denaturation preserves cell architecture for days), classically accompanied by neutrophilic infiltration at 1–3 days."
+        },
+        {
+          "letter": "C",
+          "text": "Caseous necrosis",
+          "why": "Caseous necrosis is not supported by the vignette. Confusing coagulative necrosis (heart/kidney infarcts) with liquefactive necrosis (CNS infarcts/abscesses)."
+        },
+        {
+          "letter": "D",
+          "text": "Fibrinoid necrosis",
+          "why": "Fibrinoid necrosis is not supported by the vignette. Confusing coagulative necrosis (heart/kidney infarcts) with liquefactive necrosis (CNS infarcts/abscesses)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing coagulative necrosis (heart/kidney infarcts) with liquefactive necrosis (CNS infarcts/abscesses).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0233",
+      "sourceId": "usmle-041",
+      "specialty": "Cardiology",
+      "topic": "Cardiology & Physiology",
+      "stem": "A 70-year-old man with severe chronic aortic regurgitation has a BP of 160/50 mmHg and bounding pulses. Which physical exam finding is most directly explained by the rapid diastolic runoff back into the left ventricle?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Delayed carotid upstroke (pulsus parvus et tardus)",
+          "why": "Delayed carotid upstroke (pulsus parvus et tardus) is not supported by the vignette. Confusing aortic regurgitation (wide pulse pressure) with aortic stenosis (narrow pulse pressure, parvus et tardus)."
+        },
+        {
+          "letter": "B",
+          "text": "Widened pulse pressure with collapsing (water-hammer) pulse",
+          "why": "Severe AR causes high stroke volume (elevating systolic BP) and massive diastolic regurgitation back into the LV (dropping diastolic BP), producing widened pulse pressure and collapsing pulse."
+        },
+        {
+          "letter": "C",
+          "text": "Pulsus paradoxus > 20 mmHg",
+          "why": "Pulsus paradoxus > 20 mmHg is not supported by the vignette. Confusing aortic regurgitation (wide pulse pressure) with aortic stenosis (narrow pulse pressure, parvus et tardus)."
+        },
+        {
+          "letter": "D",
+          "text": "Fixed split S2",
+          "why": "Fixed split S2 is not supported by the vignette. Confusing aortic regurgitation (wide pulse pressure) with aortic stenosis (narrow pulse pressure, parvus et tardus)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing aortic regurgitation (wide pulse pressure) with aortic stenosis (narrow pulse pressure, parvus et tardus).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0234",
+      "sourceId": "usmle-042",
+      "specialty": "Nephrology",
+      "topic": "Renal & Acid-Base",
+      "stem": "A 25-year-old woman presents with gross hematuria 2 days after an upper respiratory tract infection. Serum complement C3 is normal. Renal biopsy shows mesangial IgA deposition. Which pathophysiologic feature differentiates this from post-streptococcal glomerulonephritis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Short latency period (1–3 days) and normal C3",
+          "why": "IgA nephropathy (Berger disease) causes synpharyngitic hematuria (1–3 days post-URI) with normal C3, whereas PSGN occurs 2–3 weeks post-infection with low C3 and subepithelial humps."
+        },
+        {
+          "letter": "B",
+          "text": "Subepithelial humps on electron microscopy",
+          "why": "Subepithelial humps on electron microscopy is not supported by the vignette. Assuming any post-URI hematuria is post-streptococcal GN."
+        },
+        {
+          "letter": "C",
+          "text": "Markedly depressed serum C3",
+          "why": "Markedly depressed serum C3 is not supported by the vignette. Assuming any post-URI hematuria is post-streptococcal GN."
+        },
+        {
+          "letter": "D",
+          "text": "Linear IgG staining along the GBM",
+          "why": "Linear IgG staining along the GBM is not supported by the vignette. Assuming any post-URI hematuria is post-streptococcal GN."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Assuming any post-URI hematuria is post-streptococcal GN.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0235",
+      "sourceId": "usmle-043",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 36-year-old woman presents with amenorrhea, galactorrhea, and bitemporal hemianopsia. MRI shows a 1.8-cm pituitary macroadenoma. Serum prolactin is 420 ng/mL. What is the initial treatment of choice?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent transsphenoidal resection",
+          "why": "Urgent transsphenoidal resection is not supported by the vignette. Sending a prolactinoma directly to surgery instead of trying cabergoline first."
+        },
+        {
+          "letter": "B",
+          "text": "Dopamine D2 agonist (cabergoline or bromocriptine)",
+          "why": "Prolactinomas—even macroadenomas with visual field defects—respond rapidly to dopamine agonists (cabergoline preferred), shrinking tumor size and normalizing prolactin without needing surgery first-line."
+        },
+        {
+          "letter": "C",
+          "text": "Octreotide infusion",
+          "why": "Octreotide infusion is not supported by the vignette. Sending a prolactinoma directly to surgery instead of trying cabergoline first."
+        },
+        {
+          "letter": "D",
+          "text": "External beam pituitary irradiation",
+          "why": "External beam pituitary irradiation is not supported by the vignette. Sending a prolactinoma directly to surgery instead of trying cabergoline first."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Sending a prolactinoma directly to surgery instead of trying cabergoline first.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0236",
+      "sourceId": "usmle-044",
+      "specialty": "Pulmonology",
+      "topic": "Pulmonology",
+      "stem": "A 44-year-old man with severe pneumonia develops refractory hypoxemia (PaO2/FiO2 = 95) and bilateral diffuse alveolar infiltrates. Pulmonary capillary wedge pressure is 12 mmHg. Which ventilatory strategy reduces mortality?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High tidal volumes (12 mL/kg) with zero PEEP",
+          "why": "High tidal volumes (12 mL/kg) with zero PEEP is not supported by the vignette. Calculating tidal volume using actual body weight instead of ideal (predicted) body weight."
+        },
+        {
+          "letter": "B",
+          "text": "Low tidal volume ventilation (6 mL/kg ideal body weight) with adequate PEEP",
+          "why": "ARDSnet lung-protective ventilation (low tidal volume ~6 mL/kg IBW, plateau pressure <30 cmH2O, higher PEEP) prevents ventilator-induced lung injury (barotrauma/volutrauma) and reduces mortality."
+        },
+        {
+          "letter": "C",
+          "text": "Routine high-dose systemic corticosteroids within 1 hour",
+          "why": "Routine high-dose systemic corticosteroids within 1 hour is not supported by the vignette. Calculating tidal volume using actual body weight instead of ideal (predicted) body weight."
+        },
+        {
+          "letter": "D",
+          "text": "Fluid boluses targeting wedge pressure > 22 mmHg",
+          "why": "Fluid boluses targeting wedge pressure > 22 mmHg is not supported by the vignette. Calculating tidal volume using actual body weight instead of ideal (predicted) body weight."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Calculating tidal volume using actual body weight instead of ideal (predicted) body weight.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0237",
+      "sourceId": "usmle-045",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 19-year-old man experiences ascending symmetric lower-extremity weakness and areflexia 2 weeks after a Campylobacter jejuni diarrheal illness. Lumbar puncture shows albuminocytologic dissociation. What is the pathophysiology?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Autoimmune destruction of postsynaptic ACh receptors",
+          "why": "Autoimmune destruction of postsynaptic ACh receptors is not supported by the vignette. Prescribing corticosteroids for GBS (ineffective in acute phase)."
+        },
+        {
+          "letter": "B",
+          "text": "Molecular mimicry causing acute inflammatory demyelination of peripheral nerves",
+          "why": "Guillain-Barré syndrome (AIDP) is triggered by molecular mimicry (e.g., C. jejuni lipooligosaccharides mimicking gangliosides), leading to immune-mediated peripheral nerve demyelination. Treat with IVIG or plasmapheresis (NOT steroids)."
+        },
+        {
+          "letter": "C",
+          "text": "Presynaptic inhibition of acetylcholine release by botulinum toxin",
+          "why": "Presynaptic inhibition of acetylcholine release by botulinum toxin is not supported by the vignette. Prescribing corticosteroids for GBS (ineffective in acute phase)."
+        },
+        {
+          "letter": "D",
+          "text": "Anterior horn cell degeneration",
+          "why": "Anterior horn cell degeneration is not supported by the vignette. Prescribing corticosteroids for GBS (ineffective in acute phase)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Prescribing corticosteroids for GBS (ineffective in acute phase).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0238",
+      "sourceId": "usmle-046",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology & Oncology",
+      "stem": "A 6-year-old boy presents with recurrent hemarthroses and prolonged aPTT that corrects with a 1:1 mixing study. PT and bleeding time are normal. Which factor is most likely deficient?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Factor VII",
+          "why": "Factor VII is not supported by the vignette. Expecting mixing study correction when an inhibitor (e.g., lupus anticoagulant) is present."
+        },
+        {
+          "letter": "B",
+          "text": "Factor VIII or IX",
+          "why": "Hemophilia A (Factor VIII) and B (Factor IX) are X-linked recessive disorders causing deep tissue/joint bleeding, isolated prolonged aPTT, and correction on mixing study (distinguishing deficiency from an inhibitor)."
+        },
+        {
+          "letter": "C",
+          "text": "Factor XIII",
+          "why": "Factor XIII is not supported by the vignette. Expecting mixing study correction when an inhibitor (e.g., lupus anticoagulant) is present."
+        },
+        {
+          "letter": "D",
+          "text": "von Willebrand factor only",
+          "why": "von Willebrand factor only is not supported by the vignette. Expecting mixing study correction when an inhibitor (e.g., lupus anticoagulant) is present."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Expecting mixing study correction when an inhibitor (e.g., lupus anticoagulant) is present.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0239",
+      "sourceId": "usmle-047",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology",
+      "stem": "A 60-year-old woman taking methotrexate for rheumatoid arthritis presents with painful oral ulcers, macrocytic anemia, and elevated transaminases. Which rescue agent bypasses dihydrofolate reductase (DHFR) to prevent toxicity without negating therapeutic benefit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin B12",
+          "why": "Vitamin B12 is not supported by the vignette. Using plain unreduced folic acid for acute high-dose methotrexate rescue instead of leucovorin."
+        },
+        {
+          "letter": "B",
+          "text": "Leucovorin (folinic acid)",
+          "why": "Methotrexate inhibits DHFR. Leucovorin (folinic acid) is an already-reduced form of folate that bypasses DHFR to rescue normal dividing cells (bone marrow, GI mucosa)."
+        },
+        {
+          "letter": "C",
+          "text": "Ferrous sulfate",
+          "why": "Ferrous sulfate is not supported by the vignette. Using plain unreduced folic acid for acute high-dose methotrexate rescue instead of leucovorin."
+        },
+        {
+          "letter": "D",
+          "text": "N-acetylcysteine",
+          "why": "N-acetylcysteine is not supported by the vignette. Using plain unreduced folic acid for acute high-dose methotrexate rescue instead of leucovorin."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Using plain unreduced folic acid for acute high-dose methotrexate rescue instead of leucovorin.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0240",
+      "sourceId": "usmle-048",
+      "specialty": "Infectious Diseases",
+      "topic": "Microbiology",
+      "stem": "A 32-year-old man develops painful genital ulcers followed by tender unilateral inguinal lymphadenopathy. Gram stain of ulcer scrapings reveals 'school of fish' Gram-negative coccobacilli. What is the causative agent?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Treponema pallidum",
+          "why": "Treponema pallidum is not supported by the vignette. Confusing painful H. ducreyi ulcers with painless primary syphilis (T. pallidum) chancre."
+        },
+        {
+          "letter": "B",
+          "text": "Haemophilus ducreyi",
+          "why": "Chancroid (Haemophilus ducreyi) presents with PAINFUL necrotic genital ulcers and tender suppurative inguinal lymphadenopathy ('you cry with ducreyi')."
+        },
+        {
+          "letter": "C",
+          "text": "Chlamydia trachomatis L1–L3",
+          "why": "Chlamydia trachomatis L1–L3 is not supported by the vignette. Confusing painful H. ducreyi ulcers with painless primary syphilis (T. pallidum) chancre."
+        },
+        {
+          "letter": "D",
+          "text": "Klebsiella granulomatis",
+          "why": "Klebsiella granulomatis is not supported by the vignette. Confusing painful H. ducreyi ulcers with painless primary syphilis (T. pallidum) chancre."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing painful H. ducreyi ulcers with painless primary syphilis (T. pallidum) chancre.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0241",
+      "sourceId": "usmle-049",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 45-year-old man with chronic pancreatitis presents with oily, foul-smelling stools and weight loss. Which test best distinguishes pancreatic exocrine insufficiency from mucosal malabsorption (e.g., celiac disease)?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "D-xylose absorption test (normal in pancreatic insufficiency, abnormal in mucosal disease)",
+          "why": "D-xylose is a monosaccharide absorbed intact by the small intestinal mucosa without pancreatic enzymes. Therefore, normal urinary D-xylose points to pancreatic insufficiency, while low D-xylose indicates mucosal damage."
+        },
+        {
+          "letter": "B",
+          "text": "Fecal occult blood test",
+          "why": "Fecal occult blood test is not supported by the vignette. Relying on serum amylase/lipase to diagnose chronic pancreatic insufficiency (levels are often normal/low due to fibrosis)."
+        },
+        {
+          "letter": "C",
+          "text": "Serum amylase alone",
+          "why": "Serum amylase alone is not supported by the vignette. Relying on serum amylase/lipase to diagnose chronic pancreatic insufficiency (levels are often normal/low due to fibrosis)."
+        },
+        {
+          "letter": "D",
+          "text": "Urea breath test",
+          "why": "Urea breath test is not supported by the vignette. Relying on serum amylase/lipase to diagnose chronic pancreatic insufficiency (levels are often normal/low due to fibrosis)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Relying on serum amylase/lipase to diagnose chronic pancreatic insufficiency (levels are often normal/low due to fibrosis).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0242",
+      "sourceId": "usmle-050",
+      "specialty": "Pharmacology",
+      "topic": "Biochemistry",
+      "stem": "A patient with cyanide poisoning develops lactic acidosis and bright red venous blood. Which enzyme of the electron transport chain is directly inhibited by cyanide?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Complex I (NADH dehydrogenase)",
+          "why": "Complex I (NADH dehydrogenase) is not supported by the vignette. Confusing cyanide (Complex IV) with oligomycin (Complex V / ATP synthase)."
+        },
+        {
+          "letter": "B",
+          "text": "Complex II (succinate dehydrogenase)",
+          "why": "Complex II (succinate dehydrogenase) is not supported by the vignette. Confusing cyanide (Complex IV) with oligomycin (Complex V / ATP synthase)."
+        },
+        {
+          "letter": "C",
+          "text": "Complex IV (cytochrome c oxidase)",
+          "why": "Cyanide binds ferric iron (Fe3+) in Complex IV (cytochrome c oxidase), halting oxidative phosphorylation. Tissues cannot extract O2, leaving venous blood bright red."
+        },
+        {
+          "letter": "D",
+          "text": "Complex V (ATP synthase)",
+          "why": "Complex V (ATP synthase) is not supported by the vignette. Confusing cyanide (Complex IV) with oligomycin (Complex V / ATP synthase)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Confusing cyanide (Complex IV) with oligomycin (Complex V / ATP synthase).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0243",
+      "sourceId": "usmle-051",
+      "specialty": "Rheumatology",
+      "topic": "Immunology",
+      "stem": "A 22-year-old woman experiences recurrent episodes of non-pruritic lip, facial, and bowel-wall edema without urticaria. Attacks are triggered by dental procedures and ACE inhibitors. Labs show low C4 and low C1 esterase inhibitor levels. Which mediator drives the edema?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Histamine",
+          "why": "Histamine is not supported by the vignette. Treating bradykinin-mediated angioedema with antihistamines/epinephrine/steroids (ineffective)."
+        },
+        {
+          "letter": "B",
+          "text": "Bradykinin",
+          "why": "Hereditary angioedema (C1-INH deficiency) leads to unregulated kallikrein activity and excess bradykinin, causing vasodilation and angioedema WITHOUT urticaria. ACE inhibitors block bradykinin breakdown and worsen attacks."
+        },
+        {
+          "letter": "C",
+          "text": "Leukotriene C4",
+          "why": "Leukotriene C4 is not supported by the vignette. Treating bradykinin-mediated angioedema with antihistamines/epinephrine/steroids (ineffective)."
+        },
+        {
+          "letter": "D",
+          "text": "Prostaglandin E2",
+          "why": "Prostaglandin E2 is not supported by the vignette. Treating bradykinin-mediated angioedema with antihistamines/epinephrine/steroids (ineffective)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Treating bradykinin-mediated angioedema with antihistamines/epinephrine/steroids (ineffective).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0244",
+      "sourceId": "usmle-052",
+      "specialty": "Gastroenterology",
+      "topic": "Pathology",
+      "stem": "A 55-year-old man with chronic hepatitis C develops a solitary hepatic mass. Histology shows malignant hepatocytes forming thick trabeculae with bile production. Which serum tumor marker is most useful for screening and monitoring?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CA 19-9",
+          "why": "CA 19-9 is not supported by the vignette. Using CA 19-9 (pancreatic/cholangiocarcinoma) instead of AFP for hepatocellular carcinoma."
+        },
+        {
+          "letter": "B",
+          "text": "Alpha-fetoprotein (AFP)",
+          "why": "Hepatocellular carcinoma (HCC) is associated with cirrhosis (HBV/HCV/alcohol/hemochromatosis) and produces alpha-fetoprotein (AFP)."
+        },
+        {
+          "letter": "C",
+          "text": "CEA",
+          "why": "CEA is not supported by the vignette. Using CA 19-9 (pancreatic/cholangiocarcinoma) instead of AFP for hepatocellular carcinoma."
+        },
+        {
+          "letter": "D",
+          "text": "Beta-hCG",
+          "why": "Beta-hCG is not supported by the vignette. Using CA 19-9 (pancreatic/cholangiocarcinoma) instead of AFP for hepatocellular carcinoma."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Using CA 19-9 (pancreatic/cholangiocarcinoma) instead of AFP for hepatocellular carcinoma.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }
+  ],
+  "questionCount": 244
 }

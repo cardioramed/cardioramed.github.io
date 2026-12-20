@@ -10661,18 +10661,38 @@
       "topic": "Giant cell arteritis with threatened vision",
       "stem": "A 76-year-old reports a new temporal headache, scalp tenderness and jaw fatigue when chewing. This morning she had transient loss of vision in one eye. ESR and CRP are markedly raised. What should happen next?",
       "options": [
-        {"letter":"A","text":"Start high-dose glucocorticoid treatment immediately and arrange urgent same-day specialist assessment; do not wait for biopsy or ultrasound","why":"The clinical picture strongly suggests giant cell arteritis with threatened vision; treatment delay risks irreversible blindness, while confirmatory assessment should proceed urgently in parallel."},
-        {"letter":"B","text":"Wait for temporal artery biopsy confirmation before prescribing glucocorticoids","why":"Biopsy is useful diagnostically but must not delay treatment when visual ischaemia is suspected."},
-        {"letter":"C","text":"Treat with aspirin alone and review symptoms in one week","why":"Antiplatelet therapy does not adequately treat arterial inflammation or prevent imminent visual loss; urgent glucocorticoids and specialist care are required."},
-        {"letter":"D","text":"Reassure because transient visual loss is not associated with giant cell arteritis","why":"Transient monocular visual symptoms can precede permanent visual loss in giant cell arteritis and are a medical emergency."},
-        {"letter":"E","text":"Arrange routine ophthalmology review and start low-dose glucocorticoids only if vision becomes permanently impaired","why":"Waiting for permanent visual damage is unsafe; treatment should begin immediately when suspicion is high and vision is threatened."}
+        {
+          "letter": "A",
+          "text": "Start high-dose glucocorticoid treatment immediately and arrange urgent same-day specialist assessment; do not wait for biopsy or ultrasound",
+          "why": "The clinical picture strongly suggests giant cell arteritis with threatened vision; treatment delay risks irreversible blindness, while confirmatory assessment should proceed urgently in parallel."
+        },
+        {
+          "letter": "B",
+          "text": "Wait for temporal artery biopsy confirmation before prescribing glucocorticoids",
+          "why": "Biopsy is useful diagnostically but must not delay treatment when visual ischaemia is suspected."
+        },
+        {
+          "letter": "C",
+          "text": "Treat with aspirin alone and review symptoms in one week",
+          "why": "Antiplatelet therapy does not adequately treat arterial inflammation or prevent imminent visual loss; urgent glucocorticoids and specialist care are required."
+        },
+        {
+          "letter": "D",
+          "text": "Reassure because transient visual loss is not associated with giant cell arteritis",
+          "why": "Transient monocular visual symptoms can precede permanent visual loss in giant cell arteritis and are a medical emergency."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange routine ophthalmology review and start low-dose glucocorticoids only if vision becomes permanently impaired",
+          "why": "Waiting for permanent visual damage is unsafe; treatment should begin immediately when suspicion is high and vision is threatened."
+        }
       ],
-      "correct":"A",
-      "pearl":"Suspected giant cell arteritis with visual symptoms requires immediate glucocorticoids and urgent specialist assessment; arrange diagnostic testing without delaying treatment.",
-      "ref":"NICE guideline NG100, Giant cell arteritis; verify current local steroid and referral protocol.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "Suspected giant cell arteritis with visual symptoms requires immediate glucocorticoids and urgent specialist assessment; arrange diagnostic testing without delaying treatment.",
+      "ref": "NICE guideline NG100, Giant cell arteritis; verify current local steroid and referral protocol.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "3-0298",
@@ -10680,18 +10700,38 @@
       "topic": "Severe hyperkalaemia with ECG changes",
       "stem": "A 59-year-old with end-stage kidney disease missed dialysis and is weak. Potassium is 7.2 mmol/L; ECG shows broad QRS complexes and peaked T waves. Which immediate treatment should be given first while definitive potassium removal is arranged?",
       "options": [
-        {"letter":"A","text":"Intravenous calcium to stabilise the myocardium, followed promptly by potassium-shifting therapy and urgent dialysis assessment","why":"ECG changes indicate immediate risk of lethal arrhythmia; IV calcium stabilises cardiac membranes but does not lower potassium, so shifting and removal must follow."},
-        {"letter":"B","text":"Sodium zirconium cyclosilicate alone and repeat the ECG in four hours","why":"A potassium binder is not rapid enough to stabilise the myocardium in ECG-toxic hyperkalaemia and should not delay emergency treatment."},
-        {"letter":"C","text":"Insulin with glucose as the only initial intervention, without cardiac stabilisation","why":"Insulin shifts potassium intracellularly but does not immediately stabilise the cardiac membrane; ECG changes require prompt IV calcium as well."},
-        {"letter":"D","text":"Intravenous calcium as the sole treatment, then discharge if the QRS narrows","why":"Calcium's protective effect is temporary and does not reduce serum potassium; ongoing shifting and definitive removal are essential."},
-        {"letter":"E","text":"Give a potassium-containing balanced fluid bolus to improve renal excretion","why":"A potassium-containing fluid is inappropriate in severe hyperkalaemia with kidney failure and could worsen the biochemical emergency."}
+        {
+          "letter": "A",
+          "text": "Intravenous calcium to stabilise the myocardium, followed promptly by potassium-shifting therapy and urgent dialysis assessment",
+          "why": "ECG changes indicate immediate risk of lethal arrhythmia; IV calcium stabilises cardiac membranes but does not lower potassium, so shifting and removal must follow."
+        },
+        {
+          "letter": "B",
+          "text": "Sodium zirconium cyclosilicate alone and repeat the ECG in four hours",
+          "why": "A potassium binder is not rapid enough to stabilise the myocardium in ECG-toxic hyperkalaemia and should not delay emergency treatment."
+        },
+        {
+          "letter": "C",
+          "text": "Insulin with glucose as the only initial intervention, without cardiac stabilisation",
+          "why": "Insulin shifts potassium intracellularly but does not immediately stabilise the cardiac membrane; ECG changes require prompt IV calcium as well."
+        },
+        {
+          "letter": "D",
+          "text": "Intravenous calcium as the sole treatment, then discharge if the QRS narrows",
+          "why": "Calcium's protective effect is temporary and does not reduce serum potassium; ongoing shifting and definitive removal are essential."
+        },
+        {
+          "letter": "E",
+          "text": "Give a potassium-containing balanced fluid bolus to improve renal excretion",
+          "why": "A potassium-containing fluid is inappropriate in severe hyperkalaemia with kidney failure and could worsen the biochemical emergency."
+        }
       ],
-      "correct":"A",
-      "pearl":"In hyperkalaemia with ECG toxicity, stabilise the myocardium first with IV calcium, then shift potassium and arrange definitive removal; calcium does not lower potassium.",
-      "ref":"Resuscitation Council UK emergency treatment of hyperkalaemia; verify current local protocol.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "In hyperkalaemia with ECG toxicity, stabilise the myocardium first with IV calcium, then shift potassium and arrange definitive removal; calcium does not lower potassium.",
+      "ref": "Resuscitation Council UK emergency treatment of hyperkalaemia; verify current local protocol.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "3-0299",
@@ -10699,18 +10739,38 @@
       "topic": "Suspected cauda equina syndrome",
       "stem": "A 44-year-old with acute severe low-back pain reports new saddle numbness, difficulty initiating urination and bilateral leg paraesthesia. Bladder scan shows a large post-void residual. What is the most appropriate next step?",
       "options": [
-        {"letter":"A","text":"Arrange emergency MRI of the lumbar spine and immediate spinal surgical assessment","why":"New saddle sensory change, urinary retention and bilateral symptoms are red flags for cauda equina compression; urgent imaging and specialist assessment are required to prevent permanent disability."},
-        {"letter":"B","text":"Treat with analgesia and physiotherapy, with routine imaging if symptoms persist for six weeks","why":"Conservative management is inappropriate when acute sphincter dysfunction and saddle sensory loss suggest compressive cauda equina syndrome."},
-        {"letter":"C","text":"Arrange outpatient nerve-conduction studies before spinal imaging","why":"Electrophysiology does not rapidly identify a compressive lesion and must not delay emergency MRI."},
-        {"letter":"D","text":"Insert a urinary catheter and discharge if the residual volume improves","why":"Catheterisation may relieve retention but does not treat the underlying compression; discharge without urgent imaging risks irreversible neurologic injury."},
-        {"letter":"E","text":"Order plain lumbar radiographs as the definitive test","why":"Plain radiographs cannot adequately assess cauda equina compression; MRI is the urgent imaging modality when available."}
+        {
+          "letter": "A",
+          "text": "Arrange emergency MRI of the lumbar spine and immediate spinal surgical assessment",
+          "why": "New saddle sensory change, urinary retention and bilateral symptoms are red flags for cauda equina compression; urgent imaging and specialist assessment are required to prevent permanent disability."
+        },
+        {
+          "letter": "B",
+          "text": "Treat with analgesia and physiotherapy, with routine imaging if symptoms persist for six weeks",
+          "why": "Conservative management is inappropriate when acute sphincter dysfunction and saddle sensory loss suggest compressive cauda equina syndrome."
+        },
+        {
+          "letter": "C",
+          "text": "Arrange outpatient nerve-conduction studies before spinal imaging",
+          "why": "Electrophysiology does not rapidly identify a compressive lesion and must not delay emergency MRI."
+        },
+        {
+          "letter": "D",
+          "text": "Insert a urinary catheter and discharge if the residual volume improves",
+          "why": "Catheterisation may relieve retention but does not treat the underlying compression; discharge without urgent imaging risks irreversible neurologic injury."
+        },
+        {
+          "letter": "E",
+          "text": "Order plain lumbar radiographs as the definitive test",
+          "why": "Plain radiographs cannot adequately assess cauda equina compression; MRI is the urgent imaging modality when available."
+        }
       ],
-      "correct":"A",
-      "pearl":"Acute urinary retention with saddle sensory change is cauda equina syndrome until excluded; arrange emergency MRI and spinal review rather than routine back-pain care.",
-      "ref":"NICE guideline NG59, Low back pain and sciatica; verify current emergency referral pathway.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "Acute urinary retention with saddle sensory change is cauda equina syndrome until excluded; arrange emergency MRI and spinal review rather than routine back-pain care.",
+      "ref": "NICE guideline NG59, Low back pain and sciatica; verify current emergency referral pathway.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "3-0300",
@@ -10718,18 +10778,38 @@
       "topic": "Primary postpartum haemorrhage from uterine atony",
       "stem": "Ten minutes after vaginal birth, a woman has ongoing heavy bleeding. The uterus is enlarged and boggy; the placenta appears complete. She is tachycardic but conscious. What is the best immediate response?",
       "options": [
-        {"letter":"A","text":"Call for obstetric help, start the postpartum haemorrhage response, massage the uterus and give first-line uterotonic treatment while resuscitation and tranexamic acid are arranged","why":"A boggy uterus suggests atony, a common cause of primary postpartum haemorrhage; simultaneous uterine massage, uterotonics, resuscitation and timely tranexamic acid address the emergency."},
-        {"letter":"B","text":"Wait for a full blood count before intervening because the placenta is complete","why":"A complete placenta does not exclude life-threatening atonic haemorrhage; treatment and resuscitation must begin immediately rather than await laboratory results."},
-        {"letter":"C","text":"Give a tocolytic to relax the uterus and reduce bleeding","why":"Uterine relaxation worsens atony; uterotonic treatment is indicated when the uterus is boggy."},
-        {"letter":"D","text":"Perform uterine curettage immediately without examination or senior assistance","why":"Atony is suggested by the boggy uterus, and unplanned curettage risks harm; escalate and follow the haemorrhage protocol while assessing the cause."},
-        {"letter":"E","text":"Use observation alone because bleeding in the first minutes after birth is expected","why":"Ongoing heavy bleeding with tachycardia is postpartum haemorrhage until proven otherwise and requires immediate coordinated management."}
+        {
+          "letter": "A",
+          "text": "Call for obstetric help, start the postpartum haemorrhage response, massage the uterus and give first-line uterotonic treatment while resuscitation and tranexamic acid are arranged",
+          "why": "A boggy uterus suggests atony, a common cause of primary postpartum haemorrhage; simultaneous uterine massage, uterotonics, resuscitation and timely tranexamic acid address the emergency."
+        },
+        {
+          "letter": "B",
+          "text": "Wait for a full blood count before intervening because the placenta is complete",
+          "why": "A complete placenta does not exclude life-threatening atonic haemorrhage; treatment and resuscitation must begin immediately rather than await laboratory results."
+        },
+        {
+          "letter": "C",
+          "text": "Give a tocolytic to relax the uterus and reduce bleeding",
+          "why": "Uterine relaxation worsens atony; uterotonic treatment is indicated when the uterus is boggy."
+        },
+        {
+          "letter": "D",
+          "text": "Perform uterine curettage immediately without examination or senior assistance",
+          "why": "Atony is suggested by the boggy uterus, and unplanned curettage risks harm; escalate and follow the haemorrhage protocol while assessing the cause."
+        },
+        {
+          "letter": "E",
+          "text": "Use observation alone because bleeding in the first minutes after birth is expected",
+          "why": "Ongoing heavy bleeding with tachycardia is postpartum haemorrhage until proven otherwise and requires immediate coordinated management."
+        }
       ],
-      "correct":"A",
-      "pearl":"Treat postpartum haemorrhage as a simultaneous resuscitation and source-control emergency; a boggy uterus points to atony, but continue assessing for other causes.",
-      "ref":"RCOG Green-top Guideline No. 52, Prevention and Management of Postpartum Haemorrhage; verify current local protocol.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "Treat postpartum haemorrhage as a simultaneous resuscitation and source-control emergency; a boggy uterus points to atony, but continue assessing for other causes.",
+      "ref": "RCOG Green-top Guideline No. 52, Prevention and Management of Postpartum Haemorrhage; verify current local protocol.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "3-0301",
@@ -10737,20 +10817,39 @@
       "topic": "Ruptured ectopic pregnancy with haemodynamic instability",
       "stem": "A 29-year-old with a positive pregnancy test presents with sudden unilateral pelvic pain and collapse. Blood pressure is 78/46 mm Hg, pulse 132/min, and bedside ultrasound shows free intraperitoneal fluid. What is the most appropriate management?",
       "options": [
-        {"letter":"A","text":"Immediate resuscitation and urgent operative management with senior gynaecology involvement; do not wait for serial hCG or formal imaging","why":"Shock, positive pregnancy testing and free intraperitoneal fluid strongly suggest ruptured ectopic pregnancy with haemorrhage; resuscitation and urgent surgical control are time-critical."},
-        {"letter":"B","text":"Give methotrexate and arrange outpatient hCG monitoring","why":"Methotrexate is for selected stable patients with an unruptured ectopic pregnancy; haemodynamic instability and suspected haemoperitoneum require emergency operative management."},
-        {"letter":"C","text":"Wait 48 hours for a second hCG value before deciding on intervention","why":"Serial hCG is used in selected stable pregnancies of unknown location, not in a patient with shock and suspected internal bleeding."},
-        {"letter":"D","text":"Discharge for routine early-pregnancy assessment because the pregnancy location is not yet known","why":"The location is uncertain, but the combination of shock and free fluid makes discharge unsafe and demands emergency treatment."},
-        {"letter":"E","text":"Obtain MRI before calling the gynaecology team","why":"MRI would delay urgent haemorrhage control; the clinical instability itself warrants immediate specialist escalation and operative assessment."}
+        {
+          "letter": "A",
+          "text": "Immediate resuscitation and urgent operative management with senior gynaecology involvement; do not wait for serial hCG or formal imaging",
+          "why": "Shock, positive pregnancy testing and free intraperitoneal fluid strongly suggest ruptured ectopic pregnancy with haemorrhage; resuscitation and urgent surgical control are time-critical."
+        },
+        {
+          "letter": "B",
+          "text": "Give methotrexate and arrange outpatient hCG monitoring",
+          "why": "Methotrexate is for selected stable patients with an unruptured ectopic pregnancy; haemodynamic instability and suspected haemoperitoneum require emergency operative management."
+        },
+        {
+          "letter": "C",
+          "text": "Wait 48 hours for a second hCG value before deciding on intervention",
+          "why": "Serial hCG is used in selected stable pregnancies of unknown location, not in a patient with shock and suspected internal bleeding."
+        },
+        {
+          "letter": "D",
+          "text": "Discharge for routine early-pregnancy assessment because the pregnancy location is not yet known",
+          "why": "The location is uncertain, but the combination of shock and free fluid makes discharge unsafe and demands emergency treatment."
+        },
+        {
+          "letter": "E",
+          "text": "Obtain MRI before calling the gynaecology team",
+          "why": "MRI would delay urgent haemorrhage control; the clinical instability itself warrants immediate specialist escalation and operative assessment."
+        }
       ],
-      "correct":"A",
-      "pearl":"In early pregnancy, shock with abdominal pain and free fluid is a ruptured ectopic pregnancy until excluded; resuscitate and obtain urgent operative specialist care.",
-      "ref":"NICE guideline NG126, Ectopic pregnancy and miscarriage; verify current emergency pathway.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
-    }
-,
+      "correct": "A",
+      "pearl": "In early pregnancy, shock with abdominal pain and free fluid is a ruptured ectopic pregnancy until excluded; resuscitate and obtain urgent operative specialist care.",
+      "ref": "NICE guideline NG126, Ectopic pregnancy and miscarriage; verify current emergency pathway.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
     {
       "id": "3-0302",
       "sourceId": "plab-002",
@@ -11230,6 +11329,1487 @@
       "difficulty": "Very Hard",
       "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
       "reviewStatus": "Cardiora Bank • accuracy under review"
-    }  ],
-  "questionCount": 290
+    },
+    {
+      "id": "3-0314",
+      "sourceId": "plab-014",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 72-year-old woman with newly diagnosed non-valvular atrial fibrillation has hypertension and diabetes (CHA2DS2-VASc score = 4). She has no contraindications to anticoagulation. Per NICE guidelines, what is the first-line choice for stroke prevention?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Aspirin 75 mg daily",
+          "why": "Aspirin 75 mg daily is not supported by the vignette. Offering aspirin instead of a DOAC in eligible AF patients."
+        },
+        {
+          "letter": "B",
+          "text": "Direct oral anticoagulant (DOAC, e.g., apixaban, rivaroxaban, edoxaban, or dabigatran)",
+          "why": "Per NICE guidelines, offer a DOAC first-line for AF stroke prevention when CHA2DS2-VASc >=2 (men) or >=3 (women). Aspirin is NOT recommended solely for stroke prevention in AF."
+        },
+        {
+          "letter": "C",
+          "text": "No antithrombotic therapy",
+          "why": "No antithrombotic therapy is not supported by the vignette. Offering aspirin instead of a DOAC in eligible AF patients."
+        },
+        {
+          "letter": "D",
+          "text": "Clopidogrel monotherapy",
+          "why": "Clopidogrel monotherapy is not supported by the vignette. Offering aspirin instead of a DOAC in eligible AF patients."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Offering aspirin instead of a DOAC in eligible AF patients.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0315",
+      "sourceId": "plab-015",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 55-year-old man with type 2 diabetes and established ischemic heart disease has an HbA1c of 64 mmol/mol on maximum tolerated metformin. Per NICE guidelines, which second-line agent should be added?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An SGLT2 inhibitor with proven cardiovascular benefit (e.g., empagliflozin or dapagliflozin)",
+          "why": "NICE recommends adding an SGLT2 inhibitor alongside metformin in adults with T2DM and chronic heart failure or established atherosclerotic cardiovascular disease."
+        },
+        {
+          "letter": "B",
+          "text": "Gliclazide alone",
+          "why": "Gliclazide alone is not supported by the vignette. Choosing a sulfonylurea over an SGLT2 inhibitor in established CVD."
+        },
+        {
+          "letter": "C",
+          "text": "Pioglitazone",
+          "why": "Pioglitazone is not supported by the vignette. Choosing a sulfonylurea over an SGLT2 inhibitor in established CVD."
+        },
+        {
+          "letter": "D",
+          "text": "Stop metformin immediately",
+          "why": "Stop metformin immediately is not supported by the vignette. Choosing a sulfonylurea over an SGLT2 inhibitor in established CVD."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Choosing a sulfonylurea over an SGLT2 inhibitor in established CVD.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0316",
+      "sourceId": "plab-016",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory",
+      "stem": "A 68-year-old man with COPD is admitted with an infective exacerbation. ABG on 24% oxygen shows pH 7.29, PaCO2 8.2 kPa, PaO2 8.5 kPa. After 1 hour of optimal bronchodilators, steroids, and controlled O2 (target 88–92%), acidosis persists. What is the next step per BTS/NICE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start non-invasive ventilation (BiPAP)",
+          "why": "Persistent hypercapnic respiratory acidosis (pH < 7.35, PaCO2 > 6 kPa) despite standard medical therapy in COPD exacerbation is a clear indication for non-invasive ventilation (BiPAP)."
+        },
+        {
+          "letter": "B",
+          "text": "Increase O2 to 15 L/min non-rebreather mask",
+          "why": "Increase O2 to 15 L/min non-rebreather mask is not supported by the vignette. Cranking oxygen to 15 L/min and worsening CO2 narcosis."
+        },
+        {
+          "letter": "C",
+          "text": "Discharge on oral antibiotics",
+          "why": "Discharge on oral antibiotics is not supported by the vignette. Cranking oxygen to 15 L/min and worsening CO2 narcosis."
+        },
+        {
+          "letter": "D",
+          "text": "Give IV bicarbonate",
+          "why": "Give IV bicarbonate is not supported by the vignette. Cranking oxygen to 15 L/min and worsening CO2 narcosis."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Cranking oxygen to 15 L/min and worsening CO2 narcosis.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0317",
+      "sourceId": "plab-017",
+      "specialty": "Pharmacology",
+      "topic": "Ethics & UK Law",
+      "stem": "A 45-year-old man with severe pneumonia refuses life-saving IV antibiotics. He understands the decision, retains the information, weighs the risks, and communicates clearly that he prefers to die. What is the ethically and legally correct action in the UK?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Respect his autonomous refusal (capacity is presumed under the Mental Capacity Act 2005)",
+          "why": "Under the Mental Capacity Act 2005, an adult with full capacity has the absolute legal right to refuse even life-saving treatment, even if the decision appears unwise."
+        },
+        {
+          "letter": "B",
+          "text": "Force treatment under the Mental Health Act",
+          "why": "Force treatment under the Mental Health Act is not supported by the vignette. Confusing an 'unwise' decision with lack of mental capacity."
+        },
+        {
+          "letter": "C",
+          "text": "Ask his wife to override his refusal",
+          "why": "Ask his wife to override his refusal is not supported by the vignette. Confusing an 'unwise' decision with lack of mental capacity."
+        },
+        {
+          "letter": "D",
+          "text": "Secretly put antibiotics in his IV fluids",
+          "why": "Secretly put antibiotics in his IV fluids is not supported by the vignette. Confusing an 'unwise' decision with lack of mental capacity."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing an 'unwise' decision with lack of mental capacity.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0318",
+      "sourceId": "plab-018",
+      "specialty": "Emergency & ICU",
+      "topic": "Acute Medicine",
+      "stem": "A 65-year-old man presents with a serum K+ of 6.8 mmol/L and peaked T waves with widened QRS on ECG. What is the very first immediate medication to give?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "10 mL of 10% IV calcium gluconate (myocardial membrane stabilization)",
+          "why": "When hyperkalemia causes ECG changes, give 10 mL of 10% IV calcium gluconate immediately over 2–5 minutes to stabilize the cardiac membrane, followed immediately by IV insulin + dextrose to shift K+ intracellularly."
+        },
+        {
+          "letter": "B",
+          "text": "Oral sodium zirconium cyclosilicate alone",
+          "why": "Oral sodium zirconium cyclosilicate alone is not supported by the vignette. Expecting calcium gluconate to lower serum potassium (it protects the heart only; it does not change serum K+)."
+        },
+        {
+          "letter": "C",
+          "text": "IV insulin/dextrose before calcium",
+          "why": "IV insulin/dextrose before calcium is not supported by the vignette. Expecting calcium gluconate to lower serum potassium (it protects the heart only; it does not change serum K+)."
+        },
+        {
+          "letter": "D",
+          "text": "Oral furosemide",
+          "why": "Oral furosemide is not supported by the vignette. Expecting calcium gluconate to lower serum potassium (it protects the heart only; it does not change serum K+)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Expecting calcium gluconate to lower serum potassium (it protects the heart only; it does not change serum K+).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0319",
+      "sourceId": "plab-019",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 56-year-old woman presents with 4 weeks of iron deficiency anemia (Hb 86 g/L, MCV 71 fL) and mild change in bowel habit. Per NICE 2-week wait cancer criteria, what is the next action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Refer via suspected cancer (2WW) pathway for colorectal cancer (FIT/colonoscopy)",
+          "why": "Unexplained iron deficiency anemia in men of any age or post-menopausal women (or >=60) requires urgent investigation to exclude occult GI malignancy (2WW colorectal pathway)."
+        },
+        {
+          "letter": "B",
+          "text": "Start oral iron and review in 1 year",
+          "why": "Start oral iron and review in 1 year is not supported by the vignette. Masking GI malignancy with empiric oral iron without investigating."
+        },
+        {
+          "letter": "C",
+          "text": "Reassure that anemia is normal post-menopause",
+          "why": "Reassure that anemia is normal post-menopause is not supported by the vignette. Masking GI malignancy with empiric oral iron without investigating."
+        },
+        {
+          "letter": "D",
+          "text": "Order celiac serology only and discharge",
+          "why": "Order celiac serology only and discharge is not supported by the vignette. Masking GI malignancy with empiric oral iron without investigating."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Masking GI malignancy with empiric oral iron without investigating.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0320",
+      "sourceId": "plab-020",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics",
+      "stem": "A pregnant woman at 28 weeks gestation presents with BP 154/102 mmHg and urine PCR 45 mg/mmol. She is otherwise well. What is the first-line antihypertensive per NICE guidelines?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral labetalol",
+          "why": "NICE recommends labetalol first-line for gestational hypertension/pre-eclampsia (nifedipine second-line, methyldopa third-line). ACEi and ARBs are teratogenic."
+        },
+        {
+          "letter": "B",
+          "text": "Oral ramipril (ACEi)",
+          "why": "Oral ramipril (ACEi) is not supported by the vignette. Prescribing ACEi/ARBs in pregnancy."
+        },
+        {
+          "letter": "C",
+          "text": "Oral losartan (ARB)",
+          "why": "Oral losartan (ARB) is not supported by the vignette. Prescribing ACEi/ARBs in pregnancy."
+        },
+        {
+          "letter": "D",
+          "text": "Oral bendroflumethiazide",
+          "why": "Oral bendroflumethiazide is not supported by the vignette. Prescribing ACEi/ARBs in pregnancy."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Prescribing ACEi/ARBs in pregnancy.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0321",
+      "sourceId": "plab-021",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A 6-week-old baby is brought to the GP with a fever of 38.4°C and poor feeding. Per NICE fever in under-5s traffic light system, what is the immediate action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate emergency hospital referral (Red flag: age <3 months with temperature >=38°C)",
+          "why": "ANY infant under 3 months old with a temperature >=38°C is classified as RED (high risk of serious bacterial infection/sepsis) and requires immediate hospital assessment."
+        },
+        {
+          "letter": "B",
+          "text": "Advise oral paracetamol and review in 3 days",
+          "why": "Advise oral paracetamol and review in 3 days is not supported by the vignette. Sending a febrile infant <3 months home with paracetamol."
+        },
+        {
+          "letter": "C",
+          "text": "Prescribe oral amoxicillin in primary care",
+          "why": "Prescribe oral amoxicillin in primary care is not supported by the vignette. Sending a febrile infant <3 months home with paracetamol."
+        },
+        {
+          "letter": "D",
+          "text": "Reassure the parents it is teething",
+          "why": "Reassure the parents it is teething is not supported by the vignette. Sending a febrile infant <3 months home with paracetamol."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Sending a febrile infant <3 months home with paracetamol.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0322",
+      "sourceId": "plab-022",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology & Prescribing",
+      "stem": "A 68-year-old man on warfarin for a mechanical mitral valve is found to have an INR of 8.6 with NO active bleeding. Per BNF/UK guidelines, what is the most appropriate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Stop warfarin, give 1–5 mg oral vitamin K (phytomenadione), and recheck INR in 24 hours",
+          "why": "INR >8.0 with NO bleeding: stop warfarin and give oral vitamin K (1–5 mg). PCC (Beriplex/Octaplex) + IV vitamin K are reserved for MAJOR bleeding."
+        },
+        {
+          "letter": "B",
+          "text": "Give urgent IV prothrombin complex concentrate (PCC)",
+          "why": "Give urgent IV prothrombin complex concentrate (PCC) is not supported by the vignette. Using PCC for asymptomatic high INR."
+        },
+        {
+          "letter": "C",
+          "text": "Double the warfarin dose",
+          "why": "Double the warfarin dose is not supported by the vignette. Using PCC for asymptomatic high INR."
+        },
+        {
+          "letter": "D",
+          "text": "Continue warfarin unchanged",
+          "why": "Continue warfarin unchanged is not supported by the vignette. Using PCC for asymptomatic high INR."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Using PCC for asymptomatic high INR.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0323",
+      "sourceId": "plab-023",
+      "specialty": "Neurology",
+      "topic": "Psychiatry",
+      "stem": "A 29-year-old man is admitted voluntarily for severe depression. Two hours later he insists on leaving immediately to jump from a nearby bridge. No senior psychiatrist is immediately available. Which Mental Health Act section allows a doctor to detain him for up to 72 hours?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Section 5(2) (Doctor's holding power)",
+          "why": "Section 5(2) allows the doctor in charge (or nominated deputy) to detain an existing inpatient for up to 72 hours pending formal MHA assessment."
+        },
+        {
+          "letter": "B",
+          "text": "Section 2 (28-day assessment)",
+          "why": "Section 2 (28-day assessment) is not supported by the vignette. Applying Section 5(2) in an A&E department (it applies ONLY to admitted inpatients)."
+        },
+        {
+          "letter": "C",
+          "text": "Section 3 (6-month treatment)",
+          "why": "Section 3 (6-month treatment) is not supported by the vignette. Applying Section 5(2) in an A&E department (it applies ONLY to admitted inpatients)."
+        },
+        {
+          "letter": "D",
+          "text": "Section 136 (police power)",
+          "why": "Section 136 (police power) is not supported by the vignette. Applying Section 5(2) in an A&E department (it applies ONLY to admitted inpatients)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Applying Section 5(2) in an A&E department (it applies ONLY to admitted inpatients).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0324",
+      "sourceId": "plab-024",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 70-year-old man has a 10-minute episode of right arm weakness that resolves completely (ABCD2 score = 5). Per NICE guidelines, what is the immediate antiplatelet prescription?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate aspirin 300 mg daily plus urgent specialist TIA clinic review within 24 hours",
+          "why": "Suspected TIA requires immediate aspirin 300 mg daily (unless contraindicated/on anticoagulants) and specialist assessment within 24 hours (regardless of ABCD2 score per updated NICE guidance)."
+        },
+        {
+          "letter": "B",
+          "text": "Wait 2 weeks for MRI before starting aspirin",
+          "why": "Wait 2 weeks for MRI before starting aspirin is not supported by the vignette. Withholding aspirin pending outpatient carotid Doppler."
+        },
+        {
+          "letter": "C",
+          "text": "Start IV alteplase",
+          "why": "Start IV alteplase is not supported by the vignette. Withholding aspirin pending outpatient carotid Doppler."
+        },
+        {
+          "letter": "D",
+          "text": "Give oral clopidogrel only after 6 months",
+          "why": "Give oral clopidogrel only after 6 months is not supported by the vignette. Withholding aspirin pending outpatient carotid Doppler."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Withholding aspirin pending outpatient carotid Doppler.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0325",
+      "sourceId": "plab-025",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 58-year-old man with hypertension (clinic BP 162/96 mmHg, ABPM 154/92 mmHg) is of Black African family origin. Per NICE guidelines, what is the first-line antihypertensive?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Calcium channel blocker (e.g., amlodipine)",
+          "why": "NICE Step 1 hypertension: offer a CCB (e.g., amlodipine) if age >=55 OR of Black African/Caribbean family origin (unless T2DM is present, where ACEi/ARB is preferred)."
+        },
+        {
+          "letter": "B",
+          "text": "ACE inhibitor (ramipril)",
+          "why": "ACE inhibitor (ramipril) is not supported by the vignette. Starting ramipril first-line in a patient of Black African origin without diabetes."
+        },
+        {
+          "letter": "C",
+          "text": "Beta-blocker (bisoprolol)",
+          "why": "Beta-blocker (bisoprolol) is not supported by the vignette. Starting ramipril first-line in a patient of Black African origin without diabetes."
+        },
+        {
+          "letter": "D",
+          "text": "Alpha-blocker (doxazosin)",
+          "why": "Alpha-blocker (doxazosin) is not supported by the vignette. Starting ramipril first-line in a patient of Black African origin without diabetes."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Starting ramipril first-line in a patient of Black African origin without diabetes.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0326",
+      "sourceId": "plab-026",
+      "specialty": "Emergency & ICU",
+      "topic": "Emergency Medicine",
+      "stem": "A 32-year-old woman presents with suspected opioid overdose: RR 4/min, pinpoint pupils, GCS 6. What is the immediate reversal agent?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IV naloxone (titrated to restore adequate respiratory rate)",
+          "why": "Naloxone rapidly reverses opioid-induced respiratory depression. Note its short half-life (~30–60 min), requiring close monitoring and repeat doses/infusion if long-acting opioids (e.g., methadone) were taken."
+        },
+        {
+          "letter": "B",
+          "text": "IV flumazenil",
+          "why": "IV flumazenil is not supported by the vignette. Discharging a methadone overdose immediately after a single naloxone bolus."
+        },
+        {
+          "letter": "C",
+          "text": "IV acetylcysteine",
+          "why": "IV acetylcysteine is not supported by the vignette. Discharging a methadone overdose immediately after a single naloxone bolus."
+        },
+        {
+          "letter": "D",
+          "text": "IV atropine",
+          "why": "IV atropine is not supported by the vignette. Discharging a methadone overdose immediately after a single naloxone bolus."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Discharging a methadone overdose immediately after a single naloxone bolus.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0327",
+      "sourceId": "plab-027",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease",
+      "stem": "A 78-year-old woman develops watery diarrhea 5 days after completing co-amoxiclav. Stool testing confirms Clostridioides difficile toxin. What is the first-line oral antibiotic per NICE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral vancomycin",
+          "why": "Per NICE guidelines, oral vancomycin for 10 days is first-line for a first episode of C. difficile infection (fidaxomicin for second-line/recurrence). Avoid anti-motility agents like loperamide."
+        },
+        {
+          "letter": "B",
+          "text": "Oral co-amoxiclav",
+          "why": "Oral co-amoxiclav is not supported by the vignette. Using oral metronidazole as first-line or giving loperamide."
+        },
+        {
+          "letter": "C",
+          "text": "IV gentamicin",
+          "why": "IV gentamicin is not supported by the vignette. Using oral metronidazole as first-line or giving loperamide."
+        },
+        {
+          "letter": "D",
+          "text": "Oral loperamide",
+          "why": "Oral loperamide is not supported by the vignette. Using oral metronidazole as first-line or giving loperamide."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Using oral metronidazole as first-line or giving loperamide.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0328",
+      "sourceId": "plab-028",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 35-year-old woman with type 1 diabetes is planning pregnancy. What daily dose of folic acid should she take preconceptionally per NICE guidelines?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "5 mg daily (high-dose) until 12 weeks gestation",
+          "why": "Diabetes increases the risk of neural tube defects. NICE recommends high-dose folic acid (5 mg daily) from preconception until 12 weeks gestation."
+        },
+        {
+          "letter": "B",
+          "text": "400 micrograms daily",
+          "why": "400 micrograms daily is not supported by the vignette. Prescribing standard 400 mcg folic acid instead of 5 mg in diabetic pregnancy."
+        },
+        {
+          "letter": "C",
+          "text": "No folic acid needed",
+          "why": "No folic acid needed is not supported by the vignette. Prescribing standard 400 mcg folic acid instead of 5 mg in diabetic pregnancy."
+        },
+        {
+          "letter": "D",
+          "text": "50 mg daily",
+          "why": "50 mg daily is not supported by the vignette. Prescribing standard 400 mcg folic acid instead of 5 mg in diabetic pregnancy."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Prescribing standard 400 mcg folic acid instead of 5 mg in diabetic pregnancy.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0329",
+      "sourceId": "plab-029",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 32-year-old man presents with dyspepsia and no alarm features. He has not taken antibiotics or PPIs recently. What is the recommended non-invasive H. pylori test per NICE?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Stool antigen test or 13C-urea breath test (stop PPI 2 weeks before, antibiotics 4 weeks before)",
+          "why": "Test-and-treat for uncomplicated dyspepsia uses stool antigen or urea breath test (PPI stopped 2 weeks prior to avoid false negatives)."
+        },
+        {
+          "letter": "B",
+          "text": "Urgent gastroscopy for everyone",
+          "why": "Urgent gastroscopy for everyone is not supported by the vignette. Testing for H. pylori while the patient is actively taking omeprazole."
+        },
+        {
+          "letter": "C",
+          "text": "IgG serology alone",
+          "why": "IgG serology alone is not supported by the vignette. Testing for H. pylori while the patient is actively taking omeprazole."
+        },
+        {
+          "letter": "D",
+          "text": "Abdominal X-ray",
+          "why": "Abdominal X-ray is not supported by the vignette. Testing for H. pylori while the patient is actively taking omeprazole."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Testing for H. pylori while the patient is actively taking omeprazole.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0330",
+      "sourceId": "plab-030",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory",
+      "stem": "A 24-year-old tall thin man presents with sudden pleuritic chest pain and a 2.5 cm primary spontaneous pneumothorax on CXR. He has NO dyspnea or hypoxia. What is the management per BTS guidelines?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Conservative outpatient management (or aspiration if symptomatic); avoid unnecessary chest drain",
+          "why": "Updated BTS guidelines favor conservative management (or ambulatory device/simple aspiration) for asymptomatic/minimally symptomatic primary spontaneous pneumothorax regardless of size."
+        },
+        {
+          "letter": "B",
+          "text": "Immediate emergency thoracotomy",
+          "why": "Immediate emergency thoracotomy is not supported by the vignette. Inserting a large-bore intercostal chest drain in a comfortable, stable primary pneumothorax."
+        },
+        {
+          "letter": "C",
+          "text": "High-dose IV steroids",
+          "why": "High-dose IV steroids is not supported by the vignette. Inserting a large-bore intercostal chest drain in a comfortable, stable primary pneumothorax."
+        },
+        {
+          "letter": "D",
+          "text": "Start warfarin",
+          "why": "Start warfarin is not supported by the vignette. Inserting a large-bore intercostal chest drain in a comfortable, stable primary pneumothorax."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Inserting a large-bore intercostal chest drain in a comfortable, stable primary pneumothorax.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0331",
+      "sourceId": "plab-031",
+      "specialty": "Pharmacology",
+      "topic": "Ethics & UK Law",
+      "stem": "A GP diagnoses epilepsy in a 34-year-old bus driver. The patient refuses to stop driving or inform the DVLA despite counseling. What is the doctor's duty under GMC confidentiality guidance?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Disclose strictly relevant information to the DVLA in the public interest after informing the patient",
+          "why": "Per GMC guidance, if a patient continues driving against medical advice and poses a serious risk of harm, you must inform the patient you will notify the DVLA and make the minimum necessary disclosure."
+        },
+        {
+          "letter": "B",
+          "text": "Stay silent indefinitely due to absolute confidentiality",
+          "why": "Stay silent indefinitely due to absolute confidentiality is not supported by the vignette. Failing to break confidentiality when serious public safety risk exists."
+        },
+        {
+          "letter": "C",
+          "text": "Call the local newspaper",
+          "why": "Call the local newspaper is not supported by the vignette. Failing to break confidentiality when serious public safety risk exists."
+        },
+        {
+          "letter": "D",
+          "text": "Confiscate the patient's car keys",
+          "why": "Confiscate the patient's car keys is not supported by the vignette. Failing to break confidentiality when serious public safety risk exists."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Failing to break confidentiality when serious public safety risk exists.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0332",
+      "sourceId": "plab-032",
+      "specialty": "Rheumatology",
+      "topic": "Dermatology",
+      "stem": "A 62-year-old fair-skinned man presents with a changing pigmented lesion on his back: asymmetry, irregular border, multiple colors, diameter 8 mm. Per NICE, what is the urgent action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent 2-week wait dermatology referral for suspected melanoma (do NOT perform shave biopsy in primary care)",
+          "why": "Any suspicious pigmented lesion scoring >=3 on the weighted 7-point checklist warrants an urgent 2-week wait referral for specialist dermoscopy and excision biopsy."
+        },
+        {
+          "letter": "B",
+          "text": "Freeze with liquid nitrogen in GP surgery",
+          "why": "Freeze with liquid nitrogen in GP surgery is not supported by the vignette. Attempting cryotherapy or incomplete shave biopsy of a suspected melanoma."
+        },
+        {
+          "letter": "C",
+          "text": "Apply hydrocortisone cream",
+          "why": "Apply hydrocortisone cream is not supported by the vignette. Attempting cryotherapy or incomplete shave biopsy of a suspected melanoma."
+        },
+        {
+          "letter": "D",
+          "text": "Reassure and review in 1 year",
+          "why": "Reassure and review in 1 year is not supported by the vignette. Attempting cryotherapy or incomplete shave biopsy of a suspected melanoma."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Attempting cryotherapy or incomplete shave biopsy of a suspected melanoma.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0333",
+      "sourceId": "plab-033",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics",
+      "stem": "A 29-year-old woman at 32 weeks gestation presents with generalized severe pruritus, especially on the palms and soles, with NO rash. Serum bile acids are 62 umol/L. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Intrahepatic cholestasis of pregnancy (obstetric cholestasis)",
+          "why": "Obstetric cholestasis causes pruritus (palms/soles, worse at night) without rash and raised bile acids—associated with stillbirth risk; requires specialist monitoring and planned delivery."
+        },
+        {
+          "letter": "B",
+          "text": "Polymorphic eruption of pregnancy",
+          "why": "Polymorphic eruption of pregnancy is not supported by the vignette. Dismissing palmar/plantar itching without checking serum bile acids and LFTs."
+        },
+        {
+          "letter": "C",
+          "text": "Acute fatty liver of pregnancy",
+          "why": "Acute fatty liver of pregnancy is not supported by the vignette. Dismissing palmar/plantar itching without checking serum bile acids and LFTs."
+        },
+        {
+          "letter": "D",
+          "text": "Normal dry skin",
+          "why": "Normal dry skin is not supported by the vignette. Dismissing palmar/plantar itching without checking serum bile acids and LFTs."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Dismissing palmar/plantar itching without checking serum bile acids and LFTs.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0334",
+      "sourceId": "plab-034",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology & Prescribing",
+      "stem": "A 45-year-old man is prescribed simvastatin 40 mg and later started on clarithromycin for pneumonia. What serious interaction can occur?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rhabdomyolysis due to CYP3A4 inhibition increasing simvastatin toxicity",
+          "why": "Clarithromycin is a potent CYP3A4 inhibitor; suspend simvastatin (or atorvastatin) temporarily while on a short course of clarithromycin."
+        },
+        {
+          "letter": "B",
+          "text": "Severe hypoglycemia",
+          "why": "Severe hypoglycemia is not supported by the vignette. Continuing simvastatin unchanged during macrolide therapy."
+        },
+        {
+          "letter": "C",
+          "text": "Hypertensive crisis",
+          "why": "Hypertensive crisis is not supported by the vignette. Continuing simvastatin unchanged during macrolide therapy."
+        },
+        {
+          "letter": "D",
+          "text": "Pulmonary fibrosis",
+          "why": "Pulmonary fibrosis is not supported by the vignette. Continuing simvastatin unchanged during macrolide therapy."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Continuing simvastatin unchanged during macrolide therapy.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0335",
+      "sourceId": "plab-035",
+      "specialty": "Emergency & ICU",
+      "topic": "Emergency Medicine",
+      "stem": "A 22-year-old man is in cardiac arrest. Rhythm check shows pulseless electrical activity (PEA). Per Resuscitation Council UK ALS guidelines, what is the immediate drug and timing?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "1 mg IV adrenaline (10 mL of 1:10,000) immediately and every 3–5 minutes; do NOT shock",
+          "why": "PEA/asystole are non-shockable rhythms. Give 1 mg IV adrenaline immediately once IV access is obtained and repeat every 3–5 minutes while searching for reversible 4Hs and 4Ts."
+        },
+        {
+          "letter": "B",
+          "text": "Deliver 150 J biphasic shock immediately",
+          "why": "Deliver 150 J biphasic shock immediately is not supported by the vignette. Shocking PEA or delaying adrenaline until after the 3rd shock (the 3rd-shock rule is for VF/pVT)."
+        },
+        {
+          "letter": "C",
+          "text": "300 mg IV amiodarone immediately",
+          "why": "300 mg IV amiodarone immediately is not supported by the vignette. Shocking PEA or delaying adrenaline until after the 3rd shock (the 3rd-shock rule is for VF/pVT)."
+        },
+        {
+          "letter": "D",
+          "text": "Atropine 3 mg bolus",
+          "why": "Atropine 3 mg bolus is not supported by the vignette. Shocking PEA or delaying adrenaline until after the 3rd shock (the 3rd-shock rule is for VF/pVT)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Shocking PEA or delaying adrenaline until after the 3rd shock (the 3rd-shock rule is for VF/pVT).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0336",
+      "sourceId": "plab-036",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A 3-year-old boy presents with limp and refused weight-bearing, fever 39.0°C, ESR 75, WBC 16.5 x 10^9/L. What is the single most critical diagnosis to exclude urgently?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Septic arthritis (requires urgent joint aspiration and IV antibiotics)",
+          "why": "Kocher criteria (fever >38.5°C, non-weight-bearing, ESR >40, WBC >12) give a very high probability of septic arthritis—a surgical emergency to prevent rapid cartilage destruction."
+        },
+        {
+          "letter": "B",
+          "text": "Transient synovitis",
+          "why": "Transient synovitis is not supported by the vignette. Labeling a febrile, non-weight-bearing child as benign transient synovitis."
+        },
+        {
+          "letter": "C",
+          "text": "Growing pains",
+          "why": "Growing pains is not supported by the vignette. Labeling a febrile, non-weight-bearing child as benign transient synovitis."
+        },
+        {
+          "letter": "D",
+          "text": "Osgood-Schlatter disease",
+          "why": "Osgood-Schlatter disease is not supported by the vignette. Labeling a febrile, non-weight-bearing child as benign transient synovitis."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Labeling a febrile, non-weight-bearing child as benign transient synovitis.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0337",
+      "sourceId": "plab-037",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 60-year-old man presents with heart failure with reduced ejection fraction (LVEF 32%). Which four pillar drug classes reduce mortality in HFrEF per NICE/ESC guidelines?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ACEi/ARNI, Beta-blocker, MRA (spironolactone/eplerenone), and SGLT2 inhibitor",
+          "why": "The 'Four Pillars' of HFrEF (ARNI/ACEi, BB, MRA, SGLT2i) all provide proven mortality reduction. Loop diuretics relieve symptoms/congestion only."
+        },
+        {
+          "letter": "B",
+          "text": "Furosemide, digoxin, amlodipine, and aspirin",
+          "why": "Furosemide, digoxin, amlodipine, and aspirin is not supported by the vignette. Prescribing verapamil/diltiazem in HFrEF (negative inotropes worsen heart failure)."
+        },
+        {
+          "letter": "C",
+          "text": "Diltiazem, verapamil, ibuprofen, and steroids",
+          "why": "Diltiazem, verapamil, ibuprofen, and steroids is not supported by the vignette. Prescribing verapamil/diltiazem in HFrEF (negative inotropes worsen heart failure)."
+        },
+        {
+          "letter": "D",
+          "text": "Bendroflumethiazide alone",
+          "why": "Bendroflumethiazide alone is not supported by the vignette. Prescribing verapamil/diltiazem in HFrEF (negative inotropes worsen heart failure)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Prescribing verapamil/diltiazem in HFrEF (negative inotropes worsen heart failure).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0338",
+      "sourceId": "plab-038",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 28-year-old woman experiences a generalized tonic-clonic seizure lasting more than 5 minutes. Per NICE guidelines, what is the first-line hospital treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IV lorazepam 4 mg (repeat once after 10 min if still seizing)",
+          "why": "Status epilepticus (>=5 minutes continuous seizure) is treated immediately with IV lorazepam (or buccal midazolam/rectal diazepam pre-hospital), followed by IV levetiracetam/phenytoin/valproate if refractory."
+        },
+        {
+          "letter": "B",
+          "text": "Oral lamotrigine",
+          "why": "Oral lamotrigine is not supported by the vignette. Delaying benzodiazepines while loading a second-line anticonvulsant."
+        },
+        {
+          "letter": "C",
+          "text": "IV levetiracetam before any benzodiazepine",
+          "why": "IV levetiracetam before any benzodiazepine is not supported by the vignette. Delaying benzodiazepines while loading a second-line anticonvulsant."
+        },
+        {
+          "letter": "D",
+          "text": "Wait 30 minutes before intervening",
+          "why": "Wait 30 minutes before intervening is not supported by the vignette. Delaying benzodiazepines while loading a second-line anticonvulsant."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Delaying benzodiazepines while loading a second-line anticonvulsant.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0339",
+      "sourceId": "plab-039",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 65-year-old man presents with an acute upper GI bleed. His Glasgow-Blatchford score is 0. What does NICE recommend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Consider early discharge with outpatient follow-up",
+          "why": "A Glasgow-Blatchford score of 0 identifies very low-risk patients suitable for early outpatient management."
+        },
+        {
+          "letter": "B",
+          "text": "Immediate emergency laparotomy",
+          "why": "Immediate emergency laparotomy is not supported by the vignette. Confusing pre-endoscopy Glasgow-Blatchford score with post-endoscopy Rockall score."
+        },
+        {
+          "letter": "C",
+          "text": "Admit to ITU for 7 days",
+          "why": "Admit to ITU for 7 days is not supported by the vignette. Confusing pre-endoscopy Glasgow-Blatchford score with post-endoscopy Rockall score."
+        },
+        {
+          "letter": "D",
+          "text": "Transfuse 4 units of packed red cells",
+          "why": "Transfuse 4 units of packed red cells is not supported by the vignette. Confusing pre-endoscopy Glasgow-Blatchford score with post-endoscopy Rockall score."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing pre-endoscopy Glasgow-Blatchford score with post-endoscopy Rockall score.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0340",
+      "sourceId": "plab-040",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 66-year-old woman with osteoporosis takes alendronic acid once weekly. How should she be counseled to prevent severe esophagitis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Take on an empty stomach with a full glass of plain water and remain upright for at least 30 minutes",
+          "why": "Bisphosphonates cause erosive esophagitis and have poor absorption if taken with food/calcium. Swallow whole with plain water fasting and stay upright >=30 min."
+        },
+        {
+          "letter": "B",
+          "text": "Take with milk right before lying down for bed",
+          "why": "Take with milk right before lying down for bed is not supported by the vignette. Advising patients to take bisphosphonates with milk or calcium."
+        },
+        {
+          "letter": "C",
+          "text": "Chew the tablet thoroughly",
+          "why": "Chew the tablet thoroughly is not supported by the vignette. Advising patients to take bisphosphonates with milk or calcium."
+        },
+        {
+          "letter": "D",
+          "text": "Take with calcium supplements simultaneously",
+          "why": "Take with calcium supplements simultaneously is not supported by the vignette. Advising patients to take bisphosphonates with milk or calcium."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Advising patients to take bisphosphonates with milk or calcium.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0341",
+      "sourceId": "plab-041",
+      "specialty": "Neurology",
+      "topic": "Psychiatry",
+      "stem": "A 22-year-old woman with anorexia nervosa (BMI 13.5 kg/m2) is admitted for refeeding. On day 3 of nutrition, she develops heart failure, confusion, and arrhythmias. Which electrolyte depletion is the hallmark of refeeding syndrome?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Severe hypophosphatemia (along with hypokalemia and hypomagnesemia)",
+          "why": "Refeeding triggers an insulin surge that drives phosphate, potassium, and magnesium intracellularly. Start feeding slowly (e.g., 10 kcal/kg/day) with prophylactic thiamine and close electrolyte monitoring."
+        },
+        {
+          "letter": "B",
+          "text": "Hypercalcemia",
+          "why": "Hypercalcemia is not supported by the vignette. Rapidly advancing calories in severely malnourished patients."
+        },
+        {
+          "letter": "C",
+          "text": "Hypernatremia",
+          "why": "Hypernatremia is not supported by the vignette. Rapidly advancing calories in severely malnourished patients."
+        },
+        {
+          "letter": "D",
+          "text": "Hyperphosphatemia",
+          "why": "Hyperphosphatemia is not supported by the vignette. Rapidly advancing calories in severely malnourished patients."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Rapidly advancing calories in severely malnourished patients.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0342",
+      "sourceId": "plab-042",
+      "specialty": "Emergency & ICU",
+      "topic": "Acute Medicine",
+      "stem": "A 50-year-old man is brought in with suspected carbon monoxide poisoning after a house fire. Pulse oximetry reads 99% on room air. Why is this reading misleading?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Standard pulse oximeters cannot distinguish carboxyhemoglobin from oxyhemoglobin",
+          "why": "Confirm CO poisoning with co-oximetry on an ABG/VBG. Treat immediately with 100% high-flow O2 via non-rebreather mask."
+        },
+        {
+          "letter": "B",
+          "text": "Carbon monoxide increases dissolved plasma oxygen",
+          "why": "Carbon monoxide increases dissolved plasma oxygen is not supported by the vignette. Trusting a normal 99% SpO2 on standard finger pulse oximetry."
+        },
+        {
+          "letter": "C",
+          "text": "Pulse oximeters only work in children",
+          "why": "Pulse oximeters only work in children is not supported by the vignette. Trusting a normal 99% SpO2 on standard finger pulse oximetry."
+        },
+        {
+          "letter": "D",
+          "text": "Carbon monoxide raises oxygen delivery to tissues",
+          "why": "Carbon monoxide raises oxygen delivery to tissues is not supported by the vignette. Trusting a normal 99% SpO2 on standard finger pulse oximetry."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Trusting a normal 99% SpO2 on standard finger pulse oximetry.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0343",
+      "sourceId": "plab-043",
+      "specialty": "Rheumatology",
+      "topic": "Rheumatology",
+      "stem": "A 58-year-old man presents with an acutely hot, red, swollen 1st MTP joint (podagra). Joint aspiration shows negatively birefringent needle-shaped crystals. He has CKD stage 4 (eGFR 22). What is the safest acute treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Short course of oral prednisolone (avoid NSAIDs and high-dose colchicine in severe CKD)",
+          "why": "In acute gout with severe renal impairment (eGFR <30), NSAIDs are contraindicated and colchicine risks toxicity. Short-course oral prednisolone is safe and effective. Do NOT start allopurinol until the acute attack resolves."
+        },
+        {
+          "letter": "B",
+          "text": "High-dose ibuprofen",
+          "why": "High-dose ibuprofen is not supported by the vignette. Starting allopurinol during an acute gout flare or giving NSAIDs in CKD4."
+        },
+        {
+          "letter": "C",
+          "text": "Start allopurinol immediately during the acute flare",
+          "why": "Start allopurinol immediately during the acute flare is not supported by the vignette. Starting allopurinol during an acute gout flare or giving NSAIDs in CKD4."
+        },
+        {
+          "letter": "D",
+          "text": "IV gentamicin",
+          "why": "IV gentamicin is not supported by the vignette. Starting allopurinol during an acute gout flare or giving NSAIDs in CKD4."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Starting allopurinol during an acute gout flare or giving NSAIDs in CKD4.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0344",
+      "sourceId": "plab-044",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease",
+      "stem": "A 32-year-old man presents with a 2-week history of productive cough, night sweats, weight loss, and hemoptysis. Chest X-ray shows upper-lobe cavitation. What infection control precaution is required immediately?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Respiratory isolation in a negative-pressure side room",
+          "why": "Suspected active pulmonary TB requires immediate airborne isolation in a negative-pressure room until 3 sputum AFB smears are negative (or 2 weeks of effective RIPE therapy)."
+        },
+        {
+          "letter": "B",
+          "text": "Open-bay ward next to immunocompromised patients",
+          "why": "Open-bay ward next to immunocompromised patients is not supported by the vignette. Failing to isolate suspected active pulmonary TB promptly."
+        },
+        {
+          "letter": "C",
+          "text": "Standard contact gloves only",
+          "why": "Standard contact gloves only is not supported by the vignette. Failing to isolate suspected active pulmonary TB promptly."
+        },
+        {
+          "letter": "D",
+          "text": "Discharge immediately with no precautions",
+          "why": "Discharge immediately with no precautions is not supported by the vignette. Failing to isolate suspected active pulmonary TB promptly."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Failing to isolate suspected active pulmonary TB promptly.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0345",
+      "sourceId": "plab-045",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics",
+      "stem": "A 26-year-old woman in labor develops sudden fetal bradycardia (<90 bpm) and palpable cord below the presenting part on vaginal exam. What is the immediate action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Keep the presenting part off the cord manually, place mother in knee-chest/left lateral Trendelenburg position, and arrange emergency Category 1 Caesarean section",
+          "why": "Umbilical cord prolapse is an obstetric emergency requiring manual elevation of the presenting part to prevent cord compression and immediate Category 1 C-section."
+        },
+        {
+          "letter": "B",
+          "text": "Attempt manual pushing of the cord back into the uterus",
+          "why": "Attempt manual pushing of the cord back into the uterus is not supported by the vignette. Leaving the presenting part compressing the cord while waiting for theatre."
+        },
+        {
+          "letter": "C",
+          "text": "Discharge home for bed rest",
+          "why": "Discharge home for bed rest is not supported by the vignette. Leaving the presenting part compressing the cord while waiting for theatre."
+        },
+        {
+          "letter": "D",
+          "text": "Start oxytocin infusion to speed labor",
+          "why": "Start oxytocin infusion to speed labor is not supported by the vignette. Leaving the presenting part compressing the cord while waiting for theatre."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Leaving the presenting part compressing the cord while waiting for theatre.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0346",
+      "sourceId": "plab-046",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology & Prescribing",
+      "stem": "A 68-year-old woman is prescribed methotrexate for rheumatoid arthritis. What is the mandatory dosing frequency to prevent fatal bone marrow suppression?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ONCE WEEKLY (with folic acid on a different day of the week)",
+          "why": "Oral methotrexate for autoimmune disease is strictly ONCE WEEKLY. Accidental daily prescribing is a classic NHS 'Never Event' causing fatal pancytopenia."
+        },
+        {
+          "letter": "B",
+          "text": "Once daily",
+          "why": "Once daily is not supported by the vignette. Prescribing methotrexate daily instead of once weekly."
+        },
+        {
+          "letter": "C",
+          "text": "Three times daily",
+          "why": "Three times daily is not supported by the vignette. Prescribing methotrexate daily instead of once weekly."
+        },
+        {
+          "letter": "D",
+          "text": "Twice daily",
+          "why": "Twice daily is not supported by the vignette. Prescribing methotrexate daily instead of once weekly."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Prescribing methotrexate daily instead of once weekly.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0347",
+      "sourceId": "plab-047",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 70-year-old woman presents with chest pain and troponin I of 850 ng/L (elevated). ECG shows ST depression in V4–V6. Her GRACE score is high. Per NICE guidelines for NSTEMI, what is the recommended timing for coronary angiography?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Within 72 hours (early invasive strategy)",
+          "why": "NICE recommends coronary angiography within 72 hours for intermediate-to-high-risk NSTEMI (plus dual antiplatelet therapy and fondaparinux). Thrombolysis is strictly for STEMI only."
+        },
+        {
+          "letter": "B",
+          "text": "Immediate thrombolysis",
+          "why": "Immediate thrombolysis is not supported by the vignette. Giving thrombolysis for NSTEMI (increases harm/mortality)."
+        },
+        {
+          "letter": "C",
+          "text": "Routine outpatient test in 6 months",
+          "why": "Routine outpatient test in 6 months is not supported by the vignette. Giving thrombolysis for NSTEMI (increases harm/mortality)."
+        },
+        {
+          "letter": "D",
+          "text": "Discharge with reassurance",
+          "why": "Discharge with reassurance is not supported by the vignette. Giving thrombolysis for NSTEMI (increases harm/mortality)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving thrombolysis for NSTEMI (increases harm/mortality).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0348",
+      "sourceId": "plab-048",
+      "specialty": "Emergency & ICU",
+      "topic": "Emergency Medicine",
+      "stem": "A 22-year-old man is stabbed in the left chest. He is agitated, BP 68/40 mmHg, absent breath sounds on the left, hyperresonant percussion, and trachea deviated to the right. What is the immediate life-saving intervention?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate needle decompression (2nd ICS MCL or 4th/5th ICS mid-axillary line) followed by chest drain",
+          "why": "Tension pneumothorax is a clinical diagnosis—NEVER delay decompression for a chest X-ray."
+        },
+        {
+          "letter": "B",
+          "text": "Send for portable chest X-ray first",
+          "why": "Send for portable chest X-ray first is not supported by the vignette. Waiting for radiographic confirmation in a hypotensive patient with tension pneumothorax."
+        },
+        {
+          "letter": "C",
+          "text": "Give IV fluids only",
+          "why": "Give IV fluids only is not supported by the vignette. Waiting for radiographic confirmation in a hypotensive patient with tension pneumothorax."
+        },
+        {
+          "letter": "D",
+          "text": "Intubate before decompressing",
+          "why": "Intubate before decompressing is not supported by the vignette. Waiting for radiographic confirmation in a hypotensive patient with tension pneumothorax."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Waiting for radiographic confirmation in a hypotensive patient with tension pneumothorax.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0349",
+      "sourceId": "plab-049",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 65-year-old man with type 2 diabetes presents with acute onset of painless unilateral ptosis and 'down-and-out' gaze, with a NORMAL reactive pupil. What is the most likely cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Microvascular ischemia (diabetic CN III palsy; pupil-sparing)",
+          "why": "Pupil-sparing CN III palsy points to microvascular infarction (vasa nervorum). A painful 'blown' (dilated) pupil indicates external compression (e.g., PCom aneurysm) requiring urgent CTA."
+        },
+        {
+          "letter": "B",
+          "text": "Posterior communicating (PCom) artery aneurysm",
+          "why": "Posterior communicating (PCom) artery aneurysm is not supported by the vignette. Confusing surgical pupil-involving CN III palsy (aneurysm) with medical pupil-sparing palsy (diabetes)."
+        },
+        {
+          "letter": "C",
+          "text": "Myasthenia gravis",
+          "why": "Myasthenia gravis is not supported by the vignette. Confusing surgical pupil-involving CN III palsy (aneurysm) with medical pupil-sparing palsy (diabetes)."
+        },
+        {
+          "letter": "D",
+          "text": "Bell palsy",
+          "why": "Bell palsy is not supported by the vignette. Confusing surgical pupil-involving CN III palsy (aneurysm) with medical pupil-sparing palsy (diabetes)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing surgical pupil-involving CN III palsy (aneurysm) with medical pupil-sparing palsy (diabetes).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0350",
+      "sourceId": "plab-050",
+      "specialty": "Pharmacology",
+      "topic": "Ethics & UK Law",
+      "stem": "A patient dies in hospital of an unexpected cause within 24 hours of surgery. Who must be notified immediately before a death certificate (MCCD) can be issued in England/Wales?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HM Coroner",
+          "why": "Sudden, unexpected, unexplained, or perioperative deaths (within 24 hours of surgery/anesthesia) must be referred to HM Coroner."
+        },
+        {
+          "letter": "B",
+          "text": "The General Medical Council",
+          "why": "The General Medical Council is not supported by the vignette. Signing a Medical Certificate of Cause of Death for an unexpected perioperative death without notifying the Coroner."
+        },
+        {
+          "letter": "C",
+          "text": "The patient's employer",
+          "why": "The patient's employer is not supported by the vignette. Signing a Medical Certificate of Cause of Death for an unexpected perioperative death without notifying the Coroner."
+        },
+        {
+          "letter": "D",
+          "text": "No notification required",
+          "why": "No notification required is not supported by the vignette. Signing a Medical Certificate of Cause of Death for an unexpected perioperative death without notifying the Coroner."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Signing a Medical Certificate of Cause of Death for an unexpected perioperative death without notifying the Coroner.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }
+  ],
+  "questionCount": 327
 }

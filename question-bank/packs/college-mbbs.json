@@ -9133,8 +9133,7 @@
       "difficulty": "Very Hard",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
       "reviewStatus": "Cardiora Bank • accuracy under review"
-    }
-,
+    },
     {
       "id": "1-0235",
       "sourceId": "mbbs-002",
@@ -9614,6 +9613,1487 @@
       "difficulty": "Very Hard",
       "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
       "reviewStatus": "Cardiora Bank • accuracy under review"
-    }  ],
-  "questionCount": 246
+    },
+    {
+      "id": "1-0247",
+      "sourceId": "mbbs-014",
+      "specialty": "Surgery",
+      "topic": "General Surgery",
+      "stem": "A 72-year-old man presents with severe sudden-onset generalized abdominal pain out of proportion to physical exam findings. He has atrial fibrillation and is not on anticoagulation. Lactate is 6.4 mmol/L. What is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Acute mesenteric ischemia (embolic occlusion of SMA)",
+          "why": "Classic presentation of acute mesenteric ischemia: atrial fibrillation (embolus to SMA), pain out of proportion to exam, and rising lactate. Urgent CT angiography and revascularization are required."
+        },
+        {
+          "letter": "B",
+          "text": "Acute cholecystitis",
+          "why": "Acute cholecystitis is not supported by the vignette. Waiting for peritonitis (rigidity/guarding), which indicates transmural bowel necrosis and very high mortality."
+        },
+        {
+          "letter": "C",
+          "text": "Peptic ulcer disease",
+          "why": "Peptic ulcer disease is not supported by the vignette. Waiting for peritonitis (rigidity/guarding), which indicates transmural bowel necrosis and very high mortality."
+        },
+        {
+          "letter": "D",
+          "text": "Irritable bowel syndrome",
+          "why": "Irritable bowel syndrome is not supported by the vignette. Waiting for peritonitis (rigidity/guarding), which indicates transmural bowel necrosis and very high mortality."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Waiting for peritonitis (rigidity/guarding), which indicates transmural bowel necrosis and very high mortality.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0248",
+      "sourceId": "mbbs-015",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics & Gynecology",
+      "stem": "A 26-year-old woman at 7 weeks gestation presents with sudden severe left iliac fossa pain and shoulder-tip pain. BP is 86/54 mmHg, HR 128 bpm. Urine pregnancy test is positive. What is the immediate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Resuscitate with IV fluids/blood and proceed to emergency laparoscopy/laparotomy for ruptured ectopic pregnancy",
+          "why": "Hemodynamic instability with referred diaphragmatic (shoulder-tip) pain in early pregnancy is a ruptured ectopic pregnancy until proven otherwise. Methotrexate is strictly contraindicated in unstable patients."
+        },
+        {
+          "letter": "B",
+          "text": "Give oral methotrexate and discharge",
+          "why": "Give oral methotrexate and discharge is not supported by the vignette. Offering medical methotrexate to a hemodynamically unstable patient."
+        },
+        {
+          "letter": "C",
+          "text": "Reassure and repeat beta-hCG in 48 hours",
+          "why": "Reassure and repeat beta-hCG in 48 hours is not supported by the vignette. Offering medical methotrexate to a hemodynamically unstable patient."
+        },
+        {
+          "letter": "D",
+          "text": "Prescribe ibuprofen and bed rest",
+          "why": "Prescribe ibuprofen and bed rest is not supported by the vignette. Offering medical methotrexate to a hemodynamically unstable patient."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Offering medical methotrexate to a hemodynamically unstable patient.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0249",
+      "sourceId": "mbbs-016",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "An 8-month-old infant presents with episodic inconsolable crying with drawing up of the legs, bilious vomiting, and 'red currant jelly' stools. Ultrasound shows a 'target sign'. What is the first-line treatment if the infant is stable without peritonitis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Air or hydrostatic enema reduction",
+          "why": "Intussusception (typically ileocolic) in a stable child without perforation/peritonitis is both diagnosed and treated with pneumatic (air) or hydrostatic enema reduction."
+        },
+        {
+          "letter": "B",
+          "text": "Immediate bowel resection",
+          "why": "Immediate bowel resection is not supported by the vignette. Assuming every case of intussusception requires open laparotomy."
+        },
+        {
+          "letter": "C",
+          "text": "Oral loperamide",
+          "why": "Oral loperamide is not supported by the vignette. Assuming every case of intussusception requires open laparotomy."
+        },
+        {
+          "letter": "D",
+          "text": "Observation alone",
+          "why": "Observation alone is not supported by the vignette. Assuming every case of intussusception requires open laparotomy."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Assuming every case of intussusception requires open laparotomy.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0250",
+      "sourceId": "mbbs-017",
+      "specialty": "Surgery",
+      "topic": "Anatomy",
+      "stem": "During a thyroidectomy, the external branch of the superior laryngeal nerve is inadvertently injured. Which muscle is paralyzed, and what is the resulting voice defect?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cricothyroid muscle; inability to hit high-pitched notes (loss of vocal cord tension)",
+          "why": "The external branch of the superior laryngeal nerve supplies the cricothyroid muscle (tensor of the vocal cords). Injury weakens high-pitched phonation (classic in singers)."
+        },
+        {
+          "letter": "B",
+          "text": "Posterior cricoarytenoid; complete airway obstruction",
+          "why": "Posterior cricoarytenoid; complete airway obstruction is not supported by the vignette. Confusing superior laryngeal nerve (cricothyroid, pitch) with recurrent laryngeal nerve (all other intrinsic laryngeal muscles, hoarseness/stridor)."
+        },
+        {
+          "letter": "C",
+          "text": "Thyroarytenoid; hoarseness and aspiration",
+          "why": "Thyroarytenoid; hoarseness and aspiration is not supported by the vignette. Confusing superior laryngeal nerve (cricothyroid, pitch) with recurrent laryngeal nerve (all other intrinsic laryngeal muscles, hoarseness/stridor)."
+        },
+        {
+          "letter": "D",
+          "text": "Digastric muscle; dysphagia",
+          "why": "Digastric muscle; dysphagia is not supported by the vignette. Confusing superior laryngeal nerve (cricothyroid, pitch) with recurrent laryngeal nerve (all other intrinsic laryngeal muscles, hoarseness/stridor)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing superior laryngeal nerve (cricothyroid, pitch) with recurrent laryngeal nerve (all other intrinsic laryngeal muscles, hoarseness/stridor).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0251",
+      "sourceId": "mbbs-018",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 55-year-old man presents with tearing central chest pain radiating to the interscapular back. BP is 190/110 mmHg in the right arm and 140/85 mmHg in the left arm. What is the initial pharmacologic priority?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IV beta-blocker (e.g., labetalol or esmolol) to reduce shear stress (dP/dt) and heart rate",
+          "why": "Acute aortic dissection requires immediate impulse/rate control (IV beta-blocker targeting HR <60 and SBP 100–120 mmHg) BEFORE adding vasodilators (to avoid reflex tachycardia). Thrombolytics/antiplatelets are fatal contraindications."
+        },
+        {
+          "letter": "B",
+          "text": "IV alteplase thrombolysis",
+          "why": "IV alteplase thrombolysis is not supported by the vignette. Giving thrombolysis or nitroglycerin without prior beta-blockade in suspected aortic dissection."
+        },
+        {
+          "letter": "C",
+          "text": "Sublingual nitroglycerin alone",
+          "why": "Sublingual nitroglycerin alone is not supported by the vignette. Giving thrombolysis or nitroglycerin without prior beta-blockade in suspected aortic dissection."
+        },
+        {
+          "letter": "D",
+          "text": "Aspirin 300 mg plus clopidogrel",
+          "why": "Aspirin 300 mg plus clopidogrel is not supported by the vignette. Giving thrombolysis or nitroglycerin without prior beta-blockade in suspected aortic dissection."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving thrombolysis or nitroglycerin without prior beta-blockade in suspected aortic dissection.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0252",
+      "sourceId": "mbbs-019",
+      "specialty": "Surgery",
+      "topic": "General Surgery",
+      "stem": "A 68-year-old man presents with painless gross hematuria and a palpable left varicocele that does not decompress when supine. What is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Left renal cell carcinoma invading the left renal vein",
+          "why": "The left testicular vein drains directly into the left renal vein. Tumor thrombus from a left RCC obstructs drainage, creating a persistent, non-decompressible left varicocele."
+        },
+        {
+          "letter": "B",
+          "text": "Benign prostatic hyperplasia",
+          "why": "Benign prostatic hyperplasia is not supported by the vignette. Dismissing a new-onset left-sided varicocele in an older man as benign."
+        },
+        {
+          "letter": "C",
+          "text": "Bladder stone",
+          "why": "Bladder stone is not supported by the vignette. Dismissing a new-onset left-sided varicocele in an older man as benign."
+        },
+        {
+          "letter": "D",
+          "text": "Epididymitis",
+          "why": "Epididymitis is not supported by the vignette. Dismissing a new-onset left-sided varicocele in an older man as benign."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Dismissing a new-onset left-sided varicocele in an older man as benign.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0253",
+      "sourceId": "mbbs-020",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics & Gynecology",
+      "stem": "A 32-year-old woman delivers a 4.5-kg baby vaginally and develops massive postpartum hemorrhage (>1,500 mL) with a soft, boggy uterus. What is the first immediate physical maneuver?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bimanual uterine massage and immediate IV oxytocin infusion",
+          "why": "Uterine atony is the leading cause of primary PPH. Immediate management includes bimanual uterine massage, IV access/fluids, oxytocin (followed by ergometrine/carboprost/misoprostol), and IV tranexamic acid."
+        },
+        {
+          "letter": "B",
+          "text": "Immediate hysterectomy",
+          "why": "Immediate hysterectomy is not supported by the vignette. Forgetting to check for retained placental fragments or genital tract trauma if bleeding persists despite firm tone."
+        },
+        {
+          "letter": "C",
+          "text": "Discharge home with iron tablets",
+          "why": "Discharge home with iron tablets is not supported by the vignette. Forgetting to check for retained placental fragments or genital tract trauma if bleeding persists despite firm tone."
+        },
+        {
+          "letter": "D",
+          "text": "Oral tranexamic acid only",
+          "why": "Oral tranexamic acid only is not supported by the vignette. Forgetting to check for retained placental fragments or genital tract trauma if bleeding persists despite firm tone."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Forgetting to check for retained placental fragments or genital tract trauma if bleeding persists despite firm tone.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0254",
+      "sourceId": "mbbs-021",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A 2-year-old boy presents with barking cough, inspiratory stridor at rest, and hoarseness. X-ray shows a 'steeple sign'. What is the first-line treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Single dose of oral dexamethasone plus nebulized adrenaline if stridor at rest/severe",
+          "why": "Croup (viral laryngotracheobronchitis, usually parainfluenza) is treated with dexamethasone (0.15–0.6 mg/kg) for all severities, plus nebulized adrenaline for moderate/severe stridor at rest."
+        },
+        {
+          "letter": "B",
+          "text": "Routine endotracheal intubation",
+          "why": "Routine endotracheal intubation is not supported by the vignette. Confusing croup (barking cough, gradual onset) with epiglottitis (drooling, tripod position, high fever, cherry-red epiglottis)."
+        },
+        {
+          "letter": "C",
+          "text": "Oral amoxicillin",
+          "why": "Oral amoxicillin is not supported by the vignette. Confusing croup (barking cough, gradual onset) with epiglottitis (drooling, tripod position, high fever, cherry-red epiglottis)."
+        },
+        {
+          "letter": "D",
+          "text": "Inhaled salbutamol alone",
+          "why": "Inhaled salbutamol alone is not supported by the vignette. Confusing croup (barking cough, gradual onset) with epiglottitis (drooling, tripod position, high fever, cherry-red epiglottis)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing croup (barking cough, gradual onset) with epiglottitis (drooling, tripod position, high fever, cherry-red epiglottis).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0255",
+      "sourceId": "mbbs-022",
+      "specialty": "Surgery",
+      "topic": "Anatomy",
+      "stem": "A patient has a direct blow to the lateral knee (fibular neck fracture) and develops foot drop with loss of eversion and numbness over the dorsum of the foot. Which nerve is injured?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Common fibular (peroneal) nerve",
+          "why": "The common fibular nerve wraps superficially around the neck of the fibula. Injury causes loss of dorsiflexion (deep branch) and eversion (superficial branch), producing steppage gait/foot drop."
+        },
+        {
+          "letter": "B",
+          "text": "Tibial nerve",
+          "why": "Tibial nerve is not supported by the vignette. Confusing common fibular nerve (loss of dorsiflexion/eversion) with tibial nerve (loss of plantarflexion/inversion)."
+        },
+        {
+          "letter": "C",
+          "text": "Femoral nerve",
+          "why": "Femoral nerve is not supported by the vignette. Confusing common fibular nerve (loss of dorsiflexion/eversion) with tibial nerve (loss of plantarflexion/inversion)."
+        },
+        {
+          "letter": "D",
+          "text": "Obturator nerve",
+          "why": "Obturator nerve is not supported by the vignette. Confusing common fibular nerve (loss of dorsiflexion/eversion) with tibial nerve (loss of plantarflexion/inversion)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing common fibular nerve (loss of dorsiflexion/eversion) with tibial nerve (loss of plantarflexion/inversion).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0256",
+      "sourceId": "mbbs-023",
+      "specialty": "Surgery",
+      "topic": "General Surgery",
+      "stem": "A 70-year-old woman presents with abdominal distension, vomiting, and absolute constipation. Abdominal X-ray shows dilated small bowel loops and air in the biliary tree (pneumobilia) with a calcified stone in the right iliac fossa. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gallstone ileus (Rigler triad)",
+          "why": "Rigler triad consists of pneumobilia, small bowel obstruction, and an ectopic gallstone (typically impacted at the ileocecal valve)."
+        },
+        {
+          "letter": "B",
+          "text": "Sigmoid volvulus",
+          "why": "Sigmoid volvulus is not supported by the vignette. Missing pneumobilia on abdominal X-ray in an elderly patient with SBO."
+        },
+        {
+          "letter": "C",
+          "text": "Intussusception",
+          "why": "Intussusception is not supported by the vignette. Missing pneumobilia on abdominal X-ray in an elderly patient with SBO."
+        },
+        {
+          "letter": "D",
+          "text": "Paralytic ileus",
+          "why": "Paralytic ileus is not supported by the vignette. Missing pneumobilia on abdominal X-ray in an elderly patient with SBO."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Missing pneumobilia on abdominal X-ray in an elderly patient with SBO.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0257",
+      "sourceId": "mbbs-024",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics & Gynecology",
+      "stem": "A 30-year-old multipara at 36 weeks gestation presents with sudden painless bright red vaginal bleeding. Fetal heart rate is normal. Ultrasound must be performed before digital vaginal examination to exclude:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Placenta previa",
+          "why": "Painless bright red bleeding in the 3rd trimester is placenta previa until excluded by ultrasound. Digital vaginal examination is STRICTLY contraindicated as it can provoke catastrophic hemorrhage."
+        },
+        {
+          "letter": "B",
+          "text": "Placental abruption",
+          "why": "Placental abruption is not supported by the vignette. Performing a bedside vaginal exam before confirming placental location."
+        },
+        {
+          "letter": "C",
+          "text": "Vasa previa only",
+          "why": "Vasa previa only is not supported by the vignette. Performing a bedside vaginal exam before confirming placental location."
+        },
+        {
+          "letter": "D",
+          "text": "Cervical polyp",
+          "why": "Cervical polyp is not supported by the vignette. Performing a bedside vaginal exam before confirming placental location."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Performing a bedside vaginal exam before confirming placental location.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0258",
+      "sourceId": "mbbs-025",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A 4-year-old child presents with a sudden-onset non-blanching purpuric rash on the buttocks and legs, arthralgia, and crampy abdominal pain 10 days after a URI. Platelets are normal (280 x 10^9/L). What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IgA vasculitis (Henoch-Schönlein purpura)",
+          "why": "HSP (IgA vasculitis) causes palpable purpura with NORMAL platelets, arthralgia, abdominal pain (risk of intussusception), and IgA nephropathy."
+        },
+        {
+          "letter": "B",
+          "text": "Idiopathic thrombocytopenic purpura (ITP)",
+          "why": "Idiopathic thrombocytopenic purpura (ITP) is not supported by the vignette. Expecting low platelets in HSP purpura (platelets are normal or elevated)."
+        },
+        {
+          "letter": "C",
+          "text": "Meningococcal septicemia",
+          "why": "Meningococcal septicemia is not supported by the vignette. Expecting low platelets in HSP purpura (platelets are normal or elevated)."
+        },
+        {
+          "letter": "D",
+          "text": "Kawasaki disease",
+          "why": "Kawasaki disease is not supported by the vignette. Expecting low platelets in HSP purpura (platelets are normal or elevated)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Expecting low platelets in HSP purpura (platelets are normal or elevated).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0259",
+      "sourceId": "mbbs-026",
+      "specialty": "Surgery",
+      "topic": "Orthopedics",
+      "stem": "A 14-year-old obese boy presents with left hip pain and a limp. The leg is held in external rotation with limited internal rotation. Frog-leg lateral X-ray shows posterior displacement of the femoral head. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Slipped capital femoral epiphysis (SCFE)",
+          "why": "SCFE affects obese adolescents (10–15 years) and requires urgent orthopedic surgical pinning (in situ screw fixation) to prevent avascular necrosis."
+        },
+        {
+          "letter": "B",
+          "text": "Legg-Calvé-Perthes disease",
+          "why": "Legg-Calvé-Perthes disease is not supported by the vignette. Attempting forceful manipulation/reduction before surgical fixation."
+        },
+        {
+          "letter": "C",
+          "text": "Transient synovitis",
+          "why": "Transient synovitis is not supported by the vignette. Attempting forceful manipulation/reduction before surgical fixation."
+        },
+        {
+          "letter": "D",
+          "text": "Osgood-Schlatter disease",
+          "why": "Osgood-Schlatter disease is not supported by the vignette. Attempting forceful manipulation/reduction before surgical fixation."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Attempting forceful manipulation/reduction before surgical fixation.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0260",
+      "sourceId": "mbbs-027",
+      "specialty": "Surgery",
+      "topic": "Ophthalmology",
+      "stem": "A 72-year-old man experiences sudden painless monocular loss of vision ('curtain falling down'). Fundoscopy shows a pale retina with a 'cherry-red spot' at the macula. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Central retinal artery occlusion (CRAO)",
+          "why": "CRAO causes sudden painless blindness with a pale ischemic retina and cherry-red foveal spot. Often embolic from carotid atherosclerosis or GCA (check ESR/CRP urgently)."
+        },
+        {
+          "letter": "B",
+          "text": "Central retinal vein occlusion (CRVO)",
+          "why": "Central retinal vein occlusion (CRVO) is not supported by the vignette. Confusing CRAO (pale retina, cherry-red spot) with CRVO ('blood and thunder' flame hemorrhages)."
+        },
+        {
+          "letter": "C",
+          "text": "Retinal detachment",
+          "why": "Retinal detachment is not supported by the vignette. Confusing CRAO (pale retina, cherry-red spot) with CRVO ('blood and thunder' flame hemorrhages)."
+        },
+        {
+          "letter": "D",
+          "text": "Acute angle-closure glaucoma",
+          "why": "Acute angle-closure glaucoma is not supported by the vignette. Confusing CRAO (pale retina, cherry-red spot) with CRVO ('blood and thunder' flame hemorrhages)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing CRAO (pale retina, cherry-red spot) with CRVO ('blood and thunder' flame hemorrhages).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0261",
+      "sourceId": "mbbs-028",
+      "specialty": "Surgery",
+      "topic": "ENT",
+      "stem": "A 22-year-old man presents with unilateral severe sore throat, trismus, muffled 'hot potato' voice, and deviation of the uvula away from the affected side. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Peritonsillar abscess (quinsy); urgent needle aspiration/I&D plus IV antibiotics",
+          "why": "Quinsy (peritonsillar abscess) deviates the uvula contralaterally and requires drainage plus broad-spectrum antibiotics covering Streptococcus and anaerobes."
+        },
+        {
+          "letter": "B",
+          "text": "Uncomplicated viral tonsillitis; reassurance",
+          "why": "Uncomplicated viral tonsillitis; reassurance is not supported by the vignette. Managing quinsy with oral antibiotics alone without drainage."
+        },
+        {
+          "letter": "C",
+          "text": "Oral candidiasis; nystatin",
+          "why": "Oral candidiasis; nystatin is not supported by the vignette. Managing quinsy with oral antibiotics alone without drainage."
+        },
+        {
+          "letter": "D",
+          "text": "Allergic rhinitis; antihistamine",
+          "why": "Allergic rhinitis; antihistamine is not supported by the vignette. Managing quinsy with oral antibiotics alone without drainage."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Managing quinsy with oral antibiotics alone without drainage.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0262",
+      "sourceId": "mbbs-029",
+      "specialty": "Nephrology",
+      "topic": "Urology",
+      "stem": "A 16-year-old boy presents with sudden severe unilateral scrotal pain, nausea, high-riding horizontally oriented testis, and absent cremasteric reflex. What is the next best step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate surgical exploration and bilateral orchidopexy (do NOT delay for ultrasound)",
+          "why": "Testicular torsion is a surgical emergency; salvage rate drops sharply after 6 hours. Fix BOTH testes (bell-clapper deformity is bilateral)."
+        },
+        {
+          "letter": "B",
+          "text": "Oral ciprofloxacin for 2 weeks",
+          "why": "Oral ciprofloxacin for 2 weeks is not supported by the vignette. Delaying emergency theater for a Doppler ultrasound when clinical suspicion is high."
+        },
+        {
+          "letter": "C",
+          "text": "Reassure and repeat ultrasound in 24 hours",
+          "why": "Reassure and repeat ultrasound in 24 hours is not supported by the vignette. Delaying emergency theater for a Doppler ultrasound when clinical suspicion is high."
+        },
+        {
+          "letter": "D",
+          "text": "Scrotal elevation alone",
+          "why": "Scrotal elevation alone is not supported by the vignette. Delaying emergency theater for a Doppler ultrasound when clinical suspicion is high."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Delaying emergency theater for a Doppler ultrasound when clinical suspicion is high.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0263",
+      "sourceId": "mbbs-030",
+      "specialty": "Surgery",
+      "topic": "General Surgery",
+      "stem": "A 28-year-old man is stabbed in the right 4th intercostal space. He presents with distended neck veins, BP 70/40 mmHg, and muffled heart sounds (Beck triad). What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cardiac tamponade",
+          "why": "Beck triad (hypotension, JVD, muffled heart sounds) indicates cardiac tamponade. Treat immediately with pericardiocentesis or emergency thoracotomy."
+        },
+        {
+          "letter": "B",
+          "text": "Simple pneumothorax",
+          "why": "Simple pneumothorax is not supported by the vignette. Confusing cardiac tamponade (muffled sounds, equal bilateral breath sounds) with tension pneumothorax (absent unilateral breath sounds, tracheal deviation)."
+        },
+        {
+          "letter": "C",
+          "text": "Tension pneumothorax",
+          "why": "Tension pneumothorax is not supported by the vignette. Confusing cardiac tamponade (muffled sounds, equal bilateral breath sounds) with tension pneumothorax (absent unilateral breath sounds, tracheal deviation)."
+        },
+        {
+          "letter": "D",
+          "text": "Hemothorax",
+          "why": "Hemothorax is not supported by the vignette. Confusing cardiac tamponade (muffled sounds, equal bilateral breath sounds) with tension pneumothorax (absent unilateral breath sounds, tracheal deviation)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing cardiac tamponade (muffled sounds, equal bilateral breath sounds) with tension pneumothorax (absent unilateral breath sounds, tracheal deviation).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0264",
+      "sourceId": "mbbs-031",
+      "specialty": "Surgery",
+      "topic": "Neurosurgery",
+      "stem": "A 30-year-old man is struck on the side of the head. He loses consciousness briefly, regains full alertness ('lucid interval'), and then rapidly deteriorates with a fixed dilated ipsilateral pupil. CT shows a biconvex hyperdense lesion. Which artery is torn?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Middle meningeal artery",
+          "why": "Epidural (extradural) hematoma classically follows temporal bone fracture (pterion) tearing the middle meningeal artery, yielding a lens-shaped (biconvex) hematoma restricted by suture lines."
+        },
+        {
+          "letter": "B",
+          "text": "Bridging cortical veins",
+          "why": "Bridging cortical veins is not supported by the vignette. Confusing epidural (arterial, biconvex, lucid interval) with subdural (bridging veins, crescent-shaped)."
+        },
+        {
+          "letter": "C",
+          "text": "Anterior communicating artery",
+          "why": "Anterior communicating artery is not supported by the vignette. Confusing epidural (arterial, biconvex, lucid interval) with subdural (bridging veins, crescent-shaped)."
+        },
+        {
+          "letter": "D",
+          "text": "Posterior inferior cerebellar artery",
+          "why": "Posterior inferior cerebellar artery is not supported by the vignette. Confusing epidural (arterial, biconvex, lucid interval) with subdural (bridging veins, crescent-shaped)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing epidural (arterial, biconvex, lucid interval) with subdural (bridging veins, crescent-shaped).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0265",
+      "sourceId": "mbbs-032",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 48-year-old man presents with massive painless hematemesis. He has spider nevi, ascites, and splenomegaly. After airway protection and fluid resuscitation, what is the immediate drug therapy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IV terlipressin (or octreotide) plus IV prophylactic antibiotics (e.g., ceftriaxone)",
+          "why": "Acute variceal hemorrhage requires resuscitation, IV vasoactive therapy (terlipressin/octreotide), prophylactic antibiotics (reduces mortality/SBP), and urgent endoscopy for band ligation."
+        },
+        {
+          "letter": "B",
+          "text": "High-dose aspirin",
+          "why": "High-dose aspirin is not supported by the vignette. Giving non-selective beta-blockers (propranolol/carvedilol) during acute hemorrhagic shock."
+        },
+        {
+          "letter": "C",
+          "text": "Oral propranolol acutely during shock",
+          "why": "Oral propranolol acutely during shock is not supported by the vignette. Giving non-selective beta-blockers (propranolol/carvedilol) during acute hemorrhagic shock."
+        },
+        {
+          "letter": "D",
+          "text": "NSAIDs",
+          "why": "NSAIDs is not supported by the vignette. Giving non-selective beta-blockers (propranolol/carvedilol) during acute hemorrhagic shock."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving non-selective beta-blockers (propranolol/carvedilol) during acute hemorrhagic shock.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0266",
+      "sourceId": "mbbs-033",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics & Gynecology",
+      "stem": "A 24-year-old woman presents with 8 weeks of amenorrhea, hyperemesis gravidarum, snowstorm appearance on ultrasound, and beta-hCG > 200,000 mIU/mL. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Complete hydatidiform mole (gestational trophoblastic disease)",
+          "why": "Complete mole shows 'snowstorm' / 'bunch of grapes' vesicles on ultrasound, no fetal tissue, and markedly elevated beta-hCG. Treat with suction evacuation and serial beta-hCG surveillance."
+        },
+        {
+          "letter": "B",
+          "text": "Normal twin pregnancy",
+          "why": "Normal twin pregnancy is not supported by the vignette. Missing the follow-up beta-hCG surveillance to detect persistent choriocarcinoma."
+        },
+        {
+          "letter": "C",
+          "text": "Ectopic pregnancy",
+          "why": "Ectopic pregnancy is not supported by the vignette. Missing the follow-up beta-hCG surveillance to detect persistent choriocarcinoma."
+        },
+        {
+          "letter": "D",
+          "text": "Threatened miscarriage",
+          "why": "Threatened miscarriage is not supported by the vignette. Missing the follow-up beta-hCG surveillance to detect persistent choriocarcinoma."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Missing the follow-up beta-hCG surveillance to detect persistent choriocarcinoma.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0267",
+      "sourceId": "mbbs-034",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A newborn fails to pass meconium within 48 hours and develops bilious vomiting and abdominal distension. Digital rectal exam produces an explosive gush of stool/gas. What is the definitive diagnostic test?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rectal suction biopsy showing absence of ganglion cells",
+          "why": "Hirschsprung disease results from failed neural crest migration leaving an aganglionic distal colon segment. Rectal suction biopsy is the gold standard diagnosis."
+        },
+        {
+          "letter": "B",
+          "text": "Sweat chloride test",
+          "why": "Sweat chloride test is not supported by the vignette. Confusing Hirschsprung disease (aganglionic, rectal biopsy) with meconium ileus (cystic fibrosis)."
+        },
+        {
+          "letter": "C",
+          "text": "Barium swallow",
+          "why": "Barium swallow is not supported by the vignette. Confusing Hirschsprung disease (aganglionic, rectal biopsy) with meconium ileus (cystic fibrosis)."
+        },
+        {
+          "letter": "D",
+          "text": "Abdominal MRI",
+          "why": "Abdominal MRI is not supported by the vignette. Confusing Hirschsprung disease (aganglionic, rectal biopsy) with meconium ileus (cystic fibrosis)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing Hirschsprung disease (aganglionic, rectal biopsy) with meconium ileus (cystic fibrosis).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0268",
+      "sourceId": "mbbs-035",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 40-year-old woman with Graves disease undergoes subtotal thyroidectomy. 24 hours later she develops perioral tingling, carpopedal spasm, and a positive Chvostek sign. What is the cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hypocalcemia from inadvertent parathyroid gland removal or devascularization",
+          "why": "Post-thyroidectomy hypocalcemia causes neuromuscular irritability (Chvostek/Trousseau signs, laryngospasm). Severe symptomatic cases require immediate IV calcium gluconate."
+        },
+        {
+          "letter": "B",
+          "text": "Thyroid storm",
+          "why": "Thyroid storm is not supported by the vignette. Delaying IV calcium in symptomatic acute hypocalcemia."
+        },
+        {
+          "letter": "C",
+          "text": "Hyperkalemia",
+          "why": "Hyperkalemia is not supported by the vignette. Delaying IV calcium in symptomatic acute hypocalcemia."
+        },
+        {
+          "letter": "D",
+          "text": "Acute adrenal crisis",
+          "why": "Acute adrenal crisis is not supported by the vignette. Delaying IV calcium in symptomatic acute hypocalcemia."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Delaying IV calcium in symptomatic acute hypocalcemia.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0269",
+      "sourceId": "mbbs-036",
+      "specialty": "Neurology",
+      "topic": "Psychiatry",
+      "stem": "A 22-year-old man experiences elevated mood, decreased need for sleep, pressured speech, racing thoughts, and grandiosity lasting 10 days, requiring hospitalization. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bipolar I disorder (manic episode)",
+          "why": "Mania lasts >=7 days (or any duration if hospitalization or psychosis is present), defining Bipolar I disorder. Hypomania lasts >=4 days without hospitalization/psychosis."
+        },
+        {
+          "letter": "B",
+          "text": "Bipolar II disorder (hypomania)",
+          "why": "Bipolar II disorder (hypomania) is not supported by the vignette. Labeling a manic episode requiring hospitalization as hypomania."
+        },
+        {
+          "letter": "C",
+          "text": "Cyclothymia",
+          "why": "Cyclothymia is not supported by the vignette. Labeling a manic episode requiring hospitalization as hypomania."
+        },
+        {
+          "letter": "D",
+          "text": "Generalized anxiety disorder",
+          "why": "Generalized anxiety disorder is not supported by the vignette. Labeling a manic episode requiring hospitalization as hypomania."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Labeling a manic episode requiring hospitalization as hypomania.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0270",
+      "sourceId": "mbbs-037",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 68-year-old man presents with a BP of 130/80 mmHg, clear lungs, HR 42 bpm, and dizziness. ECG shows regular P waves completely dissociated from regular wide QRS complexes. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Third-degree (complete) heart block",
+          "why": "Complete AV dissociation (independent atrial and ventricular rhythms) defines 3rd-degree heart block—requiring urgent pacing."
+        },
+        {
+          "letter": "B",
+          "text": "First-degree AV block",
+          "why": "First-degree AV block is not supported by the vignette. Confusing Mobitz type I (progressive PR lengthening) with complete heart block (no P-QRS relationship)."
+        },
+        {
+          "letter": "C",
+          "text": "Mobitz type I (Wenckebach)",
+          "why": "Mobitz type I (Wenckebach) is not supported by the vignette. Confusing Mobitz type I (progressive PR lengthening) with complete heart block (no P-QRS relationship)."
+        },
+        {
+          "letter": "D",
+          "text": "Atrial fibrillation",
+          "why": "Atrial fibrillation is not supported by the vignette. Confusing Mobitz type I (progressive PR lengthening) with complete heart block (no P-QRS relationship)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing Mobitz type I (progressive PR lengthening) with complete heart block (no P-QRS relationship).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0271",
+      "sourceId": "mbbs-038",
+      "specialty": "Surgery",
+      "topic": "General Surgery",
+      "stem": "A 60-year-old woman presents with RUQ pain, fever, jaundice, confusion, and hypotension (Reynolds pentad). What is the immediate priority alongside IV antibiotics and fluids?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent biliary decompression (ERCP)",
+          "why": "Acute ascending cholangitis with septic shock/confusion (Reynolds pentad) is a life-threatening emergency requiring urgent biliary decompression (ERCP)."
+        },
+        {
+          "letter": "B",
+          "text": "Routine elective laparoscopic cholecystectomy in 6 weeks",
+          "why": "Routine elective laparoscopic cholecystectomy in 6 weeks is not supported by the vignette. Managing Reynolds pentad with antibiotics alone without urgent biliary drainage."
+        },
+        {
+          "letter": "C",
+          "text": "Oral ursodeoxycholic acid",
+          "why": "Oral ursodeoxycholic acid is not supported by the vignette. Managing Reynolds pentad with antibiotics alone without urgent biliary drainage."
+        },
+        {
+          "letter": "D",
+          "text": "Observation alone",
+          "why": "Observation alone is not supported by the vignette. Managing Reynolds pentad with antibiotics alone without urgent biliary drainage."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Managing Reynolds pentad with antibiotics alone without urgent biliary drainage.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0272",
+      "sourceId": "mbbs-039",
+      "specialty": "Surgery",
+      "topic": "Anatomy",
+      "stem": "A patient has difficulty abducting the arm beyond 15 degrees and numbness over the regimental badge area after a shoulder dislocation. Which nerve is injured?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Axillary nerve",
+          "why": "Anterior shoulder dislocation or surgical neck fracture of the humerus commonly injures the axillary nerve (deltoid + teres minor + regimental badge skin)."
+        },
+        {
+          "letter": "B",
+          "text": "Radial nerve",
+          "why": "Radial nerve is not supported by the vignette. Confusing axillary nerve (15–90° abduction) with suprascapular nerve (0–15° initiation)."
+        },
+        {
+          "letter": "C",
+          "text": "Median nerve",
+          "why": "Median nerve is not supported by the vignette. Confusing axillary nerve (15–90° abduction) with suprascapular nerve (0–15° initiation)."
+        },
+        {
+          "letter": "D",
+          "text": "Ulnar nerve",
+          "why": "Ulnar nerve is not supported by the vignette. Confusing axillary nerve (15–90° abduction) with suprascapular nerve (0–15° initiation)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing axillary nerve (15–90° abduction) with suprascapular nerve (0–15° initiation).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0273",
+      "sourceId": "mbbs-040",
+      "specialty": "Surgery",
+      "topic": "Orthopedics",
+      "stem": "An 8-year-old boy falls onto an outstretched hand and develops a supracondylar humerus fracture with loss of radial pulse and pale cold hand. Which nerve is most commonly injured in an extension-type supracondylar fracture?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Anterior interosseous nerve (branch of median nerve)",
+          "why": "Extension-type supracondylar fractures most commonly injure the anterior interosseous nerve (cannot make the 'OK' sign due to FPL/FDP loss) and risk brachial artery injury."
+        },
+        {
+          "letter": "B",
+          "text": "Axillary nerve",
+          "why": "Axillary nerve is not supported by the vignette. Forgetting to check the 'OK' sign (AIN) alongside brachial artery perfusion."
+        },
+        {
+          "letter": "C",
+          "text": "Obturator nerve",
+          "why": "Obturator nerve is not supported by the vignette. Forgetting to check the 'OK' sign (AIN) alongside brachial artery perfusion."
+        },
+        {
+          "letter": "D",
+          "text": "Sciatic nerve",
+          "why": "Sciatic nerve is not supported by the vignette. Forgetting to check the 'OK' sign (AIN) alongside brachial artery perfusion."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Forgetting to check the 'OK' sign (AIN) alongside brachial artery perfusion.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0274",
+      "sourceId": "mbbs-041",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease",
+      "stem": "A 20-year-old student presents with fever, stiff neck, photophobia, and non-blanching petechial rash. What is the immediate priority prior to lumbar puncture?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Administer immediate IV ceftriaxone (or IM benzylpenicillin in the community) without delay",
+          "why": "Suspected bacterial meningitis/meningococcal septicemia requires immediate empirical parenteral antibiotics—NEVER delay for LP or CT."
+        },
+        {
+          "letter": "B",
+          "text": "Wait 6 hours for CT head and LP results before giving antibiotics",
+          "why": "Wait 6 hours for CT head and LP results before giving antibiotics is not supported by the vignette. Waiting for lumbar puncture results in a patient with petechial rash."
+        },
+        {
+          "letter": "C",
+          "text": "Give oral paracetamol only",
+          "why": "Give oral paracetamol only is not supported by the vignette. Waiting for lumbar puncture results in a patient with petechial rash."
+        },
+        {
+          "letter": "D",
+          "text": "Obtain throat swab first and observe",
+          "why": "Obtain throat swab first and observe is not supported by the vignette. Waiting for lumbar puncture results in a patient with petechial rash."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Waiting for lumbar puncture results in a patient with petechial rash.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0275",
+      "sourceId": "mbbs-042",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics & Gynecology",
+      "stem": "A 19-year-old woman presents with bilateral adnexal tenderness, cervical motion tenderness, fever, and mucopurulent discharge. What is the most common long-term complication if left untreated?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tubal factor infertility and increased risk of ectopic pregnancy",
+          "why": "Pelvic inflammatory disease (PID, usually Chlamydia/Gonorrhea) causes tubal scarring, markedly increasing ectopic pregnancy and infertility risk."
+        },
+        {
+          "letter": "B",
+          "text": "Ovarian torsion",
+          "why": "Ovarian torsion is not supported by the vignette. Treating only for Gonorrhea and forgetting Chlamydia/anaerobic coverage."
+        },
+        {
+          "letter": "C",
+          "text": "Endometrial carcinoma",
+          "why": "Endometrial carcinoma is not supported by the vignette. Treating only for Gonorrhea and forgetting Chlamydia/anaerobic coverage."
+        },
+        {
+          "letter": "D",
+          "text": "Cervical incompetence",
+          "why": "Cervical incompetence is not supported by the vignette. Treating only for Gonorrhea and forgetting Chlamydia/anaerobic coverage."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Treating only for Gonorrhea and forgetting Chlamydia/anaerobic coverage.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0276",
+      "sourceId": "mbbs-043",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A 12-month-old child presents with severe wheezing, nasal flaring, and poor feeding during winter. Nasopharyngeal swab is positive for RSV. What is the mainstay of management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Supportive care (oxygen if hypoxic, hydration/NG feeds, nasal suction)",
+          "why": "Acute bronchiolitis (RSV) is managed strictly with supportive care; bronchodilators, steroids, and antibiotics are NOT routinely effective."
+        },
+        {
+          "letter": "B",
+          "text": "Routine oral antibiotics",
+          "why": "Routine oral antibiotics is not supported by the vignette. Prescribing bronchodilators/steroids/antibiotics for uncomplicated RSV bronchiolitis."
+        },
+        {
+          "letter": "C",
+          "text": "High-dose IV dexamethasone",
+          "why": "High-dose IV dexamethasone is not supported by the vignette. Prescribing bronchodilators/steroids/antibiotics for uncomplicated RSV bronchiolitis."
+        },
+        {
+          "letter": "D",
+          "text": "Daily nebulized salbutamol",
+          "why": "Daily nebulized salbutamol is not supported by the vignette. Prescribing bronchodilators/steroids/antibiotics for uncomplicated RSV bronchiolitis."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Prescribing bronchodilators/steroids/antibiotics for uncomplicated RSV bronchiolitis.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0277",
+      "sourceId": "mbbs-044",
+      "specialty": "Surgery",
+      "topic": "General Surgery",
+      "stem": "A 24-year-old woman undergoes emergency appendectomy. Three days later she develops fever, wind/wound/water/walk ('4 Ws') evaluation shows normal chest and urine, and foul-smelling erythema around the incision. What is the cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Surgical site wound infection (POD 3–5)",
+          "why": "Post-op fever timeline: Wind/atelectasis (POD 1–2), Water/UTI (POD 3–5), Wound (POD 3–7), Walking/DVT (POD 5+)."
+        },
+        {
+          "letter": "B",
+          "text": "Atelectasis (POD 1–2)",
+          "why": "Atelectasis (POD 1–2) is not supported by the vignette. Missing the wound inspection on POD 3–5."
+        },
+        {
+          "letter": "C",
+          "text": "DVT (POD 5–7+)",
+          "why": "DVT (POD 5–7+) is not supported by the vignette. Missing the wound inspection on POD 3–5."
+        },
+        {
+          "letter": "D",
+          "text": "Drug fever",
+          "why": "Drug fever is not supported by the vignette. Missing the wound inspection on POD 3–5."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Missing the wound inspection on POD 3–5.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0278",
+      "sourceId": "mbbs-045",
+      "specialty": "Surgery",
+      "topic": "Ophthalmology",
+      "stem": "A 28-year-old contact lens wearer presents with severe eye pain, photophobia, and a white corneal opacity. What is the most critical rule regarding topical therapy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent ophthalmology referral for microbial keratitis (Pseudomonas); do NOT give topical steroids or patch the eye",
+          "why": "Contact lens-associated microbial keratitis (often Pseudomonas aeruginosa) risks rapid corneal perforation; urgent intensive antibiotic drops are needed. Topical steroids and patching worsen infection."
+        },
+        {
+          "letter": "B",
+          "text": "Prescribe topical steroid drops immediately",
+          "why": "Prescribe topical steroid drops immediately is not supported by the vignette. Prescribing steroid drops or eye patching in a contact lens wearer."
+        },
+        {
+          "letter": "C",
+          "text": "Patch the eye tightly for 48 hours",
+          "why": "Patch the eye tightly for 48 hours is not supported by the vignette. Prescribing steroid drops or eye patching in a contact lens wearer."
+        },
+        {
+          "letter": "D",
+          "text": "Reassure and continue wearing lenses",
+          "why": "Reassure and continue wearing lenses is not supported by the vignette. Prescribing steroid drops or eye patching in a contact lens wearer."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Prescribing steroid drops or eye patching in a contact lens wearer.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0279",
+      "sourceId": "mbbs-046",
+      "specialty": "Nephrology",
+      "topic": "Urology",
+      "stem": "A 70-year-old man presents with acute urinary retention (unable to void, palpable tender suprapubic mass) after taking a cold remedy containing pseudoephedrine. What is the immediate step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate urethral catheterization and start an alpha-blocker (e.g., tamsulosin)",
+          "why": "Alpha-agonists (pseudoephedrine) contract the prostatic/bladder neck smooth muscle, precipitating acute urinary retention in BPH. Relieve via catheterization and offer tamsulosin before trial without catheter (TWOC)."
+        },
+        {
+          "letter": "B",
+          "text": "Oral furosemide",
+          "why": "Oral furosemide is not supported by the vignette. Giving diuretics to an obstructed patient."
+        },
+        {
+          "letter": "C",
+          "text": "Discharge home with fluid restriction",
+          "why": "Discharge home with fluid restriction is not supported by the vignette. Giving diuretics to an obstructed patient."
+        },
+        {
+          "letter": "D",
+          "text": "Urgent cystectomy",
+          "why": "Urgent cystectomy is not supported by the vignette. Giving diuretics to an obstructed patient."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving diuretics to an obstructed patient.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0280",
+      "sourceId": "mbbs-047",
+      "specialty": "Surgery",
+      "topic": "Anatomy",
+      "stem": "A patient has a stab wound directly superior to the clavicle resulting in a winged scapula when pushing against a wall. Which nerve is injured?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Long thoracic nerve (C5–C7)",
+          "why": "The long thoracic nerve supplies the serratus anterior muscle. Injury causes medial winging of the scapula ('C5, C6, C7 keep the wings from heaven')."
+        },
+        {
+          "letter": "B",
+          "text": "Thoracodorsal nerve",
+          "why": "Thoracodorsal nerve is not supported by the vignette. Confusing serratus anterior (long thoracic) with trapezius (CN XI)."
+        },
+        {
+          "letter": "C",
+          "text": "Accessory nerve",
+          "why": "Accessory nerve is not supported by the vignette. Confusing serratus anterior (long thoracic) with trapezius (CN XI)."
+        },
+        {
+          "letter": "D",
+          "text": "Radial nerve",
+          "why": "Radial nerve is not supported by the vignette. Confusing serratus anterior (long thoracic) with trapezius (CN XI)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing serratus anterior (long thoracic) with trapezius (CN XI).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0281",
+      "sourceId": "mbbs-048",
+      "specialty": "Neurology",
+      "topic": "Psychiatry",
+      "stem": "A 55-year-old man with chronic alcohol use presents 48 hours after his last drink with visual hallucinations, severe agitation, tremor, tachycardia (125 bpm), and fever. What is the first-line treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Benzodiazepines (e.g., chlordiazepoxide or lorazepam) plus IV thiamine (before glucose)",
+          "why": "Delirium tremens (alcohol withdrawal) is life-threatening. Benzodiazepines are first-line to prevent seizures/death; always give thiamine BEFORE glucose to prevent precipitating Wernicke encephalopathy."
+        },
+        {
+          "letter": "B",
+          "text": "Haloperidol monotherapy",
+          "why": "Haloperidol monotherapy is not supported by the vignette. Administering dextrose before thiamine in a malnourished alcoholic."
+        },
+        {
+          "letter": "C",
+          "text": "IV glucose alone before thiamine",
+          "why": "IV glucose alone before thiamine is not supported by the vignette. Administering dextrose before thiamine in a malnourished alcoholic."
+        },
+        {
+          "letter": "D",
+          "text": "Propranolol alone",
+          "why": "Propranolol alone is not supported by the vignette. Administering dextrose before thiamine in a malnourished alcoholic."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Administering dextrose before thiamine in a malnourished alcoholic.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0282",
+      "sourceId": "mbbs-049",
+      "specialty": "Surgery",
+      "topic": "General Surgery",
+      "stem": "A 65-year-old man presents with a pulsatile, expansile epigastric mass, sudden back pain, and hypotension (BP 76/40 mmHg). What is the immediate surgical approach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Permissive hypotension (target SBP ~80–90 mmHg), crossmatch blood, and immediate open/EVAR surgical repair for ruptured AAA",
+          "why": "Ruptured abdominal aortic aneurysm (AAA) requires immediate vascular surgical repair. Over-resuscitation raises BP and blows off the fragile retroperitoneal clot."
+        },
+        {
+          "letter": "B",
+          "text": "Aggressive fluid resuscitation to BP 160/100 mmHg",
+          "why": "Aggressive fluid resuscitation to BP 160/100 mmHg is not supported by the vignette. Over-transfusing/bolusing fluids to normalize BP prior to aortic clamping."
+        },
+        {
+          "letter": "C",
+          "text": "Routine outpatient ultrasound in 3 months",
+          "why": "Routine outpatient ultrasound in 3 months is not supported by the vignette. Over-transfusing/bolusing fluids to normalize BP prior to aortic clamping."
+        },
+        {
+          "letter": "D",
+          "text": "Give IV thrombolysis",
+          "why": "Give IV thrombolysis is not supported by the vignette. Over-transfusing/bolusing fluids to normalize BP prior to aortic clamping."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Over-transfusing/bolusing fluids to normalize BP prior to aortic clamping.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0283",
+      "sourceId": "mbbs-050",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 64-year-old woman presents with chest pain and ST elevation in V1–V4. Which coronary artery is most likely occluded?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Left anterior descending (LAD) artery",
+          "why": "Anterior leads V1–V4 correspond to the territory supplied by the left anterior descending (LAD) coronary artery."
+        },
+        {
+          "letter": "B",
+          "text": "Right coronary artery (RCA)",
+          "why": "Right coronary artery (RCA) is not supported by the vignette. Confusing LAD (V1–V4) with RCA/inferior (II, III, aVF)."
+        },
+        {
+          "letter": "C",
+          "text": "Left circumflex (LCx) artery",
+          "why": "Left circumflex (LCx) artery is not supported by the vignette. Confusing LAD (V1–V4) with RCA/inferior (II, III, aVF)."
+        },
+        {
+          "letter": "D",
+          "text": "Posterior descending artery",
+          "why": "Posterior descending artery is not supported by the vignette. Confusing LAD (V1–V4) with RCA/inferior (II, III, aVF)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing LAD (V1–V4) with RCA/inferior (II, III, aVF).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }
+  ],
+  "questionCount": 283
 }

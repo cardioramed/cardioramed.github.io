@@ -5825,18 +5825,38 @@
       "topic": "Anticoagulation for atrial fibrillation with moderate-to-severe mitral stenosis",
       "stem": "A 58-year-old with rheumatic moderate-to-severe mitral stenosis has persistent atrial fibrillation and a previous embolic stroke. Renal and hepatic function are normal. Which long-term oral anticoagulation strategy is best supported?",
       "options": [
-        {"letter":"A","text":"Vitamin K antagonist anticoagulation with an appropriate INR target and structured monitoring","why":"Atrial fibrillation associated with moderate-to-severe rheumatic mitral stenosis has traditionally been treated with a vitamin K antagonist; direct oral anticoagulant trial evidence does not support substituting a DOAC in this group."},
-        {"letter":"B","text":"Apixaban at standard dose because renal function is normal","why":"Normal renal function does not remove the evidence gap and guideline distinction for moderate-to-severe mitral stenosis; a DOAC is not the preferred strategy in this setting."},
-        {"letter":"C","text":"Aspirin alone because the previous stroke occurred before anticoagulation","why":"Antiplatelet therapy is inadequate prevention of cardioembolic stroke in atrial fibrillation with significant mitral stenosis."},
-        {"letter":"D","text":"No anticoagulation because mitral stenosis reduces left-atrial flow velocity","why":"Mitral stenosis and atrial fibrillation increase left-atrial stasis and thromboembolic risk rather than providing protection."},
-        {"letter":"E","text":"Low-dose rivaroxaban plus clopidogrel as an equivalent substitute","why":"This combination is not an evidence-based substitute for vitamin K antagonist anticoagulation in rheumatic mitral stenosis with atrial fibrillation."}
+        {
+          "letter": "A",
+          "text": "Vitamin K antagonist anticoagulation with an appropriate INR target and structured monitoring",
+          "why": "Atrial fibrillation associated with moderate-to-severe rheumatic mitral stenosis has traditionally been treated with a vitamin K antagonist; direct oral anticoagulant trial evidence does not support substituting a DOAC in this group."
+        },
+        {
+          "letter": "B",
+          "text": "Apixaban at standard dose because renal function is normal",
+          "why": "Normal renal function does not remove the evidence gap and guideline distinction for moderate-to-severe mitral stenosis; a DOAC is not the preferred strategy in this setting."
+        },
+        {
+          "letter": "C",
+          "text": "Aspirin alone because the previous stroke occurred before anticoagulation",
+          "why": "Antiplatelet therapy is inadequate prevention of cardioembolic stroke in atrial fibrillation with significant mitral stenosis."
+        },
+        {
+          "letter": "D",
+          "text": "No anticoagulation because mitral stenosis reduces left-atrial flow velocity",
+          "why": "Mitral stenosis and atrial fibrillation increase left-atrial stasis and thromboembolic risk rather than providing protection."
+        },
+        {
+          "letter": "E",
+          "text": "Low-dose rivaroxaban plus clopidogrel as an equivalent substitute",
+          "why": "This combination is not an evidence-based substitute for vitamin K antagonist anticoagulation in rheumatic mitral stenosis with atrial fibrillation."
+        }
       ],
-      "correct":"A",
-      "pearl":"Do not treat atrial fibrillation with moderate-to-severe rheumatic mitral stenosis as routine non-valvular AF when selecting oral anticoagulation.",
-      "ref":"2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation; verify current local guidance.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "Do not treat atrial fibrillation with moderate-to-severe rheumatic mitral stenosis as routine non-valvular AF when selecting oral anticoagulation.",
+      "ref": "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation; verify current local guidance.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "4-0151",
@@ -5844,18 +5864,38 @@
       "topic": "Acute severe ulcerative colitis not responding to intravenous corticosteroids",
       "stem": "A 34-year-old with acute severe ulcerative colitis remains febrile with frequent bloody stools after three days of intravenous corticosteroids. Stool testing for C. difficile is negative, abdominal radiography shows no megacolon, and colorectal surgery has reviewed the patient. What is the most appropriate next step?",
       "options": [
-        {"letter":"A","text":"Make a timely decision about rescue therapy with infliximab or ciclosporin, while continuing close monitoring and surgical planning","why":"Failure to respond after an appropriate steroid trial calls for prompt rescue-treatment assessment in a specialist team; delaying escalation increases complications and does not remove the need for colectomy if deterioration occurs."},
-        {"letter":"B","text":"Continue the same intravenous corticosteroid regimen for several more weeks before reassessment","why":"Prolonged ineffective corticosteroids increase harm and delay needed rescue therapy or surgery in acute severe colitis."},
-        {"letter":"C","text":"Start loperamide and discharge once stool frequency temporarily falls","why":"Antimotility treatment may worsen colonic dilatation and is inappropriate in severe active colitis; systemic illness requires inpatient specialist care."},
-        {"letter":"D","text":"Give broad-spectrum antibiotics as the sole treatment despite negative infection assessment","why":"Antibiotics do not treat steroid-refractory immune-mediated colitis in the absence of a demonstrated infection and cannot replace rescue therapy."},
-        {"letter":"E","text":"Wait for toxic megacolon to develop before discussing colectomy","why":"Surgical involvement should remain active before catastrophic deterioration; colectomy is considered for refractory disease or complications, not delayed until megacolon develops."}
+        {
+          "letter": "A",
+          "text": "Make a timely decision about rescue therapy with infliximab or ciclosporin, while continuing close monitoring and surgical planning",
+          "why": "Failure to respond after an appropriate steroid trial calls for prompt rescue-treatment assessment in a specialist team; delaying escalation increases complications and does not remove the need for colectomy if deterioration occurs."
+        },
+        {
+          "letter": "B",
+          "text": "Continue the same intravenous corticosteroid regimen for several more weeks before reassessment",
+          "why": "Prolonged ineffective corticosteroids increase harm and delay needed rescue therapy or surgery in acute severe colitis."
+        },
+        {
+          "letter": "C",
+          "text": "Start loperamide and discharge once stool frequency temporarily falls",
+          "why": "Antimotility treatment may worsen colonic dilatation and is inappropriate in severe active colitis; systemic illness requires inpatient specialist care."
+        },
+        {
+          "letter": "D",
+          "text": "Give broad-spectrum antibiotics as the sole treatment despite negative infection assessment",
+          "why": "Antibiotics do not treat steroid-refractory immune-mediated colitis in the absence of a demonstrated infection and cannot replace rescue therapy."
+        },
+        {
+          "letter": "E",
+          "text": "Wait for toxic megacolon to develop before discussing colectomy",
+          "why": "Surgical involvement should remain active before catastrophic deterioration; colectomy is considered for refractory disease or complications, not delayed until megacolon develops."
+        }
       ],
-      "correct":"A",
-      "pearl":"In acute severe ulcerative colitis, assess steroid response early and coordinate rescue therapy with colorectal surgery; do not allow sequential medical trials to delay necessary colectomy.",
-      "ref":"British Society of Gastroenterology consensus guidelines on inflammatory bowel disease; verify current acute severe colitis pathway.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "In acute severe ulcerative colitis, assess steroid response early and coordinate rescue therapy with colorectal surgery; do not allow sequential medical trials to delay necessary colectomy.",
+      "ref": "British Society of Gastroenterology consensus guidelines on inflammatory bowel disease; verify current acute severe colitis pathway.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "4-0152",
@@ -5863,18 +5903,38 @@
       "topic": "Invasive pulmonary aspergillosis with breakthrough infection during azole prophylaxis",
       "stem": "A patient with acute leukaemia develops persistent fever and pleuritic pain during profound neutropenia despite posaconazole prophylaxis. CT shows new nodular lesions with surrounding ground-glass change. A serum galactomannan is positive. Which management principle is most appropriate?",
       "options": [
-        {"letter":"A","text":"Urgently obtain infectious-disease and haematology input, investigate for breakthrough invasive fungal disease and change antifungal class while checking drug exposure and resistance","why":"Breakthrough disease during azole prophylaxis requires prompt specialist reassessment, confirmation where feasible, review of absorption and interactions, and consideration of a different antifungal class rather than assuming prophylaxis is protective."},
-        {"letter":"B","text":"Continue the same prophylactic dose unchanged because the galactomannan confirms adequate antifungal coverage","why":"A positive biomarker with compatible imaging during prophylaxis suggests possible breakthrough infection; unchanged prophylaxis alone is inadequate management."},
-        {"letter":"C","text":"Stop antifungal treatment and wait for neutrophil recovery before further investigation","why":"Invasive fungal infection in profound neutropenia can progress rapidly; treatment and diagnostic evaluation should not be deferred solely for expected count recovery."},
-        {"letter":"D","text":"Use fluconazole monotherapy because it has reliable activity against invasive Aspergillus","why":"Fluconazole does not provide reliable treatment for invasive aspergillosis and is not an appropriate substitute."},
-        {"letter":"E","text":"Perform bronchoscopy and withhold all antifungal therapy until cultures are final","why":"Respiratory sampling may help diagnosis if safe, but waiting for final culture results before treating probable invasive disease can cause dangerous delay."}
+        {
+          "letter": "A",
+          "text": "Urgently obtain infectious-disease and haematology input, investigate for breakthrough invasive fungal disease and change antifungal class while checking drug exposure and resistance",
+          "why": "Breakthrough disease during azole prophylaxis requires prompt specialist reassessment, confirmation where feasible, review of absorption and interactions, and consideration of a different antifungal class rather than assuming prophylaxis is protective."
+        },
+        {
+          "letter": "B",
+          "text": "Continue the same prophylactic dose unchanged because the galactomannan confirms adequate antifungal coverage",
+          "why": "A positive biomarker with compatible imaging during prophylaxis suggests possible breakthrough infection; unchanged prophylaxis alone is inadequate management."
+        },
+        {
+          "letter": "C",
+          "text": "Stop antifungal treatment and wait for neutrophil recovery before further investigation",
+          "why": "Invasive fungal infection in profound neutropenia can progress rapidly; treatment and diagnostic evaluation should not be deferred solely for expected count recovery."
+        },
+        {
+          "letter": "D",
+          "text": "Use fluconazole monotherapy because it has reliable activity against invasive Aspergillus",
+          "why": "Fluconazole does not provide reliable treatment for invasive aspergillosis and is not an appropriate substitute."
+        },
+        {
+          "letter": "E",
+          "text": "Perform bronchoscopy and withhold all antifungal therapy until cultures are final",
+          "why": "Respiratory sampling may help diagnosis if safe, but waiting for final culture results before treating probable invasive disease can cause dangerous delay."
+        }
       ],
-      "correct":"A",
-      "pearl":"Suspected breakthrough mould infection on azole prophylaxis requires urgent specialist review, diagnostic sampling when feasible, interaction/exposure assessment and empiric strategy reassessment.",
-      "ref":"IDSA Practice Guidelines for the Diagnosis and Management of Aspergillosis; verify current guidance.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "Suspected breakthrough mould infection on azole prophylaxis requires urgent specialist review, diagnostic sampling when feasible, interaction/exposure assessment and empiric strategy reassessment.",
+      "ref": "IDSA Practice Guidelines for the Diagnosis and Management of Aspergillosis; verify current guidance.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "4-0153",
@@ -5882,18 +5942,38 @@
       "topic": "Adrenal crisis after abrupt glucocorticoid withdrawal",
       "stem": "A 52-year-old stopped long-term prednisolone abruptly one week ago and now presents with vomiting, abdominal pain, profound weakness and blood pressure of 78/44 mm Hg. Sodium is 126 mmol/L, potassium 4.2 mmol/L and glucose 3.1 mmol/L. What is the immediate management?",
       "options": [
-        {"letter":"A","text":"Give immediate parenteral hydrocortisone and isotonic intravenous fluid, with glucose support and monitoring as indicated","why":"Recent prolonged glucocorticoid exposure followed by shock and hypoglycaemia is consistent with adrenal crisis from HPA-axis suppression; treatment must not wait for confirmatory cortisol testing."},
-        {"letter":"B","text":"Wait for a morning cortisol and ACTH measurement before giving steroid treatment","why":"Diagnostic blood can be drawn first if this causes no delay, but waiting for results in suspected adrenal crisis risks death."},
-        {"letter":"C","text":"Give fludrocortisone alone because the normal potassium excludes adrenal insufficiency","why":"Secondary adrenal insufficiency after exogenous steroid withdrawal usually preserves aldosterone and may have normal potassium; mineralocorticoid alone does not replace urgent glucocorticoid and fluid treatment."},
-        {"letter":"D","text":"Treat only with oral prednisolone after the vomiting resolves","why":"Shock and vomiting require immediate parenteral glucocorticoid and resuscitation; oral therapy may not be absorbed and is inadequate initially."},
-        {"letter":"E","text":"Restrict fluid because the sodium is low","why":"Hyponatraemia in adrenal crisis does not justify fluid restriction in a hypotensive, volume-depleted patient; isotonic resuscitation is needed with careful monitoring."}
+        {
+          "letter": "A",
+          "text": "Give immediate parenteral hydrocortisone and isotonic intravenous fluid, with glucose support and monitoring as indicated",
+          "why": "Recent prolonged glucocorticoid exposure followed by shock and hypoglycaemia is consistent with adrenal crisis from HPA-axis suppression; treatment must not wait for confirmatory cortisol testing."
+        },
+        {
+          "letter": "B",
+          "text": "Wait for a morning cortisol and ACTH measurement before giving steroid treatment",
+          "why": "Diagnostic blood can be drawn first if this causes no delay, but waiting for results in suspected adrenal crisis risks death."
+        },
+        {
+          "letter": "C",
+          "text": "Give fludrocortisone alone because the normal potassium excludes adrenal insufficiency",
+          "why": "Secondary adrenal insufficiency after exogenous steroid withdrawal usually preserves aldosterone and may have normal potassium; mineralocorticoid alone does not replace urgent glucocorticoid and fluid treatment."
+        },
+        {
+          "letter": "D",
+          "text": "Treat only with oral prednisolone after the vomiting resolves",
+          "why": "Shock and vomiting require immediate parenteral glucocorticoid and resuscitation; oral therapy may not be absorbed and is inadequate initially."
+        },
+        {
+          "letter": "E",
+          "text": "Restrict fluid because the sodium is low",
+          "why": "Hyponatraemia in adrenal crisis does not justify fluid restriction in a hypotensive, volume-depleted patient; isotonic resuscitation is needed with careful monitoring."
+        }
       ],
-      "correct":"A",
-      "pearl":"Suspected adrenal crisis is a clinical emergency: obtain cortisol/ACTH first only if immediately feasible, then give parenteral hydrocortisone and resuscitate without waiting.",
-      "ref":"Endocrine Society guideline on primary adrenal insufficiency and emergency adrenal crisis guidance; verify local protocol.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
+      "correct": "A",
+      "pearl": "Suspected adrenal crisis is a clinical emergency: obtain cortisol/ACTH first only if immediately feasible, then give parenteral hydrocortisone and resuscitate without waiting.",
+      "ref": "Endocrine Society guideline on primary adrenal insufficiency and emergency adrenal crisis guidance; verify local protocol.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     },
     {
       "id": "4-0154",
@@ -5901,20 +5981,39 @@
       "topic": "Severe symptomatic hypotonic hyponatraemia",
       "stem": "A 67-year-old with small-cell lung cancer becomes confused and has a generalised seizure. Sodium is 112 mmol/L with low serum osmolality; glucose is normal. There is no evidence of hypovolaemia. What is the immediate sodium-directed treatment goal?",
       "options": [
-        {"letter":"A","text":"Give monitored boluses of hypertonic saline to achieve an initial modest rise that controls severe symptoms, then prevent overly rapid correction","why":"Seizure with profound hypotonic hyponatraemia is a neurologic emergency; hypertonic saline is used for a controlled initial rise, followed by close sodium monitoring and limits to reduce osmotic demyelination risk."},
-        {"letter":"B","text":"Restrict all fluid and recheck sodium the next morning before treating the seizure-related hyponatraemia","why":"Fluid restriction may be part of later SIADH management but is too slow for severe neurologic symptoms and must not replace emergency hypertonic saline treatment."},
-        {"letter":"C","text":"Infuse 3% saline continuously until sodium reaches 140 mmol/L within six hours","why":"Rapid normalisation risks osmotic demyelination; the immediate aim is only a modest symptom-relieving increase with strict correction limits."},
-        {"letter":"D","text":"Give isotonic saline rapidly despite the euvolaemic presentation","why":"Isotonic saline may fail to correct or can worsen SIADH-associated hyponatraemia; severe symptoms call for controlled hypertonic saline and monitored management."},
-        {"letter":"E","text":"Start a vasopressin antagonist as the sole emergency treatment during the seizure","why":"A vasopressin antagonist is not the immediate treatment for seizure with profound hyponatraemia and may cause unpredictable rapid correction."}
+        {
+          "letter": "A",
+          "text": "Give monitored boluses of hypertonic saline to achieve an initial modest rise that controls severe symptoms, then prevent overly rapid correction",
+          "why": "Seizure with profound hypotonic hyponatraemia is a neurologic emergency; hypertonic saline is used for a controlled initial rise, followed by close sodium monitoring and limits to reduce osmotic demyelination risk."
+        },
+        {
+          "letter": "B",
+          "text": "Restrict all fluid and recheck sodium the next morning before treating the seizure-related hyponatraemia",
+          "why": "Fluid restriction may be part of later SIADH management but is too slow for severe neurologic symptoms and must not replace emergency hypertonic saline treatment."
+        },
+        {
+          "letter": "C",
+          "text": "Infuse 3% saline continuously until sodium reaches 140 mmol/L within six hours",
+          "why": "Rapid normalisation risks osmotic demyelination; the immediate aim is only a modest symptom-relieving increase with strict correction limits."
+        },
+        {
+          "letter": "D",
+          "text": "Give isotonic saline rapidly despite the euvolaemic presentation",
+          "why": "Isotonic saline may fail to correct or can worsen SIADH-associated hyponatraemia; severe symptoms call for controlled hypertonic saline and monitored management."
+        },
+        {
+          "letter": "E",
+          "text": "Start a vasopressin antagonist as the sole emergency treatment during the seizure",
+          "why": "A vasopressin antagonist is not the immediate treatment for seizure with profound hyponatraemia and may cause unpredictable rapid correction."
+        }
       ],
-      "correct":"A",
-      "pearl":"Treat severe neurologic symptoms from hypotonic hyponatraemia with carefully monitored hypertonic saline; aim for an initial modest rise, not normalisation, and prevent overcorrection.",
-      "ref":"European Clinical Practice Guideline on diagnosis and treatment of hyponatraemia; verify current local correction limits.",
-      "difficulty":"Very Hard",
-      "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus":"Cardiora Bank • accuracy under review"
-    }
-,
+      "correct": "A",
+      "pearl": "Treat severe neurologic symptoms from hypotonic hyponatraemia with carefully monitored hypertonic saline; aim for an initial modest rise, not normalisation, and prevent overcorrection.",
+      "ref": "European Clinical Practice Guideline on diagnosis and treatment of hyponatraemia; verify current local correction limits.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
     {
       "id": "4-0155",
       "sourceId": "mrcp-002",
@@ -6434,6 +6533,1527 @@
       "difficulty": "Very Hard",
       "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
       "reviewStatus": "Cardiora Bank • accuracy under review"
-    }  ],
-  "questionCount": 167
+    },
+    {
+      "id": "4-0168",
+      "sourceId": "mrcp-015",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 58-year-old man presents with pericarditis 5 weeks after an anterior myocardial infarction, accompanied by fever, pleuritic chest pain, and elevated ESR. Which autoimmune phenomenon explains this presentation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dressler syndrome (delayed immune-mediated pericarditis)",
+          "why": "Dressler syndrome occurs 2–10 weeks post-MI due to autoimmune pericarditis triggered by exposed myocardial antigens. First-line therapy is high-dose aspirin/NSAIDs plus colchicine (avoid anticoagulants if possible)."
+        },
+        {
+          "letter": "B",
+          "text": "Acute bacterial pericarditis",
+          "why": "Acute bacterial pericarditis is not supported by the vignette. Giving anticoagulation in Dressler syndrome, which risks hemorrhagic pericardial tamponade."
+        },
+        {
+          "letter": "C",
+          "text": "Ventricular free wall rupture",
+          "why": "Ventricular free wall rupture is not supported by the vignette. Giving anticoagulation in Dressler syndrome, which risks hemorrhagic pericardial tamponade."
+        },
+        {
+          "letter": "D",
+          "text": "Papillary muscle rupture",
+          "why": "Papillary muscle rupture is not supported by the vignette. Giving anticoagulation in Dressler syndrome, which risks hemorrhagic pericardial tamponade."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving anticoagulation in Dressler syndrome, which risks hemorrhagic pericardial tamponade.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0169",
+      "sourceId": "mrcp-016",
+      "specialty": "Nephrology",
+      "topic": "Nephrology",
+      "stem": "A 31-year-old man presents with hemoptysis, hematuria, and rapidly rising creatinine. Renal biopsy shows crescentic glomerulonephritis with linear IgG deposition along the glomerular basement membrane. Which antigen is targeted?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alpha-3 chain of type IV collagen",
+          "why": "Goodpasture (anti-GBM) disease targets the non-collagenous domain of the alpha-3 chain of type IV collagen in alveolar and glomerular basement membranes. Urgent plasmapheresis + steroids + cyclophosphamide is required."
+        },
+        {
+          "letter": "B",
+          "text": "Phospholipase A2 receptor (PLA2R)",
+          "why": "Phospholipase A2 receptor (PLA2R) is not supported by the vignette. Confusing linear IgG (Goodpasture) with granular IgG/C3 (immune complex GN) or pauci-immune (ANCA vasculitis)."
+        },
+        {
+          "letter": "C",
+          "text": "Myeloperoxidase (MPO)",
+          "why": "Myeloperoxidase (MPO) is not supported by the vignette. Confusing linear IgG (Goodpasture) with granular IgG/C3 (immune complex GN) or pauci-immune (ANCA vasculitis)."
+        },
+        {
+          "letter": "D",
+          "text": "Heparan sulfate proteoglycan",
+          "why": "Heparan sulfate proteoglycan is not supported by the vignette. Confusing linear IgG (Goodpasture) with granular IgG/C3 (immune complex GN) or pauci-immune (ANCA vasculitis)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing linear IgG (Goodpasture) with granular IgG/C3 (immune complex GN) or pauci-immune (ANCA vasculitis).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0170",
+      "sourceId": "mrcp-017",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 46-year-old woman presents with fatigue, pruritus, and xanthelasma. ALP is 410 U/L, GGT 320 U/L, and bilirubin 20 umol/L. Anti-mitochondrial antibody (AMA) is positive (1:640). Which medication improves transplant-free survival?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ursodeoxycholic acid (UDCA)",
+          "why": "Primary biliary cholangitis (PBC, AMA+) is treated first-line with ursodeoxycholic acid (UDCA), which lowers cholestatic enzymes and delays progression to cirrhosis."
+        },
+        {
+          "letter": "B",
+          "text": "Prednisolone monotherapy",
+          "why": "Prednisolone monotherapy is not supported by the vignette. Confusing PBC (AMA+, female, intrahepatic ducts, UDCA) with PSC (p-ANCA+, male, UC, MRCP strictures)."
+        },
+        {
+          "letter": "C",
+          "text": "Azathioprine",
+          "why": "Azathioprine is not supported by the vignette. Confusing PBC (AMA+, female, intrahepatic ducts, UDCA) with PSC (p-ANCA+, male, UC, MRCP strictures)."
+        },
+        {
+          "letter": "D",
+          "text": "Infliximab",
+          "why": "Infliximab is not supported by the vignette. Confusing PBC (AMA+, female, intrahepatic ducts, UDCA) with PSC (p-ANCA+, male, UC, MRCP strictures)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing PBC (AMA+, female, intrahepatic ducts, UDCA) with PSC (p-ANCA+, male, UC, MRCP strictures).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0171",
+      "sourceId": "mrcp-018",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 44-year-old man presents with coarse facial features, enlarged hands, bitemporal hemianopsia, and elevated IGF-1. Which dynamic test confirms the diagnosis of acromegaly?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Failure of GH suppression during a 75-g oral glucose tolerance test (OGTT)",
+          "why": "In healthy individuals, an oral glucose load suppresses GH levels. Failure of GH to suppress (<0.4–1 ug/L) during OGTT confirms autonomous GH secretion (acromegaly)."
+        },
+        {
+          "letter": "B",
+          "text": "Low-dose dexamethasone suppression test",
+          "why": "Low-dose dexamethasone suppression test is not supported by the vignette. Relying on a single random GH level (GH is pulsatile and unreliable)."
+        },
+        {
+          "letter": "C",
+          "text": "Water deprivation test",
+          "why": "Water deprivation test is not supported by the vignette. Relying on a single random GH level (GH is pulsatile and unreliable)."
+        },
+        {
+          "letter": "D",
+          "text": "Short Synacthen (ACTH stimulation) test",
+          "why": "Short Synacthen (ACTH stimulation) test is not supported by the vignette. Relying on a single random GH level (GH is pulsatile and unreliable)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Relying on a single random GH level (GH is pulsatile and unreliable).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0172",
+      "sourceId": "mrcp-019",
+      "specialty": "Rheumatology",
+      "topic": "Rheumatology",
+      "stem": "A 38-year-old woman presents with proximal muscle weakness, heliotrope rash, Gottron papules over the MCP joints, and interstitial lung disease. Which autoantibody is strongly associated with this anti-synthetase syndrome phenotype?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Anti-Jo-1",
+          "why": "Anti-Jo-1 (histidyl-tRNA synthetase) is linked to dermatomyositis/polymyositis with interstitial lung disease, mechanic's hands, and Raynaud phenomenon."
+        },
+        {
+          "letter": "B",
+          "text": "Anti-centromere",
+          "why": "Anti-centromere is not supported by the vignette. Missing the malignancy screening requirement in adult-onset dermatomyositis."
+        },
+        {
+          "letter": "C",
+          "text": "Anti-dsDNA",
+          "why": "Anti-dsDNA is not supported by the vignette. Missing the malignancy screening requirement in adult-onset dermatomyositis."
+        },
+        {
+          "letter": "D",
+          "text": "Anti-cyclic citrullinated peptide (anti-CCP)",
+          "why": "Anti-cyclic citrullinated peptide (anti-CCP) is not supported by the vignette. Missing the malignancy screening requirement in adult-onset dermatomyositis."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Missing the malignancy screening requirement in adult-onset dermatomyositis.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0173",
+      "sourceId": "mrcp-020",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology",
+      "stem": "A 30-year-old woman presents with confusion, fever, acute kidney injury, platelets 14 x 10^9/L, Hgb 7.8 g/dL, and abundant schistocytes. PT and aPTT are normal. Which intervention should NEVER be delayed while awaiting ADAMTS13 results?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent therapeutic plasma exchange (plasmapheresis)",
+          "why": "Thrombotic thrombocytopenic purpura (TTP) is a hematologic emergency requiring immediate plasma exchange. Platelet transfusions are relatively contraindicated ('fueling the fire' of microvascular thrombosis)."
+        },
+        {
+          "letter": "B",
+          "text": "Prophylactic platelet transfusion",
+          "why": "Prophylactic platelet transfusion is not supported by the vignette. Transfusing platelets reflexively for severe thrombocytopenia in suspected TTP."
+        },
+        {
+          "letter": "C",
+          "text": "High-dose intravenous heparin",
+          "why": "High-dose intravenous heparin is not supported by the vignette. Transfusing platelets reflexively for severe thrombocytopenia in suspected TTP."
+        },
+        {
+          "letter": "D",
+          "text": "Fresh frozen plasma alone without exchange",
+          "why": "Fresh frozen plasma alone without exchange is not supported by the vignette. Transfusing platelets reflexively for severe thrombocytopenia in suspected TTP."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Transfusing platelets reflexively for severe thrombocytopenia in suspected TTP.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0174",
+      "sourceId": "mrcp-021",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 62-year-old man presents with urinary incontinence, gait apraxia ('magnetic' shuffling gait), and progressive cognitive decline. CT head shows ventriculomegaly out of proportion to cortical atrophy. What is the definitive treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Donepezil",
+          "why": "Donepezil is not supported by the vignette. Misdiagnosing reversible NPH as Alzheimer or Parkinson disease."
+        },
+        {
+          "letter": "B",
+          "text": "Ventriculoperitoneal (VP) shunting",
+          "why": "Normal pressure hydrocephalus (NPH: 'wet, wobbly, wacky') improves following a large-volume lumbar puncture (tap test) and is definitively treated with VP shunting."
+        },
+        {
+          "letter": "C",
+          "text": "High-dose levodopa",
+          "why": "High-dose levodopa is not supported by the vignette. Misdiagnosing reversible NPH as Alzheimer or Parkinson disease."
+        },
+        {
+          "letter": "D",
+          "text": "IV immunoglobulin",
+          "why": "IV immunoglobulin is not supported by the vignette. Misdiagnosing reversible NPH as Alzheimer or Parkinson disease."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Misdiagnosing reversible NPH as Alzheimer or Parkinson disease.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0175",
+      "sourceId": "mrcp-022",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory",
+      "stem": "A 67-year-old man with a history of asbestos exposure presents with progressive dyspnea and unilateral pleural effusion. CT shows nodular pleural thickening encasing the right lung. What is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Malignant mesothelioma",
+          "why": "Malignant mesothelioma develops decades after asbestos exposure, causing unilateral bloody pleural effusion and nodular circumferential pleural thickening."
+        },
+        {
+          "letter": "B",
+          "text": "Benign pleural plaques",
+          "why": "Benign pleural plaques is not supported by the vignette. Confusing benign calcified pleural plaques (incidental, asymptomatic) with malignant mesothelioma."
+        },
+        {
+          "letter": "C",
+          "text": "Sarcoidosis",
+          "why": "Sarcoidosis is not supported by the vignette. Confusing benign calcified pleural plaques (incidental, asymptomatic) with malignant mesothelioma."
+        },
+        {
+          "letter": "D",
+          "text": "Langerhans cell histiocytosis",
+          "why": "Langerhans cell histiocytosis is not supported by the vignette. Confusing benign calcified pleural plaques (incidental, asymptomatic) with malignant mesothelioma."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing benign calcified pleural plaques (incidental, asymptomatic) with malignant mesothelioma.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0176",
+      "sourceId": "mrcp-023",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease",
+      "stem": "A 42-year-old man develops painless jaundice, fever, and meningism 10 days after swimming in a freshwater river in the tropics. Labs show AKI, thrombocytopenia, and CK 2,400 U/L. What is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Leptospirosis (Weil disease)",
+          "why": "Weil disease (severe Leptospira interrogans infection) causes fever, conjunctival suffusion, jaundice, AKI, and elevated CK after exposure to rodent-urine-contaminated water."
+        },
+        {
+          "letter": "B",
+          "text": "Dengue fever",
+          "why": "Dengue fever is not supported by the vignette. Omitting conjunctival suffusion and renal/hepatic failure from the leptospirosis triad."
+        },
+        {
+          "letter": "C",
+          "text": "Typhoid fever",
+          "why": "Typhoid fever is not supported by the vignette. Omitting conjunctival suffusion and renal/hepatic failure from the leptospirosis triad."
+        },
+        {
+          "letter": "D",
+          "text": "Brucellosis",
+          "why": "Brucellosis is not supported by the vignette. Omitting conjunctival suffusion and renal/hepatic failure from the leptospirosis triad."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Omitting conjunctival suffusion and renal/hepatic failure from the leptospirosis triad.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0177",
+      "sourceId": "mrcp-024",
+      "specialty": "Gastroenterology",
+      "topic": "Hepatology",
+      "stem": "A 51-year-old man presents with cirrhosis, bronze skin pigmentation, diabetes mellitus, and arthropathy of the 2nd and 3rd MCP joints. Transferrin saturation is 78%. What is the mainstay of treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Regular therapeutic venesection (phlebotomy)",
+          "why": "Hereditary hemochromatosis (HFE C282Y) is treated with regular phlebotomy targeting ferritin <50–100 ug/L, reducing mortality and diabetes/liver progression."
+        },
+        {
+          "letter": "B",
+          "text": "Oral penicillamine",
+          "why": "Oral penicillamine is not supported by the vignette. Relying solely on ferritin without checking transferrin saturation (>45–50%)."
+        },
+        {
+          "letter": "C",
+          "text": "Ursodeoxycholic acid",
+          "why": "Ursodeoxycholic acid is not supported by the vignette. Relying solely on ferritin without checking transferrin saturation (>45–50%)."
+        },
+        {
+          "letter": "D",
+          "text": "Interferon alpha",
+          "why": "Interferon alpha is not supported by the vignette. Relying solely on ferritin without checking transferrin saturation (>45–50%)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Relying solely on ferritin without checking transferrin saturation (>45–50%).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0178",
+      "sourceId": "mrcp-025",
+      "specialty": "Rheumatology",
+      "topic": "Dermatology",
+      "stem": "A 34-year-old man presents with intensely pruritic grouped vesicles on the elbows, knees, and buttocks. Direct immunofluorescence reveals granular IgA deposition in the dermal papillae. Which underlying condition is present in >90% of patients?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Crohn disease",
+          "why": "Crohn disease is not supported by the vignette. Confusing granular IgA (dermatitis herpetiformis) with linear IgG (bullous pemphigoid)."
+        },
+        {
+          "letter": "B",
+          "text": "Celiac disease (gluten-sensitive enteropathy)",
+          "why": "Dermatitis herpetiformis is the cutaneous manifestation of celiac disease. Granular IgA in dermal papillae is diagnostic; treat with a strict gluten-free diet and dapsone for acute rash control."
+        },
+        {
+          "letter": "C",
+          "text": "Ulcerative colitis",
+          "why": "Ulcerative colitis is not supported by the vignette. Confusing granular IgA (dermatitis herpetiformis) with linear IgG (bullous pemphigoid)."
+        },
+        {
+          "letter": "D",
+          "text": "Primary biliary cholangitis",
+          "why": "Primary biliary cholangitis is not supported by the vignette. Confusing granular IgA (dermatitis herpetiformis) with linear IgG (bullous pemphigoid)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing granular IgA (dermatitis herpetiformis) with linear IgG (bullous pemphigoid).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0179",
+      "sourceId": "mrcp-026",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 66-year-old man presents with recurrent syncope. ECG shows alternating right bundle branch block and left bundle branch block. What is the definitive indication?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Permanent pacemaker insertion",
+          "why": "Alternating bundle branch block indicates severe infra-Hisian conduction disease with imminent risk of complete heart block and asystole—mandating a permanent pacemaker."
+        },
+        {
+          "letter": "B",
+          "text": "Oral flecainide",
+          "why": "Oral flecainide is not supported by the vignette. Treating high-risk alternating bundle branch block with observation."
+        },
+        {
+          "letter": "C",
+          "text": "Carotid sinus massage weekly",
+          "why": "Carotid sinus massage weekly is not supported by the vignette. Treating high-risk alternating bundle branch block with observation."
+        },
+        {
+          "letter": "D",
+          "text": "Observation only",
+          "why": "Observation only is not supported by the vignette. Treating high-risk alternating bundle branch block with observation."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Treating high-risk alternating bundle branch block with observation.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0180",
+      "sourceId": "mrcp-027",
+      "specialty": "Nephrology",
+      "topic": "Nephrology",
+      "stem": "A 55-year-old man with nephrotic syndrome develops sudden flank pain, gross hematuria, and worsening renal function. Which complication is most classically associated with membranous nephropathy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Renal vein thrombosis",
+          "why": "Membranous nephropathy carries the highest risk of renal vein thrombosis among nephrotic syndromes due to urinary loss of antithrombin III."
+        },
+        {
+          "letter": "B",
+          "text": "Papillary necrosis",
+          "why": "Papillary necrosis is not supported by the vignette. Missing the link between acute flank pain/hematuria in nephrotic syndrome and renal vein thrombosis."
+        },
+        {
+          "letter": "C",
+          "text": "Renal artery stenosis",
+          "why": "Renal artery stenosis is not supported by the vignette. Missing the link between acute flank pain/hematuria in nephrotic syndrome and renal vein thrombosis."
+        },
+        {
+          "letter": "D",
+          "text": "Polycystic kidney disease",
+          "why": "Polycystic kidney disease is not supported by the vignette. Missing the link between acute flank pain/hematuria in nephrotic syndrome and renal vein thrombosis."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Missing the link between acute flank pain/hematuria in nephrotic syndrome and renal vein thrombosis.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0181",
+      "sourceId": "mrcp-028",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 25-year-old woman with recurrent mouth ulcers, weight loss, and abdominal pain undergoes colonoscopy showing skip lesions, transmural inflammation, and non-caseating granulomas. Which vitamin is most commonly malabsorbed in terminal ileal disease?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vitamin C",
+          "why": "Vitamin C is not supported by the vignette. Forgetting bile acid malabsorption as a cause of watery diarrhea in ileal Crohn disease."
+        },
+        {
+          "letter": "B",
+          "text": "Vitamin B12 and bile acids",
+          "why": "Crohn disease frequently affects the terminal ileum, impairing vitamin B12 (intrinsic factor-bound) and bile acid absorption (leading to bile acid diarrhea and cholesterol gallstones)."
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin B1",
+          "why": "Vitamin B1 is not supported by the vignette. Forgetting bile acid malabsorption as a cause of watery diarrhea in ileal Crohn disease."
+        },
+        {
+          "letter": "D",
+          "text": "Riboflavin",
+          "why": "Riboflavin is not supported by the vignette. Forgetting bile acid malabsorption as a cause of watery diarrhea in ileal Crohn disease."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Forgetting bile acid malabsorption as a cause of watery diarrhea in ileal Crohn disease.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0182",
+      "sourceId": "mrcp-029",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 52-year-old man with small-cell lung cancer presents with Na+ 118 mmol/L, serum osmolality 252 mOsm/kg, urine osmolality 480 mOsm/kg, urine Na+ 62 mmol/L, and euvolemia. What is the first-line treatment for asymptomatic chronic SIADH?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fluid restriction",
+          "why": "Chronic asymptomatic/mild SIADH is managed first-line with fluid restriction (800–1,000 mL/day). Reserve 3% hypertonic saline strictly for severe symptomatic hyponatremia (seizures/coma)."
+        },
+        {
+          "letter": "B",
+          "text": "Rapid 3% hypertonic saline bolus",
+          "why": "Rapid 3% hypertonic saline bolus is not supported by the vignette. Giving normal saline to SIADH patients, which can paradoxically worsen hyponatremia."
+        },
+        {
+          "letter": "C",
+          "text": "0.9% normal saline 3 L/day",
+          "why": "0.9% normal saline 3 L/day is not supported by the vignette. Giving normal saline to SIADH patients, which can paradoxically worsen hyponatremia."
+        },
+        {
+          "letter": "D",
+          "text": "Oral desmopressin",
+          "why": "Oral desmopressin is not supported by the vignette. Giving normal saline to SIADH patients, which can paradoxically worsen hyponatremia."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving normal saline to SIADH patients, which can paradoxically worsen hyponatremia.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0183",
+      "sourceId": "mrcp-030",
+      "specialty": "Rheumatology",
+      "topic": "Rheumatology",
+      "stem": "A 71-year-old woman presents with new temporal headache, jaw claudication, and scalp tenderness. ESR is 98 mm/h. What is the immediate priority before arranging temporal artery biopsy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start high-dose corticosteroids immediately to prevent irreversible blindness",
+          "why": "Giant cell arteritis (GCA) requires immediate high-dose prednisolone (or IV methylprednisolone if visual symptoms are present) to prevent anterior ischemic optic neuropathy. Biopsy remains positive for up to 1–2 weeks after starting steroids."
+        },
+        {
+          "letter": "B",
+          "text": "Wait 2 weeks for biopsy histology before starting steroids",
+          "why": "Wait 2 weeks for biopsy histology before starting steroids is not supported by the vignette. Delaying steroids until after temporal artery biopsy."
+        },
+        {
+          "letter": "C",
+          "text": "Prescribe sumatriptan",
+          "why": "Prescribe sumatriptan is not supported by the vignette. Delaying steroids until after temporal artery biopsy."
+        },
+        {
+          "letter": "D",
+          "text": "Order MRI brain only",
+          "why": "Order MRI brain only is not supported by the vignette. Delaying steroids until after temporal artery biopsy."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Delaying steroids until after temporal artery biopsy.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0184",
+      "sourceId": "mrcp-031",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology",
+      "stem": "A 68-year-old man presents with bone pain, anemia, renal impairment, and hypercalcemia. Serum protein electrophoresis shows an IgG kappa monoclonal spike. What is the classic radiographic finding?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Punched-out lytic lesions ('raindrop skull')",
+          "why": "Multiple myeloma (CRAB: hyperCalcemia, Renal failure, Anemia, Bone lesions) causes osteoclast activation via RANKL, producing punched-out lytic lesions with normal alkaline phosphatase."
+        },
+        {
+          "letter": "B",
+          "text": "Onion-skinning periosteal reaction",
+          "why": "Onion-skinning periosteal reaction is not supported by the vignette. Expecting elevated alkaline phosphatase in uncomplicated multiple myeloma (osteoblastic activity is suppressed)."
+        },
+        {
+          "letter": "C",
+          "text": "Sunburst osteoblastic lesions",
+          "why": "Sunburst osteoblastic lesions is not supported by the vignette. Expecting elevated alkaline phosphatase in uncomplicated multiple myeloma (osteoblastic activity is suppressed)."
+        },
+        {
+          "letter": "D",
+          "text": "Subperiosteal resorption of phalanges",
+          "why": "Subperiosteal resorption of phalanges is not supported by the vignette. Expecting elevated alkaline phosphatase in uncomplicated multiple myeloma (osteoblastic activity is suppressed)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Expecting elevated alkaline phosphatase in uncomplicated multiple myeloma (osteoblastic activity is suppressed).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0185",
+      "sourceId": "mrcp-032",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 55-year-old man presents with progressive asymmetric upper and lower motor neuron signs (fasciculations, muscle wasting, hyperreflexia, Babinski positive) without sensory loss or bowel/bladder dysfunction. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Amyotrophic lateral sclerosis (ALS / MND)",
+          "why": "ALS causes combined UMN and LMN degeneration while sparing sensory pathways, extraocular muscles, and sphincters. Riluzole modestly prolongs survival."
+        },
+        {
+          "letter": "B",
+          "text": "Multiple sclerosis",
+          "why": "Multiple sclerosis is not supported by the vignette. Diagnosing ALS when prominent early sensory loss or sphincter dysfunction is present."
+        },
+        {
+          "letter": "C",
+          "text": "Guillain-Barré syndrome",
+          "why": "Guillain-Barré syndrome is not supported by the vignette. Diagnosing ALS when prominent early sensory loss or sphincter dysfunction is present."
+        },
+        {
+          "letter": "D",
+          "text": "Subacute combined degeneration",
+          "why": "Subacute combined degeneration is not supported by the vignette. Diagnosing ALS when prominent early sensory loss or sphincter dysfunction is present."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Diagnosing ALS when prominent early sensory loss or sphincter dysfunction is present.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0186",
+      "sourceId": "mrcp-033",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory",
+      "stem": "A 63-year-old farmer presents with recurrent episodes of fever, cough, and dyspnea 6 hours after handling moldy hay. HRCT shows upper-lobe centrilobular ground-glass nodules. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hypersensitivity pneumonitis (extrinsic allergic alveolitis)",
+          "why": "Farmer's lung (hypersensitivity pneumonitis) is triggered by thermophilic actinomycetes in moldy hay (Type III/IV hypersensitivity)."
+        },
+        {
+          "letter": "B",
+          "text": "Idiopathic pulmonary fibrosis",
+          "why": "Idiopathic pulmonary fibrosis is not supported by the vignette. Confusing acute hypersensitivity pneumonitis (upper-lobe predilection) with IPF (lower-lobe subpleural honeycombing)."
+        },
+        {
+          "letter": "C",
+          "text": "Goodpasture syndrome",
+          "why": "Goodpasture syndrome is not supported by the vignette. Confusing acute hypersensitivity pneumonitis (upper-lobe predilection) with IPF (lower-lobe subpleural honeycombing)."
+        },
+        {
+          "letter": "D",
+          "text": "Legionella pneumonia",
+          "why": "Legionella pneumonia is not supported by the vignette. Confusing acute hypersensitivity pneumonitis (upper-lobe predilection) with IPF (lower-lobe subpleural honeycombing)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing acute hypersensitivity pneumonitis (upper-lobe predilection) with IPF (lower-lobe subpleural honeycombing).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0187",
+      "sourceId": "mrcp-034",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease",
+      "stem": "A 30-year-old man presents with fever, headache, and confusion. CSF shows WBC 180 (90% lymphocytes), protein 0.9 g/L, normal glucose. MRI shows hemorrhagic necrosis of the temporal lobes. What is the immediate treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High-dose intravenous aciclovir",
+          "why": "Herpes simplex virus (HSV-1) encephalitis classically affects the temporal lobes and requires immediate empirical IV aciclovir (10 mg/kg TDS) to prevent fatal neurological sequelae."
+        },
+        {
+          "letter": "B",
+          "text": "Oral amoxicillin",
+          "why": "Oral amoxicillin is not supported by the vignette. Delaying IV aciclovir pending CSF HSV PCR results."
+        },
+        {
+          "letter": "C",
+          "text": "IV ceftriaxone alone",
+          "why": "IV ceftriaxone alone is not supported by the vignette. Delaying IV aciclovir pending CSF HSV PCR results."
+        },
+        {
+          "letter": "D",
+          "text": "IV fluconazole",
+          "why": "IV fluconazole is not supported by the vignette. Delaying IV aciclovir pending CSF HSV PCR results."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Delaying IV aciclovir pending CSF HSV PCR results.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0188",
+      "sourceId": "mrcp-035",
+      "specialty": "Gastroenterology",
+      "topic": "Hepatology",
+      "stem": "A 32-year-old woman presents with elevated ALT (640 U/L), AST (590 U/L), hypergammaglobulinemia (elevated IgG), and positive anti-smooth muscle antibody (ASMA). What is the first-line treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Corticosteroids (prednisolone) followed by azathioprine",
+          "why": "Type 1 autoimmune hepatitis (ANA+, ASMA+, elevated IgG) responds rapidly to corticosteroids (prednisolone) paired with azathioprine as a steroid-sparing agent."
+        },
+        {
+          "letter": "B",
+          "text": "Ursodeoxycholic acid",
+          "why": "Ursodeoxycholic acid is not supported by the vignette. Missing the distinction between ASMA+ (AIH Type 1) and anti-LKM1+ (AIH Type 2)."
+        },
+        {
+          "letter": "C",
+          "text": "Phlebotomy",
+          "why": "Phlebotomy is not supported by the vignette. Missing the distinction between ASMA+ (AIH Type 1) and anti-LKM1+ (AIH Type 2)."
+        },
+        {
+          "letter": "D",
+          "text": "Observation only",
+          "why": "Observation only is not supported by the vignette. Missing the distinction between ASMA+ (AIH Type 1) and anti-LKM1+ (AIH Type 2)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Missing the distinction between ASMA+ (AIH Type 1) and anti-LKM1+ (AIH Type 2).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0189",
+      "sourceId": "mrcp-036",
+      "specialty": "Pharmacology",
+      "topic": "Clinical Pharmacology",
+      "stem": "A 65-year-old man on amiodarone for 2 years presents with dry cough, dyspnea, and bilateral interstitial infiltrates. Which organ must also be monitored routinely on amiodarone?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Thyroid function (TFTs), liver function (LFTs), and lung/eye exams",
+          "why": "Amiodarone causes pulmonary fibrosis, hypo- or hyperthyroidism, hepatotoxicity, corneal microdeposits, and blue-grey photosensitivity."
+        },
+        {
+          "letter": "B",
+          "text": "Pancreatic amylase only",
+          "why": "Pancreatic amylase only is not supported by the vignette. Checking only LFTs and forgetting baseline/serial TFTs and lung symptoms."
+        },
+        {
+          "letter": "C",
+          "text": "Renal biopsy every 6 months",
+          "why": "Renal biopsy every 6 months is not supported by the vignette. Checking only LFTs and forgetting baseline/serial TFTs and lung symptoms."
+        },
+        {
+          "letter": "D",
+          "text": "Bone mineral density only",
+          "why": "Bone mineral density only is not supported by the vignette. Checking only LFTs and forgetting baseline/serial TFTs and lung symptoms."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Checking only LFTs and forgetting baseline/serial TFTs and lung symptoms.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0190",
+      "sourceId": "mrcp-037",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 50-year-old man presents with dyspnea, peripheral edema, raised JVP that rises on inspiration (Kussmaul sign), and pericardial knock. Echocardiogram shows pericardial calcification and septal bounce. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Constrictive pericarditis",
+          "why": "Constrictive pericarditis features Kussmaul sign, pericardial knock, sharp y-descent, and calcified/thickened pericardium."
+        },
+        {
+          "letter": "B",
+          "text": "Cardiac tamponade",
+          "why": "Cardiac tamponade is not supported by the vignette. Confusing constrictive pericarditis (prominent y-descent, pericardial knock) with tamponade (absent y-descent, pulsus paradoxus)."
+        },
+        {
+          "letter": "C",
+          "text": "Hypertrophic cardiomyopathy",
+          "why": "Hypertrophic cardiomyopathy is not supported by the vignette. Confusing constrictive pericarditis (prominent y-descent, pericardial knock) with tamponade (absent y-descent, pulsus paradoxus)."
+        },
+        {
+          "letter": "D",
+          "text": "Severe aortic stenosis",
+          "why": "Severe aortic stenosis is not supported by the vignette. Confusing constrictive pericarditis (prominent y-descent, pericardial knock) with tamponade (absent y-descent, pulsus paradoxus)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing constrictive pericarditis (prominent y-descent, pericardial knock) with tamponade (absent y-descent, pulsus paradoxus).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0191",
+      "sourceId": "mrcp-038",
+      "specialty": "Nephrology",
+      "topic": "Nephrology",
+      "stem": "A 24-year-old man with recurrent gross hematuria also reports progressive sensorineural hearing loss and anterior lenticonus. Which genetic defect is responsible?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Type IV collagen gene mutation (Alport syndrome)",
+          "why": "Alport syndrome (usually X-linked) results from mutations in type IV collagen (COL4A5), causing hematuria, progressive renal failure, sensorineural deafness, and ocular abnormalities."
+        },
+        {
+          "letter": "B",
+          "text": "PKD1 mutation",
+          "why": "PKD1 mutation is not supported by the vignette. Confusing Alport syndrome (X-linked, hearing/eye involvement) with thin basement membrane disease (benign, normal hearing)."
+        },
+        {
+          "letter": "C",
+          "text": "VHL tumor suppressor mutation",
+          "why": "VHL tumor suppressor mutation is not supported by the vignette. Confusing Alport syndrome (X-linked, hearing/eye involvement) with thin basement membrane disease (benign, normal hearing)."
+        },
+        {
+          "letter": "D",
+          "text": "SLC3A1 cystine transporter mutation",
+          "why": "SLC3A1 cystine transporter mutation is not supported by the vignette. Confusing Alport syndrome (X-linked, hearing/eye involvement) with thin basement membrane disease (benign, normal hearing)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing Alport syndrome (X-linked, hearing/eye involvement) with thin basement membrane disease (benign, normal hearing).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0192",
+      "sourceId": "mrcp-039",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 45-year-old man presents with arthralgias, chronic diarrhea, weight loss, and oculomasticatory myorhythmia. Small bowel biopsy shows PAS-positive foamy macrophages in the lamina propria. What is the causative organism?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tropheryma whipplei",
+          "why": "Whipple disease (Tropheryma whipplei) causes malabsorption, migratory arthralgias, lymphadenopathy, and neurologic signs; treat with prolonged IV ceftriaxone followed by oral trimethoprim-sulfamethoxazole."
+        },
+        {
+          "letter": "B",
+          "text": "Giardia lamblia",
+          "why": "Giardia lamblia is not supported by the vignette. Shortening antibiotic duration (leads to CNS relapse)."
+        },
+        {
+          "letter": "C",
+          "text": "Yersinia enterocolitica",
+          "why": "Yersinia enterocolitica is not supported by the vignette. Shortening antibiotic duration (leads to CNS relapse)."
+        },
+        {
+          "letter": "D",
+          "text": "Entamoeba histolytica",
+          "why": "Entamoeba histolytica is not supported by the vignette. Shortening antibiotic duration (leads to CNS relapse)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Shortening antibiotic duration (leads to CNS relapse).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0193",
+      "sourceId": "mrcp-040",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 38-year-old woman presents with fatigue, hyperpigmentation of palmar creases and buccal mucosa, postural hypotension, Na+ 128 mmol/L, and K+ 5.6 mmol/L. Which test confirms primary adrenal insufficiency?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Short Synacthen (cosyntropin stimulation) test showing blunted cortisol rise",
+          "why": "Addison disease (primary adrenal insufficiency) causes low cortisol, high ACTH (hyperpigmentation), hyponatremia, and hyperkalemia. Short Synacthen test fails to raise cortisol >500–550 nmol/L."
+        },
+        {
+          "letter": "B",
+          "text": "Dexamethasone suppression test",
+          "why": "Dexamethasone suppression test is not supported by the vignette. Confusing primary adrenal insufficiency (hyperkalemia + hyperpigmentation) with secondary (normal K+, no hyperpigmentation)."
+        },
+        {
+          "letter": "C",
+          "text": "24-hour urine free cortisol",
+          "why": "24-hour urine free cortisol is not supported by the vignette. Confusing primary adrenal insufficiency (hyperkalemia + hyperpigmentation) with secondary (normal K+, no hyperpigmentation)."
+        },
+        {
+          "letter": "D",
+          "text": "Oral glucose tolerance test",
+          "why": "Oral glucose tolerance test is not supported by the vignette. Confusing primary adrenal insufficiency (hyperkalemia + hyperpigmentation) with secondary (normal K+, no hyperpigmentation)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing primary adrenal insufficiency (hyperkalemia + hyperpigmentation) with secondary (normal K+, no hyperpigmentation).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0194",
+      "sourceId": "mrcp-041",
+      "specialty": "Rheumatology",
+      "topic": "Rheumatology",
+      "stem": "A 26-year-old man presents with chronic low back pain worse in the morning, improving with exercise, and alternating buttock pain. Sacroiliac MRI shows bone marrow edema. Which HLA allele is strongly linked?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "HLA-B27",
+          "why": "Ankylosing spondylitis (axial spondyloarthritis) is strongly associated with HLA-B27 (>90% positive). First-line therapy includes NSAIDs and physiotherapy, escalating to anti-TNF biologics if refractory."
+        },
+        {
+          "letter": "B",
+          "text": "HLA-DR4",
+          "why": "HLA-DR4 is not supported by the vignette. Delaying diagnosis waiting for radiographic sacroiliitis on plain X-ray (MRI detects early inflammation years sooner)."
+        },
+        {
+          "letter": "C",
+          "text": "HLA-DQ2",
+          "why": "HLA-DQ2 is not supported by the vignette. Delaying diagnosis waiting for radiographic sacroiliitis on plain X-ray (MRI detects early inflammation years sooner)."
+        },
+        {
+          "letter": "D",
+          "text": "HLA-B51",
+          "why": "HLA-B51 is not supported by the vignette. Delaying diagnosis waiting for radiographic sacroiliitis on plain X-ray (MRI detects early inflammation years sooner)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Delaying diagnosis waiting for radiographic sacroiliitis on plain X-ray (MRI detects early inflammation years sooner).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0195",
+      "sourceId": "mrcp-042",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology",
+      "stem": "A 22-year-old woman presents with macrocytic anemia, mild jaundice, and subacute combined degeneration of the spinal cord (dorsal column + corticospinal signs). Which antibody test confirms pernicious anemia?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Anti-intrinsic factor antibody (highly specific)",
+          "why": "Anti-intrinsic factor antibodies are highly specific (>95%) for pernicious anemia. Treat with intramuscular hydroxocobalamin."
+        },
+        {
+          "letter": "B",
+          "text": "Anti-gliadin antibody",
+          "why": "Anti-gliadin antibody is not supported by the vignette. Giving folic acid alone to a B12-deficient patient, which improves anemia while allowing neurological damage to worsen."
+        },
+        {
+          "letter": "C",
+          "text": "Anti-parietal cell antibody alone",
+          "why": "Anti-parietal cell antibody alone is not supported by the vignette. Giving folic acid alone to a B12-deficient patient, which improves anemia while allowing neurological damage to worsen."
+        },
+        {
+          "letter": "D",
+          "text": "Direct Coombs test",
+          "why": "Direct Coombs test is not supported by the vignette. Giving folic acid alone to a B12-deficient patient, which improves anemia while allowing neurological damage to worsen."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving folic acid alone to a B12-deficient patient, which improves anemia while allowing neurological damage to worsen.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0196",
+      "sourceId": "mrcp-043",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 48-year-old man presents with sudden thunderclap headache reaching maximal intensity within seconds, photophobia, and neck stiffness. Non-contrast CT head performed 4 hours after onset is normal. What is the mandatory next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perform lumbar puncture (LP) at >=12 hours post-onset for xanthochromia",
+          "why": "A normal CT head does NOT fully exclude subarachnoid hemorrhage (SAH). Perform LP >=12 hours post-onset looking for xanthochromia (spectrophotometry) if CT is negative."
+        },
+        {
+          "letter": "B",
+          "text": "Reassure and discharge with ibuprofen",
+          "why": "Reassure and discharge with ibuprofen is not supported by the vignette. Discharging a thunderclap headache patient after a single negative CT without LP/CTA."
+        },
+        {
+          "letter": "C",
+          "text": "Start aspirin 300 mg",
+          "why": "Start aspirin 300 mg is not supported by the vignette. Discharging a thunderclap headache patient after a single negative CT without LP/CTA."
+        },
+        {
+          "letter": "D",
+          "text": "Order carotid Doppler ultrasound",
+          "why": "Order carotid Doppler ultrasound is not supported by the vignette. Discharging a thunderclap headache patient after a single negative CT without LP/CTA."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Discharging a thunderclap headache patient after a single negative CT without LP/CTA.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0197",
+      "sourceId": "mrcp-044",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory",
+      "stem": "A 66-year-old man with a 40-pack-year smoking history presents with proximal muscle weakness that improves with repeated exertion, dry mouth, and a right hilar mass. Which lung cancer subtype is most likely?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Small-cell lung cancer (SCLC)",
+          "why": "Lambert-Eaton myasthenic syndrome (LEMS) is a classic paraneoplastic syndrome associated with small-cell lung cancer (anti-VGCC antibodies)."
+        },
+        {
+          "letter": "B",
+          "text": "Adenocarcinoma",
+          "why": "Adenocarcinoma is not supported by the vignette. Confusing SCLC paraneoplastic LEMS (anti-VGCC) with thymoma-associated myasthenia gravis (anti-AChR)."
+        },
+        {
+          "letter": "C",
+          "text": "Squamous cell carcinoma",
+          "why": "Squamous cell carcinoma is not supported by the vignette. Confusing SCLC paraneoplastic LEMS (anti-VGCC) with thymoma-associated myasthenia gravis (anti-AChR)."
+        },
+        {
+          "letter": "D",
+          "text": "Carcinoid tumor",
+          "why": "Carcinoid tumor is not supported by the vignette. Confusing SCLC paraneoplastic LEMS (anti-VGCC) with thymoma-associated myasthenia gravis (anti-AChR)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing SCLC paraneoplastic LEMS (anti-VGCC) with thymoma-associated myasthenia gravis (anti-AChR).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0198",
+      "sourceId": "mrcp-045",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease",
+      "stem": "A 29-year-old man returning from India presents with step-ladder fever, relative bradycardia (Faget sign), rose spots on the abdomen, and constipation. Blood cultures are positive for Salmonella Typhi. What is the first-line empiric antibiotic?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Intravenous ceftriaxone (or azithromycin for uncomplicated cases)",
+          "why": "Enteric (typhoid) fever presents with relative bradycardia, rose spots, and abdominal symptoms. Due to widespread fluoroquinolone resistance, IV ceftriaxone or azithromycin is preferred."
+        },
+        {
+          "letter": "B",
+          "text": "Oral ampicillin monotherapy",
+          "why": "Oral ampicillin monotherapy is not supported by the vignette. Using ciprofloxacin empirically for typhoid acquired in South Asia."
+        },
+        {
+          "letter": "C",
+          "text": "Oral metronidazole",
+          "why": "Oral metronidazole is not supported by the vignette. Using ciprofloxacin empirically for typhoid acquired in South Asia."
+        },
+        {
+          "letter": "D",
+          "text": "IV vancomycin",
+          "why": "IV vancomycin is not supported by the vignette. Using ciprofloxacin empirically for typhoid acquired in South Asia."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Using ciprofloxacin empirically for typhoid acquired in South Asia.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0199",
+      "sourceId": "mrcp-046",
+      "specialty": "Rheumatology",
+      "topic": "Dermatology",
+      "stem": "A 24-year-old man presents with targetoid ('iris') skin lesions on the palms and soles 10 days after a cold sore (HSV-1 outbreak). Mucous membranes are spared. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Erythema multiforme minor",
+          "why": "Erythema multiforme is classically triggered by HSV (or Mycoplasma) and presents with symmetrical target lesions favoring acral surfaces/palms with minimal/no mucosal involvement."
+        },
+        {
+          "letter": "B",
+          "text": "Toxic epidermal necrolysis (TEN)",
+          "why": "Toxic epidermal necrolysis (TEN) is not supported by the vignette. Confusing benign erythema multiforme minor with drug-induced SJS/TEN (severe mucosal involvement + epidermal detachment)."
+        },
+        {
+          "letter": "C",
+          "text": "Stevens-Johnson syndrome (SJS)",
+          "why": "Stevens-Johnson syndrome (SJS) is not supported by the vignette. Confusing benign erythema multiforme minor with drug-induced SJS/TEN (severe mucosal involvement + epidermal detachment)."
+        },
+        {
+          "letter": "D",
+          "text": "Pemphigus vulgaris",
+          "why": "Pemphigus vulgaris is not supported by the vignette. Confusing benign erythema multiforme minor with drug-induced SJS/TEN (severe mucosal involvement + epidermal detachment)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing benign erythema multiforme minor with drug-induced SJS/TEN (severe mucosal involvement + epidermal detachment).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0200",
+      "sourceId": "mrcp-047",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 65-year-old woman presents with palpitations. ECG shows regular narrow-complex tachycardia at 150 bpm with sawtooth baseline waves in leads II, III, and aVF. What is the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Atrial flutter with 2:1 AV conduction",
+          "why": "Typical atrial flutter originates from the cavotricuspid isthmus with an atrial rate of ~300 bpm; 2:1 conduction produces a classic regular ventricular rate of 150 bpm with sawtooth flutter waves."
+        },
+        {
+          "letter": "B",
+          "text": "Atrial fibrillation",
+          "why": "Atrial fibrillation is not supported by the vignette. Overlooking 2:1 atrial flutter and calling a regular 150 bpm tachycardia 'sinus tachycardia'."
+        },
+        {
+          "letter": "C",
+          "text": "Sinus tachycardia",
+          "why": "Sinus tachycardia is not supported by the vignette. Overlooking 2:1 atrial flutter and calling a regular 150 bpm tachycardia 'sinus tachycardia'."
+        },
+        {
+          "letter": "D",
+          "text": "Ventricular tachycardia",
+          "why": "Ventricular tachycardia is not supported by the vignette. Overlooking 2:1 atrial flutter and calling a regular 150 bpm tachycardia 'sinus tachycardia'."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Overlooking 2:1 atrial flutter and calling a regular 150 bpm tachycardia 'sinus tachycardia'.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0201",
+      "sourceId": "mrcp-048",
+      "specialty": "Nephrology",
+      "topic": "Nephrology",
+      "stem": "A 60-year-old man presents with hypertensive emergency, flash pulmonary edema, and worsening creatinine after starting ramipril. Renal Doppler suggests bilateral renal artery stenosis. What is the key management principle?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Discontinue ACE inhibitor/ARB immediately",
+          "why": "ACE inhibitors and ARBs are contraindicated in bilateral renal artery stenosis (or stenosis in a solitary kidney) because they abolish efferent arteriolar constriction, precipitating acute renal failure."
+        },
+        {
+          "letter": "B",
+          "text": "Double the ramipril dose",
+          "why": "Double the ramipril dose is not supported by the vignette. Continuing ACEi therapy despite a >30% acute rise in serum creatinine."
+        },
+        {
+          "letter": "C",
+          "text": "Start high-dose NSAIDs",
+          "why": "Start high-dose NSAIDs is not supported by the vignette. Continuing ACEi therapy despite a >30% acute rise in serum creatinine."
+        },
+        {
+          "letter": "D",
+          "text": "Restrict all fluid intake permanently",
+          "why": "Restrict all fluid intake permanently is not supported by the vignette. Continuing ACEi therapy despite a >30% acute rise in serum creatinine."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Continuing ACEi therapy despite a >30% acute rise in serum creatinine.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0202",
+      "sourceId": "mrcp-049",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 45-year-old man with cirrhosis presents with hepatic encephalopathy (asterixis, confusion). Which medication lowers systemic ammonia levels by acidifying the colon and trapping NH4+?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lactulose",
+          "why": "Lactulose is fermented by colonic bacteria into acidic metabolites, converting NH3 (absorbable) into NH4+ (non-absorbable) for fecal excretion. Target 2–3 soft bowel movements per day."
+        },
+        {
+          "letter": "B",
+          "text": "Loperamide",
+          "why": "Loperamide is not supported by the vignette. Giving sedatives (benzodiazepines) to an encephalopathic cirrhotic patient."
+        },
+        {
+          "letter": "C",
+          "text": "Omeprazole",
+          "why": "Omeprazole is not supported by the vignette. Giving sedatives (benzodiazepines) to an encephalopathic cirrhotic patient."
+        },
+        {
+          "letter": "D",
+          "text": "Metoclopramide",
+          "why": "Metoclopramide is not supported by the vignette. Giving sedatives (benzodiazepines) to an encephalopathic cirrhotic patient."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving sedatives (benzodiazepines) to an encephalopathic cirrhotic patient.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0203",
+      "sourceId": "mrcp-050",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 60-year-old woman presents with fatigue, bone pain, kidney stones, and constipation. Labs: adjusted calcium 3.1 mmol/L, phosphate 0.6 mmol/L, PTH elevated. What is the most common cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Solitary parathyroid adenoma",
+          "why": "Primary hyperparathyroidism is caused by a single benign parathyroid adenoma in ~85% of cases, producing hypercalcemia, hypophosphatemia, and inappropriately elevated/normal PTH."
+        },
+        {
+          "letter": "B",
+          "text": "Parathyroid carcinoma",
+          "why": "Parathyroid carcinoma is not supported by the vignette. Confusing primary hyperparathyroidism (high Ca, high PTH) with malignancy-related hypercalcemia (high Ca, suppressed PTH)."
+        },
+        {
+          "letter": "C",
+          "text": "Vitamin D toxicity",
+          "why": "Vitamin D toxicity is not supported by the vignette. Confusing primary hyperparathyroidism (high Ca, high PTH) with malignancy-related hypercalcemia (high Ca, suppressed PTH)."
+        },
+        {
+          "letter": "D",
+          "text": "Sarcoidosis",
+          "why": "Sarcoidosis is not supported by the vignette. Confusing primary hyperparathyroidism (high Ca, high PTH) with malignancy-related hypercalcemia (high Ca, suppressed PTH)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing primary hyperparathyroidism (high Ca, high PTH) with malignancy-related hypercalcemia (high Ca, suppressed PTH).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0204",
+      "sourceId": "mrcp-051",
+      "specialty": "Rheumatology",
+      "topic": "Rheumatology",
+      "stem": "A 33-year-old woman presents with oral and genital ulcers, uveitis, and pathergy reaction. What is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Behçet disease",
+          "why": "Behçet disease is a variable-vessel vasculitis associated with HLA-B51, classically causing recurrent painful oral/genital ulcers, posterior uveitis, and a positive pathergy test."
+        },
+        {
+          "letter": "B",
+          "text": "Systemic lupus erythematosus",
+          "why": "Systemic lupus erythematosus is not supported by the vignette. Confusing Behçet disease with HSV infection or Crohn disease."
+        },
+        {
+          "letter": "C",
+          "text": "Sjögren syndrome",
+          "why": "Sjögren syndrome is not supported by the vignette. Confusing Behçet disease with HSV infection or Crohn disease."
+        },
+        {
+          "letter": "D",
+          "text": "Reactive arthritis",
+          "why": "Reactive arthritis is not supported by the vignette. Confusing Behçet disease with HSV infection or Crohn disease."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing Behçet disease with HSV infection or Crohn disease.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0205",
+      "sourceId": "mrcp-052",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology",
+      "stem": "A 55-year-old man presents with massive splenomegaly and WBC 120 x 10^9/L with left-shifted granulopoiesis (myelocytes, bands, neutrophils). Cytogenetics show t(9;22). What is the first-line targeted therapy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tyrosine kinase inhibitor (imatinib)",
+          "why": "Chronic myeloid leukemia (CML) is driven by the BCR-ABL fusion protein from t(9;22) (Philadelphia chromosome). Imitinib (or 2nd-gen TKIs like dasatinib/nilotinib) is first-line."
+        },
+        {
+          "letter": "B",
+          "text": "Chlorambucil",
+          "why": "Chlorambucil is not supported by the vignette. Confusing CML (t(9;22), imatinib) with acute promyelocytic leukemia (t(15;17), ATRA)."
+        },
+        {
+          "letter": "C",
+          "text": "Rituximab monotherapy",
+          "why": "Rituximab monotherapy is not supported by the vignette. Confusing CML (t(9;22), imatinib) with acute promyelocytic leukemia (t(15;17), ATRA)."
+        },
+        {
+          "letter": "D",
+          "text": "All-trans retinoic acid (ATRA)",
+          "why": "All-trans retinoic acid (ATRA) is not supported by the vignette. Confusing CML (t(9;22), imatinib) with acute promyelocytic leukemia (t(15;17), ATRA)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing CML (t(9;22), imatinib) with acute promyelocytic leukemia (t(15;17), ATRA).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }
+  ],
+  "questionCount": 205
 }
