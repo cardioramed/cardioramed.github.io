@@ -2605,6 +2605,7 @@ var qbAnnotationScrollY = null;
 var qbHighlightTimer = null;
 var qbSelectingText = false;
 var qbHighlightTouchActive = false;
+var qbHighlightPenSelection = false;
 var qbAnnotationStorageWarning = false;
 var qbAnnotationSurface = document.getElementById('qbAnnotationSurface');
 var qbAnnotationCanvas = document.getElementById('qbAnnotationCanvas');
@@ -2759,6 +2760,7 @@ existing.forEach(function (item) {
 next.push({ start: start, end: end, color: document.getElementById('qbAnnotationColor').value });
 if (next.length > 500) { showToast('This question has reached its highlight limit.'); return; }
 annotations.highlights[field.name] = next;
+qbHighlightPenSelection = false;
 selection.removeAllRanges();
 saveQbankAnnotations();
 renderQuestion();
@@ -2772,6 +2774,7 @@ return {
 }
 function setQbankAnnotationMode(mode) {
 clearTimeout(qbHighlightTimer);
+qbHighlightPenSelection = false;
 qbAnnotationMode = qbAnnotationMode === mode ? 'select' : mode;
 renderQbankAnnotations();
 }
@@ -2800,10 +2803,13 @@ var withinQuestion = qbAnnotationFields().some(function (field) {
 });
 if (withinQuestion) qbHighlightTimer = setTimeout(function () {
  if (qbAnnotationMode === 'highlight' && !qbSelectingText && !qbHighlightTouchActive) highlightQbankSelection();
-}, 0);
+}, qbHighlightPenSelection ? 1500 : 0);
 }
 qbAnnotationSurface.addEventListener('pointerdown', function (event) {
 if (qbAnnotationMode === 'highlight') {
+ var selection = window.getSelection();
+ if (event.pointerType === 'pen') qbHighlightPenSelection = true;
+ else if (event.pointerType !== 'touch' || !selection || selection.isCollapsed) qbHighlightPenSelection = false;
  qbSelectingText = true;
  clearTimeout(qbHighlightTimer);
 }
@@ -2812,8 +2818,11 @@ document.addEventListener('pointerup', function () {
 if (qbSelectingText) { qbSelectingText = false; scheduleQbankHighlight(); }
 });
 document.addEventListener('pointercancel', function () { qbSelectingText = false; });
-document.addEventListener('touchstart', function () {
+document.addEventListener('touchstart', function (event) {
 if (qbAnnotationMode !== 'highlight') return;
+if (event && event.changedTouches && Array.from(event.changedTouches).some(function (touch) { return touch.touchType === 'stylus'; })) {
+ qbHighlightPenSelection = true;
+}
 qbHighlightTouchActive = true;
 clearTimeout(qbHighlightTimer);
 }, { passive: true });

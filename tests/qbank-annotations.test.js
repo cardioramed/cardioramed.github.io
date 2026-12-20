@@ -130,6 +130,7 @@ const controlContext = {
   qbHighlightTimer: null,
   qbSelectingText: false,
   qbHighlightTouchActive: false,
+  qbHighlightPenSelection: false,
   state: { activeBlock: { id: 'test' }, qIdx: 0 },
   qbAnnotationData: () => strokes,
   qbAnnotationFields: () => [],
@@ -183,6 +184,23 @@ handlers['document:selectionchange']();
 assert.equal(scheduled.delay, 0, 'a selection reported after touchend is highlighted immediately');
 scheduled.callback();
 assert.equal(highlightsApplied, 3);
+scheduled = undefined;
+handlers['surface:pointerdown']({ pointerType: 'pen' });
+handlers['document:touchstart']({ changedTouches: [{ touchType: 'stylus' }] });
+handlers['document:selectionchange']();
+assert.equal(scheduled, undefined, 'Apple Pencil selection should not highlight while the pencil is down');
+handlers['document:pointercancel']();
+handlers['document:touchend']({ touches: [] });
+assert.equal(scheduled.delay, 1500, 'Apple Pencil selection should allow time for adjustment');
+handlers['surface:pointerdown']({ pointerType: 'touch' });
+handlers['document:touchstart']({ changedTouches: [{ touchType: 'direct' }] });
+handlers['document:touchend']({ touches: [] });
+assert.equal(scheduled.delay, 1500, 'adjusting selection handles should retain the Apple Pencil delay');
+scheduled.callback();
+assert.equal(highlightsApplied, 4);
+handlers['surface:pointerdown']({ pointerType: 'mouse' });
+handlers['document:pointerup']();
+assert.equal(scheduled.delay, 0, 'mouse selections should remain immediate after using Apple Pencil');
 selection = { isCollapsed: true };
 handlers['qbAnnotationPencil:click']();
 assert.equal(controlContext.qbAnnotationMode, 'pencil', 'pencil button activates drawing');
