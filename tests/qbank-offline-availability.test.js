@@ -196,5 +196,54 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   renderContext.renderQuestion();
   assert.ok(renderElement('qbDiffTag').classList.contains('hidden'), 'empty sessions do not show a stale difficulty');
   assert.equal(renderElement('qbDiffTag').textContent, '');
+
+  let confirmed = false;
+  let cloudRecord;
+  Object.assign(renderContext, {
+    window: {
+      confirm: () => confirmed,
+      saveQbankBlockToCloud: (record) => { cloudRecord = record; },
+    },
+    stopQbankTimer() {},
+    pruneBlockHistoryReviewData() {},
+    renderBlockHistory() {},
+    scheduleCloudSync() {},
+    showToast() {},
+    qbankFlaggedIndexes: (block) => block.flaggedQuestions || [],
+  });
+  vm.runInNewContext(`
+    ${extract('function saveCurrentBlockToHistory(', '\nfunction removeSavedBlock')}
+    ${extract('function endQbankBlock(', '\nvar selectedTopicChoices')}
+    ${extract('function reviewSavedBlock(', '\nfunction formatQbankTime')}
+  `, renderContext);
+  const savedQuestion = { diff: 'Easy', specialty: 'Cardiology', topic: 'Heart failure', stem: 'Saved question', options: [{ letter: 'A', text: 'Answer', why: 'Explanation' }], correct: 'A' };
+  Object.assign(renderState, {
+    activeBlock: { id: 'block-1', bankMode: 'Cardiora Bank', flaggedQuestions: [0] },
+    questions: [savedQuestion, { ...savedQuestion, stem: 'Unanswered question' }],
+    qIdx: 0, submitted: { 0: 'A' }, pickedOpt: 'A', score: 1, attempted: 1, blockHistory: [],
+  });
+  renderContext.renderQuestion();
+  renderContext.endQbankBlock(false);
+  assert.equal(renderState.activeBlock.ended, undefined, 'cancelling leaves the block active');
+  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), false);
+  confirmed = true;
+  renderContext.endQbankBlock(false);
+  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), true, 'ending hides the active question panel');
+  assert.equal(renderState.blockHistory[0].status, 'Ended early');
+  assert.equal(renderState.blockHistory[0].questions.length, 2, 'answered and unanswered questions remain saved');
+  assert.equal(renderState.blockHistory[0].submitted[0], 'A');
+  assert.equal(renderState.blockHistory[0].score, 1);
+  assert.equal(cloudRecord.id, 'block-1');
+  renderContext.reviewSavedBlock('block-1');
+  assert.match(renderElement('qbHistoryReview').innerHTML, /Saved question/);
+  assert.match(renderElement('qbHistoryReview').innerHTML, /Unanswered question/);
+  renderContext.renderQuestion();
+  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), true, 'restoring an ended block keeps its panel hidden');
+  renderState.activeBlock = { id: 'block-2', bankMode: 'Online Bank', sessionMode: 'timed', remainingSeconds: 0 };
+  renderContext.renderQuestion();
+  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), false, 'a new block displays the question panel');
+  renderContext.endQbankBlock(true);
+  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), true, 'timer expiry also hides the ended block');
+  assert.equal(renderState.blockHistory[1].status, 'Time expired');
   console.log('Offline question availability checks passed.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

@@ -626,7 +626,7 @@ Generate
 <div id="qbBlockHistory" class="space-y-2 text-xs"><p class="text-slate-500">Pause, end &amp; save, or complete a question block to save it here.</p></div>
 <div id="qbHistoryReview" class="hidden space-y-3 border-t border-blue-200/60 dark:border-white/10 pt-4" aria-live="polite"></div>
 </div>
-<div class="surface rounded-3xl p-6 space-y-5">
+<div id="qbQuestionPanel" class="surface rounded-3xl p-6 space-y-5">
 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
 <div class="flex flex-wrap items-center gap-2">
 <span id="qbNumBadge" class="px-3 py-1 rounded-full bg-[#2563EB]/15 text-[#2563EB] dark:text-[#00D2FF] font-bold">Q1 / 5</span>
@@ -2496,6 +2496,7 @@ return qs;
 }
 function renderQuestion() {
 var q = state.questions[state.qIdx];
+document.getElementById('qbQuestionPanel').classList.toggle('hidden', Boolean(state.activeBlock && state.activeBlock.ended));
 var difficultyTag = document.getElementById('qbDiffTag');
 var showDifficulty = Boolean(q && (!state.activeBlock || state.activeBlock.bankMode !== 'Cardiora Bank'));
 difficultyTag.classList.toggle('hidden', !showDifficulty);
