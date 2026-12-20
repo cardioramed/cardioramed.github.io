@@ -10750,6 +10750,486 @@
       "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
       "reviewStatus":"Cardiora Bank • accuracy under review"
     }
-  ],
-  "questionCount": 278
+,
+    {
+      "id": "3-0302",
+      "sourceId": "plab-002",
+      "specialty": "Emergency & ICU",
+      "topic": "Emergency Medicine",
+      "stem": "A 72-year-old woman is found collapsed with BP 78/42 mmHg, HR 118 bpm, RR 28/min, temp 38.9°C, lactate 4.6 mmol/L, and mottled skin. She has a suspected urinary source. According to NICE sepsis guidelines, what is the immediate target window for administering broad-spectrum IV antibiotics?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Within 6 hours after urine culture results return",
+          "why": "Within 6 hours after urine culture results return is not supported by the vignette. Delaying antibiotics while awaiting microbiology cultures or imaging."
+        },
+        {
+          "letter": "B",
+          "text": "Within 1 hour of recognition of high-risk sepsis",
+          "why": "Per NICE sepsis guidelines, high-risk (Red Flag) sepsis requires senior review, blood cultures, lactate measurement, IV fluid resuscitation, and broad-spectrum IV antibiotics within 1 hour of recognition."
+        },
+        {
+          "letter": "C",
+          "text": "Within 24 hours after renal ultrasound",
+          "why": "Within 24 hours after renal ultrasound is not supported by the vignette. Delaying antibiotics while awaiting microbiology cultures or imaging."
+        },
+        {
+          "letter": "D",
+          "text": "Only after central venous access is placed",
+          "why": "Only after central venous access is placed is not supported by the vignette. Delaying antibiotics while awaiting microbiology cultures or imaging."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Delaying antibiotics while awaiting microbiology cultures or imaging.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0303",
+      "sourceId": "plab-003",
+      "specialty": "Pharmacology",
+      "topic": "Ethics & UK Law",
+      "stem": "A competent 15-year-old girl asks her GP for oral contraception and strictly refuses to inform her parents. She understands the risks, benefits, and alternatives, and is likely to have unprotected sex otherwise. Which framework guides the GP to prescribe safely?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mandatory parental notification because she is under 16",
+          "why": "Mandatory parental notification because she is under 16 is not supported by the vignette. Assuming automatic inability to consent to contraception under age 16."
+        },
+        {
+          "letter": "B",
+          "text": "Fraser guidelines (subset of Gillick competence)",
+          "why": "Under UK law, a patient under 16 can receive confidential contraceptive advice/treatment if she meets the Fraser guidelines (understands advice, cannot be persuaded to tell parents, likely to continue sexual activity, physical/mental health would suffer without it, in her best interests)."
+        },
+        {
+          "letter": "C",
+          "text": "Mental Health Act Section 2",
+          "why": "Mental Health Act Section 2 is not supported by the vignette. Assuming automatic inability to consent to contraception under age 16."
+        },
+        {
+          "letter": "D",
+          "text": "Refusal of care until she turns 18",
+          "why": "Refusal of care until she turns 18 is not supported by the vignette. Assuming automatic inability to consent to contraception under age 16."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Assuming automatic inability to consent to contraception under age 16.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0304",
+      "sourceId": "plab-004",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 66-year-old man has a 4-hour history of sudden-onset pleuritic chest pain and dyspnea 10 days after a total knee replacement. His Wells score for PE is 6. He is hemodynamically stable (BP 126/78 mmHg). What is the most appropriate next step per NICE guidelines?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Check D-dimer and discharge if negative",
+          "why": "Check D-dimer and discharge if negative is not supported by the vignette. Ordering a D-dimer in a 'PE likely' (Wells >4) patient or giving thrombolysis when normotensive."
+        },
+        {
+          "letter": "B",
+          "text": "Start immediate interim therapeutic anticoagulation and arrange CT pulmonary angiogram (CTPA)",
+          "why": "A Wells score > 4 means PE is likely. Per NICE guidelines, do NOT rely on D-dimer; offer immediate interim therapeutic anticoagulation (e.g., apixaban/rivaroxaban) and arrange urgent CTPA. Thrombolysis is reserved for hemodynamically unstable (massive) PE."
+        },
+        {
+          "letter": "C",
+          "text": "Order chest X-ray only and observe",
+          "why": "Order chest X-ray only and observe is not supported by the vignette. Ordering a D-dimer in a 'PE likely' (Wells >4) patient or giving thrombolysis when normotensive."
+        },
+        {
+          "letter": "D",
+          "text": "Give immediate IV alteplase thrombolysis",
+          "why": "Give immediate IV alteplase thrombolysis is not supported by the vignette. Ordering a D-dimer in a 'PE likely' (Wells >4) patient or giving thrombolysis when normotensive."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Ordering a D-dimer in a 'PE likely' (Wells >4) patient or giving thrombolysis when normotensive.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0305",
+      "sourceId": "plab-005",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory",
+      "stem": "A 22-year-old woman presents with acute severe asthma (PEFR 38% predicted, RR 30/min, HR 122 bpm, unable to finish sentences). She has received back-to-back salbutamol/ipratropium nebulizers, high-flow O2, and IV hydrocortisone, but remains breathless. What is the next recommended step per BTS/SIGN guidelines?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reassure and discharge on oral prednisolone",
+          "why": "Reassure and discharge on oral prednisolone is not supported by the vignette. Omitting IV magnesium sulfate in refractory acute severe asthma."
+        },
+        {
+          "letter": "B",
+          "text": "Give a single dose of IV magnesium sulfate (1.2–2 g over 20 min) and involve senior/critical care",
+          "why": "BTS/SIGN guidelines recommend a single dose of IV magnesium sulfate (1.2–2 g over 20 minutes) for acute severe asthma with poor initial response to bronchodilators and steroids, alongside senior/ITU escalation."
+        },
+        {
+          "letter": "C",
+          "text": "Administer oral montelukast",
+          "why": "Administer oral montelukast is not supported by the vignette. Omitting IV magnesium sulfate in refractory acute severe asthma."
+        },
+        {
+          "letter": "D",
+          "text": "Give IV beta-blockers to slow tachycardia",
+          "why": "Give IV beta-blockers to slow tachycardia is not supported by the vignette. Omitting IV magnesium sulfate in refractory acute severe asthma."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Omitting IV magnesium sulfate in refractory acute severe asthma.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0306",
+      "sourceId": "plab-006",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 70-year-old man wakes up at 7:00 AM with dense right hemiparesis and aphasia. He was last seen well at 11:00 PM the night before. Non-contrast CT head shows no hemorrhage. BP is 172/94 mmHg. What is the most appropriate immediate action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Administer IV alteplase immediately without further imaging",
+          "why": "Administer IV alteplase immediately without further imaging is not supported by the vignette. Using wake-up time (7 AM) instead of 'last seen well' (11 PM) as time zero."
+        },
+        {
+          "letter": "B",
+          "text": "Do NOT give standard thrombolysis based on wake-up time alone; assess for thrombectomy/advanced imaging and give aspirin 300 mg if excluded from thrombolysis",
+          "why": "Time of onset is 'last seen well' (11:00 PM = 8 hours ago), exceeding the standard 4.5-hour IV alteplase window. Urgent CT angiogram evaluates suitability for mechanical thrombectomy (or perfusion-guided wake-up thrombolysis). Otherwise, give aspirin 300 mg and avoid aggressive BP lowering unless >220/120 mmHg."
+        },
+        {
+          "letter": "C",
+          "text": "Lower BP aggressively to 110/70 mmHg within 15 minutes",
+          "why": "Lower BP aggressively to 110/70 mmHg within 15 minutes is not supported by the vignette. Using wake-up time (7 AM) instead of 'last seen well' (11 PM) as time zero."
+        },
+        {
+          "letter": "D",
+          "text": "Start therapeutic LMWH immediately",
+          "why": "Start therapeutic LMWH immediately is not supported by the vignette. Using wake-up time (7 AM) instead of 'last seen well' (11 PM) as time zero."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Using wake-up time (7 AM) instead of 'last seen well' (11 PM) as time zero.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0307",
+      "sourceId": "plab-007",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 58-year-old man with type 2 diabetes on metformin presents with eGFR 26 mL/min/1.73m2 following an AKI recovery. What is the safest NICE-aligned medication adjustment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Double the metformin dose for better glycemic control",
+          "why": "Double the metformin dose for better glycemic control is not supported by the vignette. Continuing metformin below the hard eGFR < 30 threshold."
+        },
+        {
+          "letter": "B",
+          "text": "Stop metformin immediately (eGFR < 30) to prevent lactic acidosis",
+          "why": "Per NICE guidelines, review metformin dose when eGFR < 45 mL/min/1.73m2 and STOP metformin completely when eGFR < 30 mL/min/1.73m2 due to risk of metformin-associated lactic acidosis (MALA)."
+        },
+        {
+          "letter": "C",
+          "text": "Add high-dose ibuprofen for joint pain",
+          "why": "Add high-dose ibuprofen for joint pain is not supported by the vignette. Continuing metformin below the hard eGFR < 30 threshold."
+        },
+        {
+          "letter": "D",
+          "text": "Ignore eGFR if HbA1c is < 53 mmol/mol",
+          "why": "Ignore eGFR if HbA1c is < 53 mmol/mol is not supported by the vignette. Continuing metformin below the hard eGFR < 30 threshold."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Continuing metformin below the hard eGFR < 30 threshold.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0308",
+      "sourceId": "plab-008",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 63-year-old man presents with 4 weeks of painless obstructive jaundice, dark urine, pale stools, and unintentional weight loss. Abdominal ultrasound shows dilated intra- and extrahepatic bile ducts with no gallstones. What is the next best step per NICE guidelines?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Routine 6-month repeat ultrasound",
+          "why": "Routine 6-month repeat ultrasound is not supported by the vignette. Missing the NICE 2-week wait cancer referral criterion for painless jaundice."
+        },
+        {
+          "letter": "B",
+          "text": "Urgent 2-week wait (Two Week Wait) referral / CT pancreas protocol for suspected pancreatic cancer",
+          "why": "Painless obstructive jaundice in a patient aged >=40 warrants an urgent direct-access CT scan / 2-week wait cancer pathway referral to exclude pancreatic head adenocarcinoma or cholangiocarcinoma."
+        },
+        {
+          "letter": "C",
+          "text": "Oral PPI trial for 8 weeks",
+          "why": "Oral PPI trial for 8 weeks is not supported by the vignette. Missing the NICE 2-week wait cancer referral criterion for painless jaundice."
+        },
+        {
+          "letter": "D",
+          "text": "Discharge with lifestyle advice",
+          "why": "Discharge with lifestyle advice is not supported by the vignette. Missing the NICE 2-week wait cancer referral criterion for painless jaundice."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Missing the NICE 2-week wait cancer referral criterion for painless jaundice.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0309",
+      "sourceId": "plab-009",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics",
+      "stem": "A Rhesus-negative primigravida at 12 weeks gestation presents with light vaginal bleeding and an ultrasound confirming a threatened miscarriage (viable intrauterine fetus). Per NICE/RCOG guidelines, when is anti-D immunoglobulin indicated?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Only if heavy or repeated bleeding occurs, or if >=12 weeks gestation depending on local threshold",
+          "why": "Per UK NICE/RCOG guidelines, RhD-negative women with vaginal bleeding after 12+0 weeks gestation (or heavy/repeated/painful bleeding <12 weeks) require anti-D immunoglobulin within 72 hours of the sensitizing event."
+        },
+        {
+          "letter": "B",
+          "text": "Never under any circumstances before 34 weeks",
+          "why": "Never under any circumstances before 34 weeks is not supported by the vignette. Giving anti-D after 72 hours or forgetting it at >=12 weeks with threatened miscarriage."
+        },
+        {
+          "letter": "C",
+          "text": "Only if the mother is Rhesus-positive",
+          "why": "Only if the mother is Rhesus-positive is not supported by the vignette. Giving anti-D after 72 hours or forgetting it at >=12 weeks with threatened miscarriage."
+        },
+        {
+          "letter": "D",
+          "text": "Routinely at every prenatal visit regardless of bleeding",
+          "why": "Routinely at every prenatal visit regardless of bleeding is not supported by the vignette. Giving anti-D after 72 hours or forgetting it at >=12 weeks with threatened miscarriage."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving anti-D after 72 hours or forgetting it at >=12 weeks with threatened miscarriage.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0310",
+      "sourceId": "plab-010",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A 7-year-old boy presents with 5 days of fever (39.5°C), bilateral non-purulent conjunctivitis, cracked red lips, strawberry tongue, polymorphous rash, and cervical lymphadenopathy. Which complication requires urgent cardiology follow-up and echocardiogram?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Coronary artery aneurysms",
+          "why": "Kawasaki disease (fever >=5 days + 4/5 mucocutaneous criteria) risks coronary artery aneurysms. Immediate high-dose IVIG and high-dose aspirin within 10 days of fever onset significantly reduce aneurysm risk."
+        },
+        {
+          "letter": "B",
+          "text": "Rheumatic mitral stenosis",
+          "why": "Rheumatic mitral stenosis is not supported by the vignette. Withholding aspirin in Kawasaki disease due to general pediatric Reye syndrome rules (Kawasaki is the classic exception)."
+        },
+        {
+          "letter": "C",
+          "text": "Hypertrophic obstructive cardiomyopathy",
+          "why": "Hypertrophic obstructive cardiomyopathy is not supported by the vignette. Withholding aspirin in Kawasaki disease due to general pediatric Reye syndrome rules (Kawasaki is the classic exception)."
+        },
+        {
+          "letter": "D",
+          "text": "Aortic coarctation",
+          "why": "Aortic coarctation is not supported by the vignette. Withholding aspirin in Kawasaki disease due to general pediatric Reye syndrome rules (Kawasaki is the classic exception)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Withholding aspirin in Kawasaki disease due to general pediatric Reye syndrome rules (Kawasaki is the classic exception).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0311",
+      "sourceId": "plab-011",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology & Prescribing",
+      "stem": "An 82-year-old man on ramipril, bendroflumethiazide, and naproxen presents with dehydration from gastroenteritis and acutely rising creatinine. This high-risk drug combination is known in UK primary care as the 'triple whammy' because it impairs:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Afferent arteriolar dilation (NSAID) and efferent arteriolar constriction (ACEi) plus hypovolemia (diuretic)",
+          "why": "NSAIDs block prostaglandin-mediated afferent arteriolar dilation; ACE inhibitors block angiotensin II-mediated efferent arteriolar constriction; diuretics reduce intravascular volume—together causing a steep drop in GFR and acute kidney injury."
+        },
+        {
+          "letter": "B",
+          "text": "Hepatic phase II glucuronidation",
+          "why": "Hepatic phase II glucuronidation is not supported by the vignette. Stopping only the NSAID while forgetting 'sick day rules' for ACEi and diuretics during acute dehydrating illness."
+        },
+        {
+          "letter": "C",
+          "text": "Gastrointestinal mucosal barrier only",
+          "why": "Gastrointestinal mucosal barrier only is not supported by the vignette. Stopping only the NSAID while forgetting 'sick day rules' for ACEi and diuretics during acute dehydrating illness."
+        },
+        {
+          "letter": "D",
+          "text": "Thyroid hormone synthesis",
+          "why": "Thyroid hormone synthesis is not supported by the vignette. Stopping only the NSAID while forgetting 'sick day rules' for ACEi and diuretics during acute dehydrating illness."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Stopping only the NSAID while forgetting 'sick day rules' for ACEi and diuretics during acute dehydrating illness.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0312",
+      "sourceId": "plab-012",
+      "specialty": "Emergency & ICU",
+      "topic": "Acute Medicine",
+      "stem": "A 45-year-old man presents with a witnessed anaphylactic reaction after a bee sting: stridor, wheeze, BP 74/40 mmHg, and urticaria. What is the correct immediate dose, concentration, and route of adrenaline (epinephrine) for an adult per Resuscitation Council UK?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "0.5 mL of 1:1,000 (500 micrograms) intramuscularly (IM) into anterolateral thigh",
+          "why": "Resuscitation Council UK guidelines mandate immediate IM adrenaline 500 micrograms (0.5 mL of 1:1,000) into the anterolateral mid-thigh for adults, repeated every 5 minutes if needed. Antihistamines/steroids are secondary adjuncts and must never delay adrenaline."
+        },
+        {
+          "letter": "B",
+          "text": "5 mL of 1:10,000 intravenously as first line",
+          "why": "5 mL of 1:10,000 intravenously as first line is not supported by the vignette. Using IV 1:1,000 adrenaline (causes fatal arrhythmia) or delaying adrenaline for antihistamines."
+        },
+        {
+          "letter": "C",
+          "text": "0.5 mL of 1:1,000 orally",
+          "why": "0.5 mL of 1:1,000 orally is not supported by the vignette. Using IV 1:1,000 adrenaline (causes fatal arrhythmia) or delaying adrenaline for antihistamines."
+        },
+        {
+          "letter": "D",
+          "text": "10 mg IV chlorphenamine before adrenaline",
+          "why": "10 mg IV chlorphenamine before adrenaline is not supported by the vignette. Using IV 1:1,000 adrenaline (causes fatal arrhythmia) or delaying adrenaline for antihistamines."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Using IV 1:1,000 adrenaline (causes fatal arrhythmia) or delaying adrenaline for antihistamines.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "3-0313",
+      "sourceId": "plab-013",
+      "specialty": "Neurology",
+      "topic": "Psychiatry",
+      "stem": "A 38-year-old man with schizophrenia on clozapine for 4 months presents with a sore throat and fever of 38.6°C. Full blood count shows WBC 2.1 x 10^9/L and neutrophils 0.8 x 10^9/L (Red result). What is the mandatory immediate action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Stop clozapine immediately, arrange urgent hematology/medical review, and do NOT rechallenge without specialist approval",
+          "why": "A Red result on clozapine monitoring (WBC <3.0 or neutrophils <1.5 x 10^9/L) signals potentially fatal agranulocytosis. Clozapine MUST be stopped immediately with urgent medical assessment for neutropenic sepsis."
+        },
+        {
+          "letter": "B",
+          "text": "Continue clozapine and recheck FBC in 4 weeks",
+          "why": "Continue clozapine and recheck FBC in 4 weeks is not supported by the vignette. Continuing clozapine pending a repeat routine clinic blood test."
+        },
+        {
+          "letter": "C",
+          "text": "Double clozapine dose",
+          "why": "Double clozapine dose is not supported by the vignette. Continuing clozapine pending a repeat routine clinic blood test."
+        },
+        {
+          "letter": "D",
+          "text": "Give oral paracetamol and discharge",
+          "why": "Give oral paracetamol and discharge is not supported by the vignette. Continuing clozapine pending a repeat routine clinic blood test."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Continuing clozapine pending a repeat routine clinic blood test.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }  ],
+  "questionCount": 290
 }

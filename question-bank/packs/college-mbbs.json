@@ -9134,6 +9134,486 @@
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
       "reviewStatus": "Cardiora Bank • accuracy under review"
     }
-  ],
-  "questionCount": 234
+,
+    {
+      "id": "1-0235",
+      "sourceId": "mbbs-002",
+      "specialty": "OB/GYN",
+      "topic": "Obstetrics & Gynecology",
+      "stem": "A 29-year-old primigravida at 34 weeks gestation presents with BP 168/112 mmHg, headache, RUQ pain, and blurred vision. Labs: platelets 62 x 10^9/L, AST 240 U/L, LDH 980 U/L, urine PCR 90 mg/mmol. After IV labetalol and magnesium sulfate, what is the definitive management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Expectant management until 37 weeks with weekly CTG",
+          "why": "Expectant management until 37 weeks with weekly CTG is not supported by the vignette. Delaying delivery to 37 weeks in the presence of maternal thrombocytopenia and hepatic involvement."
+        },
+        {
+          "letter": "B",
+          "text": "Stabilize hemodynamics and proceed to prompt delivery",
+          "why": "HELLP syndrome (Hemolysis, Elevated Liver enzymes, Low Platelets) is a severe form of pre-eclampsia. After maternal stabilization (BP control, MgSO4 for seizure prophylaxis), prompt delivery is the only definitive cure regardless of gestational age."
+        },
+        {
+          "letter": "C",
+          "text": "Administer oral nifedipine and discharge for home BP monitoring",
+          "why": "Administer oral nifedipine and discharge for home BP monitoring is not supported by the vignette. Delaying delivery to 37 weeks in the presence of maternal thrombocytopenia and hepatic involvement."
+        },
+        {
+          "letter": "D",
+          "text": "High-dose intravenous methylprednisolone alone",
+          "why": "High-dose intravenous methylprednisolone alone is not supported by the vignette. Delaying delivery to 37 weeks in the presence of maternal thrombocytopenia and hepatic involvement."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Delaying delivery to 37 weeks in the presence of maternal thrombocytopenia and hepatic involvement.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0236",
+      "sourceId": "mbbs-003",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A 3-week-old male infant presents with non-bilious projectile vomiting immediately after feeds, visible gastric peristalsis, and a palpable olive-shaped mass in the epigastrium. Which arterial blood gas and electrolyte pattern is most classic?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hyperchloremic, hyperkalemic metabolic acidosis",
+          "why": "Hyperchloremic, hyperkalemic metabolic acidosis is not supported by the vignette. Rushing directly to surgery before correcting hypochloremic metabolic alkalosis."
+        },
+        {
+          "letter": "B",
+          "text": "Hypochloremic, hypokalemic metabolic alkalosis",
+          "why": "Hypertrophic pyloric stenosis causes persistent vomiting of gastric HCl, producing a classic hypochloremic, hypokalemic metabolic alkalosis. Fluid/electrolyte resuscitation MUST precede surgical pyloromyotomy."
+        },
+        {
+          "letter": "C",
+          "text": "Normal anion gap metabolic acidosis with hypernatremia",
+          "why": "Normal anion gap metabolic acidosis with hypernatremia is not supported by the vignette. Rushing directly to surgery before correcting hypochloremic metabolic alkalosis."
+        },
+        {
+          "letter": "D",
+          "text": "Respiratory acidosis with compensatory hyperbicarbonatemia",
+          "why": "Respiratory acidosis with compensatory hyperbicarbonatemia is not supported by the vignette. Rushing directly to surgery before correcting hypochloremic metabolic alkalosis."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Rushing directly to surgery before correcting hypochloremic metabolic alkalosis.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0237",
+      "sourceId": "mbbs-004",
+      "specialty": "Surgery",
+      "topic": "General Surgery",
+      "stem": "A 62-year-old man presents with acute severe epigastric pain radiating to the back, amylase 1,400 U/L, and Cullen sign. Which parameter is NOT part of the classic Ranson criteria at admission for non-gallstone acute pancreatitis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Age > 55 years",
+          "why": "Age > 55 years is not supported by the vignette. Assuming higher serum amylase levels automatically indicate more severe necrotizing pancreatitis."
+        },
+        {
+          "letter": "B",
+          "text": "WBC > 16,000/mm3",
+          "why": "WBC > 16,000/mm3 is not supported by the vignette. Assuming higher serum amylase levels automatically indicate more severe necrotizing pancreatitis."
+        },
+        {
+          "letter": "C",
+          "text": "Serum amylase > 1,000 U/L",
+          "why": "Serum amylase confirms the diagnosis of acute pancreatitis but does NOT correlate with severity and is NOT part of Ranson criteria (Admission: Age >55, WBC >16k, Glucose >200, LDH >350, AST >250)."
+        },
+        {
+          "letter": "D",
+          "text": "LDH > 350 IU/L",
+          "why": "LDH > 350 IU/L is not supported by the vignette. Assuming higher serum amylase levels automatically indicate more severe necrotizing pancreatitis."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Assuming higher serum amylase levels automatically indicate more severe necrotizing pancreatitis.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0238",
+      "sourceId": "mbbs-005",
+      "specialty": "Surgery",
+      "topic": "Anatomy",
+      "stem": "A patient sustains a midshaft humerus fracture and develops wrist drop with inability to extend the fingers at the MCP joints. Sensory loss is found over the first dorsal web space. Which artery runs directly alongside the injured nerve in the spiral groove?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Superior ulnar collateral artery",
+          "why": "Superior ulnar collateral artery is not supported by the vignette. Confusing midshaft humerus (radial nerve + profunda brachii) with surgical neck (axillary nerve + posterior circumflex humeral)."
+        },
+        {
+          "letter": "B",
+          "text": "Profunda brachii (deep brachial) artery",
+          "why": "The radial nerve travels with the profunda brachii artery in the radial (spiral) groove of the posterior humerus. Midshaft fractures endanger both structures."
+        },
+        {
+          "letter": "C",
+          "text": "Anterior circumflex humeral artery",
+          "why": "Anterior circumflex humeral artery is not supported by the vignette. Confusing midshaft humerus (radial nerve + profunda brachii) with surgical neck (axillary nerve + posterior circumflex humeral)."
+        },
+        {
+          "letter": "D",
+          "text": "Radial recurrent artery",
+          "why": "Radial recurrent artery is not supported by the vignette. Confusing midshaft humerus (radial nerve + profunda brachii) with surgical neck (axillary nerve + posterior circumflex humeral)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing midshaft humerus (radial nerve + profunda brachii) with surgical neck (axillary nerve + posterior circumflex humeral).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0239",
+      "sourceId": "mbbs-006",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 60-year-old man presents with crushing central chest pain for 2 hours. ECG shows ST elevation in leads II, III, and aVF, with ST depression in V1–V3. Before administering nitrates, which additional ECG leads must be obtained to avoid catastrophic hypotension?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Posterior leads V7–V9 and right-sided lead V4R",
+          "why": "Inferior STEMI (II, III, aVF) frequently accompanies right ventricular infarction (diagnosed on right-sided V4R) or posterior STEMI (ST depression in V1–V3; V7–V9). RV infarction is preload-dependent, making nitrates contraindicated."
+        },
+        {
+          "letter": "B",
+          "text": "High lateral leads only",
+          "why": "High lateral leads only is not supported by the vignette. Giving sublingual GTN reflexively to inferior STEMI patients without checking V4R for RV infarction."
+        },
+        {
+          "letter": "C",
+          "text": "Lewis lead only",
+          "why": "Lewis lead only is not supported by the vignette. Giving sublingual GTN reflexively to inferior STEMI patients without checking V4R for RV infarction."
+        },
+        {
+          "letter": "D",
+          "text": "No extra leads are required",
+          "why": "No extra leads are required is not supported by the vignette. Giving sublingual GTN reflexively to inferior STEMI patients without checking V4R for RV infarction."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving sublingual GTN reflexively to inferior STEMI patients without checking V4R for RV infarction.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0240",
+      "sourceId": "mbbs-007",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 55-year-old man with cirrhosis and ascites develops fever and diffuse abdominal tenderness. Diagnostic paracentesis shows 320 polymorphonuclear leukocytes (PMNs)/mm3. What is the correct immediate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wait for ascitic culture results before giving antibiotics",
+          "why": "Wait for ascitic culture results before giving antibiotics is not supported by the vignette. Withholding antibiotics for negative initial Gram stain or pending culture results."
+        },
+        {
+          "letter": "B",
+          "text": "Start empirical IV third-generation cephalosporin (e.g., cefotaxime) plus IV albumin",
+          "why": "Spontaneous bacterial peritonitis (SBP) is diagnosed when ascitic PMN >= 250/mm3. Immediate empirical IV cefotaxime (or ceftriaxone) plus IV albumin (to reduce hepatorenal syndrome and mortality) is indicated without waiting for cultures."
+        },
+        {
+          "letter": "C",
+          "text": "Perform emergency exploratory laparotomy",
+          "why": "Perform emergency exploratory laparotomy is not supported by the vignette. Withholding antibiotics for negative initial Gram stain or pending culture results."
+        },
+        {
+          "letter": "D",
+          "text": "Give oral furosemide only",
+          "why": "Give oral furosemide only is not supported by the vignette. Withholding antibiotics for negative initial Gram stain or pending culture results."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Withholding antibiotics for negative initial Gram stain or pending culture results.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0241",
+      "sourceId": "mbbs-008",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 19-year-old woman with type 1 diabetes presents with DKA (glucose 480 mg/dL, pH 7.12, HCO3- 9 mEq/L, K+ 3.1 mEq/L). What is the most critical initial adjustment before starting her intravenous insulin infusion?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start double-dose IV insulin immediately to clear ketones faster",
+          "why": "Start double-dose IV insulin immediately to clear ketones faster is not supported by the vignette. Starting insulin before checking or correcting severe hypokalemia (<3.3 mEq/L)."
+        },
+        {
+          "letter": "B",
+          "text": "Replete IV potassium and fluids first; hold insulin until K+ >= 3.3 mEq/L",
+          "why": "Insulin drives K+ intracellularly. Starting insulin when serum K+ < 3.3 mEq/L risks fatal hypokalemic arrhythmias. Fluid resuscitation and IV potassium replacement come first."
+        },
+        {
+          "letter": "C",
+          "text": "Administer rapid IV sodium bicarbonate bolus",
+          "why": "Administer rapid IV sodium bicarbonate bolus is not supported by the vignette. Starting insulin before checking or correcting severe hypokalemia (<3.3 mEq/L)."
+        },
+        {
+          "letter": "D",
+          "text": "Restrict IV fluids to prevent cerebral edema",
+          "why": "Restrict IV fluids to prevent cerebral edema is not supported by the vignette. Starting insulin before checking or correcting severe hypokalemia (<3.3 mEq/L)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Starting insulin before checking or correcting severe hypokalemia (<3.3 mEq/L).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0242",
+      "sourceId": "mbbs-009",
+      "specialty": "Surgery",
+      "topic": "Orthopedics",
+      "stem": "Six hours after internal fixation of a closed tibial shaft fracture, a 28-year-old man develops excruciating pain out of proportion to examination, worse with passive toe stretch. Pulses are still palpable. What is the immediate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Elevate the leg above heart level and apply a tight ice wrap",
+          "why": "Elevate the leg above heart level and apply a tight ice wrap is not supported by the vignette. Relying on palpable distal pulses to rule out compartment syndrome."
+        },
+        {
+          "letter": "B",
+          "text": "Remove all circumferential dressings/casts and arrange urgent surgical fasciotomy",
+          "why": "Acute compartment syndrome is a clinical emergency; pain on passive stretch is the earliest and most sensitive sign. Absent pulses are a LATE sign. Remove constrictive casts/dressings immediately, keep limb at heart level (not elevated), and proceed to urgent fasciotomy."
+        },
+        {
+          "letter": "C",
+          "text": "Reassure because palpable pulses rule out compartment syndrome",
+          "why": "Reassure because palpable pulses rule out compartment syndrome is not supported by the vignette. Relying on palpable distal pulses to rule out compartment syndrome."
+        },
+        {
+          "letter": "D",
+          "text": "Increase PCA morphine dose and reassess in 12 hours",
+          "why": "Increase PCA morphine dose and reassess in 12 hours is not supported by the vignette. Relying on palpable distal pulses to rule out compartment syndrome."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Relying on palpable distal pulses to rule out compartment syndrome.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0243",
+      "sourceId": "mbbs-010",
+      "specialty": "Neurology",
+      "topic": "Psychiatry",
+      "stem": "A 32-year-old man started on haloperidol 5 days ago presents with fever (40.1°C), severe lead-pipe rigidity, autonomic instability, and altered mental status. Creatine kinase is 18,000 U/L. Which feature best distinguishes this from serotonin syndrome?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hyperreflexia and inducible clonus",
+          "why": "Hyperreflexia and inducible clonus is not supported by the vignette. Mixing up lead-pipe rigidity (NMS) with lower-extremity clonus/hyperreflexia (serotonin syndrome)."
+        },
+        {
+          "letter": "B",
+          "text": "Lead-pipe rigidity and bradyreflexia",
+          "why": "Neuroleptic malignant syndrome (NMS) causes lead-pipe rigidity, bradyreflexia, and develops over days to weeks after dopamine blockade. Serotonin syndrome presents rapidly (<24h) with hyperreflexia, clonus, and hyperactive bowel sounds."
+        },
+        {
+          "letter": "C",
+          "text": "Mydriasis and hyperactive bowel sounds",
+          "why": "Mydriasis and hyperactive bowel sounds is not supported by the vignette. Mixing up lead-pipe rigidity (NMS) with lower-extremity clonus/hyperreflexia (serotonin syndrome)."
+        },
+        {
+          "letter": "D",
+          "text": "Onset strictly within 2 hours of a single dose",
+          "why": "Onset strictly within 2 hours of a single dose is not supported by the vignette. Mixing up lead-pipe rigidity (NMS) with lower-extremity clonus/hyperreflexia (serotonin syndrome)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Mixing up lead-pipe rigidity (NMS) with lower-extremity clonus/hyperreflexia (serotonin syndrome).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0244",
+      "sourceId": "mbbs-011",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease",
+      "stem": "A 26-year-old student returns from sub-Saharan Africa with fever, headache, and altered consciousness. Thick and thin blood films confirm Plasmodium falciparum with 8% parasitemia. What is the first-line treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral chloroquine",
+          "why": "Oral chloroquine is not supported by the vignette. Using chloroquine for P. falciparum from sub-Saharan Africa where chloroquine resistance is widespread."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous artesunate",
+          "why": "Severe falciparum malaria (altered consciousness, parasitemia >2%–5%) requires immediate IV artesunate (superior survival vs IV quinine), followed by an oral artemisinin-based combination therapy once able to tolerate oral intake."
+        },
+        {
+          "letter": "C",
+          "text": "Oral doxycycline monotherapy",
+          "why": "Oral doxycycline monotherapy is not supported by the vignette. Using chloroquine for P. falciparum from sub-Saharan Africa where chloroquine resistance is widespread."
+        },
+        {
+          "letter": "D",
+          "text": "Oral primaquine alone",
+          "why": "Oral primaquine alone is not supported by the vignette. Using chloroquine for P. falciparum from sub-Saharan Africa where chloroquine resistance is widespread."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Using chloroquine for P. falciparum from sub-Saharan Africa where chloroquine resistance is widespread.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0245",
+      "sourceId": "mbbs-012",
+      "specialty": "Surgery",
+      "topic": "Ophthalmology",
+      "stem": "A 66-year-old hypermetropic woman develops sudden severe unilateral eye pain, blurred vision, halos around lights, and vomiting. The eye is red with a fixed mid-dilated pupil and firm globe. What is the mechanism?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Posterior uveitis with hypopyon",
+          "why": "Posterior uveitis with hypopyon is not supported by the vignette. Giving mydriatic drops (e.g., tropicamide) to examine the fundus, which acutely worsens angle closure."
+        },
+        {
+          "letter": "B",
+          "text": "Pupillary block causing acute angle-closure glaucoma",
+          "why": "Acute angle-closure glaucoma occurs when pupillary block traps aqueous humor behind the iris, bowing it forward to occlude the trabecular meshwork. Treatment lowers IOP rapidly (acetazolamide, topical beta-blocker, pilocarpine once IOP drops) followed by laser peripheral iridotomy."
+        },
+        {
+          "letter": "C",
+          "text": "Central retinal artery occlusion",
+          "why": "Central retinal artery occlusion is not supported by the vignette. Giving mydriatic drops (e.g., tropicamide) to examine the fundus, which acutely worsens angle closure."
+        },
+        {
+          "letter": "D",
+          "text": "Optic neuritis",
+          "why": "Optic neuritis is not supported by the vignette. Giving mydriatic drops (e.g., tropicamide) to examine the fundus, which acutely worsens angle closure."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Giving mydriatic drops (e.g., tropicamide) to examine the fundus, which acutely worsens angle closure.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "1-0246",
+      "sourceId": "mbbs-013",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics",
+      "stem": "A 5-year-old boy develops a painless limp and knee pain on the right side. Examination shows limited abduction and internal rotation of the right hip. X-ray shows flattening and sclerosis of the right femoral epiphysis. What is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Slipped capital femoral epiphysis (SCFE)",
+          "why": "Slipped capital femoral epiphysis (SCFE) is not supported by the vignette. Confusing Perthes (4–8 years, AVN) with SCFE (adolescent, posterior displacement on frog-leg lateral X-ray)."
+        },
+        {
+          "letter": "B",
+          "text": "Legg-Calvé-Perthes disease",
+          "why": "Legg-Calvé-Perthes disease is idiopathic avascular necrosis of the femoral head, typically affecting boys aged 4–8 years. SCFE classically affects obese adolescents (10–15 years)."
+        },
+        {
+          "letter": "C",
+          "text": "Septic arthritis",
+          "why": "Septic arthritis is not supported by the vignette. Confusing Perthes (4–8 years, AVN) with SCFE (adolescent, posterior displacement on frog-leg lateral X-ray)."
+        },
+        {
+          "letter": "D",
+          "text": "Transient synovitis",
+          "why": "Transient synovitis is not supported by the vignette. Confusing Perthes (4–8 years, AVN) with SCFE (adolescent, posterior displacement on frog-leg lateral X-ray)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing Perthes (4–8 years, AVN) with SCFE (adolescent, posterior displacement on frog-leg lateral X-ray).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }  ],
+  "questionCount": 246
 }

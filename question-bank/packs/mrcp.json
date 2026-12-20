@@ -5914,6 +5914,526 @@
       "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
       "reviewStatus":"Cardiora Bank • accuracy under review"
     }
-  ],
-  "questionCount": 154
+,
+    {
+      "id": "4-0155",
+      "sourceId": "mrcp-002",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 68-year-old man with severe aortic stenosis develops syncope on exertion. ECG shows voltage criteria for LVH. Echocardiogram demonstrates aortic valve area 0.7 cm2 and mean gradient 48 mmHg. Which bedside maneuver decreases the intensity of his systolic murmur?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Passive leg raising",
+          "why": "Passive leg raising is not supported by the vignette. Confusing fixed valvular AS (murmur softens with Valsalva) with dynamic LVOT obstruction in HOCM (murmur gets louder with Valsalva)."
+        },
+        {
+          "letter": "B",
+          "text": "Squatting from standing",
+          "why": "Squatting from standing is not supported by the vignette. Confusing fixed valvular AS (murmur softens with Valsalva) with dynamic LVOT obstruction in HOCM (murmur gets louder with Valsalva)."
+        },
+        {
+          "letter": "C",
+          "text": "Valsalva maneuver (strain phase)",
+          "why": "Valsalva strain phase decreases venous return (preload), reducing stroke volume across the fixed stenotic aortic valve and decreasing the murmur intensity. Unlike HOCM or MVP, aortic stenosis murmur softens during Valsalva."
+        },
+        {
+          "letter": "D",
+          "text": "Inspiration",
+          "why": "Inspiration is not supported by the vignette. Confusing fixed valvular AS (murmur softens with Valsalva) with dynamic LVOT obstruction in HOCM (murmur gets louder with Valsalva)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Confusing fixed valvular AS (murmur softens with Valsalva) with dynamic LVOT obstruction in HOCM (murmur gets louder with Valsalva).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0156",
+      "sourceId": "mrcp-003",
+      "specialty": "Nephrology",
+      "topic": "Nephrology",
+      "stem": "A 52-year-old woman with systemic lupus erythematosus presents with frothy urine and edema. Serum creatinine is 1.1 mg/dL, albumin is 2.1 g/dL, urine protein/creatinine ratio is 6.8 g/g, and anti-dsDNA is normal. Complement C3 and C4 are normal. Which renal biopsy class is most likely?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Class II mesangial proliferative",
+          "why": "Class II mesangial proliferative is not supported by the vignette. Assuming all lupus nephritis flares must show hypocomplementemia and high anti-dsDNA (true for Class III/IV, often absent in Class V)."
+        },
+        {
+          "letter": "B",
+          "text": "Class III focal proliferative",
+          "why": "Class III focal proliferative is not supported by the vignette. Assuming all lupus nephritis flares must show hypocomplementemia and high anti-dsDNA (true for Class III/IV, often absent in Class V)."
+        },
+        {
+          "letter": "C",
+          "text": "Class IV diffuse proliferative",
+          "why": "Class IV diffuse proliferative is not supported by the vignette. Assuming all lupus nephritis flares must show hypocomplementemia and high anti-dsDNA (true for Class III/IV, often absent in Class V)."
+        },
+        {
+          "letter": "D",
+          "text": "Class V membranous lupus nephritis",
+          "why": "Pure nephrotic syndrome with preserved renal function, normal C3/C4, and normal anti-dsDNA in SLE strongly favors Class V (membranous) lupus nephritis, characterized by subepithelial immune complex deposits."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option D is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "D",
+      "pearl": "Assuming all lupus nephritis flares must show hypocomplementemia and high anti-dsDNA (true for Class III/IV, often absent in Class V).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0157",
+      "sourceId": "mrcp-004",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 38-year-old man with ulcerative colitis develops progressive cholestatic liver biochemistry (ALP 480 U/L, GGT 390 U/L, bilirubin 28 umol/L). AMA is negative, p-ANCA is positive. MRCP shows multifocal stricturing and dilatation of intra- and extrahepatic bile ducts. Which malignancy surveillance is specifically indicated at diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Annual colonoscopy due to markedly increased colorectal cancer risk",
+          "why": "Primary sclerosing cholangitis (PSC) strongly associates with UC and dramatically elevates colorectal cancer risk (as well as cholangiocarcinoma and gallbladder carcinoma). Annual colonoscopy surveillance is recommended immediately upon diagnosis of PSC with IBD."
+        },
+        {
+          "letter": "B",
+          "text": "Annual gastroscopy for gastric adenocarcinoma",
+          "why": "Annual gastroscopy for gastric adenocarcinoma is not supported by the vignette. Delaying colonoscopy to the standard 8–10 year UC onset mark rather than starting annually immediately on PSC diagnosis."
+        },
+        {
+          "letter": "C",
+          "text": "Biennial low-dose chest CT",
+          "why": "Biennial low-dose chest CT is not supported by the vignette. Delaying colonoscopy to the standard 8–10 year UC onset mark rather than starting annually immediately on PSC diagnosis."
+        },
+        {
+          "letter": "D",
+          "text": "No surveillance until bilirubin exceeds 100 umol/L",
+          "why": "No surveillance until bilirubin exceeds 100 umol/L is not supported by the vignette. Delaying colonoscopy to the standard 8–10 year UC onset mark rather than starting annually immediately on PSC diagnosis."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Delaying colonoscopy to the standard 8–10 year UC onset mark rather than starting annually immediately on PSC diagnosis.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0158",
+      "sourceId": "mrcp-005",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 61-year-old woman presents with polyuria and polydipsia. Paired labs: serum Na+ 149 mmol/L, serum osmolality 312 mOsm/kg, urine osmolality 120 mOsm/kg. After intranasal desmopressin, urine osmolality rises to 132 mOsm/kg. Which electrolyte disturbance is a classic reversible cause of this pattern?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hyponatremia",
+          "why": "Hyponatremia is not supported by the vignette. Misdiagnosing nephrogenic DI as cranial DI despite a <10% rise in urine osmolality post-DDAVP."
+        },
+        {
+          "letter": "B",
+          "text": "Hypocalcemia",
+          "why": "Hypocalcemia is not supported by the vignette. Misdiagnosing nephrogenic DI as cranial DI despite a <10% rise in urine osmolality post-DDAVP."
+        },
+        {
+          "letter": "C",
+          "text": "Hypercalcemia or severe hypokalemia",
+          "why": "Failure of urine osmolality to rise by >50% after desmopressin indicates nephrogenic diabetes insipidus. Reversible metabolic causes include hypercalcemia (activates calcium-sensing receptor, downregulating AQP2) and severe hypokalemia, alongside lithium therapy."
+        },
+        {
+          "letter": "D",
+          "text": "Hypomagnesemia alone",
+          "why": "Hypomagnesemia alone is not supported by the vignette. Misdiagnosing nephrogenic DI as cranial DI despite a <10% rise in urine osmolality post-DDAVP."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Misdiagnosing nephrogenic DI as cranial DI despite a <10% rise in urine osmolality post-DDAVP.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0159",
+      "sourceId": "mrcp-006",
+      "specialty": "Rheumatology",
+      "topic": "Rheumatology",
+      "stem": "A 56-year-old man presents with mononeuritis multiplex (left foot drop, right ulnar palsy), asthma, peripheral eosinophilia (4.2 x 10^9/L), and sinusitis. Which autoantibody is most specifically associated with his condition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "c-ANCA (anti-PR3)",
+          "why": "c-ANCA (anti-PR3) is not supported by the vignette. Confusing EGPA (p-ANCA/anti-MPO) with GPA (c-ANCA/anti-PR3)."
+        },
+        {
+          "letter": "B",
+          "text": "p-ANCA (anti-MPO)",
+          "why": "Eosinophilic granulomatosis with polyangiitis (EGPA / Churg-Strauss) presents with adult-onset asthma, eosinophilia, sinusitis, and mononeuritis multiplex. Approximately 30–40% are ANCA-positive, predominantly p-ANCA (anti-MPO)."
+        },
+        {
+          "letter": "C",
+          "text": "Anti-GBM",
+          "why": "Anti-GBM is not supported by the vignette. Confusing EGPA (p-ANCA/anti-MPO) with GPA (c-ANCA/anti-PR3)."
+        },
+        {
+          "letter": "D",
+          "text": "Anti-Jo-1",
+          "why": "Anti-Jo-1 is not supported by the vignette. Confusing EGPA (p-ANCA/anti-MPO) with GPA (c-ANCA/anti-PR3)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing EGPA (p-ANCA/anti-MPO) with GPA (c-ANCA/anti-PR3).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0160",
+      "sourceId": "mrcp-007",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology",
+      "stem": "A 71-year-old man presents with hyperviscosity symptoms (blurred vision, mucosal bleeding, headache). Labs show total protein 104 g/L, albumin 32 g/L, IgM paraprotein 48 g/L, and bone marrow shows lymphoplasmacytic infiltration with MYD88 L265P mutation. What is the immediate first-line treatment for his acute hyperviscosity symptoms?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent plasmapheresis",
+          "why": "Waldenström macroglobulinemia produces pentameric IgM, which stays intravascular and causes hyperviscosity syndrome. Acute symptomatic hyperviscosity requires urgent plasmapheresis before definitive systemic therapy (e.g., rituximab/ibrutinib)."
+        },
+        {
+          "letter": "B",
+          "text": "High-dose intravenous dexamethasone alone",
+          "why": "High-dose intravenous dexamethasone alone is not supported by the vignette. Giving rituximab first without plasmapheresis, which can trigger a paradoxical IgM flare and worsen hyperviscosity."
+        },
+        {
+          "letter": "C",
+          "text": "Subcutaneous erythropoietin",
+          "why": "Subcutaneous erythropoietin is not supported by the vignette. Giving rituximab first without plasmapheresis, which can trigger a paradoxical IgM flare and worsen hyperviscosity."
+        },
+        {
+          "letter": "D",
+          "text": "Oral allopurinol",
+          "why": "Oral allopurinol is not supported by the vignette. Giving rituximab first without plasmapheresis, which can trigger a paradoxical IgM flare and worsen hyperviscosity."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Giving rituximab first without plasmapheresis, which can trigger a paradoxical IgM flare and worsen hyperviscosity.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0161",
+      "sourceId": "mrcp-008",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 29-year-old woman presents with bilateral internuclear ophthalmoplegia (INO) on lateral gaze, normal convergence, and a history of transient unilateral visual loss 2 years ago. Which brainstem structure is classically affected?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Paramedian pontine reticular formation (PPRF)",
+          "why": "Paramedian pontine reticular formation (PPRF) is not supported by the vignette. Confusing INO (MLF lesion, intact convergence) with a CN III palsy (impaired convergence, ptosis/mydriasis)."
+        },
+        {
+          "letter": "B",
+          "text": "Medial longitudinal fasciculus (MLF)",
+          "why": "Bilateral INO in a young adult is pathognomonic for demyelination (multiple sclerosis) involving the medial longitudinal fasciculus (MLF). Impaired adduction of the ipsilateral eye and horizontal nystagmus of the abducting eye occur with intact convergence."
+        },
+        {
+          "letter": "C",
+          "text": "Abducens nucleus",
+          "why": "Abducens nucleus is not supported by the vignette. Confusing INO (MLF lesion, intact convergence) with a CN III palsy (impaired convergence, ptosis/mydriasis)."
+        },
+        {
+          "letter": "D",
+          "text": "Oculomotor nerve fascicle",
+          "why": "Oculomotor nerve fascicle is not supported by the vignette. Confusing INO (MLF lesion, intact convergence) with a CN III palsy (impaired convergence, ptosis/mydriasis)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing INO (MLF lesion, intact convergence) with a CN III palsy (impaired convergence, ptosis/mydriasis).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0162",
+      "sourceId": "mrcp-009",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory",
+      "stem": "A 45-year-old nonsmoker develops bilateral hilar lymphadenopathy, erythema nodosum, and migratory ankle arthralgia (Löfgren syndrome). Which feature most accurately predicts his prognosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High likelihood (>80%) of spontaneous remission without corticosteroids",
+          "why": "Löfgren syndrome is an acute presentation of sarcoidosis (BHL + erythema nodosum + polyarthralgia). It carries an excellent prognosis with spontaneous remission in over 80% of cases."
+        },
+        {
+          "letter": "B",
+          "text": "Rapid progression to pulmonary fibrosis requiring lung transplant",
+          "why": "Rapid progression to pulmonary fibrosis requiring lung transplant is not supported by the vignette. Over-treating benign acute Löfgren syndrome with systemic immunosuppression when NSAIDs/observation suffice."
+        },
+        {
+          "letter": "C",
+          "text": "Invariable requirement for lifelong methotrexate",
+          "why": "Invariable requirement for lifelong methotrexate is not supported by the vignette. Over-treating benign acute Löfgren syndrome with systemic immunosuppression when NSAIDs/observation suffice."
+        },
+        {
+          "letter": "D",
+          "text": "Strong association with small-cell lung carcinoma",
+          "why": "Strong association with small-cell lung carcinoma is not supported by the vignette. Over-treating benign acute Löfgren syndrome with systemic immunosuppression when NSAIDs/observation suffice."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Over-treating benign acute Löfgren syndrome with systemic immunosuppression when NSAIDs/observation suffice.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0163",
+      "sourceId": "mrcp-010",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease",
+      "stem": "A 36-year-old HIV-positive man (CD4 count 35 cells/uL) starts antiretroviral therapy. Three weeks later, he develops worsening fever, cervical lymphadenopathy, and expanding pulmonary infiltrates despite negative repeat cultures. What is the best initial management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediately stop all antiretroviral therapy permanently",
+          "why": "Immediately stop all antiretroviral therapy permanently is not supported by the vignette. Discontinuing ART reflexively during paradoxical IRIS."
+        },
+        {
+          "letter": "B",
+          "text": "Continue ART and treat underlying opportunistic infection; consider corticosteroids for severe inflammation",
+          "why": "This is Immune Reconstitution Inflammatory Syndrome (IRIS). Unless immediately life-threatening CNS/airway compromise mandates brief interruption, ART should be continued, the opportunistic infection treated, and corticosteroids added for severe inflammatory flares."
+        },
+        {
+          "letter": "C",
+          "text": "Switch to broad-spectrum antifungal monotherapy only",
+          "why": "Switch to broad-spectrum antifungal monotherapy only is not supported by the vignette. Discontinuing ART reflexively during paradoxical IRIS."
+        },
+        {
+          "letter": "D",
+          "text": "Initiate empirical plasmapheresis",
+          "why": "Initiate empirical plasmapheresis is not supported by the vignette. Discontinuing ART reflexively during paradoxical IRIS."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Discontinuing ART reflexively during paradoxical IRIS.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0164",
+      "sourceId": "mrcp-011",
+      "specialty": "Gastroenterology",
+      "topic": "Hepatology",
+      "stem": "A 22-year-old man presents with acute liver failure, Coombs-negative hemolytic anemia, and an inappropriately low alkaline phosphatase (ALP 28 U/L) with AST:ALT ratio > 2. Which diagnostic ratio strongly supports fulminant Wilson disease?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ALP/total bilirubin ratio < 4",
+          "why": "Fulminant Wilson disease classically presents with Coombs-negative hemolysis, low/normal ALP, and an ALP:total bilirubin ratio < 4 (along with AST:ALT > 2.2). Urgent liver transplant evaluation is required."
+        },
+        {
+          "letter": "B",
+          "text": "ALT/AST ratio > 3",
+          "why": "ALT/AST ratio > 3 is not supported by the vignette. Relying solely on ceruloplasmin in acute liver failure (ceruloplasmin is an acute-phase reactant and can be falsely normal)."
+        },
+        {
+          "letter": "C",
+          "text": "Serum ferritin > 10,000 ug/L",
+          "why": "Serum ferritin > 10,000 ug/L is not supported by the vignette. Relying solely on ceruloplasmin in acute liver failure (ceruloplasmin is an acute-phase reactant and can be falsely normal)."
+        },
+        {
+          "letter": "D",
+          "text": "Transferrin saturation > 85%",
+          "why": "Transferrin saturation > 85% is not supported by the vignette. Relying solely on ceruloplasmin in acute liver failure (ceruloplasmin is an acute-phase reactant and can be falsely normal)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Relying solely on ceruloplasmin in acute liver failure (ceruloplasmin is an acute-phase reactant and can be falsely normal).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0165",
+      "sourceId": "mrcp-012",
+      "specialty": "Rheumatology",
+      "topic": "Dermatology",
+      "stem": "A 64-year-old woman presents with tense subepidermal bullae on an erythematous base over the flexor forearms and groin. Mucous membranes are spared. Direct immunofluorescence shows linear IgG and C3 deposition along the basement membrane zone. What is the target antigen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Desmoglein 3",
+          "why": "Desmoglein 3 is not supported by the vignette. Confusing bullous pemphigoid (hemidesmosome, tense bullae) with pemphigus vulgaris (desmoglein 1/3, flaccid bullae, Nikolsky+)."
+        },
+        {
+          "letter": "B",
+          "text": "BP180 / BP230 (hemidesmosome)",
+          "why": "Bullous pemphigoid causes tense bullae, spares mucosa usually, and shows linear IgG/C3 at the basement membrane targeting hemidesmosomal antigens BP180 (collagen XVII) and BP230."
+        },
+        {
+          "letter": "C",
+          "text": "Epidermal transglutaminase",
+          "why": "Epidermal transglutaminase is not supported by the vignette. Confusing bullous pemphigoid (hemidesmosome, tense bullae) with pemphigus vulgaris (desmoglein 1/3, flaccid bullae, Nikolsky+)."
+        },
+        {
+          "letter": "D",
+          "text": "Collagen VII",
+          "why": "Collagen VII is not supported by the vignette. Confusing bullous pemphigoid (hemidesmosome, tense bullae) with pemphigus vulgaris (desmoglein 1/3, flaccid bullae, Nikolsky+)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing bullous pemphigoid (hemidesmosome, tense bullae) with pemphigus vulgaris (desmoglein 1/3, flaccid bullae, Nikolsky+).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0166",
+      "sourceId": "mrcp-013",
+      "specialty": "Cardiology",
+      "topic": "Cardiology",
+      "stem": "A 24-year-old man collapses during a football match and is resuscitated. Resting ECG shows right bundle branch block pattern with coved ST-segment elevation >2 mm in V1–V2 followed by inverted T waves. What is the most definitive therapy for secondary prevention of sudden cardiac death?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral amiodarone",
+          "why": "Oral amiodarone is not supported by the vignette. Prescribing Class Ic antiarrhythmics or beta-blockers instead of an ICD after aborted arrest in Brugada syndrome."
+        },
+        {
+          "letter": "B",
+          "text": "Implantable cardioverter-defibrillator (ICD)",
+          "why": "Type 1 Brugada pattern (coved ST elevation >=2 mm in V1–V2) with aborted cardiac arrest is a Class I indication for an implantable cardioverter-defibrillator (ICD). Sodium channel blockers (e.g., flecainide) are contraindicated."
+        },
+        {
+          "letter": "C",
+          "text": "Beta-blocker therapy",
+          "why": "Beta-blocker therapy is not supported by the vignette. Prescribing Class Ic antiarrhythmics or beta-blockers instead of an ICD after aborted arrest in Brugada syndrome."
+        },
+        {
+          "letter": "D",
+          "text": "Calcium channel blocker",
+          "why": "Calcium channel blocker is not supported by the vignette. Prescribing Class Ic antiarrhythmics or beta-blockers instead of an ICD after aborted arrest in Brugada syndrome."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Prescribing Class Ic antiarrhythmics or beta-blockers instead of an ICD after aborted arrest in Brugada syndrome.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "4-0167",
+      "sourceId": "mrcp-014",
+      "specialty": "Pharmacology",
+      "topic": "Clinical Pharmacology",
+      "stem": "A 76-year-old woman taking digoxin for atrial fibrillation develops nausea, yellow-green halos around lights, and bidirectional ventricular tachycardia. Serum K+ is 6.2 mmol/L. Which intervention is the definitive life-saving antidote?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hemodialysis",
+          "why": "Hemodialysis is not supported by the vignette. Attempting hemodialysis to clear digoxin despite its huge volume of distribution."
+        },
+        {
+          "letter": "B",
+          "text": "Digoxin-specific antibody fragments (Fab)",
+          "why": "Severe digoxin toxicity with life-threatening arrhythmia or hyperkalemia (>5.0–5.5 mmol/L) requires digoxin-specific Fab fragments. Digoxin has a massive volume of distribution, making hemodialysis ineffective."
+        },
+        {
+          "letter": "C",
+          "text": "Intravenous verapamil",
+          "why": "Intravenous verapamil is not supported by the vignette. Attempting hemodialysis to clear digoxin despite its huge volume of distribution."
+        },
+        {
+          "letter": "D",
+          "text": "Atropine infusion",
+          "why": "Atropine infusion is not supported by the vignette. Attempting hemodialysis to clear digoxin despite its huge volume of distribution."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Attempting hemodialysis to clear digoxin despite its huge volume of distribution.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }  ],
+  "questionCount": 167
 }

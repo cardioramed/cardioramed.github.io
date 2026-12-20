@@ -7435,6 +7435,526 @@
       "contentOrigin":"New AI-authored draft; no proprietary exam-bank source used",
       "reviewStatus":"Cardiora Bank • accuracy under review"
     }
-  ],
-  "questionCount": 193
+,
+    {
+      "id": "2-0194",
+      "sourceId": "usmle-002",
+      "specialty": "Nephrology",
+      "topic": "Renal & Acid-Base",
+      "stem": "A 58-year-old man with chronic alcohol use disorder is brought to the emergency department with confusion. Arterial blood gas shows pH 7.24, pCO2 24 mmHg. Serum labs show Na+ 138 mEq/L, Cl- 96 mEq/L, HCO3- 10 mEq/L, glucose 92 mg/dL, serum osmolality 332 mOsm/kg, BUN 14 mg/dL, ethanol 25 mg/dL. Urinalysis shows envelope-shaped crystals. Which enzyme inhibition directly prevents formation of the primary nephrotoxic metabolite in this condition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Alcohol dehydrogenase",
+          "why": "This patient has ethylene glycol toxicity (high-anion-gap metabolic acidosis [AG=32], high osmolar gap [calc Osm = 2(138)+92/18+14/2.8+25/4.6 ≈ 291, gap ≈ 41], and calcium oxalate envelope-shaped crystals). Fomepizole inhibits alcohol dehydrogenase, blocking the initial step converting ethylene glycol to glycoaldehyde and ultimately glycolic/oxalic acid."
+        },
+        {
+          "letter": "B",
+          "text": "Aldehyde dehydrogenase",
+          "why": "Aldehyde dehydrogenase is not supported by the vignette. Confusing fomepizole (alcohol dehydrogenase inhibitor) with disulfiram (aldehyde dehydrogenase inhibitor)."
+        },
+        {
+          "letter": "C",
+          "text": "Glycolate oxidase",
+          "why": "Glycolate oxidase is not supported by the vignette. Confusing fomepizole (alcohol dehydrogenase inhibitor) with disulfiram (aldehyde dehydrogenase inhibitor)."
+        },
+        {
+          "letter": "D",
+          "text": "Succinyl-CoA synthetase",
+          "why": "Succinyl-CoA synthetase is not supported by the vignette. Confusing fomepizole (alcohol dehydrogenase inhibitor) with disulfiram (aldehyde dehydrogenase inhibitor)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing fomepizole (alcohol dehydrogenase inhibitor) with disulfiram (aldehyde dehydrogenase inhibitor).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0195",
+      "sourceId": "usmle-003",
+      "specialty": "Cardiology",
+      "topic": "Cardiology & Physiology",
+      "stem": "A 34-year-old woman with a history of IV drug use presents with fever and dyspnea. Cardiac auscultation reveals a holosystolic murmur at the left lower sternal border that intensifies with inspiration. Jugular venous pressure tracing is most likely to demonstrate which abnormality?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Absent a-wave with normal x-descent",
+          "why": "Absent a-wave with normal x-descent is not supported by the vignette. Selecting steep y-descent (constrictive pericarditis / severe TR can have rapid y-descent, but the hallmark obliteration is of the x-descent with giant c-v wave)."
+        },
+        {
+          "letter": "B",
+          "text": "Giant v-wave with blunted or obliterated x-descent",
+          "why": "Severe tricuspid regurgitation (Carvallo sign: murmur louder with inspiration) causes systolic backflow into the right atrium during ventricular contraction, creating a prominent c-v (giant v) wave and obliteration of the normal x-descent."
+        },
+        {
+          "letter": "C",
+          "text": "Cannon a-wave occurring irregularly",
+          "why": "Cannon a-wave occurring irregularly is not supported by the vignette. Selecting steep y-descent (constrictive pericarditis / severe TR can have rapid y-descent, but the hallmark obliteration is of the x-descent with giant c-v wave)."
+        },
+        {
+          "letter": "D",
+          "text": "Steep y-descent with normal v-wave",
+          "why": "Steep y-descent with normal v-wave is not supported by the vignette. Selecting steep y-descent (constrictive pericarditis / severe TR can have rapid y-descent, but the hallmark obliteration is of the x-descent with giant c-v wave)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Selecting steep y-descent (constrictive pericarditis / severe TR can have rapid y-descent, but the hallmark obliteration is of the x-descent with giant c-v wave).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0196",
+      "sourceId": "usmle-004",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology",
+      "stem": "A 42-year-old man presents with episodic headaches, diaphoresis, and palpitations. Blood pressure is 210/120 mmHg. Plasma free metanephrines are markedly elevated. Which intracellular signaling cascade is directly amplified by the primary mediator driving his alpha-1-mediated vasoconstriction?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Gs-coupled activation of adenylyl cyclase increasing cAMP",
+          "why": "Gs-coupled activation of adenylyl cyclase increasing cAMP is not supported by the vignette. Mixing up alpha-1 (Gq) with alpha-2 (Gi) or beta receptors (Gs)."
+        },
+        {
+          "letter": "B",
+          "text": "Gi-coupled inhibition of adenylyl cyclase decreasing cAMP",
+          "why": "Gi-coupled inhibition of adenylyl cyclase decreasing cAMP is not supported by the vignette. Mixing up alpha-1 (Gq) with alpha-2 (Gi) or beta receptors (Gs)."
+        },
+        {
+          "letter": "C",
+          "text": "Gq-coupled activation of phospholipase C increasing IP3 and DAG",
+          "why": "Pheochromocytoma secretes excess catecholamines (norepinephrine/epinephrine). Alpha-1 adrenergic receptors on vascular smooth muscle are Gq-coupled, activating phospholipase C to generate IP3 (releasing intracellular Ca2+ from sarcoplasmic reticulum) and DAG (activating PKC), causing vasoconstriction."
+        },
+        {
+          "letter": "D",
+          "text": "Receptor tyrosine kinase autophosphorylation activating JAK/STAT",
+          "why": "Receptor tyrosine kinase autophosphorylation activating JAK/STAT is not supported by the vignette. Mixing up alpha-1 (Gq) with alpha-2 (Gi) or beta receptors (Gs)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Mixing up alpha-1 (Gq) with alpha-2 (Gi) or beta receptors (Gs).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0197",
+      "sourceId": "usmle-005",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology & Oncology",
+      "stem": "A 29-year-old man presents with dark morning urine, fatigue, and abdominal pain. Labs show hemoglobin 8.1 g/dL, elevated LDH, undetectable haptoglobin, and negative direct antiglobulin (Coombs) test. Flow cytometry shows absent CD55 and CD59 on erythrocytes. Which complement component is directly responsible for the terminal intravascular hemolysis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "C3b opsonization alone",
+          "why": "C3b opsonization alone is not supported by the vignette. Confusing intravascular MAC-mediated hemolysis (CD59 loss) with extravascular C3b-mediated clearance."
+        },
+        {
+          "letter": "B",
+          "text": "C5b-9 membrane attack complex",
+          "why": "Paroxysmal nocturnal hemoglobinuria (PNH) results from an acquired PIGA mutation impairing GPI-anchor synthesis, causing loss of CD55 (DAF) and CD59 (MAC inhibitory protein). Loss of CD59 prevents inhibition of the C5b-9 membrane attack complex (MAC), causing intravascular hemolysis—especially at night when mild respiratory acidosis promotes complement activation."
+        },
+        {
+          "letter": "C",
+          "text": "C3a and C5a anaphylatoxins",
+          "why": "C3a and C5a anaphylatoxins is not supported by the vignette. Confusing intravascular MAC-mediated hemolysis (CD59 loss) with extravascular C3b-mediated clearance."
+        },
+        {
+          "letter": "D",
+          "text": "C4b2a classical C3 convertase",
+          "why": "C4b2a classical C3 convertase is not supported by the vignette. Confusing intravascular MAC-mediated hemolysis (CD59 loss) with extravascular C3b-mediated clearance."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing intravascular MAC-mediated hemolysis (CD59 loss) with extravascular C3b-mediated clearance.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0198",
+      "sourceId": "usmle-006",
+      "specialty": "Pulmonology",
+      "topic": "Pulmonology",
+      "stem": "A 65-year-old man with severe COPD is started on high-flow supplemental oxygen (100% FiO2). Thirty minutes later, his PaCO2 rises from 52 mmHg to 70 mmHg and he becomes somnolent. Which mechanism accounts for the largest proportion of this hypercapnia?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Loss of hypoxic pulmonary vasoconstriction worsening V/Q mismatch",
+          "why": "In chronic CO2 retainers with COPD, high FiO2 worsens hypercapnia primarily by abolishing hypoxic pulmonary vasoconstriction in poorly ventilated alveoli, increasing physiological dead space (V/Q mismatch), and via the Haldane effect (oxygenated Hb releases bound CO2). Blunted hypoxic ventilatory drive plays a smaller role than V/Q mismatch."
+        },
+        {
+          "letter": "B",
+          "text": "Complete ablation of central medullary chemoreceptor drive",
+          "why": "Complete ablation of central medullary chemoreceptor drive is not supported by the vignette. Over-attributing O2-induced hypercapnia solely to 'loss of hypoxic drive' while ignoring V/Q mismatch and the Haldane effect."
+        },
+        {
+          "letter": "C",
+          "text": "Increased metabolic CO2 production from bronchodilation",
+          "why": "Increased metabolic CO2 production from bronchodilation is not supported by the vignette. Over-attributing O2-induced hypercapnia solely to 'loss of hypoxic drive' while ignoring V/Q mismatch and the Haldane effect."
+        },
+        {
+          "letter": "D",
+          "text": "Decreased carbonic anhydrase activity in alveolar endothelium",
+          "why": "Decreased carbonic anhydrase activity in alveolar endothelium is not supported by the vignette. Over-attributing O2-induced hypercapnia solely to 'loss of hypoxic drive' while ignoring V/Q mismatch and the Haldane effect."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Over-attributing O2-induced hypercapnia solely to 'loss of hypoxic drive' while ignoring V/Q mismatch and the Haldane effect.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0199",
+      "sourceId": "usmle-007",
+      "specialty": "Neurology",
+      "topic": "Neurology",
+      "stem": "A 62-year-old woman experiences sudden-onset vertigo, hoarseness, dysphagia, and ipsilateral facial numbness with loss of pain and temperature on the contralateral body. Examination also reveals ipsilateral ptosis and miosis. Which structure's infarction directly explains her contralateral body pain/temperature loss?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Medial lemniscus",
+          "why": "Medial lemniscus is not supported by the vignette. Confusing ipsilateral spinal trigeminal tract (face) with contralateral spinothalamic tract (body)."
+        },
+        {
+          "letter": "B",
+          "text": "Spinothalamic tract",
+          "why": "Lateral medullary (Wallenberg) syndrome results from PICA occlusion. Damage to the spinothalamic tract causes contralateral body pain/temperature loss, whereas spinal trigeminal nucleus damage causes ipsilateral facial pain/temperature loss, nucleus ambiguus causes dysphagia/hoarseness, and descending sympathetics cause ipsilateral Horner syndrome."
+        },
+        {
+          "letter": "C",
+          "text": "Spinal trigeminal nucleus",
+          "why": "Spinal trigeminal nucleus is not supported by the vignette. Confusing ipsilateral spinal trigeminal tract (face) with contralateral spinothalamic tract (body)."
+        },
+        {
+          "letter": "D",
+          "text": "Nucleus ambiguus",
+          "why": "Nucleus ambiguus is not supported by the vignette. Confusing ipsilateral spinal trigeminal tract (face) with contralateral spinothalamic tract (body)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing ipsilateral spinal trigeminal tract (face) with contralateral spinothalamic tract (body).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0200",
+      "sourceId": "usmle-008",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology",
+      "stem": "A 55-year-old man on warfarin for atrial fibrillation is initiated on a new medication. Five days later, his INR rises from 2.4 to 6.8 with epistaxis. Which drug mechanism is most consistent with this interaction?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CYP2C9 induction accelerating S-warfarin clearance",
+          "why": "CYP2C9 induction accelerating S-warfarin clearance is not supported by the vignette. Forgetting that CYP2C9 metabolizes the active S-enantiomer (rather than CYP3A4 alone)."
+        },
+        {
+          "letter": "B",
+          "text": "CYP2C9 inhibition decreasing S-warfarin clearance",
+          "why": "S-warfarin is the more potent enantiomer and is primarily metabolized by CYP2C9. Inhibitors such as metronidazole, trimethoprim-sulfamethoxazole, fluconazole, or amiodarone decrease S-warfarin clearance, rapidly elevating INR."
+        },
+        {
+          "letter": "C",
+          "text": "Upregulation of vitamin K epoxide reductase (VKORC1)",
+          "why": "Upregulation of vitamin K epoxide reductase (VKORC1) is not supported by the vignette. Forgetting that CYP2C9 metabolizes the active S-enantiomer (rather than CYP3A4 alone)."
+        },
+        {
+          "letter": "D",
+          "text": "Increased hepatic synthesis of factors II, VII, IX, and X",
+          "why": "Increased hepatic synthesis of factors II, VII, IX, and X is not supported by the vignette. Forgetting that CYP2C9 metabolizes the active S-enantiomer (rather than CYP3A4 alone)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Forgetting that CYP2C9 metabolizes the active S-enantiomer (rather than CYP3A4 alone).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0201",
+      "sourceId": "usmle-009",
+      "specialty": "Infectious Diseases",
+      "topic": "Microbiology",
+      "stem": "A 4-year-old boy develops a grayish pharyngeal pseudomembrane, bull-neck lymphadenopathy, and subsequent myocarditis. The causative toxin acts via ADP-ribosylation of which host cellular factor?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "G-alpha-s subunit",
+          "why": "G-alpha-s subunit is not supported by the vignette. Confusing EF-2 ADP-ribosylation (diphtheria, Pseudomonas) with 60S rRNA cleavage (Shiga toxin, ricin)."
+        },
+        {
+          "letter": "B",
+          "text": "G-alpha-i subunit",
+          "why": "G-alpha-i subunit is not supported by the vignette. Confusing EF-2 ADP-ribosylation (diphtheria, Pseudomonas) with 60S rRNA cleavage (Shiga toxin, ricin)."
+        },
+        {
+          "letter": "C",
+          "text": "Elongation factor-2 (EF-2)",
+          "why": "Corynebacterium diphtheriae produces diphtheria toxin (encoded by a beta-prophage), which ADP-ribosylates elongation factor-2 (EF-2), halting host protein synthesis and causing cell death (pseudomembrane, myocarditis, demyelinating neuropathy). Pseudomonas exotoxin A shares this mechanism."
+        },
+        {
+          "letter": "D",
+          "text": "60S ribosomal subunit rRNA",
+          "why": "60S ribosomal subunit rRNA is not supported by the vignette. Confusing EF-2 ADP-ribosylation (diphtheria, Pseudomonas) with 60S rRNA cleavage (Shiga toxin, ricin)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option C is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Confusing EF-2 ADP-ribosylation (diphtheria, Pseudomonas) with 60S rRNA cleavage (Shiga toxin, ricin).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0202",
+      "sourceId": "usmle-010",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology",
+      "stem": "A 48-year-old man presents with chronic watery diarrhea, hypokalemia, and achlorhydria. CT scan reveals a 3-cm pancreatic tail mass. Serum VIP is markedly elevated. Which ion transport process in intestinal crypt cells is primarily stimulated by this hormone?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Inhibition of CFTR chloride channels via cGMP depletion",
+          "why": "Inhibition of CFTR chloride channels via cGMP depletion is not supported by the vignette. Confusing cAMP-mediated secretion (VIP, cholera toxin) with cGMP-mediated secretion (ETEC heat-stable toxin)."
+        },
+        {
+          "letter": "B",
+          "text": "Activation of CFTR chloride channels via increased intracellular cAMP",
+          "why": "VIPoma (WDHA syndrome: Watery Diarrhea, Hypokalemia, Achlorhydria) secretes VIP, which binds Gs-coupled receptors on enterocytes, increasing cAMP and activating PKA to open apical CFTR Cl- channels. Water and Na+ follow osmotically into the lumen."
+        },
+        {
+          "letter": "C",
+          "text": "Activation of apical Na+/glucose cotransporter (SGLT1)",
+          "why": "Activation of apical Na+/glucose cotransporter (SGLT1) is not supported by the vignette. Confusing cAMP-mediated secretion (VIP, cholera toxin) with cGMP-mediated secretion (ETEC heat-stable toxin)."
+        },
+        {
+          "letter": "D",
+          "text": "Inhibition of basolateral Na+/K+ ATPase",
+          "why": "Inhibition of basolateral Na+/K+ ATPase is not supported by the vignette. Confusing cAMP-mediated secretion (VIP, cholera toxin) with cGMP-mediated secretion (ETEC heat-stable toxin)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Confusing cAMP-mediated secretion (VIP, cholera toxin) with cGMP-mediated secretion (ETEC heat-stable toxin).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0203",
+      "sourceId": "usmle-011",
+      "specialty": "Endocrinology",
+      "topic": "Biochemistry",
+      "stem": "A 6-month-old infant presents with fasting hypoglycemia, hepatomegaly, lactic acidosis, hyperuricemia, and hypertriglyceridemia. Glucagon administration fails to raise blood glucose. Which enzyme is deficient?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Muscle glycogen phosphorylase",
+          "why": "Muscle glycogen phosphorylase is not supported by the vignette. Distinguishing Von Gierke (severe lactic acidosis + hyperuricemia + no rise with glucagon) from Cori disease (milder, normal lactate)."
+        },
+        {
+          "letter": "B",
+          "text": "Glucose-6-phosphatase",
+          "why": "Von Gierke disease (Type I glycogen storage disease) is caused by glucose-6-phosphatase deficiency. Glucose-6-phosphate cannot be converted to free glucose for export from the liver, leading to severe fasting hypoglycemia, shunting into glycolysis (lactic acidosis), pentose phosphate pathway (hyperuricemia), and lipogenesis (hypertriglyceridemia)."
+        },
+        {
+          "letter": "C",
+          "text": "Acid alpha-glucosidase",
+          "why": "Acid alpha-glucosidase is not supported by the vignette. Distinguishing Von Gierke (severe lactic acidosis + hyperuricemia + no rise with glucagon) from Cori disease (milder, normal lactate)."
+        },
+        {
+          "letter": "D",
+          "text": "Branching enzyme",
+          "why": "Branching enzyme is not supported by the vignette. Distinguishing Von Gierke (severe lactic acidosis + hyperuricemia + no rise with glucagon) from Cori disease (milder, normal lactate)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Distinguishing Von Gierke (severe lactic acidosis + hyperuricemia + no rise with glucagon) from Cori disease (milder, normal lactate).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0204",
+      "sourceId": "usmle-012",
+      "specialty": "Rheumatology",
+      "topic": "Immunology",
+      "stem": "A 14-month-old boy presents with recurrent severe bacterial infections, eczema, and petechiae. Labs show microthrombocytopenia, elevated IgA and IgE, and low IgM. Mutation analysis would most likely reveal a defect in a gene involved in which cellular process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Actin cytoskeleton remodeling in leukocytes and platelets",
+          "why": "Wiskott-Aldrich syndrome (WATER: Wiskott-Aldrich, Thrombocytopenia [small platelets], Eczema, Recurrent infections) is an X-linked recessive disorder caused by WAS gene mutation, impairing actin cytoskeleton reorganization in hematopoietic cells."
+        },
+        {
+          "letter": "B",
+          "text": "Class-switch recombination via CD40 ligand signaling",
+          "why": "Class-switch recombination via CD40 ligand signaling is not supported by the vignette. Confusing microthrombocytopenia (WAS) with normal-sized platelets and giant granules in neutrophils (Chédiak-Higashi)."
+        },
+        {
+          "letter": "C",
+          "text": "Phagolysosome fusion via LYST protein",
+          "why": "Phagolysosome fusion via LYST protein is not supported by the vignette. Confusing microthrombocytopenia (WAS) with normal-sized platelets and giant granules in neutrophils (Chédiak-Higashi)."
+        },
+        {
+          "letter": "D",
+          "text": "Tyrosine kinase signaling in pre-B cell maturation",
+          "why": "Tyrosine kinase signaling in pre-B cell maturation is not supported by the vignette. Confusing microthrombocytopenia (WAS) with normal-sized platelets and giant granules in neutrophils (Chédiak-Higashi)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Confusing microthrombocytopenia (WAS) with normal-sized platelets and giant granules in neutrophils (Chédiak-Higashi).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0205",
+      "sourceId": "usmle-013",
+      "specialty": "Pharmacology",
+      "topic": "Biostatistics",
+      "stem": "A new screening test for a rare disease has 99% sensitivity and 95% specificity. The disease prevalence in the screened population is 1 in 1,000. Approximately what is the positive predictive value (PPV) of this test?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2%",
+          "why": "In 100,000 people: 100 have disease → 99 true positives (TP). 99,900 do not have disease → 5% false positives = 4,995 FP. PPV = TP / (TP + FP) = 99 / (99 + 4,995) ≈ 1.94% (~2%)."
+        },
+        {
+          "letter": "B",
+          "text": "19%",
+          "why": "19% is not supported by the vignette. Assuming high sensitivity and specificity guarantee high PPV when disease prevalence is very low."
+        },
+        {
+          "letter": "C",
+          "text": "50%",
+          "why": "50% is not supported by the vignette. Assuming high sensitivity and specificity guarantee high PPV when disease prevalence is very low."
+        },
+        {
+          "letter": "D",
+          "text": "95%",
+          "why": "95% is not supported by the vignette. Assuming high sensitivity and specificity guarantee high PPV when disease prevalence is very low."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option A is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Assuming high sensitivity and specificity guarantee high PPV when disease prevalence is very low.",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "2-0206",
+      "sourceId": "usmle-014",
+      "specialty": "Rheumatology",
+      "topic": "Pathology",
+      "stem": "A 51-year-old woman presents with progressive dysphagia to solids and liquids, Raynaud phenomenon, and skin thickening distal to the elbows and knees. Anti-centromere antibodies are positive. Which vascular complication poses the highest risk of late mortality in this specific subtype?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scleroderma renal crisis",
+          "why": "Scleroderma renal crisis is not supported by the vignette. Mixing up anti-centromere (limited/PAH) with anti-Scl-70 (diffuse/ILD/renal crisis)."
+        },
+        {
+          "letter": "B",
+          "text": "Pulmonary arterial hypertension",
+          "why": "Limited cutaneous systemic sclerosis (CREST syndrome, anti-centromere+) carries a notably higher risk of isolated pulmonary arterial hypertension (PAH), whereas diffuse cutaneous systemic sclerosis (anti-Scl-70 / anti-topoisomerase I) is more strongly linked to ILD and scleroderma renal crisis."
+        },
+        {
+          "letter": "C",
+          "text": "Rapidly progressive interstitial lung disease",
+          "why": "Rapidly progressive interstitial lung disease is not supported by the vignette. Mixing up anti-centromere (limited/PAH) with anti-Scl-70 (diffuse/ILD/renal crisis)."
+        },
+        {
+          "letter": "D",
+          "text": "Acute myocardial infarction from coronary vasculitis",
+          "why": "Acute myocardial infarction from coronary vasculitis is not supported by the vignette. Mixing up anti-centromere (limited/PAH) with anti-Scl-70 (diffuse/ILD/renal crisis)."
+        },
+        {
+          "letter": "E",
+          "text": "None of the four listed options is the best answer",
+          "why": "Option B is supported by the vignette; this option does not provide the best explanation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Mixing up anti-centromere (limited/PAH) with anti-Scl-70 (diffuse/ILD/renal crisis).",
+      "ref": "Uploaded CardioraMed question batch; medical accuracy and source citation require review.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    }  ],
+  "questionCount": 206
 }

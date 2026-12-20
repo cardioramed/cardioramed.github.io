@@ -35,8 +35,14 @@ for (const [style, file] of Object.entries(manifest.packFiles)) {
     assert.equal(new Set(question.options.map((option) => normalize(option.why))).size, 5, `${label}: duplicate explanations`);
   }
   assert.equal(pack.questionCount, pack.questions.length, `${style}: questionCount metadata is stale`);
-  const latestBatch = pack.questions.slice(-5);
-  assert.equal(latestBatch.length, 5, `${style}: expected five questions in the latest batch`);
-  assert.ok(latestBatch.every((question) => question.difficulty === 'Very Hard'), `${style}: latest batch must match requested Very Hard level`);
+  const uploadedBatchSizes = {
+    'College/MBBS': 12,
+    'USMLE': 13,
+    'PLAB': 12,
+    'MRCP': 13,
+  };
+  const uploadedBatch = pack.questions.filter((question) => typeof question.sourceId === 'string').slice(-uploadedBatchSizes[style]);
+  assert.equal(uploadedBatch.length, uploadedBatchSizes[style], `${style}: uploaded batch count is incorrect`);
+  assert.ok(uploadedBatch.every((question) => question.difficulty === 'Very Hard'), `${style}: uploaded batch must match Very Hard level`);
 }
 console.log('Question bank pack checks passed; new drafts remain subject to medical accuracy and source review.');
