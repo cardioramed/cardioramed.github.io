@@ -130,7 +130,6 @@ const controlContext = {
   qbHighlightTimer: null,
   qbSelectingText: false,
   qbHighlightTouchActive: false,
-  qbHighlightUsesTouch: false,
   state: { activeBlock: { id: 'test' }, qIdx: 0 },
   qbAnnotationData: () => strokes,
   qbAnnotationFields: () => [],
@@ -165,7 +164,7 @@ handlers['document:pointercancel']();
 handlers['document:selectionchange']();
 assert.equal(scheduled, undefined, 'touch selection should not be highlighted while the finger is down');
 handlers['document:touchend']({ touches: [] });
-assert.equal(scheduled.delay, 1500, 'touch selection should allow time to adjust selection handles');
+assert.equal(scheduled.delay, 0, 'completed touch selection should be highlighted immediately');
 let previousTimer = scheduled;
 handlers['document:touchstart']();
 previousTimer.callback();
@@ -173,6 +172,17 @@ assert.equal(highlightsApplied, 1, 'a pending highlight must not fire while adju
 handlers['document:touchend']({ touches: [] });
 scheduled.callback();
 assert.equal(highlightsApplied, 2, 'the completed touch selection should be highlighted');
+scheduled = undefined;
+selection = { isCollapsed: true };
+handlers['surface:pointerdown']({ pointerType: 'touch' });
+handlers['document:touchstart']();
+handlers['document:touchend']({ touches: [] });
+assert.equal(scheduled, undefined, 'an empty selection does not apply a highlight');
+selection = { isCollapsed: false, rangeCount: 1, getRangeAt: () => ({ startContainer: selectedNode, endContainer: selectedNode }) };
+handlers['document:selectionchange']();
+assert.equal(scheduled.delay, 0, 'a selection reported after touchend is highlighted immediately');
+scheduled.callback();
+assert.equal(highlightsApplied, 3);
 selection = { isCollapsed: true };
 handlers['qbAnnotationPencil:click']();
 assert.equal(controlContext.qbAnnotationMode, 'pencil', 'pencil button activates drawing');

@@ -2605,7 +2605,6 @@ var qbAnnotationScrollY = null;
 var qbHighlightTimer = null;
 var qbSelectingText = false;
 var qbHighlightTouchActive = false;
-var qbHighlightUsesTouch = false;
 var qbAnnotationStorageWarning = false;
 var qbAnnotationSurface = document.getElementById('qbAnnotationSurface');
 var qbAnnotationCanvas = document.getElementById('qbAnnotationCanvas');
@@ -2801,12 +2800,11 @@ var withinQuestion = qbAnnotationFields().some(function (field) {
 });
 if (withinQuestion) qbHighlightTimer = setTimeout(function () {
  if (qbAnnotationMode === 'highlight' && !qbSelectingText && !qbHighlightTouchActive) highlightQbankSelection();
-}, qbHighlightUsesTouch ? 1500 : 0);
+}, 0);
 }
 qbAnnotationSurface.addEventListener('pointerdown', function (event) {
 if (qbAnnotationMode === 'highlight') {
  qbSelectingText = true;
- qbHighlightUsesTouch = event.pointerType === 'touch';
  clearTimeout(qbHighlightTimer);
 }
 });
@@ -2816,7 +2814,6 @@ if (qbSelectingText) { qbSelectingText = false; scheduleQbankHighlight(); }
 document.addEventListener('pointercancel', function () { qbSelectingText = false; });
 document.addEventListener('touchstart', function () {
 if (qbAnnotationMode !== 'highlight') return;
-qbHighlightUsesTouch = true;
 qbHighlightTouchActive = true;
 clearTimeout(qbHighlightTimer);
 }, { passive: true });
@@ -2832,7 +2829,6 @@ qbHighlightTouchActive = false;
 qbSelectingText = false;
 scheduleQbankHighlight();
 }, { passive: true });
-document.addEventListener('keydown', function () { qbHighlightUsesTouch = false; });
 document.addEventListener('selectionchange', scheduleQbankHighlight);
 document.getElementById('qbAnnotationClear').addEventListener('click', function () {
 var annotations = qbAnnotationData();
