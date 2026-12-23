@@ -4,6 +4,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const casesSection = source.slice(source.indexOf('<section id="view-clinical-cases"'), source.indexOf('<!-- 4B. CLINICAL KEYWORDS -->'));
+assert.match(casesSection, /NEW • AI CLINICAL JOURNEY/);
+assert.match(casesSection, /href="#casePractice"/);
+assert.match(casesSection, /id="casePractice"/);
+assert.ok(casesSection.indexOf('NEW • AI CLINICAL JOURNEY') < casesSection.indexOf('id="customCaseForm"'), 'journey entry is visible before the case form');
 const start = source.indexOf('var caseTwinRequestId = 0;');
 const end = source.indexOf('\nfunction renderActiveCaseObj(', start);
 assert.ok(start >= 0 && end > start);
