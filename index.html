@@ -815,6 +815,26 @@ Explain My Mistake →
 </button>
 </div>
 <div id="caseDebrief" class="hidden p-4 rounded-2xl text-xs sm:text-sm space-y-1.5"></div>
+<div id="caseTwin" class="hidden rounded-2xl border border-violet-400/40 bg-violet-500/5 p-4 space-y-3">
+<div>
+<span class="font-mono text-xs font-bold text-violet-700 dark:text-violet-300">CASE TWIN • WHAT IF?</span>
+<h4 class="font-extrabold text-base mt-1">One patient. One changed clue. A new decision.</h4>
+<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Generate a follow-up question based on this case and your decisions. Your answer and confidence stay in this session.</p>
+<p class="text-xs text-amber-700 dark:text-amber-300 mt-2">AI-generated and not independently reviewed. For education only, not patient care; verify against current guidelines.</p>
+</div>
+<button id="caseTwinGenerate" type="button" class="px-4 py-2.5 rounded-xl bg-violet-700 text-white font-bold text-xs cursor-pointer">Generate a case twin</button>
+<p id="caseTwinStatus" class="text-xs text-slate-600 dark:text-slate-300" role="status" aria-live="polite"></p>
+<form id="caseTwinForm" class="hidden space-y-3">
+<p id="caseTwinChange" class="text-sm font-bold"></p>
+<fieldset class="space-y-2"><legend id="caseTwinQuestion" class="font-bold text-sm mb-2"></legend><div id="caseTwinOptions" class="space-y-2"></div></fieldset>
+<label class="block text-xs font-bold" for="caseTwinConfidence">How confident are you?</label>
+<select id="caseTwinConfidence" required class="w-full sm:w-auto p-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
+<option value="">Select confidence</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+</select>
+<button id="caseTwinSubmit" type="submit" class="block px-4 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">Check my decision</button>
+</form>
+<div id="caseTwinFeedback" class="hidden rounded-xl bg-blue-500/10 border border-blue-300/40 p-3 text-xs sm:text-sm space-y-2" role="status" aria-live="polite"></div>
+</div>
 </div>
 </section>
 <!-- 4B. CLINICAL KEYWORDS -->
@@ -3682,7 +3702,89 @@ okMgmt: 0,
 pearl: hit.topic + ': ' + hit.clue + ' → ' + hit.mgmt
 };
 }
+var caseTwinRequestId = 0;
+var caseTwinQuestion = null;
+function resetCaseTwin() {
+caseTwinRequestId += 1;
+caseTwinQuestion = null;
+document.getElementById('caseTwin').classList.add('hidden');
+document.getElementById('caseTwinForm').classList.add('hidden');
+document.getElementById('caseTwinForm').reset();
+document.getElementById('caseTwinFeedback').classList.add('hidden');
+document.getElementById('caseTwinStatus').textContent = '';
+document.getElementById('caseTwinGenerate').disabled = false;
+document.getElementById('caseTwinSubmit').disabled = false;
+document.getElementById('caseTwinConfidence').disabled = false;
+}
+function normalizeCaseTwin(value) {
+if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+var fields = ['changedClue', 'question', 'explanation'];
+if (!fields.every(function (key) { return typeof value[key] === 'string' && value[key].trim().length > 0 && value[key].length <= 2000; })) return null;
+if (!Array.isArray(value.options) || value.options.length !== 3 || !value.options.every(function (option) {
+return typeof option === 'string' && option.trim().length > 0 && option.length <= 500;
+})) return null;
+if (!Number.isInteger(value.correctIndex) || value.correctIndex < 0 || value.correctIndex >= value.options.length) return null;
+return value;
+}
+document.getElementById('caseTwinGenerate').addEventListener('click', function () {
+var button = this;
+var status = document.getElementById('caseTwinStatus');
+var requestId = ++caseTwinRequestId;
+var user = window.currentCardioraUser;
+var c = activeCaseObj;
+caseTwinQuestion = null;
+document.getElementById('caseTwinForm').reset();
+document.getElementById('caseTwinConfidence').disabled = false;
+document.getElementById('caseTwinForm').classList.add('hidden');
+document.getElementById('caseTwinFeedback').classList.add('hidden');
+button.disabled = true;
+status.textContent = 'Creating your follow-up question...';
+var context = {
+title: c.title, presentation: c.hpi, exam: c.exam, vitals: c.vitals, workup: c.workup,
+originalDiagnosis: c.diags[c.okDiag], originalManagement: c.mgmts[c.okMgmt],
+learnerDiagnosis: c.diags[pickedDiag], learnerManagement: c.mgmts[pickedMgmt]
+};
+var prompt = 'Create one educational follow-up multiple-choice question for this fictional clinical case. Change exactly one clinically meaningful finding and keep all other details unchanged. Ask how the decision changes, with exactly three plausible options and one best answer. Explain the decision and why the changed finding matters; do not claim independent review or invent citations. Do not provide advice for a real patient. Return JSON only: {"changedClue":"...", "question":"...", "options":["...","...","..."], "correctIndex":0, "explanation":"..."}. Case and learner decisions: ' + JSON.stringify(context);
+queryOnlineMedicalAI({ mode: 'clinical_case', prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
+if (requestId !== caseTwinRequestId || user !== window.currentCardioraUser) return;
+var twin = normalizeCaseTwin(parseOnlineJson(reply));
+if (!twin) throw new Error('The AI returned an incomplete question. Please try again.');
+caseTwinQuestion = twin;
+document.getElementById('caseTwinChange').textContent = 'Changed clue: ' + twin.changedClue;
+document.getElementById('caseTwinQuestion').textContent = twin.question;
+document.getElementById('caseTwinOptions').innerHTML = twin.options.map(function (option, index) {
+return '<label class="flex items-start gap-2 p-3 rounded-xl border border-blue-200 dark:border-white/10 text-xs sm:text-sm cursor-pointer"><input type="radio" name="caseTwinAnswer" value="' + index + '" required><span>' + escapeHtml(option) + '</span></label>';
+}).join('');
+document.getElementById('caseTwinSubmit').disabled = false;
+document.getElementById('caseTwinForm').classList.remove('hidden');
+status.textContent = 'Question ready. Compare the changed clue with the original case.';
+}).catch(function (error) {
+if (requestId !== caseTwinRequestId || user !== window.currentCardioraUser) return;
+console.error('Case twin generation failed:', error);
+status.textContent = 'Could not generate the case twin. Sign in if needed and try again.';
+}).finally(function () {
+if (requestId === caseTwinRequestId) button.disabled = false;
+});
+});
+document.getElementById('caseTwinForm').addEventListener('submit', function (event) {
+event.preventDefault();
+if (!caseTwinQuestion) return;
+var selected = this.querySelector('input[name="caseTwinAnswer"]:checked');
+var confidence = document.getElementById('caseTwinConfidence').value;
+if (!selected || ['low', 'medium', 'high'].indexOf(confidence) === -1) return;
+var correct = Number(selected.value) === caseTwinQuestion.correctIndex;
+var feedback = document.getElementById('caseTwinFeedback');
+feedback.innerHTML = '<p><strong>' + (correct ? 'Your answer matches the AI suggestion.' : 'Your answer differs from the AI suggestion.') + '</strong> Confidence: ' + escapeHtml(confidence) + '.</p>' +
+'<p><strong>Suggested answer:</strong> ' + escapeHtml(caseTwinQuestion.options[caseTwinQuestion.correctIndex]) + '</p>' +
+'<p><strong>Reasoning to review:</strong> ' + escapeHtml(caseTwinQuestion.explanation) + '</p>' +
+'<p>AI can be wrong. Check the reasoning against current guidelines.</p>';
+feedback.classList.remove('hidden');
+document.getElementById('caseTwinSubmit').disabled = true;
+this.querySelectorAll('input[name="caseTwinAnswer"]').forEach(function (input) { input.disabled = true; });
+document.getElementById('caseTwinConfidence').disabled = true;
+});
 function renderActiveCaseObj(c, isCustom) {
+resetCaseTwin();
 activeCaseObj = c;
 caseAttemptId = 'case-' + Date.now() + '-' + Math.random().toString(36).slice(2);
 pickedDiag = null;
@@ -4391,6 +4493,7 @@ return;
 }
 var diag = e.target.closest('[data-diag]');
 if (diag) {
+resetCaseTwin();
 pickedDiag = Number(diag.getAttribute('data-diag'));
 document.querySelectorAll('[data-diag]').forEach(function (b, idx) {
 b.className = idx === pickedDiag ? 'w-full text-left p-3 rounded-xl border-2 border-[#00D2FF] bg-[#00D2FF]/10 text-xs sm:text-sm font-bold cursor-pointer' : 'w-full text-left p-3 rounded-xl border border-blue-200 dark:border-white/10 text-xs sm:text-sm cursor-pointer';
@@ -4399,6 +4502,7 @@ return;
 }
 var mgmt = e.target.closest('[data-mgmt]');
 if (mgmt) {
+resetCaseTwin();
 pickedMgmt = Number(mgmt.getAttribute('data-mgmt'));
 document.querySelectorAll('[data-mgmt]').forEach(function (b, idx) {
 b.className = idx === pickedMgmt ? 'w-full text-left p-3 rounded-xl border-2 border-[#00D2FF] bg-[#00D2FF]/10 text-xs sm:text-sm font-bold cursor-pointer' : 'w-full text-left p-3 rounded-xl border border-blue-200 dark:border-white/10 text-xs sm:text-sm cursor-pointer';
@@ -4741,6 +4845,8 @@ d.innerHTML = '<div class="font-extrabold">' + (right ? '✓ Optimal Clinical Ma
 '<div><strong>Diagnosis:</strong> ' + escapeHtml(c.diags[c.okDiag]) + '</div>' +
 '<div><strong>Management:</strong> ' + escapeHtml(c.mgmts[c.okMgmt]) + '</div>' +
 '<div><strong>Pearl:</strong> ' + escapeHtml(c.pearl) + '</div>';
+resetCaseTwin();
+document.getElementById('caseTwin').classList.remove('hidden');
 if (!Array.isArray(state.caseHistory)) state.caseHistory = [];
 var caseRecord = {
 title: c.title,
