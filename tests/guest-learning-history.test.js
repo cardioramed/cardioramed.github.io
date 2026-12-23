@@ -13,6 +13,7 @@ const state = {
   lang: 'en',
   qHistory: Array.from({ length: 205 }, (_, i) => ({ id: i })),
   caseHistory: [{ isRight: false }],
+  twinHistory: [{ source: 'case', confidence: 'high', matchesSuggestion: false }],
   blockHistory: [{ id: 'block' }],
 };
 const context = {
@@ -29,9 +30,11 @@ context.saveGuestLearningHistory();
 assert.equal(JSON.parse(storage.cm_guest_learning_history).qHistory.length, 200);
 state.qHistory = [];
 state.blockHistory = [];
+state.twinHistory = [];
 context.loadGuestLearningHistory();
 assert.equal(state.qHistory[0].id, 5);
 assert.equal(state.blockHistory[0].id, 'block');
+assert.equal(state.twinHistory[0].source, 'case');
 context.localStorage.setItem = () => { throw new Error('storage full'); };
 context.saveGuestLearningHistory();
 assert.match(messages[0], /could not be saved/i);

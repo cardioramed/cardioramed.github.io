@@ -12,13 +12,14 @@ const context = {
   state: {
     qHistory: [{ stem: 'guest' }], caseHistory: [{ title: 'guest' }],
     blockHistory: [{ id: 'guest' }], questions: [{ stem: 'guest' }],
-    activeBlock: { id: 'guest' }, submitted: { 0: 'A' }, score: 1, attempted: 1,
+    activeBlock: { id: 'guest' }, submitted: { 0: 'A' }, score: 1, attempted: 1, twinHistory: [{ source: 'case' }],
   },
   window: { __cardioraBlockHistory: [{ id: 'guest' }] },
   document: { getElementById: () => null },
   localStorage: { setItem() {} },
   I18N: {}, stats: {}, console,
   refreshAiQuestionWindow() {}, stopQbankTimer() { stopped++; },
+  resetCaseTwin() {},
   renderBlockHistory() {}, renderQuestion() {}, renderWeakness() {}, renderCard() {}, syncQuotas() {},
   mergeFlashcardReviews: () => [], loadFlashcardReviews: () => [], flashcardReviewStorageKey: () => 'reviews',
 };
@@ -26,6 +27,7 @@ vm.runInNewContext(source.slice(start, end), context);
 context.window.hydrateCardioraProgressSnapshot({});
 assert.equal(context.state.qHistory.length, 0);
 assert.equal(context.state.caseHistory.length, 0);
+assert.equal(context.state.twinHistory.length, 0);
 assert.equal(context.state.blockHistory.length, 0);
 assert.equal(context.window.__cardioraBlockHistory.length, 0);
 assert.equal(context.state.questions.length, 0);

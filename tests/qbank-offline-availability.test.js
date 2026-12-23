@@ -174,6 +174,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   };
   const renderContext = {
     state: renderState,
+    caseTwinSource: null,
     document: { getElementById: renderElement },
     renderQbankFlags() {},
     renderQbankAnnotations() {},

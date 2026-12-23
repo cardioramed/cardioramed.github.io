@@ -19,6 +19,7 @@ function element(id) {
         contains(name) { return classes.has(name); },
       },
       addEventListener(name, fn) { this[name] = fn; },
+      appendChild(child) { this.child = child; },
       reset() {},
       querySelector() { return this.selected; },
       querySelectorAll() { return this.inputs || []; },
@@ -44,6 +45,8 @@ const context = {
     return new Promise(resolve => { resolveRequest = resolve; });
   },
   parseOnlineJson: JSON.parse,
+  scheduleCloudSync() {},
+  renderWeakness() {},
   escapeHtml(value) {
     return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   },
@@ -60,6 +63,13 @@ const valid = {
 (async () => {
   assert.equal(context.normalizeCaseTwin({ ...valid, correctIndex: '1' }), null);
   assert.equal(context.normalizeCaseTwin({ ...valid, options: ['A'] }), null);
+  context.openClinicalCaseTwin();
+  element('caseTwinChatInput').value = 'When did it start?';
+  element('caseTwinChatForm').submit({ preventDefault() {} });
+  assert.match(context.lastPayload.prompt, /When did it start/);
+  resolveRequest(JSON.stringify({ answer: '<script>not a real patient</script>' }));
+  await flush();
+  assert.match(element('caseTwinChatLog').innerHTML, /&lt;script&gt;/);
   generate();
   assert.match(context.lastPayload.prompt, /learnerDiagnosis":"Diagnosis B/);
   resolveRequest(JSON.stringify(valid));
@@ -73,19 +83,43 @@ const valid = {
   assert.match(element('caseTwinFeedback').innerHTML, /matches the AI suggestion/);
   assert.match(element('caseTwinFeedback').innerHTML, /&lt;img src=x&gt;/);
   assert.equal(element('caseTwinForm').inputs[0].disabled, true);
+  assert.equal(context.state.twinHistory.length, 1);
+  assert.equal(context.state.twinHistory[0].source, 'case');
+  element('caseTwinForm').submit.call(element('caseTwinForm'), { preventDefault() {} });
+  assert.equal(context.state.twinHistory.length, 1, 'a round is recorded only once');
 
   generate();
+  assert.match(context.lastPayload.prompt, /Previous rounds: \[{"changedClue":"New finding"/);
   context.resetCaseTwin();
   resolveRequest(JSON.stringify(valid));
   await flush();
   assert.equal(element('caseTwinForm').classList.contains('hidden'), true, 'stale results cannot appear on another case');
   assert.equal(context.caseTwinQuestion, null);
+  assert.equal(context.caseTwinChatHistory.length, 0, 'patient dialogue does not carry into another case');
 
+  context.openClinicalCaseTwin();
   generate();
   resolveRequest(JSON.stringify({ ...valid, correctIndex: 5 }));
   await flush();
   assert.match(element('caseTwinStatus').textContent, /Could not generate/);
   assert.equal(element('caseTwinGenerate').disabled, false);
+
+  const q = { stem: 'Q-Bank patient', correct: 'A', options: [{ letter: 'A', text: 'Option A' }] };
+  Object.assign(context.state, { questions: [q], qIdx: 0, submitted: { 0: 'A' }, activeBlock: { sessionMode: 'timed', completed: false } });
+  element('qbTwinOpen').click();
+  assert.equal(context.caseTwinSource, 'case', 'timed blocks cannot open follow-ups before completion');
+  context.state.activeBlock.completed = true;
+  element('qbTwinOpen').click();
+  assert.equal(context.caseTwinSource, 'qbank');
+  generate();
+  assert.match(context.lastPayload.prompt, /Q-Bank patient/);
+  resolveRequest(JSON.stringify(valid));
+  await flush();
+  element('caseTwinForm').selected = { value: '0' };
+  element('caseTwinConfidence').value = 'high';
+  element('caseTwinForm').submit.call(element('caseTwinForm'), { preventDefault() {} });
+  assert.equal(context.state.twinHistory[1].source, 'qbank');
+  assert.equal(context.state.twinHistory[1].matchesSuggestion, false);
   console.log('Case twin checks passed.');
 })().catch(error => {
   console.error(error);
