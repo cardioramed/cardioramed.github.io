@@ -753,19 +753,22 @@ Generate Study Pack (+30 XP)
 <p class="mt-2 text-[11px] text-amber-700 dark:text-amber-300" role="note">AI-generated clinical cases can make mistakes.</p>
 <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">Search across major diseases in all 14 specialties, type any custom disease/topic, or select a quick clinical case.</p>
 </div>
-<div class="rounded-3xl border border-violet-400/40 bg-gradient-to-br from-violet-500/10 to-blue-500/10 p-5 sm:p-6 space-y-4">
-<div>
-<span class="inline-flex rounded-full bg-violet-700 px-3 py-1 text-[11px] font-extrabold text-white">NEW • AI CLINICAL JOURNEY</span>
-<h3 class="font-extrabold text-xl sm:text-2xl mt-2">Your decisions shape the next chapter</h3>
-<p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-3xl">Work through a case, then explore a fictional patient journey, change a clinical clue, or talk to the simulated patient.</p>
+<div class="relative overflow-hidden rounded-3xl border border-indigo-400/40 bg-gradient-to-br from-[#08152F] via-[#132C60] to-[#482063] p-5 sm:p-8 text-white">
+<div aria-hidden="true" class="pointer-events-none absolute -right-12 -top-20 h-52 w-52 rounded-full border border-cyan-300/20"></div>
+<div class="relative grid gap-6 lg:grid-cols-5 lg:items-center">
+<div class="space-y-4 lg:col-span-3">
+<span class="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-[11px] font-extrabold tracking-wide text-cyan-200"><span class="h-2 w-2 rounded-full bg-emerald-300"></span>NEW • AI CLINICAL JOURNEY</span>
+<h3 class="font-extrabold text-2xl sm:text-4xl leading-tight">Think beyond the <span class="text-cyan-200">first answer.</span></h3>
+<p class="text-sm sm:text-base text-blue-100 leading-relaxed max-w-xl">Make your decisions, follow a fictional patient journey, and explore how a different clue could change your thinking.</p>
+<a href="#casePractice" class="inline-flex rounded-xl bg-white px-5 py-3 text-xs sm:text-sm font-extrabold text-indigo-900">Start with the case <span aria-hidden="true" class="ml-2">→</span></a>
+<p class="text-xs text-blue-200">AI can make mistakes. Educational simulation only; not for patient care.</p>
 </div>
-<div class="grid gap-2 sm:grid-cols-3 text-xs sm:text-sm">
-<div class="rounded-xl surface p-3"><strong>1. Choose a case</strong><p class="mt-1 text-slate-500 dark:text-slate-400">Use a sample below or build your own.</p></div>
-<div class="rounded-xl surface p-3"><strong>2. Submit decisions</strong><p class="mt-1 text-slate-500 dark:text-slate-400">Select a diagnosis and management, then press Submit.</p></div>
-<div class="rounded-xl surface p-3"><strong>3. Open Case Twin</strong><p class="mt-1 text-slate-500 dark:text-slate-400">The AI journey appears below the case debrief. Sign in to generate follow-ups.</p></div>
+<div class="grid gap-2 text-sm lg:col-span-2">
+<div class="rounded-2xl border border-white/15 bg-white/10 p-3"><span class="font-mono text-cyan-200 text-xs">01 / EXPLORE</span><p class="font-bold mt-1">Choose a case and open the findings</p></div>
+<div class="rounded-2xl border border-white/15 bg-white/10 p-3"><span class="font-mono text-cyan-200 text-xs">02 / DECIDE</span><p class="font-bold mt-1">Choose a diagnosis and management, then submit</p></div>
+<div class="rounded-2xl border border-white/15 bg-white/10 p-3"><span class="font-mono text-cyan-200 text-xs">03 / GO DEEPER</span><p class="font-bold mt-1">Explore Case Twin below the debrief</p><p class="mt-1 text-xs text-blue-200">Sign in to generate AI follow-ups.</p></div>
 </div>
-<a href="#casePractice" class="inline-flex rounded-xl bg-violet-700 px-4 py-2.5 text-xs sm:text-sm font-bold text-white">Go to the case</a>
-<p class="text-xs text-slate-500 dark:text-slate-400">AI can make mistakes. Fictional educational simulation; not for patient care.</p>
+</div>
 </div>
 <form id="customCaseForm" class="surface rounded-3xl p-4 flex flex-col sm:flex-row gap-2.5">
 <input type="text" id="customCaseTopic" required placeholder="Search or type any disease/topic (e.g., Ischemic Stroke, Meningitis, Appendicitis, Preeclampsia)..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
@@ -789,6 +792,19 @@ Search / Build Case (+20 XP)
 </div>
 <div id="caseSourceNotice" class="rounded-2xl px-4 py-2.5 bg-amber-500/10 border border-amber-500/35 text-xs text-amber-800 dark:text-amber-300"></div>
 <div id="casePractice" class="surface rounded-3xl p-6 space-y-5">
+<div class="rounded-2xl border border-blue-200 dark:border-cyan-400/25 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-[#102249] dark:to-[#1B1745] p-4 sm:p-5 space-y-4">
+<div class="flex flex-wrap items-start justify-between gap-2">
+<div><span class="font-mono text-[11px] font-bold tracking-wide text-blue-700 dark:text-cyan-300">YOUR CASE WORKSPACE</span><h4 class="font-extrabold text-base sm:text-lg mt-1">Follow your thinking, step by step</h4></div>
+<span class="rounded-full bg-blue-600/10 px-3 py-1 text-[11px] font-bold text-blue-800 dark:text-cyan-200">Learning guide • not a score</span>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+<div class="rounded-xl bg-white/80 dark:bg-[#09152E] p-3"><span class="text-slate-500 dark:text-slate-400">WORKUP</span><p id="caseCoachWorkup" class="font-bold mt-1">No results opened</p></div>
+<div class="rounded-xl bg-white/80 dark:bg-[#09152E] p-3"><span class="text-slate-500 dark:text-slate-400">DIAGNOSIS</span><p id="caseCoachDiagnosis" class="font-bold mt-1">Not selected</p></div>
+<div class="rounded-xl bg-white/80 dark:bg-[#09152E] p-3"><span class="text-slate-500 dark:text-slate-400">MANAGEMENT</span><p id="caseCoachManagement" class="font-bold mt-1">Not selected</p></div>
+<div class="rounded-xl bg-white/80 dark:bg-[#09152E] p-3"><span class="text-slate-500 dark:text-slate-400">DEBRIEF</span><p id="caseCoachDebrief" class="font-bold mt-1">Not submitted</p></div>
+</div>
+<p id="caseCoachNext" class="text-xs sm:text-sm font-semibold text-blue-900 dark:text-blue-100" role="status" aria-live="polite"></p>
+</div>
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-blue-200/60 dark:border-white/10 pb-4">
 <div>
 <span id="caseSystemBadge" class="px-2.5 py-1 rounded-lg bg-[#10B981]/15 text-[#10B981] font-mono text-xs font-bold">CARDIOLOGY</span>
@@ -812,6 +828,15 @@ Search / Build Case (+20 XP)
 <div id="caseWorkupBtns" class="flex flex-wrap gap-2"></div>
 <div id="caseWorkupOut" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
 </div>
+<details class="rounded-2xl border border-violet-300/50 bg-violet-500/5 p-4 text-xs sm:text-sm">
+<summary class="font-extrabold cursor-pointer">Pause &amp; think • reflection prompts</summary>
+<ul class="mt-3 space-y-2 text-slate-600 dark:text-slate-300 list-disc pl-5">
+<li>Which finding matters most, and what else could explain it?</li>
+<li>What information is still missing, and would it change your next decision?</li>
+<li>Which alternative should you reconsider if the patient or results change?</li>
+</ul>
+<p class="mt-3 text-[11px] text-slate-500 dark:text-slate-400">These are reflection prompts, not a checklist for real patient care.</p>
+</details>
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 <div class="space-y-2">
 <div class="font-extrabold text-sm">Step 2: Select Primary Diagnosis</div>
@@ -3723,6 +3748,7 @@ pearl: 'Norepinephrine is the first-line vasopressor for fluid-refractory septic
 var activeCaseObj = CASES[0];
 var pickedDiag = null;
 var pickedMgmt = null;
+var caseDecisionSubmitted = false;
 var caseAttemptId = '';
 var curatedCaseTopics = [
 { specialty: 'Cardiology', topic: 'Acute coronary syndromes (STEMI/NSTEMI)' },
@@ -3953,6 +3979,7 @@ activeCaseObj = c;
 caseAttemptId = 'case-' + Date.now() + '-' + Math.random().toString(36).slice(2);
 pickedDiag = null;
 pickedMgmt = null;
+caseDecisionSubmitted = false;
 document.getElementById('caseSystemBadge').textContent = c.system;
 document.getElementById('caseTitle').textContent = c.title;
 document.getElementById('caseGuidelineRef').textContent = 'Reference supplied with case (verify independently): ' + c.ref;
@@ -3975,6 +4002,30 @@ return '<button type="button" data-mgmt="' + i + '" class="w-full text-left p-3 
 document.getElementById('caseDebrief').classList.add('hidden');
 document.getElementById('caseExplainErrBtn').classList.add('hidden');
 document.getElementById('caseTwinOpen').classList.add('hidden');
+renderCaseCoach();
+}
+function buildCaseCoachState(opened, diagnosisPicked, managementPicked, submitted) {
+var next = 'Review the presentation and open any workup results you want to explore.';
+if (submitted) next = 'Your debrief is ready below. Explore Case Twin to continue the fictional journey.';
+else if (diagnosisPicked && managementPicked) next = 'Your decisions are selected. Submit them to see the debrief and Case Twin.';
+else if (diagnosisPicked) next = 'Diagnosis selected. Choose a management option to continue.';
+else if (managementPicked) next = 'Management selected. Choose a diagnosis to continue.';
+return {
+workup: opened ? opened + (opened === 1 ? ' result opened' : ' results opened') : 'No results opened',
+diagnosis: diagnosisPicked ? 'Selected' : 'Not selected',
+management: managementPicked ? 'Selected' : 'Not selected',
+debrief: submitted ? 'Submitted' : 'Not submitted',
+next: next
+};
+}
+function renderCaseCoach() {
+var count = document.getElementById('caseWorkupOut').querySelectorAll('[data-wu-res]').length;
+var coach = buildCaseCoachState(count, pickedDiag !== null, pickedMgmt !== null, caseDecisionSubmitted);
+document.getElementById('caseCoachWorkup').textContent = coach.workup;
+document.getElementById('caseCoachDiagnosis').textContent = coach.diagnosis;
+document.getElementById('caseCoachManagement').textContent = coach.management;
+document.getElementById('caseCoachDebrief').textContent = coach.debrief;
+document.getElementById('caseCoachNext').textContent = coach.next;
 }
 function loadCase(idx) {
 document.querySelectorAll('.case-select-btn').forEach(function (b, i) {
@@ -4662,6 +4713,7 @@ var item = activeCaseObj.workup.find(function (w) { return w.id === wu.getAttrib
 var out = document.getElementById('caseWorkupOut');
 if (item && !out.querySelector('[data-wu-res="' + item.id + '"]')) {
 out.insertAdjacentHTML('beforeend', '<div data-wu-res="' + item.id + '" class="p-3 rounded-xl bg-blue-500/10 border border-[#00D2FF]/30 text-xs"><strong>' + escapeHtml(item.label) + ':</strong> ' + escapeHtml(item.res) + '</div>');
+renderCaseCoach();
 }
 return;
 }
@@ -4669,20 +4721,28 @@ var diag = e.target.closest('[data-diag]');
 if (diag) {
 resetCaseTwin();
 document.getElementById('caseTwinOpen').classList.add('hidden');
+document.getElementById('caseDebrief').classList.add('hidden');
+document.getElementById('caseExplainErrBtn').classList.add('hidden');
+caseDecisionSubmitted = false;
 pickedDiag = Number(diag.getAttribute('data-diag'));
 document.querySelectorAll('[data-diag]').forEach(function (b, idx) {
 b.className = idx === pickedDiag ? 'w-full text-left p-3 rounded-xl border-2 border-[#00D2FF] bg-[#00D2FF]/10 text-xs sm:text-sm font-bold cursor-pointer' : 'w-full text-left p-3 rounded-xl border border-blue-200 dark:border-white/10 text-xs sm:text-sm cursor-pointer';
 });
+renderCaseCoach();
 return;
 }
 var mgmt = e.target.closest('[data-mgmt]');
 if (mgmt) {
 resetCaseTwin();
 document.getElementById('caseTwinOpen').classList.add('hidden');
+document.getElementById('caseDebrief').classList.add('hidden');
+document.getElementById('caseExplainErrBtn').classList.add('hidden');
+caseDecisionSubmitted = false;
 pickedMgmt = Number(mgmt.getAttribute('data-mgmt'));
 document.querySelectorAll('[data-mgmt]').forEach(function (b, idx) {
 b.className = idx === pickedMgmt ? 'w-full text-left p-3 rounded-xl border-2 border-[#00D2FF] bg-[#00D2FF]/10 text-xs sm:text-sm font-bold cursor-pointer' : 'w-full text-left p-3 rounded-xl border border-blue-200 dark:border-white/10 text-xs sm:text-sm cursor-pointer';
 });
+renderCaseCoach();
 return;
 }
 var pdfCat = e.target.closest('.pdf-cat');
@@ -5023,6 +5083,8 @@ d.innerHTML = '<div class="font-extrabold">' + (right ? '✓ Optimal Clinical Ma
 '<div><strong>Pearl:</strong> ' + escapeHtml(c.pearl) + '</div>';
 document.getElementById('caseTwinOpen').classList.remove('hidden');
 openClinicalCaseTwin();
+caseDecisionSubmitted = true;
+renderCaseCoach();
 if (!Array.isArray(state.caseHistory)) state.caseHistory = [];
 var caseRecord = {
 title: c.title,
