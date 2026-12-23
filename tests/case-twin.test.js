@@ -17,6 +17,7 @@ function element(id) {
         add(name) { classes.add(name); },
         remove(name) { classes.delete(name); },
         contains(name) { return classes.has(name); },
+        toggle(name, force) { if (force) classes.add(name); else classes.delete(name); },
       },
       addEventListener(name, fn) { this[name] = fn; },
       appendChild(child) { this.child = child; },
@@ -64,6 +65,7 @@ const valid = {
   assert.equal(context.normalizeCaseTwin({ ...valid, correctIndex: '1' }), null);
   assert.equal(context.normalizeCaseTwin({ ...valid, options: ['A'] }), null);
   context.openClinicalCaseTwin();
+  assert.match(element('caseTwinStart').textContent, /Diagnosis B \/ Management A/);
   element('caseTwinChatInput').value = 'When did it start?';
   element('caseTwinChatForm').submit({ preventDefault() {} });
   assert.match(context.lastPayload.prompt, /When did it start/);
@@ -71,6 +73,7 @@ const valid = {
   await flush();
   assert.match(element('caseTwinChatLog').innerHTML, /&lt;script&gt;/);
   generate();
+  assert.match(context.lastPayload.prompt, /plausible fictional development/);
   assert.match(context.lastPayload.prompt, /learnerDiagnosis":"Diagnosis B/);
   resolveRequest(JSON.stringify(valid));
   await flush();
@@ -79,17 +82,22 @@ const valid = {
   element('caseTwinForm').selected = { value: '1' };
   element('caseTwinForm').inputs = [{ disabled: false }];
   element('caseTwinConfidence').value = 'high';
+  element('caseTwinReason').value = '<important clue>';
   element('caseTwinForm').submit.call(element('caseTwinForm'), { preventDefault() {} });
   assert.match(element('caseTwinFeedback').innerHTML, /matches the AI suggestion/);
   assert.match(element('caseTwinFeedback').innerHTML, /&lt;img src=x&gt;/);
   assert.equal(element('caseTwinForm').inputs[0].disabled, true);
   assert.equal(context.state.twinHistory.length, 1);
   assert.equal(context.state.twinHistory[0].source, 'case');
+  assert.equal(context.state.twinHistory[0].learnerReason, undefined, 'personal reflection is not stored in history');
+  assert.match(element('caseTwinTimeline').innerHTML, /&lt;important clue&gt;/);
+  assert.equal(element('caseTwinMode').disabled, true, 'journey mode remains fixed after generation');
   element('caseTwinForm').submit.call(element('caseTwinForm'), { preventDefault() {} });
   assert.equal(context.state.twinHistory.length, 1, 'a round is recorded only once');
 
   generate();
   assert.match(context.lastPayload.prompt, /Previous rounds: \[{"changedClue":"New finding"/);
+  assert.match(context.lastPayload.prompt, /learnerReason":"<important clue>"/);
   context.resetCaseTwin();
   resolveRequest(JSON.stringify(valid));
   await flush();
@@ -98,11 +106,14 @@ const valid = {
   assert.equal(context.caseTwinChatHistory.length, 0, 'patient dialogue does not carry into another case');
 
   context.openClinicalCaseTwin();
+  element('caseTwinMode').value = 'changed';
   generate();
+  assert.match(context.lastPayload.prompt, /Change exactly one clinically meaningful finding/);
   resolveRequest(JSON.stringify({ ...valid, correctIndex: 5 }));
   await flush();
   assert.match(element('caseTwinStatus').textContent, /Could not generate/);
   assert.equal(element('caseTwinGenerate').disabled, false);
+  assert.equal(element('caseTwinMode').disabled, false, 'mode can be changed after an initial generation failure');
 
   const q = { stem: 'Q-Bank patient', correct: 'A', options: [{ letter: 'A', text: 'Option A' }] };
   Object.assign(context.state, { questions: [q], qIdx: 0, submitted: { 0: 'A' }, activeBlock: { sessionMode: 'timed', completed: false } });

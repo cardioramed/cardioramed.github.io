@@ -821,11 +821,20 @@ Explain My Mistake →
 <div id="caseTwinSlot">
 <div id="caseTwin" class="hidden rounded-2xl border border-violet-400/40 bg-violet-500/5 p-4 space-y-3">
 <div>
-<span class="font-mono text-xs font-bold text-violet-700 dark:text-violet-300">CASE TWIN • WHAT IF?</span>
-<h4 class="font-extrabold text-base mt-1">One patient. One changed clue. A new decision.</h4>
+<span class="font-mono text-xs font-bold text-violet-700 dark:text-violet-300">CASE TWIN • CLINICAL JOURNEY</span>
+<h4 class="font-extrabold text-base mt-1">Follow the patient. Reflect on every decision.</h4>
 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">Explore up to five follow-up decisions. Your confidence and agreement with the AI are saved separately from your scores.</p>
 <p class="text-xs text-amber-700 dark:text-amber-300 mt-2">AI-generated and not independently reviewed. For education only, not patient care; verify against current guidelines.</p>
 </div>
+<div id="caseTwinModeWrap" class="space-y-1">
+<label for="caseTwinMode" class="block text-xs font-bold">Choose your journey</label>
+<select id="caseTwinMode" class="w-full sm:w-auto p-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
+<option value="evolving">Patient journey: explore what could happen next</option>
+<option value="changed">What if: change one clinical clue</option>
+</select>
+<p class="text-xs text-slate-500 dark:text-slate-400">Start a new journey to change modes. Scenarios are fictional, not predictions.</p>
+</div>
+<div id="caseTwinStart" class="hidden rounded-xl bg-blue-500/10 p-3 text-xs" aria-live="polite"></div>
 <button id="caseTwinGenerate" type="button" class="px-4 py-2.5 rounded-xl bg-violet-700 text-white font-bold text-xs cursor-pointer">Generate a case twin</button>
 <p id="caseTwinStatus" class="text-xs text-slate-600 dark:text-slate-300" role="status" aria-live="polite"></p>
 <div id="caseTwinTimeline" class="space-y-2 text-xs"></div>
@@ -847,6 +856,11 @@ Explain My Mistake →
 <select id="caseTwinConfidence" required class="w-full sm:w-auto p-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
 <option value="">Select confidence</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
 </select>
+<div id="caseTwinReasonWrap" class="space-y-1">
+<label class="block text-xs font-bold" for="caseTwinReason">Why did you choose this? <span class="font-normal">(optional)</span></label>
+<textarea id="caseTwinReason" maxlength="400" rows="2" class="w-full p-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm"></textarea>
+<p class="text-xs text-slate-500 dark:text-slate-400">Kept in this journey and sent to the AI for follow-up. Do not enter real patient details.</p>
+</div>
 <button id="caseTwinSubmit" type="submit" class="block px-4 py-2.5 rounded-xl bg-[#2563EB] text-white font-bold text-xs cursor-pointer">Check my decision</button>
 </form>
 <div id="caseTwinFeedback" class="hidden rounded-xl bg-blue-500/10 border border-blue-300/40 p-3 text-xs sm:text-sm space-y-2" role="status" aria-live="polite"></div>
@@ -1537,7 +1551,7 @@ en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'S
 { title: '3. Start your free trial', text: "If you've created a Free account and signed in, you can start the one-off 72-hour free trial from the banner. It gives you full access, doesn't renew, and doesn't include a daily free AI or Q-Bank allowance. You can subscribe at any time before the trial ends.", target: '#trialBanner', view: 'pricing' },
 { title: '4. Choose a plan and pay', text: "On the Pricing page, compare Student Pro, billed monthly, with Clinical Master, billed yearly. Choose a plan, review and accept the four checkout acknowledgements, then continue to Ko-fi. Use the same email address for Ko-fi and CardioraMed; your plan activates automatically once payment is confirmed.", target: '[data-nav="pricing"]', view: 'pricing' },
 { title: '5. Build a Q-Bank session', text: "Choose Online Bank for AI-generated questions when you're connected, or Cardiora Bank for offline question packs. Pick a specialty, search or select topics, and choose between 1 and 40 questions. Difficulty can be selected in Online Bank; Cardiora Bank includes all difficulties. Set the exam style and choose Tutor or Timed mode. Start your session, answer and submit each question, then review the explanations. Paused and completed blocks are saved in your history.", target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '6. Work through Clinical Cases', text: "Choose a case, review its findings and submit your diagnosis and management. In Case Twin, ask the simulated patient and explore changed clues over several follow-up questions. You can also open a follow-up after answering a Q-Bank question. AI can make mistakes; these are educational simulations, not advice for real patient care.", target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '6. Work through Clinical Cases', text: "Choose a case, review its findings and submit your diagnosis and management. In Case Twin, ask the simulated patient, then explore a fictional patient journey or change one clue. Add your reasoning as you work through follow-up questions. You can also open a follow-up after answering a Q-Bank question. AI can make mistakes; these are educational simulations, not advice for real patient care.", target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '7. Review Clinical Keywords', text: "Search for a condition or choose a suggested topic to review key clues, how the condition works, useful tests and first-line management. You'll also find complications and common exam pitfalls. It's a study resource, so check clinical guidance against current trusted sources.", target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Track weaknesses and review errors', text: "Weakness & Error Review brings together questions you've missed and topics to revisit. Read the quick review, then choose Practice Weakest System to start focused Q-Bank practice. AI Error Explainer can help you spot the clue you missed and understand your reasoning.", target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
 { title: '9. Turn notes into a study pack', text: "In PDF Engine, upload a PDF or text file, paste in your notes, or try a sample lecture. Create a study pack with a high-yield summary, an A–E quiz and flashcards, then switch between the tabs to review each one.", target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
@@ -1555,7 +1569,7 @@ ar: { name: 'العربية', start: 'ابدأ الجولة', next: 'التال�
 { title: '٤. فعّل Free Trial بالطريقة الصحيحة', text: 'التجربة تظهر فقط لحساب Free مسجّل الدخول ولم يستخدم التجربة سابقاً. بعد الدخول اضغط Start 3 Days Free Trial من الشريط الظاهر. التجربة مدتها 72 ساعة. حسابات Pro وMaster لا تحتاج التجربة ولا تضغطها.', target: '#trialBanner', view: 'pricing' },
 { title: '٥. ادفع عن طريق Ko-fi', text: 'من Pricing اختر Student Pro أو Clinical Master، وافق على مربعات الموافقة الأربعة، ثم اضغط Pay with Ko-fi. استخدم نفس البريد في Ko-fi وCardioraMed. بعد تأكيد الدفع يتم الفحص تلقائياً؛ لا تضغط Verify Payment بشكل متكرر.', target: '#coSwitchPro', view: 'pricing' },
 { title: '٦. استخدم بنك الأسئلة الطبي', text: 'افتح Q-Bank، واختر التخصص والموضوع وعدد الأسئلة من 1 إلى 40. يمكن اختيار الصعوبة في Online Bank، أما Cardiora Bank فيشمل جميع مستويات الصعوبة. اختر Tutor أو Timed، اضغط Generate، أجب عن الأسئلة، ثم Submit واقرأ شرح الخيارات من A إلى E.', target: '[data-nav="qbank"]', view: 'qbank' },
-{ title: '٧. تدرّب على التفكير السريري', text: 'من Clinical Cases اختر حالة وقدّم قرارك، ثم استخدم Case Twin لتسأل المريض الافتراضي وتتدرّب على تغيّر المعطيات. ويمكنك فتح تمرين مشابه بعد الإجابة في بنك الأسئلة. الذكاء الاصطناعي قد يخطئ؛ هذه محاكاة تعليمية وليست لرعاية مريض حقيقي.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
+{ title: '٧. تدرّب على التفكير السريري', text: 'من Clinical Cases اختر حالة وقدّم قرارك، ثم استخدم Case Twin لتسأل المريض الافتراضي وتختار بين رحلة خيالية للمريض أو تغيير معطى واحد. يمكنك كتابة سبب قرارك خلال الأسئلة اللاحقة وفتح تمرين مشابه بعد الإجابة في بنك الأسئلة. الذكاء الاصطناعي قد يخطئ؛ هذه محاكاة تعليمية وليست لرعاية مريض حقيقي.', target: '[data-nav="clinical-cases"]', view: 'clinical-cases' },
 { title: '٨. ادرس من PDF واستخدم الذكاء الاصطناعي', text: 'حوّل ملف PDF أو ملاحظاتك إلى ملخص أو اختبار أو بطاقات من PDF Engine. افتح AI Tutor لطرح سؤال واضح وأسئلة متابعة. محتوى الذكاء الاصطناعي تعليمي، فتحقق من المعلومات الطبية المهمة من مراجع موثوقة.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
 { title: '٩. استخدم Study Lab والبطاقات', text: 'يوفر Study Lab مؤقت تركيز وتدريباً منظماً. اضغط بطاقات 3D لقلبها وحاول تذكر الإجابة قبل كشفها. استخدم Courses لتنظيم المواضيع وReferences لمراجعة المصادر.', target: '[data-nav="study-lab"]', view: 'study-lab' },
 { title: '١٠. غيّر اللغة والمظهر', text: 'استخدم قائمة اللغة وزر الشمس أو القمر في أعلى الصفحة. استخدم السابق أو التالي أو تخطي أو إنهاء للتحكم بالجولة. يتم حفظ تفضيلاتك وإكمال الجولة على هذا الجهاز.', target: '#langSelect' }
@@ -3733,6 +3747,7 @@ var caseTwinOriginalQuestion = null;
 var caseTwinTurns = [];
 var caseTwinChatRequestId = 0;
 var caseTwinChatHistory = [];
+var caseTwinMode = null;
 function resetCaseTwin() {
 caseTwinRequestId += 1;
 caseTwinChatRequestId += 1;
@@ -3743,12 +3758,17 @@ caseTwinContext = null;
 caseTwinOriginalQuestion = null;
 caseTwinTurns = [];
 caseTwinChatHistory = [];
+caseTwinMode = null;
 document.getElementById('caseTwin').classList.add('hidden');
 document.getElementById('caseTwinForm').classList.add('hidden');
 document.getElementById('caseTwinForm').reset();
 document.getElementById('caseTwinFeedback').classList.add('hidden');
 document.getElementById('caseTwinStatus').textContent = '';
 document.getElementById('caseTwinTimeline').innerHTML = '';
+document.getElementById('caseTwinStart').textContent = '';
+document.getElementById('caseTwinStart').classList.add('hidden');
+document.getElementById('caseTwinMode').value = 'evolving';
+document.getElementById('caseTwinMode').disabled = false;
 document.getElementById('caseTwinChatLog').innerHTML = '';
 document.getElementById('caseTwinChatStatus').textContent = '';
 document.getElementById('caseTwinChatForm').reset();
@@ -3757,12 +3777,20 @@ document.getElementById('caseTwinGenerate').textContent = 'Generate a case twin'
 document.getElementById('caseTwinGenerate').disabled = false;
 document.getElementById('caseTwinSubmit').disabled = false;
 document.getElementById('caseTwinConfidence').disabled = false;
+document.getElementById('caseTwinReason').disabled = false;
 }
 function openCaseTwin(source, context, originalQuestion) {
 resetCaseTwin();
 caseTwinSource = source;
 caseTwinContext = context;
 caseTwinOriginalQuestion = originalQuestion || null;
+document.getElementById('caseTwinModeWrap').classList.toggle('hidden', source !== 'case');
+document.getElementById('caseTwinReasonWrap').classList.toggle('hidden', source !== 'case');
+if (source === 'case') {
+var start = document.getElementById('caseTwinStart');
+start.textContent = 'Your starting decisions: ' + context.learnerDiagnosis + ' / ' + context.learnerManagement;
+start.classList.remove('hidden');
+}
 document.getElementById(source === 'qbank' ? 'qbTwinSlot' : 'caseTwinSlot').appendChild(document.getElementById('caseTwin'));
 document.getElementById('caseTwin').classList.remove('hidden');
 }
@@ -3831,32 +3859,41 @@ var status = document.getElementById('caseTwinStatus');
 var requestId = ++caseTwinRequestId;
 var user = window.currentCardioraUser;
 if (!caseTwinContext || caseTwinTurns.length >= 5) return;
+var selectedMode = caseTwinSource === 'case' ? (caseTwinMode || document.getElementById('caseTwinMode').value) : 'changed';
+if (['evolving', 'changed'].indexOf(selectedMode) === -1) return;
 caseTwinQuestion = null;
 caseTwinAnswered = false;
 document.getElementById('caseTwinForm').reset();
 document.getElementById('caseTwinConfidence').disabled = false;
+document.getElementById('caseTwinReason').disabled = false;
 document.getElementById('caseTwinForm').classList.add('hidden');
 document.getElementById('caseTwinFeedback').classList.add('hidden');
 button.disabled = true;
+document.getElementById('caseTwinMode').disabled = true;
 status.textContent = 'Creating your follow-up question...';
-var prompt = 'Create one educational follow-up multiple-choice question for this fictional clinical scenario. Continue from the original scenario and previous rounds if any. Change exactly one clinically meaningful finding in the current scenario, keeping the other current details unchanged. Ask how the decision changes, with exactly three plausible options and one best answer. Explain why the changed finding matters; do not claim independent review or invent citations. Do not provide advice for a real patient. Return JSON only: {"changedClue":"...", "question":"...", "options":["...","...","..."], "correctIndex":0, "explanation":"..."}. Original scenario: ' + JSON.stringify(caseTwinContext) + '. Previous rounds: ' + JSON.stringify(caseTwinTurns) + '. Simulated patient conversation: ' + JSON.stringify(caseTwinChatHistory);
+var direction = selectedMode === 'evolving'
+? 'Continue the patient story with a plausible fictional development informed by the learner’s latest decision, or their starting decisions if this is the first round. Avoid asserting a certain causal outcome; explain uncertainty where relevant. Describe the development in changedClue, then ask for the next clinical decision.'
+: 'Change exactly one clinically meaningful finding in the current scenario, keeping other current details unchanged. Describe the changed finding in changedClue and ask how the decision changes.';
+var prompt = 'Create one educational follow-up multiple-choice question for this fictional clinical scenario. Continue from the original scenario and previous rounds if any. ' + direction + ' Provide exactly three plausible options and one best answer. Explain the decision and relevant finding; do not claim independent review or invent citations. Do not provide advice for a real patient. Return JSON only: {"changedClue":"...", "question":"...", "options":["...","...","..."], "correctIndex":0, "explanation":"..."}. Original scenario: ' + JSON.stringify(caseTwinContext) + '. Previous rounds: ' + JSON.stringify(caseTwinTurns) + '. Simulated patient conversation: ' + JSON.stringify(caseTwinChatHistory);
 queryOnlineMedicalAI({ mode: 'clinical_case', prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
 if (requestId !== caseTwinRequestId || user !== window.currentCardioraUser) return;
 var twin = normalizeCaseTwin(parseOnlineJson(reply));
 if (!twin) throw new Error('The AI returned an incomplete question. Please try again.');
 caseTwinQuestion = twin;
-document.getElementById('caseTwinChange').textContent = 'Changed clue: ' + twin.changedClue;
+caseTwinMode = selectedMode;
+document.getElementById('caseTwinChange').textContent = (selectedMode === 'evolving' ? 'Fictional development: ' : 'Changed clue: ') + twin.changedClue;
 document.getElementById('caseTwinQuestion').textContent = twin.question;
 document.getElementById('caseTwinOptions').innerHTML = twin.options.map(function (option, index) {
 return '<label class="flex items-start gap-2 p-3 rounded-xl border border-blue-200 dark:border-white/10 text-xs sm:text-sm cursor-pointer"><input type="radio" name="caseTwinAnswer" value="' + index + '" required><span>' + escapeHtml(option) + '</span></label>';
 }).join('');
 document.getElementById('caseTwinSubmit').disabled = false;
 document.getElementById('caseTwinForm').classList.remove('hidden');
-status.textContent = 'Question ready. Compare the changed clue with the original case.';
+status.textContent = selectedMode === 'evolving' ? 'Question ready. Consider the fictional development and your next decision.' : 'Question ready. Compare the changed clue with the original case.';
 }).catch(function (error) {
 if (requestId !== caseTwinRequestId || user !== window.currentCardioraUser) return;
 console.error('Case twin generation failed:', error);
 status.textContent = 'Could not generate the case twin. Sign in if needed and try again.';
+if (!caseTwinMode) document.getElementById('caseTwinMode').disabled = false;
 }).finally(function () {
 if (requestId === caseTwinRequestId) button.disabled = false;
 });
@@ -3866,12 +3903,13 @@ event.preventDefault();
 if (!caseTwinQuestion || caseTwinAnswered) return;
 var selected = this.querySelector('input[name="caseTwinAnswer"]:checked');
 var confidence = document.getElementById('caseTwinConfidence').value;
+var reason = caseTwinSource === 'case' ? document.getElementById('caseTwinReason').value.trim().slice(0, 400) : '';
 if (!selected || ['low', 'medium', 'high'].indexOf(confidence) === -1) return;
 caseTwinAnswered = true;
 var correct = Number(selected.value) === caseTwinQuestion.correctIndex;
 caseTwinTurns.push({
 changedClue: caseTwinQuestion.changedClue, question: caseTwinQuestion.question,
-learnerAnswer: caseTwinQuestion.options[Number(selected.value)],
+learnerAnswer: caseTwinQuestion.options[Number(selected.value)], learnerReason: reason,
 suggestedAnswer: caseTwinQuestion.options[caseTwinQuestion.correctIndex], explanation: caseTwinQuestion.explanation
 });
 if (!Array.isArray(state.twinHistory)) state.twinHistory = [];
@@ -3880,7 +3918,7 @@ state.twinHistory = state.twinHistory.slice(-100);
 scheduleCloudSync();
 renderWeakness();
 document.getElementById('caseTwinTimeline').innerHTML = caseTwinTurns.map(function (turn, index) {
-return '<div class="p-2 rounded-lg bg-violet-500/10"><strong>Round ' + (index + 1) + ':</strong> ' + escapeHtml(turn.changedClue) + '<br> Your answer: ' + escapeHtml(turn.learnerAnswer) + ' • AI suggestion: ' + escapeHtml(turn.suggestedAnswer) + '</div>';
+return '<div class="p-2 rounded-lg bg-violet-500/10"><strong>Round ' + (index + 1) + ':</strong> ' + escapeHtml(turn.changedClue) + '<br>Your answer: ' + escapeHtml(turn.learnerAnswer) + ' • AI suggestion: ' + escapeHtml(turn.suggestedAnswer) + (turn.learnerReason ? '<br>Your reasoning: ' + escapeHtml(turn.learnerReason) : '') + '</div>';
 }).join('');
 var feedback = document.getElementById('caseTwinFeedback');
 feedback.innerHTML = '<p><strong>' + (correct ? 'Your answer matches the AI suggestion.' : 'Your answer differs from the AI suggestion.') + '</strong> Confidence: ' + escapeHtml(confidence) + '.</p>' +
@@ -3891,6 +3929,7 @@ feedback.classList.remove('hidden');
 document.getElementById('caseTwinSubmit').disabled = true;
 this.querySelectorAll('input[name="caseTwinAnswer"]').forEach(function (input) { input.disabled = true; });
 document.getElementById('caseTwinConfidence').disabled = true;
+document.getElementById('caseTwinReason').disabled = true;
 document.getElementById('caseTwinGenerate').textContent = caseTwinTurns.length >= 5 ? 'Journey complete' : 'Continue the patient story';
 document.getElementById('caseTwinGenerate').disabled = caseTwinTurns.length >= 5;
 });
