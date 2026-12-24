@@ -8053,7 +8053,767 @@
       "difficulty": "Very Hard",
       "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
       "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "mrcp-0003",
+      "specialty": "Cardiology",
+      "topic": "Cardiology / Valvular Disease",
+      "stem": "A 71-year-old man is referred to the outpatient cardiology clinic for exertional dyspnea and two episodes of near-syncope while walking uphill over the past 4 months. He has a history of hypertension and hyperlipidemia. Medications include ramipril and atorvastatin. On examination, his blood pressure is 126/82 mm Hg, heart rate is 72/min and regular, and pulse volume is slow-rising with a reduced upstroke. Auscultation reveals a soft second heart sound and a harsh grade 4/6 ejection systolic murmur loudest at the right second intercostal space radiating to the carotid arteries. There is no peripheral edema, and lung fields are clear. Transthoracic echocardiography shows a heavily calcified aortic valve with a valve area of 0.8 cm², mean transvalvular gradient of 46 mm Hg, peak jet velocity of 4.4 m/s, and a left ventricular ejection fraction of 58%. Which of the following is the most appropriate definitive management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start oral furosemide and uptitrate ramipril",
+          "why": "Incorrect: Diuretics and ACE inhibitors do not relieve mechanical left ventricular outflow obstruction; excessive preload/afterload reduction in severe symptomatic aortic stenosis can precipitate hypotension and syncope."
+        },
+        {
+          "letter": "B",
+          "text": "Refer for aortic valve replacement (SAVR or TAVI)",
+          "why": "Correct: This patient has severe symptomatic aortic stenosis (valve area <1.0 cm², mean gradient ≥40 mm Hg, peak velocity ≥4.0 m/s, exertional dyspnea/presyncope). Definitive treatment is aortic valve replacement—surgical (SAVR) or transcatheter (TAVI) based on surgical risk and multidisciplinary heart team evaluation."
+        },
+        {
+          "letter": "C",
+          "text": "Schedule routine clinical and echocardiographic follow-up in 12 months",
+          "why": "Incorrect: Watchful waiting is reserved for asymptomatic severe aortic stenosis without high-risk features; once symptoms develop, mortality rises sharply without valve replacement."
+        },
+        {
+          "letter": "D",
+          "text": "Commence oral anticoagulation with apixaban",
+          "why": "Incorrect: Anticoagulation is not indicated for calcific aortic stenosis in sinus rhythm without another indication such as atrial fibrillation."
+        },
+        {
+          "letter": "E",
+          "text": "Initiate oral digoxin and beta-blocker therapy",
+          "why": "Incorrect: Beta-blockers and digoxin do not treat fixed valvular obstruction and can blunt compensatory mechanisms in severe stenosis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "This patient has severe symptomatic aortic stenosis (valve area <1.0 cm², mean gradient ≥40 mm Hg, peak velocity ≥4.0 m/s, exertional dyspnea/presyncope). Definitive treatment is aortic valve replacement—surgical (SAVR) or transcatheter (TAVI) based on surgical risk and multidisciplinary heart team evaluation.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0004",
+      "specialty": "Rheumatology",
+      "topic": "Rheumatology / Vasculitis",
+      "stem": "A 68-year-old woman presents to the acute medical unit with a 3-week history of dull bitemporal headache, jaw pain when chewing tough foods, low-grade evening fevers, and generalized shoulder and pelvic girdle stiffness lasting 90 minutes each morning. Two hours ago, she noticed a sudden painless loss of vision in the inferior visual field of her right eye. On examination, her temperature is 37.8°C, blood pressure is 142/84 mm Hg, and heart rate is 86/min. There is tenderness over the right temporal artery with a diminished pulse. Fundoscopy reveals a pale, swollen optic disc on the right. Laboratory results show hemoglobin 104 g/L, platelets 510 × 10⁹/L, ESR 98 mm/hr, and CRP 114 mg/L. Which of the following is the most appropriate immediate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arrange an urgent temporal artery biopsy before starting any medication",
+          "why": "Incorrect: Biopsy confirms giant cell arteritis (GCA) and remains positive for up to 1–2 weeks after starting steroids, so it must never delay treatment when vision is threatened."
+        },
+        {
+          "letter": "B",
+          "text": "Order a non-contrast CT scan of the head to exclude subarachnoid hemorrhage",
+          "why": "Incorrect: The clinical picture (jaw claudication, temporal tenderness, elevated ESR/CRP, anterior ischemic optic neuropathy) is classic for GCA, not subarachnoid hemorrhage."
+        },
+        {
+          "letter": "C",
+          "text": "Administer high-dose intravenous methylprednisolone immediately",
+          "why": "Correct: Acute visual loss in suspected giant cell arteritis is a medical emergency. High-dose IV methylprednisolone (500–1000 mg daily for 3 days) is given immediately to protect the contralateral eye."
+        },
+        {
+          "letter": "D",
+          "text": "Prescribe oral naproxen and outpatient rheumatology follow-up",
+          "why": "Incorrect: NSAIDs provide no protection against irreversible vascular occlusion and blindness in GCA."
+        },
+        {
+          "letter": "E",
+          "text": "Start oral prednisolone 15 mg daily",
+          "why": "Incorrect: Low-dose oral prednisolone (15–20 mg/day) is used for isolated polymyalgia rheumatica, not GCA with visual involvement."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Acute visual loss in suspected giant cell arteritis is a medical emergency. High-dose IV methylprednisolone (500–1000 mg daily for 3 days) is given immediately to protect the contralateral eye.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0005",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory / Interstitial Lung Disease",
+      "stem": "A 67-year-old retired carpenter presents with a 14-month history of progressive exertional dyspnea and a dry, nonproductive cough. He has a 25-pack-year smoking history but stopped 10 years ago. On examination, his oxygen saturation is 93% at rest on room air and drops to 87% after walking 50 meters. Finger clubbing is present, and auscultation reveals fine, bibasilar, end-inspiratory crackles ('Velcro-like') that do not clear with coughing. High-resolution CT of the chest demonstrates subpleural, basal-predominant reticular opacities with traction bronchiectasis and honeycombing, without significant ground-glass opacification. Spirometry shows FEV1/FVC ratio of 0.84, FVC 68% predicted, and DLCO 49% predicted. Autoimmune serologies (ANA, rheumatoid factor, anti-CCP) are negative. Which of the following medications has been shown to slow the rate of decline in forced vital capacity (FVC) in this condition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Long-term oral prednisolone monotherapy",
+          "why": "Incorrect: Long-term prednisolone monotherapy is not a disease-modifying treatment for idiopathic pulmonary fibrosis and can cause adverse effects."
+        },
+        {
+          "letter": "B",
+          "text": "Inhaled fluticasone and salmeterol",
+          "why": "Incorrect: Inhaled corticosteroids and LABAs are used for asthma/COPD, not fibrotic interstitial lung disease."
+        },
+        {
+          "letter": "C",
+          "text": "Pirfenidone or nintedanib",
+          "why": "Correct: The clinical presentation (progressive dyspnea, dry cough, clubbing, bibasilar fine crackles), restrictive spirometry with reduced DLCO, and UIP pattern on HRCT (basal/subpleural honeycombing and traction bronchiectasis) with negative autoimmune screen indicate idiopathic pulmonary fibrosis (IPF). Antifibrotic agents (pirfenidone or nintedanib) slow FVC decline."
+        },
+        {
+          "letter": "D",
+          "text": "Oral azathioprine combined with N-acetylcysteine",
+          "why": "Incorrect: The PANTHER-IPF trial demonstrated that triple therapy (prednisolone, azathioprine, and N-acetylcysteine) increased hospitalizations and mortality in IPF."
+        },
+        {
+          "letter": "E",
+          "text": "Long-term oral azithromycin",
+          "why": "Incorrect: Prophylactic macrolides are used in selected patients with frequent COPD exacerbations or bronchiectasis, not IPF."
+        }
+      ],
+      "correct": "C",
+      "pearl": "The clinical presentation (progressive dyspnea, dry cough, clubbing, bibasilar fine crackles), restrictive spirometry with reduced DLCO, and UIP pattern on HRCT (basal/subpleural honeycombing and traction bronchiectasis) with negative autoimmune screen indicate idiopathic pulmonary fibrosis (IPF). Antifibrotic agents (pirfenidone or nintedanib) slow FVC decline.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0006",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Calcium & Bone",
+      "stem": "A 58-year-old woman is referred to the endocrinology clinic after routine blood tests ordered for fatigue revealed an adjusted serum calcium of 2.84 mmol/L (reference 2.20–2.60 mmol/L). She also reports mild constipation and two episodes of nephrolithiasis over the past 3 years. She takes no medications or over-the-counter supplements. Physical examination is unremarkable, with blood pressure 132/78 mm Hg. Repeat investigations show adjusted calcium 2.86 mmol/L, serum phosphate 0.68 mmol/L (reference 0.80–1.50 mmol/L), parathyroid hormone (PTH) 14.2 pmol/L (reference 1.6–6.9 pmol/L), 25-hydroxyvitamin D 62 nmol/L (sufficient), eGFR 78 mL/min/1.73 m², and 24-hour urinary calcium excretion of 9.8 mmol/24 hr (elevated). Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reassure the patient and repeat calcium in 12 months",
+          "why": "Incorrect: Observation is only appropriate for asymptomatic primary hyperparathyroidism without surgical indications; this patient has symptomatic nephrolithiasis and hypercalciuria."
+        },
+        {
+          "letter": "B",
+          "text": "Refer for parathyroidectomy (surgical evaluation)",
+          "why": "Correct: Elevated calcium, low phosphate, elevated PTH, sufficient vitamin D, and elevated 24-hour urine calcium confirm primary hyperparathyroidism (excluding familial hypocalciuric hypercalcemia, which has low urine calcium). Nephrolithiasis is a clear indication for curative parathyroidectomy."
+        },
+        {
+          "letter": "C",
+          "text": "Start oral alendronate monotherapy as curative therapy",
+          "why": "Incorrect: Bisphosphonates help protect bone mineral density but do not cure primary hyperparathyroidism or resolve hypercalcemia/stone risk."
+        },
+        {
+          "letter": "D",
+          "text": "Commence long-term oral cholecalciferol 4000 IU daily",
+          "why": "Incorrect: Vitamin D is already sufficient; high-dose supplementation is unnecessary and could worsen hypercalciuria."
+        },
+        {
+          "letter": "E",
+          "text": "Start oral furosemide to lower serum calcium",
+          "why": "Incorrect: Loop diuretics are not used for chronic outpatient management of primary hyperparathyroidism and can worsen volume depletion and nephrolithiasis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Elevated calcium, low phosphate, elevated PTH, sufficient vitamin D, and elevated 24-hour urine calcium confirm primary hyperparathyroidism (excluding familial hypocalciuric hypercalcemia, which has low urine calcium). Nephrolithiasis is a clear indication for curative parathyroidectomy.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0007",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology / Myeloproliferative",
+      "stem": "A 61-year-old man is referred to hematology after routine blood tests revealed a hemoglobin of 194 g/L (reference 130–170 g/L) and a hematocrit of 0.59 (reference 0.40–0.50). He reports intense, burning itching over his arms and legs for 20 minutes after taking a hot shower, along with mild headaches and ruddy facial discoloration. He has never smoked and has no history of chronic lung disease or sleep apnea. Physical examination shows plethoric facies and a palpable spleen tip 3 cm below the left costal margin. Oxygen saturation on room air is 98%. Additional laboratory tests demonstrate white blood cells 13.4 × 10⁹/L, platelets 540 × 10⁹/L, serum erythropoietin (EPO) 1.8 IU/L (low; reference 4.3–29.0 IU/L), and a positive JAK2 V617F mutation. Which of the following is the most appropriate initial therapeutic regimen to reduce thrombotic risk?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Observation only until symptoms become disabling",
+          "why": "Incorrect: Untreated polycythemia vera carries a high risk of arterial and venous thrombosis (stroke, MI, Budd-Chiari syndrome); observation alone is unsafe."
+        },
+        {
+          "letter": "B",
+          "text": "Regular venesection (target hematocrit <0.45) plus low-dose aspirin and assessment for cytoreductive therapy",
+          "why": "Correct: Polycythemia vera is treated with venesection to maintain hematocrit below 0.45 and low-dose aspirin when appropriate. At age 61 he is high risk and also requires specialist assessment for cytoreductive therapy."
+        },
+        {
+          "letter": "C",
+          "text": "Long-term warfarin targeting an INR of 2.5",
+          "why": "Incorrect: Warfarin is reserved for documented venous thromboembolism, not routine primary thromboprophylaxis in PV."
+        },
+        {
+          "letter": "D",
+          "text": "Oral prednisolone 40 mg daily",
+          "why": "Incorrect: Corticosteroids have no role in treating PV or lowering hematocrit."
+        },
+        {
+          "letter": "E",
+          "text": "Immediate allogeneic stem cell transplantation",
+          "why": "Incorrect: Stem cell transplantation is reserved for refractory/transformed myelofibrosis or acute leukemia, never initial PV management."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Polycythemia vera is treated with venesection to maintain hematocrit below 0.45 and low-dose aspirin when appropriate. At age 61 he is high risk and also requires specialist assessment for cytoreductive therapy.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0008",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology / Hepatology",
+      "stem": "A 51-year-old woman presents to her GP with a 6-month history of progressive fatigue, generalized pruritus that is worse at night, and mild discomfort in the right upper quadrant. She drinks 2 units of alcohol per week and takes no regular medications. Physical examination reveals xanthelasma around both eyes, scratch marks over her forearms, and mild hepatomegaly without ascites or asterixis. Laboratory results show bilirubin 24 µmol/L, ALT 58 U/L, AST 52 U/L, alkaline phosphatase (ALP) 486 U/L (reference 30–130 U/L), gamma-glutamyl transferase (GGT) 390 U/L, and total cholesterol 7.6 mmol/L. Liver ultrasound shows normal hepatic parenchyma with no biliary duct dilatation or gallstones. Antimitochondrial antibodies (AMA) are strongly positive at a titer of 1:640. Which of the following is the first-line disease-modifying treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral prednisolone",
+          "why": "Incorrect: Corticosteroids are first-line for autoimmune hepatitis (hepatocellular pattern, anti-smooth muscle/ANA), not primary biliary cholangitis (PBC)."
+        },
+        {
+          "letter": "B",
+          "text": "Oral ursodeoxycholic acid (UDCA)",
+          "why": "Correct: Middle-aged woman with fatigue, pruritus, xanthelasma, cholestatic LFTs (markedly high ALP/GGT), normal ultrasound, and positive AMA confirms primary biliary cholangitis (PBC). Ursodeoxycholic acid (UDCA, 13–15 mg/kg/day) is first-line therapy and improves transplant-free survival."
+        },
+        {
+          "letter": "C",
+          "text": "Oral azathioprine monotherapy",
+          "why": "Incorrect: Azathioprine is not effective in PBC."
+        },
+        {
+          "letter": "D",
+          "text": "Endoscopic retrograde cholangiopancreatography (ERCP) with stenting",
+          "why": "Incorrect: ERCP treats large-duct biliary obstruction; PBC affects microscopic intrahepatic bile ducts."
+        },
+        {
+          "letter": "E",
+          "text": "Oral penicillamine",
+          "why": "Incorrect: Penicillamine is used for Wilson disease, not PBC."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Middle-aged woman with fatigue, pruritus, xanthelasma, cholestatic LFTs (markedly high ALP/GGT), normal ultrasound, and positive AMA confirms primary biliary cholangitis (PBC). Ursodeoxycholic acid (UDCA, 13–15 mg/kg/day) is first-line therapy and improves transplant-free survival.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0009",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease / Neurology",
+      "stem": "A 38-year-old man is brought to the emergency department with 36 hours of worsening confusion, headache, fever, and a witnessed generalized tonic-clonic seizure 2 hours ago. His partner reports that he had mild flu-like symptoms 3 days earlier. On examination, his temperature is 38.7°C, blood pressure is 128/78 mm Hg, heart rate is 96/min, and Glasgow Coma Scale score is 13 (E3 V4 M6). He has mild neck stiffness and disorientation to time and place, with no focal limb weakness or rash. Non-contrast CT head is unremarkable. Lumbar puncture reveals an opening pressure of 22 cm H2O, CSF white cell count 84/mm³ (92% lymphocytes), CSF red cell count 42/mm³, protein 0.78 g/L, and glucose 3.9 mmol/L (paired plasma glucose 5.6 mmol/L). Gram stain is negative. MRI brain demonstrates asymmetric high T2/FLAIR signal intensity in the left medial temporal and inferior frontal lobes. Which of the following is the most appropriate immediate antimicrobial therapy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Intravenous aciclovir",
+          "why": "Correct: Fever, altered mental status, seizure, lymphocytic CSF pleocytosis with mild RBCs and normal glucose ratio, plus temporal/inferior frontal lobe hyperintensity on MRI are classic for herpes simplex virus (HSV-1) encephalitis. Immediate high-dose IV aciclovir drastically lowers mortality."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous amphotericin B plus flucytosine",
+          "why": "Incorrect: Amphotericin B plus flucytosine treats cryptococcal meningitis, typically seen in immunocompromised patients with very high opening pressure and positive India ink/cryptococcal antigen."
+        },
+        {
+          "letter": "C",
+          "text": "Intravenous vancomycin and ceftriaxone only",
+          "why": "Incorrect: Empiric bacterial meningitis therapy does not cover HSV-1 encephalitis."
+        },
+        {
+          "letter": "D",
+          "text": "Oral doxycycline",
+          "why": "Incorrect: Doxycycline treats atypical bacterial/rickettsial infections, not HSV encephalitis."
+        },
+        {
+          "letter": "E",
+          "text": "Oral rifampicin, isoniazid, pyrazinamide, and ethambutol",
+          "why": "Incorrect: Tuberculous meningitis typically causes a subacute prodrome, markedly low CSF glucose, very high protein, and basal meningeal enhancement."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Fever, altered mental status, seizure, lymphocytic CSF pleocytosis with mild RBCs and normal glucose ratio, plus temporal/inferior frontal lobe hyperintensity on MRI are classic for herpes simplex virus (HSV-1) encephalitis. Immediate high-dose IV aciclovir drastically lowers mortality.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0010",
+      "specialty": "Nephrology",
+      "topic": "Nephrology / Glomerulonephritis",
+      "stem": "A 24-year-old man presents with a 2-day history of visible dark red urine that began 24 hours after the onset of a sore throat and mild coryza. He has no prior renal history and takes no regular medications. On examination, his blood pressure is 142/88 mm Hg, pulse is 78/min, and there is no peripheral edema or skin rash. Urine dipstick shows 3+ blood and 1+ protein. Urine microscopy confirms dysmorphic red blood cells and red cell casts. Serum creatinine is 118 µmol/L (eGFR 72 mL/min/1.73 m²), complement C3 and C4 levels are within normal limits, and ASO titer is negative. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Post-streptococcal glomerulonephritis",
+          "why": "Incorrect: Post-streptococcal GN presents 1–3 weeks after pharyngitis (not 1 day) and is classically associated with low C3 and elevated ASO titers."
+        },
+        {
+          "letter": "B",
+          "text": "IgA nephropathy (Berger disease)",
+          "why": "Correct: Synpharyngitic macroscopic hematuria (within 24–48 hours of an upper respiratory tract infection), dysmorphic RBCs/casts, and normal complement C3/C4 levels are classic for IgA nephropathy."
+        },
+        {
+          "letter": "C",
+          "text": "Minimal change disease",
+          "why": "Incorrect: Minimal change disease presents with nephrotic syndrome (heavy proteinuria, edema), not macroscopic hematuria."
+        },
+        {
+          "letter": "D",
+          "text": "Alport syndrome",
+          "why": "Incorrect: Alport syndrome typically presents with a family history of renal failure, sensorineural hearing loss, and ocular abnormalities."
+        },
+        {
+          "letter": "E",
+          "text": "Anti-GBM disease (Goodpasture syndrome)",
+          "why": "Incorrect: Anti-GBM disease causes rapidly progressive glomerulonephritis often with pulmonary hemorrhage and anti-GBM antibodies."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Synpharyngitic macroscopic hematuria (within 24–48 hours of an upper respiratory tract infection), dysmorphic RBCs/casts, and normal complement C3/C4 levels are classic for IgA nephropathy.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0011",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Pituitary",
+      "stem": "A 44-year-old man is referred for progressive enlargement of his hands and feet, requiring him to replace his wedding ring and buy larger shoes over the past 4 years. He also reports excessive sweating, mild headaches, and snoring. On examination, he has coarse facial features, frontal bossing, macroglossia, and bitemporal hemianopia on visual field testing. Random serum growth hormone is elevated. Which of the following is the most appropriate initial biochemical test to confirm the diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Serum IGF-1 level",
+          "why": "Correct: Because growth hormone is secreted in pulses, serum IGF-1 is the best initial screening test for acromegaly (followed by an oral glucose tolerance test showing failure of GH suppression)."
+        },
+        {
+          "letter": "B",
+          "text": "Random serum cortisol",
+          "why": "Incorrect: Random cortisol evaluates adrenal function, not GH excess."
+        },
+        {
+          "letter": "C",
+          "text": "Water deprivation test",
+          "why": "Incorrect: Water deprivation testing diagnoses diabetes insipidus."
+        },
+        {
+          "letter": "D",
+          "text": "Serum prolactin alone",
+          "why": "Incorrect: Prolactin may be mildly elevated due to stalk compression or co-secretion, but it does not confirm acromegaly."
+        },
+        {
+          "letter": "E",
+          "text": "Thyroid-stimulating hormone (TSH) receptor antibody",
+          "why": "Incorrect: TRAb is used to diagnose Graves disease."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Because growth hormone is secreted in pulses, serum IGF-1 is the best initial screening test for acromegaly (followed by an oral glucose tolerance test showing failure of GH suppression).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0012",
+      "specialty": "Cardiology",
+      "topic": "Cardiology / Heart Failure",
+      "stem": "A 65-year-old man with ischemic cardiomyopathy (left ventricular ejection fraction 32%) presents for routine cardiology follow-up. He reports dyspnea on climbing one flight of stairs (NYHA class II). Current medications include bisoprolol 5 mg daily, ramipril 10 mg daily, eplerenone 25 mg daily, and furosemide 40 mg daily. On examination, his blood pressure is 118/72 mm Hg, heart rate is 62/min and regular, JVP is not elevated, and lungs are clear. Blood tests show serum potassium 4.4 mmol/L and eGFR 54 mL/min/1.73 m². Which single medication class should be added next to further reduce cardiovascular mortality and heart failure hospitalization?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Calcium channel blocker (amlodipine)",
+          "why": "Incorrect: Amlodipine does not improve mortality in heart failure with reduced ejection fraction (HFrEF)."
+        },
+        {
+          "letter": "B",
+          "text": "SGLT2 inhibitor (e.g., dapagliflozin or empagliflozin)",
+          "why": "Correct: SGLT2 inhibitors (dapagliflozin or empagliflozin) are part of the four foundational HFrEF therapies (ARNI/ACEi, beta-blocker, MRA, SGLT2i) and reduce cardiovascular death and hospitalizations regardless of diabetes status."
+        },
+        {
+          "letter": "C",
+          "text": "Digoxin",
+          "why": "Incorrect: Digoxin reduces hospitalizations for symptom relief in selected patients but has no proven mortality benefit."
+        },
+        {
+          "letter": "D",
+          "text": "Oral nitrates monotherapy",
+          "why": "Incorrect: Hydralazine plus isosorbide dinitrate is an alternative if ACEi/ARNI is intolerant or in specific high-risk groups, not the next foundational mortality-reducing pillar over an SGLT2i."
+        },
+        {
+          "letter": "E",
+          "text": "Non-steroidal anti-inflammatory drug (naproxen)",
+          "why": "Incorrect: NSAIDs cause fluid retention, worsen renal function, and precipitate heart failure decompensation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "SGLT2 inhibitors (dapagliflozin or empagliflozin) are part of the four foundational HFrEF therapies (ARNI/ACEi, beta-blocker, MRA, SGLT2i) and reduce cardiovascular death and hospitalizations regardless of diabetes status.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0013",
+      "specialty": "Neurology",
+      "topic": "Neurology / Movement Disorders",
+      "stem": "A 69-year-old man presents with a 2-year history of gradual slowing of movement, a resting tremor of his right hand described as 'pill-rolling', and difficulty turning over in bed. His wife notes his handwriting has become much smaller and his facial expression less animated. On examination, there is cogwheel rigidity at the right wrist, bradykinesia on finger tapping, and a shuffling gait with reduced right arm swing. Eye movements are full, blood pressure shows no significant postural drop, and there are no cerebellar signs. Which of the following is the most appropriate first-line pharmacological therapy to improve his motor symptoms?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral levodopa combined with carbidopa (or benserazide)",
+          "why": "Correct: Classic asymmetric resting tremor, bradykinesia, cogwheel rigidity, and micrographia indicate idiopathic Parkinson disease. In a patient with motor symptoms affecting daily life (especially age >60–65), levodopa with a peripheral dopa decarboxylase inhibitor (carbidopa/benserazide) is the most effective first-line therapy."
+        },
+        {
+          "letter": "B",
+          "text": "Oral haloperidol",
+          "why": "Incorrect: Dopamine receptor antagonists like haloperidol markedly worsen parkinsonism."
+        },
+        {
+          "letter": "C",
+          "text": "Oral propranolol",
+          "why": "Incorrect: Propranolol treats essential (action) tremor, not resting parkinsonian tremor or bradykinesia."
+        },
+        {
+          "letter": "D",
+          "text": "Oral valproic acid",
+          "why": "Incorrect: Valproic acid is an antiepileptic that can actually induce drug-related parkinsonism."
+        },
+        {
+          "letter": "E",
+          "text": "Oral donepezil",
+          "why": "Incorrect: Donepezil is used for cognitive symptoms in Alzheimer disease or Parkinson disease dementia, not primary motor features."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Classic asymmetric resting tremor, bradykinesia, cogwheel rigidity, and micrographia indicate idiopathic Parkinson disease. In a patient with motor symptoms affecting daily life (especially age >60–65), levodopa with a peripheral dopa decarboxylase inhibitor (carbidopa/benserazide) is the most effective first-line therapy.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0014",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Adrenal",
+      "stem": "A 52-year-old man is investigated for resistant hypertension despite taking amlodipine, ramipril, and indapamide at maximal tolerated doses. He reports intermittent muscle cramps and mild fatigue over the past year. On examination, his blood pressure is 168/102 mm Hg, pulse is 74/min, and there is no peripheral edema or abdominal bruit. Blood tests show sodium 144 mmol/L, potassium 2.9 mmol/L, bicarbonate 31 mmol/L, creatinine 88 µmol/L, and glucose 5.4 mmol/L. Which of the following is the most appropriate initial screening investigation for the suspected underlying etiology?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Plasma aldosterone-to-renin ratio (ARR)",
+          "why": "Correct: Resistant hypertension with hypokalemia and metabolic alkalosis raises suspicion of primary aldosteronism. ARR is an initial screening test, not a confirmatory test; correct potassium and review medication effects and preparation with an appropriate clinician."
+        },
+        {
+          "letter": "B",
+          "text": "24-hour urinary free cortisol",
+          "why": "Incorrect: Evaluates Cushing syndrome, which lacks the classic clinical features here (striae, central obesity, hyperglycemia)."
+        },
+        {
+          "letter": "C",
+          "text": "Renal artery magnetic resonance angiography",
+          "why": "Incorrect: Evaluates renovascular hypertension (fibromuscular dysplasia or atherosclerosis), which causes high renin rather than suppressed renin and is less likely than primary aldosteronism in this presentation."
+        },
+        {
+          "letter": "D",
+          "text": "Short Synacthen test",
+          "why": "Incorrect: Tests for adrenal insufficiency, which causes hypotension and hyperkalemia."
+        },
+        {
+          "letter": "E",
+          "text": "Serum calcitonin",
+          "why": "Incorrect: Screens for medullary thyroid carcinoma."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Resistant hypertension with hypokalemia and metabolic alkalosis raises suspicion of primary aldosteronism. ARR is an initial screening test, not a confirmatory test; correct potassium and review medication effects and preparation with an appropriate clinician.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0015",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology / Coagulation",
+      "stem": "A 42-year-old woman presents with a 2-week history of fatigue, easy bruising, and petechiae over her shins. Two days ago, she became mildly confused and complained of a headache. On examination, her temperature is 38.2°C, blood pressure is 134/82 mm Hg, and pulse is 98/min. She has scleral icterus and scattered purpura over her lower extremities. Laboratory studies show hemoglobin 74 g/L, platelets 14 × 10⁹/L, reticulocytes 9.5%, serum creatinine 192 µmol/L, LDH 1,850 U/L, undetectable haptoglobin, and normal PT/INR and APTT. A peripheral blood smear reveals numerous schistocytes (fragmented red blood cells). Which of the following is the most appropriate immediate life-saving treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate platelet transfusion",
+          "why": "Incorrect: Platelet transfusion is contraindicated in TTP unless there is life-threatening bleeding, as it can 'fuel the fire' and worsen microvascular thrombosis."
+        },
+        {
+          "letter": "B",
+          "text": "Urgent plasma exchange (plasmapheresis) plus corticosteroids",
+          "why": "Correct: Fever, neurologic symptoms (confusion/headache), microangiopathic hemolytic anemia (schistocytes, high LDH, low haptoglobin), severe thrombocytopenia, renal impairment, and normal coagulation profile confirm thrombotic thrombocytopenic purpura (TTP). Urgent plasma exchange (to replace ADAMTS13 and remove autoantibodies) plus corticosteroids is life-saving."
+        },
+        {
+          "letter": "C",
+          "text": "Intravenous heparin infusion",
+          "why": "Incorrect: Heparin does not treat ADAMTS13 deficiency and increases bleeding risk in severe thrombocytopenia."
+        },
+        {
+          "letter": "D",
+          "text": "Oral warfarin therapy",
+          "why": "Incorrect: Warfarin is contraindicated in acute TTP."
+        },
+        {
+          "letter": "E",
+          "text": "High-dose intravenous immunoglobulin (IVIG) monotherapy",
+          "why": "Incorrect: IVIG is first-line for ITP (isolated thrombocytopenia without hemolysis or schistocytes), not TTP."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Fever, neurologic symptoms (confusion/headache), microangiopathic hemolytic anemia (schistocytes, high LDH, low haptoglobin), severe thrombocytopenia, renal impairment, and normal coagulation profile confirm thrombotic thrombocytopenic purpura (TTP). Urgent plasma exchange (to replace ADAMTS13 and remove autoantibodies) plus corticosteroids is life-saving.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0016",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory / Acid-Base",
+      "stem": "A 66-year-old man with severe chronic obstructive pulmonary disease (COPD) is admitted with a 3-day history of increased sputum purulence and worsening dyspnea. He is treated with controlled oxygen (24% Venturi mask), nebulized salbutamol and ipratropium, oral prednisolone, and oral doxycycline. One hour later, his arterial blood gas shows pH 7.29, PaCO2 8.9 kPa (67 mm Hg), PaO2 8.4 kPa (63 mm Hg), and HCO3- 32 mmol/L. He is drowsy but able to protect his airway and follow simple commands, with a respiratory rate of 28/min and blood pressure 132/78 mm Hg. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increase oxygen flow to 15 L/min via non-rebreather mask",
+          "why": "Incorrect: Excessive oxygen in acute-on-chronic hypercapnic COPD exacerbations worsens V/Q mismatch and hypercapnia (target SpO2 is 88–92%)."
+        },
+        {
+          "letter": "B",
+          "text": "Initiate non-invasive ventilation (BiPAP)",
+          "why": "Correct: Acute decompensated hypercapnic respiratory acidosis (pH 7.25–7.35, PaCO2 >6.0–6.5 kPa) persisting after initial optimal medical therapy in a COPD exacerbation is a classic indication for non-invasive ventilation (BiPAP)."
+        },
+        {
+          "letter": "C",
+          "text": "Administer intravenous sodium bicarbonate",
+          "why": "Incorrect: Sodium bicarbonate does not treat respiratory acidosis and can increase CO2 production."
+        },
+        {
+          "letter": "D",
+          "text": "Stop bronchodilators and observe for 4 hours",
+          "why": "Incorrect: Stopping bronchodilators would worsen airflow obstruction and respiratory failure."
+        },
+        {
+          "letter": "E",
+          "text": "Administer intravenous flumazenil",
+          "why": "Incorrect: Flumazenil reverses benzodiazepine overdose, not COPD-related hypercapnia."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Acute decompensated hypercapnic respiratory acidosis (pH 7.25–7.35, PaCO2 >6.0–6.5 kPa) persisting after initial optimal medical therapy in a COPD exacerbation is a classic indication for non-invasive ventilation (BiPAP).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0017",
+      "specialty": "Rheumatology",
+      "topic": "Rheumatology / Connective Tissue Disease",
+      "stem": "A 47-year-old woman presents with a 2-year history of Raynaud phenomenon, thickened tight skin over her fingers and forearms, painful swallowing of solid foods, and multiple small dilated blood vessels over her face and palms. Over the past 3 months, she has noticed increasing exertional dyspnea without cough or chest pain. On examination, her blood pressure is 124/76 mm Hg, lung fields are clear, and there is a loud pulmonary component of the second heart sound (P2). Laboratory results show positive anticentromere antibodies and negative anti-topoisomerase I (anti-Scl-70) antibodies. Pulmonary function testing shows normal spirometry (FEV1 92%, FVC 90%) with an isolated reduced DLCO of 52% predicted. Which complication is most likely responsible for her worsening dyspnea?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pulmonary arterial hypertension (PAH)",
+          "why": "Correct: Limited cutaneous systemic sclerosis (CREST: Calcinosis, Raynaud, Esophageal dysmotility, Sclerodactyly, Telangiectasias) with positive anticentromere antibodies is strongly associated with isolated pulmonary arterial hypertension (PAH), presenting with dyspnea, loud P2, and isolated low DLCO with normal FVC."
+        },
+        {
+          "letter": "B",
+          "text": "Idiopathic pulmonary fibrosis",
+          "why": "Incorrect: Interstitial lung disease is more strongly associated with diffuse cutaneous systemic sclerosis (anti-Scl-70) and reduces FVC with bibasilar crackles."
+        },
+        {
+          "letter": "C",
+          "text": "Scleroderma renal crisis",
+          "why": "Incorrect: Scleroderma renal crisis presents with malignant hypertension and acute kidney injury, not isolated low DLCO and loud P2."
+        },
+        {
+          "letter": "D",
+          "text": "Acute bacterial pneumonia",
+          "why": "Incorrect: Pneumonia presents acutely with fever, cough, and lung infiltrates."
+        },
+        {
+          "letter": "E",
+          "text": "Spontaneous pneumothorax",
+          "why": "Incorrect: Pneumothorax causes sudden pleuritic chest pain and absent breath sounds."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Limited cutaneous systemic sclerosis (CREST: Calcinosis, Raynaud, Esophageal dysmotility, Sclerodactyly, Telangiectasias) with positive anticentromere antibodies is strongly associated with isolated pulmonary arterial hypertension (PAH), presenting with dyspnea, loud P2, and isolated low DLCO with normal FVC.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0018",
+      "specialty": "Cardiology",
+      "topic": "Cardiology / Pericardial Disease",
+      "stem": "A 36-year-old man presents to the acute medical unit with sharp, central chest pain that started 2 days ago. The pain worsens when lying flat or taking a deep breath and improves when sitting forward. He had a mild viral upper respiratory tract infection 1 week earlier. On examination, his temperature is 37.6°C, blood pressure is 124/78 mm Hg, heart rate is 92/min, and oxygen saturation is 98% on air. Cardiac auscultation reveals a high-pitched, scratchy sound best heard at the left sternal edge with the patient leaning forward at end-expiration. A 12-lead ECG demonstrates widespread concave-upward ST-segment elevation with PR-segment depression in most leads and PR elevation in aVR. High-sensitivity troponin is normal. Which of the following is the most appropriate first-line pharmacological regimen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral ibuprofen (or high-dose aspirin) plus colchicine",
+          "why": "Correct: Positional pleuritic chest pain relieved by leaning forward, pericardial friction rub, diffuse concave ST elevation, and PR depression confirm acute viral/idiopathic pericarditis. First-line treatment is an NSAID (ibuprofen or high-dose aspirin) combined with colchicine to speed resolution and reduce recurrence."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous alteplase thrombolysis",
+          "why": "Incorrect: Thrombolysis is contraindicated in acute pericarditis because it risks hemorrhagic pericardial effusion and cardiac tamponade."
+        },
+        {
+          "letter": "C",
+          "text": "Long-term oral warfarin anticoagulation",
+          "why": "Incorrect: Anticoagulation does not treat uncomplicated pericarditis and is not indicated here. If another indication exists, bleeding risk and any effusion require individualized assessment."
+        },
+        {
+          "letter": "D",
+          "text": "Oral prednisolone 60 mg daily monotherapy",
+          "why": "Incorrect: Corticosteroids are reserved for refractory cases or specific autoimmune etiologies, as first-line steroids increase recurrence rates."
+        },
+        {
+          "letter": "E",
+          "text": "Urgent pericardiocentesis",
+          "why": "Incorrect: Pericardiocentesis is indicated for cardiac tamponade or suspected purulent/neoplastic effusion, not uncomplicated pericarditis."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Positional pleuritic chest pain relieved by leaning forward, pericardial friction rub, diffuse concave ST elevation, and PR depression confirm acute viral/idiopathic pericarditis. First-line treatment is an NSAID (ibuprofen or high-dose aspirin) combined with colchicine to speed resolution and reduce recurrence.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0019",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Thyroid",
+      "stem": "A 43-year-old woman presents with a 2-week history of severe anterior neck pain radiating to her jaw, low-grade fever, palpitations, and mild tremor following a viral sore throat 3 weeks ago. On examination, her pulse is 104/min, temperature is 37.9°C, and her thyroid gland is diffusely enlarged and exquisitely tender to gentle palpation. Blood tests show TSH <0.01 mU/L, free T4 38 pmol/L, ESR 78 mm/hr, and CRP 64 mg/L. A radioactive iodine uptake scan demonstrates markedly reduced (near-absent) uptake throughout the thyroid gland. Which of the following is the most appropriate initial management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start oral carbimazole 40 mg daily",
+          "why": "Incorrect: Antithyroid drugs (carbimazole/PTU) are ineffective because thyrotoxicosis in subacute (de Quervain) thyroiditis is due to release of preformed hormone from destroyed follicles, not new hormone synthesis."
+        },
+        {
+          "letter": "B",
+          "text": "Oral NSAIDs (e.g., ibuprofen) for pain and a beta-blocker (e.g., propranolol) for adrenergic symptoms",
+          "why": "Correct: Painful tender thyroid, high ESR/CRP, viral prodrome, hyperthyroidism, and low radioiodine uptake confirm subacute (de Quervain) thyroiditis. It is self-limiting; management is supportive with NSAIDs (or short-course steroids if severe) plus a beta-blocker for palpitations/tremor."
+        },
+        {
+          "letter": "C",
+          "text": "Urgent total thyroidectomy",
+          "why": "Incorrect: Surgery is not indicated for self-limiting viral thyroiditis."
+        },
+        {
+          "letter": "D",
+          "text": "Therapeutic radioactive iodine (I-131) ablation",
+          "why": "Incorrect: Radioiodine ablation is ineffective when thyroid uptake is suppressed and is inappropriate in transient thyroiditis."
+        },
+        {
+          "letter": "E",
+          "text": "Oral levothyroxine 100 mcg daily",
+          "why": "Incorrect: Levothyroxine would worsen the current thyrotoxic phase (it is only used if a subsequent hypothyroid phase is symptomatic)."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Painful tender thyroid, high ESR/CRP, viral prodrome, hyperthyroidism, and low radioiodine uptake confirm subacute (de Quervain) thyroiditis. It is self-limiting; management is supportive with NSAIDs (or short-course steroids if severe) plus a beta-blocker for palpitations/tremor.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0020",
+      "specialty": "Neurology",
+      "topic": "Neurology / Headache",
+      "stem": "A 38-year-old man presents with a 3-week history of excruciating, sharp, boring pain centered behind his right eye that occurs twice nightly at around 2:00 AM and lasts approximately 45 minutes. During attacks, he paces around the room agitated and notices right-sided tearing, conjunctival redness, nasal congestion, and mild drooping of his right eyelid. He has no nausea or photophobia and feels completely normal between attacks. Neurologic examination and MRI brain are unremarkable. Which of the following is the most appropriate acute abortive treatment during an attack?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High-flow 100% oxygen via non-rebreather mask and/or subcutaneous sumatriptan",
+          "why": "Correct: Unilateral orbital pain lasting 15–180 minutes with nocturnal periodicity, agitation, and ipsilateral autonomic features (lacrimation, rhinorrhea, ptosis) confirms cluster headache. First-line acute abortive therapy is high-flow 100% oxygen (12–15 L/min) and/or subcutaneous (or intranasal) sumatriptan."
+        },
+        {
+          "letter": "B",
+          "text": "Oral paracetamol 1 g",
+          "why": "Incorrect: Simple oral analgesics act too slowly and are ineffective for severe cluster headache attacks."
+        },
+        {
+          "letter": "C",
+          "text": "Oral carbamazepine",
+          "why": "Incorrect: Carbamazepine is first-line for trigeminal neuralgia, not cluster headache."
+        },
+        {
+          "letter": "D",
+          "text": "Oral verapamil taken only during an acute attack",
+          "why": "Incorrect: Verapamil is first-line for prophylaxis (prevention) of cluster headache, not acute abortive relief."
+        },
+        {
+          "letter": "E",
+          "text": "Intravenous dexamethasone monotherapy",
+          "why": "Incorrect: Short-course steroids can serve as transitional prophylaxis while starting verapamil, not rapid acute abortive therapy."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Unilateral orbital pain lasting 15–180 minutes with nocturnal periodicity, agitation, and ipsilateral autonomic features (lacrimation, rhinorrhea, ptosis) confirms cluster headache. First-line acute abortive therapy is high-flow 100% oxygen (12–15 L/min) and/or subcutaneous (or intranasal) sumatriptan.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mrcp-0021",
+      "specialty": "Nephrology",
+      "topic": "Renal / Acid-Base & Electrolytes",
+      "stem": "A 61-year-old woman with type 2 diabetes mellitus, hypertension, and chronic kidney disease (stage 3b, eGFR 38 mL/min/1.73 m²) is evaluated for persistent mild hyperkalemia discovered on routine blood tests. She feels well and takes metformin, ramipril, and atorvastatin. On examination, blood pressure is 128/76 mm Hg and there is no edema. Serum chemistry shows sodium 137 mmol/L, potassium 5.6 mmol/L, chloride 109 mmol/L, bicarbonate 18 mmol/L, urea 11.4 mmol/L, and creatinine 148 µmol/L. Urine pH is 5.0. Both plasma renin activity and serum aldosterone levels are low. Which of the following diagnoses best accounts for this biochemical pattern?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Type 1 (distal) renal tubular acidosis",
+          "why": "Incorrect: Type 1 RTA causes hypokalemia and an inability to acidify urine (urine pH >5.5)."
+        },
+        {
+          "letter": "B",
+          "text": "Type 2 (proximal) renal tubular acidosis",
+          "why": "Incorrect: Type 2 RTA causes hypokalemia, not hyperkalemia."
+        },
+        {
+          "letter": "C",
+          "text": "Type 4 renal tubular acidosis (hyporeninemic hypoaldosteronism)",
+          "why": "Correct: Normal anion gap metabolic acidosis (137 - [109 + 18] = 10), hyperkalemia (5.6 mmol/L), intact urinary acidification (urine pH <5.5), diabetic nephropathy, and ACE inhibitor use with low renin and low aldosterone are classic for Type 4 RTA."
+        },
+        {
+          "letter": "D",
+          "text": "Primary hyperaldosteronism (Conn syndrome)",
+          "why": "Incorrect: Conn syndrome causes hypertension, hypokalemia, and metabolic alkalosis."
+        },
+        {
+          "letter": "E",
+          "text": "Liddle syndrome",
+          "why": "Incorrect: Liddle syndrome mimics hyperaldosteronism with hypertension, hypokalemia, and metabolic alkalosis."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Normal anion gap metabolic acidosis (137 - [109 + 18] = 10), hyperkalemia (5.6 mmol/L), intact urinary acidification (urine pH <5.5), diabetic nephropathy, and ACE inhibitor use with low renin and low aldosterone are classic for Type 4 RTA.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
     }
   ],
-  "questionCount": 205
+  "questionCount": 224
 }

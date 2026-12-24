@@ -6,7 +6,7 @@ The requested target is **2,000 questions total**: 500 College/MBBS, 500 USMLE, 
 
 The manifest records the current draft availability for each exam style. Counts below the target must not be presented as complete.
 
-The question packs are original AI-authored study drafts created using exam blueprints and general assessment conventions, not copied or closely paraphrased from proprietary exam banks. Every item should include five distinct options, the answer, a case-specific explanation for each option, a reasoning pearl, specialty/topic, difficulty, and a suggested source when confidently identified.
+The question packs contain AI-authored and user-supplied study drafts. They must not be copied or closely paraphrased from proprietary exam banks. Every item should include five distinct options, the answer, a case-specific explanation for each option, a reasoning pearl, specialty/topic, difficulty, and a suggested source when confidently identified. User-supplied questions without a source explicitly say so; their imported Medium difficulty is a placeholder, not a validated difficulty rating.
 
 The student-facing status is **“Accuracy under review.”** Questions can be used as study drafts while Ahmad checks them; this status does not claim clinical approval. References also need checking. Do not change the status to clinician-approved unless an appropriately qualified reviewer has actually completed and documented that review.
 

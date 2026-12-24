@@ -11093,7 +11093,767 @@
       "difficulty": "Very Hard",
       "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
       "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "mbbs-0003",
+      "specialty": "Gastroenterology",
+      "topic": "Internal Medicine / GI & Hepatology",
+      "stem": "A 55-year-old man with a history of chronic hepatitis C cirrhosis is admitted with worsening abdominal distension, low-grade fever of 38.1°C, and mild diffuse abdominal tenderness over the past 2 days. He has no history of hematemesis or melena. On examination, his blood pressure is 112/70 mm Hg, pulse is 92/min, and he has shifting dullness on abdominal percussion with mild asterixis. A diagnostic paracentesis is performed, showing cloudy ascitic fluid with a white blood cell count of 850/mm³ (65% polymorphonuclear neutrophils), ascitic albumin 0.9 g/dL (serum albumin 2.8 g/dL), and negative initial Gram stain. Which of the following is the most appropriate immediate antibiotic therapy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wait for ascitic fluid culture results before starting antibiotics",
+          "why": "Incorrect: Waiting for culture delays treatment. The ascitic PMN count is about 553/mm³ and supports presumed SBP; secondary peritonitis should be considered when clinically suspected."
+        },
+        {
+          "letter": "B",
+          "text": "Start intravenous third-generation cephalosporin (e.g., cefotaxime or ceftriaxone)",
+          "why": "Correct: Ascitic PMN ≥250/mm³ supports treatment for presumed SBP even when Gram stain is negative. Select empiric antibiotics based on setting and local resistance; albumin is an important adjunct in appropriate patients."
+        },
+        {
+          "letter": "C",
+          "text": "Start oral metronidazole monotherapy",
+          "why": "Incorrect: Metronidazole alone fails to cover the primary gram-negative enteric pathogens (e.g., E. coli, Klebsiella) responsible for SBP."
+        },
+        {
+          "letter": "D",
+          "text": "Perform immediate exploratory laparotomy",
+          "why": "Incorrect: SBP is treated medically; surgery is reserved for secondary bacterial peritonitis (e.g., perforated viscus)."
+        },
+        {
+          "letter": "E",
+          "text": "Give intravenous albumin only without antibiotics",
+          "why": "Incorrect: Albumin reduces renal impairment and mortality as an adjunct, but does not eradicate the infection without antibiotics."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Ascitic PMN ≥250/mm³ supports treatment for presumed SBP even when Gram stain is negative. Select empiric antibiotics based on setting and local resistance; albumin is an important adjunct in appropriate patients.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0004",
+      "specialty": "OB/GYN",
+      "topic": "OBGYN / Obstetrics",
+      "stem": "A 31-year-old primigravida at 34 weeks gestation presents to the antenatal clinic with a severe, persistent frontal headache, blurred vision, and right upper quadrant discomfort for the past 24 hours. Her pregnancy had been uncomplicated until today. On examination, her blood pressure is 166/112 mm Hg (confirmed on repeat reading 15 minutes later), pulse is 84/min, and she has bilateral 3+ pitting pedal edema and brisk deep tendon reflexes with 2 beats of ankle clonus. Urine dipstick shows 3+ protein. Blood tests reveal hemoglobin 11.2 g/dL, platelets 84 × 10⁹/L, AST 148 U/L, ALT 162 U/L, and creatinine 1.1 mg/dL. Which of the following is the most appropriate medication to prevent eclamptic seizures in this patient?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral diazepam",
+          "why": "Incorrect: Benzodiazepines are less effective than magnesium sulfate for eclampsia prophylaxis and carry greater maternal/neonatal sedation risks."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous magnesium sulfate",
+          "why": "Correct: Severe hypertension (≥160/110 mm Hg), proteinuria, headache/visual disturbance, RUQ pain, thrombocytopenia (<100 × 10⁹/L), and transaminitis represent preeclampsia with severe features (and evolving HELLP syndrome). IV magnesium sulfate is the drug of choice for seizure prophylaxis alongside acute blood pressure control and delivery planning."
+        },
+        {
+          "letter": "C",
+          "text": "Oral phenytoin",
+          "why": "Incorrect: Phenytoin is inferior to magnesium sulfate for preventing eclamptic seizures."
+        },
+        {
+          "letter": "D",
+          "text": "Intravenous hydralazine alone",
+          "why": "Incorrect: Hydralazine (or labetalol/nifedipine) lowers severe blood pressure to prevent maternal stroke, but does not substitute for magnesium sulfate for seizure prophylaxis."
+        },
+        {
+          "letter": "E",
+          "text": "Subcutaneous low-molecular-weight heparin",
+          "why": "Incorrect: Anticoagulation is not indicated for preeclampsia or eclampsia prophylaxis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Severe hypertension (≥160/110 mm Hg), proteinuria, headache/visual disturbance, RUQ pain, thrombocytopenia (<100 × 10⁹/L), and transaminitis represent preeclampsia with severe features (and evolving HELLP syndrome). IV magnesium sulfate is the drug of choice for seizure prophylaxis alongside acute blood pressure control and delivery planning.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0005",
+      "specialty": "Endocrinology",
+      "topic": "Internal Medicine / Endocrinology",
+      "stem": "A 22-year-old woman with type 1 diabetes mellitus is brought to the emergency department with nausea, vomiting, abdominal pain, and deep, rapid breathing for the past 12 hours after running out of insulin. On examination, she is drowsy but rousable, with dry mucous membranes and a fruity odor on her breath. Her blood pressure is 96/60 mm Hg, pulse is 126/min, respiratory rate is 32/min, and temperature is 36.9°C. Initial labs show venous glucose 460 mg/dL (25.5 mmol/L), sodium 131 mEq/L, potassium 3.1 mEq/L, chloride 96 mEq/L, bicarbonate 9 mEq/L, arterial pH 7.14, and strongly positive serum ketones. Which of the following is the most appropriate immediate priority alongside IV isotonic fluid resuscitation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start an IV regular insulin bolus and infusion immediately before checking potassium",
+          "why": "Incorrect: Insulin can worsen hypokalemia by shifting potassium into cells. The 2024 consensus recommends postponing insulin when potassium is below 3.5 mmol/L while replacing potassium."
+        },
+        {
+          "letter": "B",
+          "text": "Administer IV sodium bicarbonate as the primary treatment",
+          "why": "Incorrect: Routine bicarbonate is not recommended in DKA; the 2024 consensus suggests considering it for severe acidosis with pH below 7.0."
+        },
+        {
+          "letter": "C",
+          "text": "Replete potassium intravenously BEFORE starting IV insulin",
+          "why": "Correct: With potassium 3.1 mmol/L, begin potassium replacement along with fluids and postpone insulin until potassium is above 3.5 mmol/L, with close monitoring and use of local protocols."
+        },
+        {
+          "letter": "D",
+          "text": "Administer subcutaneous long-acting insulin glargine only",
+          "why": "Incorrect: Basal insulin alone does not treat the acute ketoacidosis; insulin is needed after potassium has been addressed."
+        },
+        {
+          "letter": "E",
+          "text": "Restrict IV fluids to prevent cerebral edema",
+          "why": "Incorrect: Aggressive isotonic fluid resuscitation is essential to correct severe dehydration and hypoperfusion in DKA."
+        }
+      ],
+      "correct": "C",
+      "pearl": "With potassium 3.1 mmol/L, begin potassium replacement along with fluids and postpone insulin until potassium is above 3.5 mmol/L, with close monitoring and use of local protocols.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0006",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics / Pulmonology",
+      "stem": "An 18-month-old boy is brought to the emergency department at 2:00 AM with a harsh, 'barking' cough, hoarseness, and noisy breathing that started earlier in the evening following 2 days of mild rhinorrhea and low-grade fever. On examination, he is alert, playful, and sitting comfortably in his mother's lap. His temperature is 37.9°C, respiratory rate is 28/min, heart rate is 118/min, and oxygen saturation is 98% on room air. He has inspiratory stridor only when crying and mild intercostal retractions only when agitated, with no stridor at rest. Which of the following is the most appropriate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Administer a single dose of oral dexamethasone and monitor",
+          "why": "Correct: This child has mild-to-moderate viral croup (laryngotracheobronchitis), classically caused by parainfluenza virus. A single dose of oral dexamethasone (0.15–0.6 mg/kg) reduces airway edema, speeds recovery, and prevents return visits."
+        },
+        {
+          "letter": "B",
+          "text": "Perform immediate endotracheal intubation in the emergency department",
+          "why": "Incorrect: Intubation is reserved for impending respiratory failure (severe stridor at rest, exhaustion, cyanosis, hypoxia)."
+        },
+        {
+          "letter": "C",
+          "text": "Prescribe oral amoxicillin-clavulanate for 7 days",
+          "why": "Incorrect: Croup is overwhelmingly viral; antibiotics are not indicated."
+        },
+        {
+          "letter": "D",
+          "text": "Perform an urgent lateral neck X-ray before giving any medication",
+          "why": "Incorrect: Croup is a clinical diagnosis; imaging is unnecessary in classic mild cases and can agitate the child."
+        },
+        {
+          "letter": "E",
+          "text": "Administer nebulized salbutamol only",
+          "why": "Incorrect: Beta-2 agonists (salbutamol) have no benefit for upper-airway subglottic edema in croup (nebulized epinephrine is used if moderate-to-severe stridor at rest is present)."
+        }
+      ],
+      "correct": "A",
+      "pearl": "This child has mild-to-moderate viral croup (laryngotracheobronchitis), classically caused by parainfluenza virus. A single dose of oral dexamethasone (0.15–0.6 mg/kg) reduces airway edema, speeds recovery, and prevents return visits.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0007",
+      "specialty": "Surgery",
+      "topic": "Surgery / Urology",
+      "stem": "A 16-year-old boy presents to the emergency department with sudden-onset, excruciating left scrotal pain that woke him from sleep 3 hours ago, accompanied by nausea and two episodes of vomiting. He denies dysuria, urethral discharge, or recent sexual activity. On examination, he is in obvious distress. The left hemiscrotum is swollen, erythematous, and exquisitely tender. The left testicle appears high-riding with a transverse lie, and the left cremasteric reflex is absent. Elevating the left testicle does not relieve the pain (negative Prehn sign). Which of the following is the most appropriate immediate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Order an outpatient scrotal Doppler ultrasound for next week",
+          "why": "Incorrect: Delaying surgery for imaging risks testicular infarction; salvage rates drop steeply after 6 hours from symptom onset."
+        },
+        {
+          "letter": "B",
+          "text": "Start oral ciprofloxacin for 10 days and discharge with analgesia",
+          "why": "Incorrect: Antibiotics treat epididymo-orchitis (gradual onset, dysuria, intact cremasteric reflex, positive Prehn sign), not acute testicular torsion."
+        },
+        {
+          "letter": "C",
+          "text": "Arrange immediate surgical exploration and bilateral orchidopexy",
+          "why": "Correct: Sudden severe scrotal pain, nausea/vomiting, high-riding transverse testis, and absent cremasteric reflex in an adolescent are classic for testicular torsion. Immediate surgical detorsion and bilateral orchidopexy (to prevent contralateral torsion) is mandatory."
+        },
+        {
+          "letter": "D",
+          "text": "Perform needle aspiration of the left hemiscrotum",
+          "why": "Incorrect: Needle aspiration is inappropriate and does not relieve spermatic cord twisting."
+        },
+        {
+          "letter": "E",
+          "text": "Reassure and advise scrotal support and ice packs",
+          "why": "Incorrect: Conservative measures alone lead to irreversible testicular necrosis."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Sudden severe scrotal pain, nausea/vomiting, high-riding transverse testis, and absent cremasteric reflex in an adolescent are classic for testicular torsion. Immediate surgical detorsion and bilateral orchidopexy (to prevent contralateral torsion) is mandatory.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0008",
+      "specialty": "Nephrology",
+      "topic": "Internal Medicine / Nephrology",
+      "stem": "A 68-year-old man with chronic kidney disease (stage 4, eGFR 24 mL/min/1.73 m²) misses two scheduled follow-up visits and presents to the emergency department with generalized muscle weakness and palpitations. His medications include lisinopril and spironolactone. On examination, his blood pressure is 136/80 mm Hg and pulse is 52/min. Laboratory tests show serum potassium 6.9 mmol/L (reference 3.5–5.0 mmol/L), sodium 135 mmol/L, creatinine 3.4 mg/dL, and bicarbonate 18 mmol/L. A 12-lead ECG demonstrates tall, peaked T waves, widened QRS complexes, and flattened P waves. Which of the following is the most appropriate immediate first medication to administer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Intravenous calcium gluconate",
+          "why": "Correct: Severe hyperkalemia (6.9 mmol/L) with ECG changes (peaked T waves, widened QRS, flattened P waves) is a life-threatening emergency. IV calcium gluconate (or calcium chloride) stabilizes the cardiac myocyte membrane immediately (within minutes) to prevent ventricular fibrillation, followed by insulin/glucose to shift K+ intracellularly and measures to remove K+ from the body."
+        },
+        {
+          "letter": "B",
+          "text": "Oral sodium polystyrene sulfonate",
+          "why": "Incorrect: Oral cation-exchange resins act slowly over hours and do not provide immediate cardiac membrane protection."
+        },
+        {
+          "letter": "C",
+          "text": "Intravenous furosemide alone",
+          "why": "Incorrect: Furosemide promotes renal potassium excretion over time, but has no immediate cardioprotective effect in an unstable ECG."
+        },
+        {
+          "letter": "D",
+          "text": "Oral potassium chloride",
+          "why": "Incorrect: Giving potassium would be rapidly fatal."
+        },
+        {
+          "letter": "E",
+          "text": "Subcutaneous low-molecular-weight heparin",
+          "why": "Incorrect: Heparin can actually worsen hyperkalemia by suppressing aldosterone synthesis."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Severe hyperkalemia (6.9 mmol/L) with ECG changes (peaked T waves, widened QRS, flattened P waves) is a life-threatening emergency. IV calcium gluconate (or calcium chloride) stabilizes the cardiac myocyte membrane immediately (within minutes) to prevent ventricular fibrillation, followed by insulin/glucose to shift K+ intracellularly and measures to remove K+ from the body.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0009",
+      "specialty": "OB/GYN",
+      "topic": "OBGYN / Gynecology",
+      "stem": "A 61-year-old postmenopausal woman presents to the gynecology clinic with 2 episodes of light vaginal bleeding over the past month. Her last menstrual period was 11 years ago, and she has never taken hormone replacement therapy. Her past medical history includes hypertension, type 2 diabetes mellitus, and obesity (BMI 36 kg/m²). She has never been pregnant (nulliparous). Speculum examination shows a normal-appearing cervix with no visible lesions, and bimanual examination reveals a slightly bulky, non-tender uterus. Transvaginal ultrasound demonstrates a thickened endometrial stripe measuring 9 mm. Which of the following is the most appropriate next step to exclude the most serious diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reassure the patient and repeat ultrasound in 12 months",
+          "why": "Incorrect: Any postmenopausal bleeding with endometrial thickness >4–5 mm requires urgent tissue sampling to rule out endometrial carcinoma."
+        },
+        {
+          "letter": "B",
+          "text": "Perform endometrial biopsy (e.g., Pipelle sampling or hysteroscopy with biopsy)",
+          "why": "Correct: Postmenopausal bleeding with multiple unopposed-estrogen risk factors (obesity, diabetes, hypertension, nulliparity) and an endometrial thickness of 9 mm requires endometrial biopsy (Pipelle or hysteroscopic) to evaluate for endometrial hyperplasia or carcinoma."
+        },
+        {
+          "letter": "C",
+          "text": "Start oral combined estrogen-progestin hormone therapy",
+          "why": "Incorrect: Exogenous estrogen is contraindicated before ruling out endometrial cancer."
+        },
+        {
+          "letter": "D",
+          "text": "Prescribe oral tranexamic acid for symptomatic bleeding control",
+          "why": "Incorrect: Tranexamic acid may mask bleeding without diagnosing an underlying malignancy."
+        },
+        {
+          "letter": "E",
+          "text": "Perform an immediate radical hysterectomy without tissue diagnosis",
+          "why": "Incorrect: Major surgery requires a confirmed histological diagnosis and staging first."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Postmenopausal bleeding with multiple unopposed-estrogen risk factors (obesity, diabetes, hypertension, nulliparity) and an endometrial thickness of 9 mm requires endometrial biopsy (Pipelle or hysteroscopic) to evaluate for endometrial hyperplasia or carcinoma.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0010",
+      "specialty": "Surgery",
+      "topic": "Surgery / Trauma & Orthopedics",
+      "stem": "A 28-year-old motorcyclist is brought to the emergency department 3 hours after a high-speed collision resulting in a closed midshaft fracture of the right tibia. His leg was immobilized in a plaster cast. Two hours later, he complains of agonizing, unrelenting pain in his right calf that seems disproportionate to the injury and is unresponsive to intravenous morphine. On examination, his right leg is tense and swollen. Gentle passive dorsiflexion of his right toes produces excruciating pain in the calf. Distal dorsalis pedis pulse is still faintly palpable. Which of the following is the most appropriate immediate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increase the IV morphine dose and elevate the leg above heart level",
+          "why": "Incorrect: Elevating the limb above heart level reduces arterial perfusion pressure and worsens compartment ischemia."
+        },
+        {
+          "letter": "B",
+          "text": "Split and remove the cast/dressings down to skin immediately and arrange emergency fasciotomy",
+          "why": "Correct: Pain out of proportion to injury, tense swollen compartment, and severe pain on passive stretch are the hallmark early signs of acute compartment syndrome. Immediate cast/dressing release down to the skin and urgent surgical fasciotomy prevent irreversible muscle and nerve necrosis."
+        },
+        {
+          "letter": "C",
+          "text": "Reassure the patient that pain is expected after tibial fracture",
+          "why": "Incorrect: Ignoring escalating pain leads to limb-threatening ischemia and Volkmann ischemic contracture."
+        },
+        {
+          "letter": "D",
+          "text": "Order a routine outpatient venous Doppler ultrasound",
+          "why": "Incorrect: Acute compartment syndrome is a clinical surgical emergency that must not wait for Doppler ultrasound."
+        },
+        {
+          "letter": "E",
+          "text": "Wait until distal pulses disappear before taking surgical action",
+          "why": "Incorrect: Loss of distal pulses is a very late, ominous sign indicating irreversible damage."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Pain out of proportion to injury, tense swollen compartment, and severe pain on passive stretch are the hallmark early signs of acute compartment syndrome. Immediate cast/dressing release down to the skin and urgent surgical fasciotomy prevent irreversible muscle and nerve necrosis.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0011",
+      "specialty": "Rheumatology",
+      "topic": "Internal Medicine / Rheumatology",
+      "stem": "A 52-year-old man wakes up with sudden, excruciating pain, redness, and swelling at the base of his right big toe (first metatarsophalangeal joint). He attended a heavy seafood dinner with beer the previous evening. On examination, the joint is hot, erythematous, exquisitely tender even to the touch of a bedsheet, and moderately swollen. Arthrocentesis is performed, and polarized light microscopy of the synovial fluid reveals needle-shaped, negatively birefringent crystals (yellow when parallel to the compensator axis). Gram stain is negative. Which of the following is the most appropriate first-line treatment for this acute flare? The clinical team sends synovial fluid for culture and considers concurrent infection.",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start oral allopurinol immediately at high dose",
+          "why": "Incorrect: High-dose allopurinol is not an acute anti-inflammatory treatment. When urate-lowering therapy is indicated it is started at a low dose and titrated; starting during a flare can be appropriate in selected patients."
+        },
+        {
+          "letter": "B",
+          "text": "Oral NSAID (e.g., indomethacin or naproxen), colchicine, or corticosteroids",
+          "why": "Correct: Acute podagra with needle-shaped, negatively birefringent monosodium urate crystals confirms acute gout. First-line flare treatments are NSAIDs, low-dose colchicine, or oral/intra-articular corticosteroids."
+        },
+        {
+          "letter": "C",
+          "text": "Immediate intravenous vancomycin",
+          "why": "Incorrect: Antibiotics are not the first-line treatment for a typical gout flare without suspicion of infection. Crystals and a negative Gram stain do not exclude coexisting septic arthritis; assess suspicion and culture the fluid."
+        },
+        {
+          "letter": "D",
+          "text": "Oral calcium carbonate supplements",
+          "why": "Incorrect: Calcium supplements have no role in gout management."
+        },
+        {
+          "letter": "E",
+          "text": "Surgical arthrodesis of the joint",
+          "why": "Incorrect: Surgery is not indicated for acute crystal arthropathy."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Acute podagra with needle-shaped, negatively birefringent monosodium urate crystals confirms acute gout. First-line flare treatments are NSAIDs, low-dose colchicine, or oral/intra-articular corticosteroids.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0012",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics / Neonatology",
+      "stem": "A 3-week-old full-term baby boy is brought to the pediatric clinic because of forceful, non-bilious vomiting occurring immediately after every breastfeed for the past 5 days. His mother notes that the vomit occasionally shoots across the room, yet he appears hungry and eagerly tries to feed again right afterward. He has had fewer wet diapers over the past 24 hours. On examination, he is mildly dehydrated with a firm, olive-shaped, mobile mass palpable in the right upper quadrant/epigastrium. Visible peristaltic waves are seen moving left to right across the upper abdomen after a test feed. Serum electrolytes are most likely to show which of the following abnormalities?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hyperkalemic, hyperchloremic metabolic acidosis",
+          "why": "Incorrect: Metabolic acidosis occurs with severe diarrhea (loss of bicarbonate), not isolated gastric acid vomiting."
+        },
+        {
+          "letter": "B",
+          "text": "Hypokalemic, hypochloremic metabolic alkalosis",
+          "why": "Correct: Projectile non-bilious vomiting, hungry baby, palpable 'olive' mass, and left-to-right peristalsis in a 3-week-old boy are classic for hypertrophic pyloric stenosis. Repeated loss of gastric HCl and renal compensation produce hypochloremic, hypokalemic metabolic alkalosis."
+        },
+        {
+          "letter": "C",
+          "text": "Hypernatremic, hyperkalemic lactic acidosis",
+          "why": "Incorrect: Pyloric stenosis loses acid and potassium, not causing hyperkalemia or lactic acidosis."
+        },
+        {
+          "letter": "D",
+          "text": "Normal electrolytes with isolated hypoglycemia",
+          "why": "Incorrect: Electrolytes can be normal early in pyloric stenosis, but repeated gastric losses classically lead to hypochloremic, hypokalemic metabolic alkalosis."
+        },
+        {
+          "letter": "E",
+          "text": "High anion gap metabolic acidosis",
+          "why": "Incorrect: Vomiting causes metabolic alkalosis, not high anion gap metabolic acidosis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Projectile non-bilious vomiting, hungry baby, palpable 'olive' mass, and left-to-right peristalsis in a 3-week-old boy are classic for hypertrophic pyloric stenosis. Repeated loss of gastric HCl and renal compensation produce hypochloremic, hypokalemic metabolic alkalosis.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0013",
+      "specialty": "OB/GYN",
+      "topic": "OBGYN / Obstetrics",
+      "stem": "A 26-year-old woman (G2P1) at 32 weeks gestation presents to the labor and delivery unit reporting sudden-onset, painless bright red vaginal bleeding that soaked two sanitary pads over the past hour. Her previous delivery was by lower-segment cesarean section 2 years ago. She feels well otherwise with no abdominal pain or uterine contractions. On examination, her blood pressure is 116/72 mm Hg, pulse is 92/min, the uterus is soft and non-tender, and fetal heart rate tracing is reassuring at 142/min. Which of the following procedures is STRICTLY CONTRAINDICATED in this patient until an ultrasound excludes the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Transabdominal obstetric ultrasound",
+          "why": "Incorrect: Transabdominal ultrasound is the safe, gold-standard initial test to localize the placenta."
+        },
+        {
+          "letter": "B",
+          "text": "Digital vaginal (cervical) examination",
+          "why": "Correct: Painless bright red bleeding in the third trimester with a soft, non-tender uterus and prior cesarean scar is classic for placenta previa. Digital vaginal examination is strictly contraindicated until placenta previa is ruled out by ultrasound, as it can provoke catastrophic maternal-fetal hemorrhage."
+        },
+        {
+          "letter": "C",
+          "text": "Continuous cardiotocography (CTG)",
+          "why": "Incorrect: CTG monitoring is safe and essential to assess fetal well-being."
+        },
+        {
+          "letter": "D",
+          "text": "Establishing two large-bore intravenous lines",
+          "why": "Incorrect: IV access is required immediately for potential resuscitation."
+        },
+        {
+          "letter": "E",
+          "text": "Blood group, Rh typing, and crossmatch",
+          "why": "Incorrect: Type and crossmatch (and anti-D prophylaxis if Rh-negative) are essential baseline steps."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Painless bright red bleeding in the third trimester with a soft, non-tender uterus and prior cesarean scar is classic for placenta previa. Digital vaginal examination is strictly contraindicated until placenta previa is ruled out by ultrasound, as it can provoke catastrophic maternal-fetal hemorrhage.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0014",
+      "specialty": "Pulmonology",
+      "topic": "Internal Medicine / Pulmonology",
+      "stem": "A 29-year-old tall, thin man with no past medical history presents to the emergency department with sudden-onset sharp left-sided chest pain and significant breathlessness and ongoing pain despite analgesia that began 1 hour ago while sitting at his desk. He smokes 10 cigarettes daily. On examination, his blood pressure is 122/78 mm Hg, heart rate is 92/min, respiratory rate is 20/min, and oxygen saturation is 97% on room air. Auscultation reveals markedly decreased breath sounds and hyperresonance to percussion over the left hemithorax. The trachea is central. Upright chest X-ray confirms a large left primary spontaneous pneumothorax (>3 cm rim of air at the hilum). Which of the following is the most appropriate initial management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate needle decompression followed by intubation",
+          "why": "Incorrect: Tension pneumothorax requires immediate needle decompression, but this patient is hemodynamically stable with a central trachea."
+        },
+        {
+          "letter": "B",
+          "text": "Consider ambulatory management or aspiration/chest drainage according to local expertise and clinical assessment",
+          "why": "Correct: This stable but significantly symptomatic patient requires prompt assessment and an individualized management plan. Ambulatory management or aspiration/chest drainage can be appropriate; minimally symptomatic stable primary spontaneous pneumothorax may instead be managed conservatively regardless of size."
+        },
+        {
+          "letter": "C",
+          "text": "Start IV ceftriaxone and azithromycin",
+          "why": "Incorrect: Pneumonia antibiotics have no role in pneumothorax."
+        },
+        {
+          "letter": "D",
+          "text": "Discharge immediately with oral ibuprofen only",
+          "why": "Incorrect: Immediate unmonitored discharge is inappropriate for this significantly symptomatic patient. Selected minimally symptomatic stable patients may be managed conservatively with appropriate follow-up."
+        },
+        {
+          "letter": "E",
+          "text": "Order urgent CT pulmonary angiogram",
+          "why": "Incorrect: Chest X-ray already confirmed the diagnosis; CTPA is unnecessary."
+        }
+      ],
+      "correct": "B",
+      "pearl": "This stable but significantly symptomatic patient requires prompt assessment and an individualized management plan. Ambulatory management or aspiration/chest drainage can be appropriate; minimally symptomatic stable primary spontaneous pneumothorax may instead be managed conservatively regardless of size.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0015",
+      "specialty": "Surgery",
+      "topic": "Surgery / Hepatobiliary",
+      "stem": "A 64-year-old woman presents to the emergency department with severe right upper quadrant pain, high swinging fevers (39.4°C) with rigors, and yellowing of her sclera for the past 24 hours. She has a known history of gallstones. On examination, she is confused, her blood pressure is 88/54 mm Hg, pulse is 124/min, and abdomen shows right upper quadrant tenderness with guarding. Blood tests reveal WBC 21 × 10⁹/L, total bilirubin 112 µmol/L, alkaline phosphatase 540 U/L, and AST 160 U/L. Abdominal ultrasound shows a dilated common bile duct (12 mm) containing an obstructing stone. Which of the following is the most appropriate definitive intervention once IV fluids and broad-spectrum antibiotics are started?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent endoscopic retrograde cholangiopancreatography (ERCP) for biliary decompression",
+          "why": "Correct: Charcot triad (RUQ pain, fever, jaundice) plus hypotension and altered mental status define Reynolds pentad—acute ascending cholangitis with septic shock. Urgent biliary decompression via ERCP alongside IV fluids and broad-spectrum antibiotics is life-saving."
+        },
+        {
+          "letter": "B",
+          "text": "Discharge on oral ursodeoxycholic acid",
+          "why": "Incorrect: Ursodeoxycholic acid cannot relieve acute suppurative biliary obstruction."
+        },
+        {
+          "letter": "C",
+          "text": "Elective outpatient laparoscopic cholecystectomy in 6 months",
+          "why": "Incorrect: Delaying decompression in septic cholangitis carries very high mortality."
+        },
+        {
+          "letter": "D",
+          "text": "Oral analgesics and observation alone",
+          "why": "Incorrect: Observation without source control is fatal in ascending cholangitis."
+        },
+        {
+          "letter": "E",
+          "text": "Barium swallow study",
+          "why": "Incorrect: Barium swallow has no role in hepatobiliary sepsis."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Charcot triad (RUQ pain, fever, jaundice) plus hypotension and altered mental status define Reynolds pentad—acute ascending cholangitis with septic shock. Urgent biliary decompression via ERCP alongside IV fluids and broad-spectrum antibiotics is life-saving.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0016",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics / Hematology",
+      "stem": "A 5-year-old boy is brought to the pediatric clinic with a 2-week history of fatigue, pallor, low-grade fevers, and refusal to walk because of leg bone pain. His parents also noticed multiple unexplained bruises on his arms and legs. On examination, he is pale with scattered petechiae, cervical lymphadenopathy, and hepatosplenomegaly. Complete blood count shows hemoglobin 6.8 g/dL, white blood cell count 48 × 10⁹/L, and platelets 22 × 10⁹/L. A peripheral blood smear demonstrates numerous immature lymphoblasts. Which of the following is the most appropriate definitive investigation to confirm the diagnosis and subtype?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bone marrow aspiration and biopsy with immunophenotyping (flow cytometry)",
+          "why": "Correct: Pallor, bone pain/refusal to walk, bruising/petechiae, lymphadenopathy, hepatosplenomegaly, leukocytosis with circulating lymphoblasts, anemia, and thrombocytopenia in a 5-year-old strongly indicate acute lymphoblastic leukemia (ALL). Bone marrow aspiration/biopsy with flow cytometry confirms the diagnosis and guides risk-stratified chemotherapy."
+        },
+        {
+          "letter": "B",
+          "text": "Oral iron trial for 4 weeks",
+          "why": "Incorrect: Iron therapy does not treat acute leukemia."
+        },
+        {
+          "letter": "C",
+          "text": "Direct Coombs test alone",
+          "why": "Incorrect: Coombs test evaluates autoimmune hemolysis, not marrow blast infiltration."
+        },
+        {
+          "letter": "D",
+          "text": "Abdominal X-ray",
+          "why": "Incorrect: Abdominal X-ray cannot diagnose or classify leukemia."
+        },
+        {
+          "letter": "E",
+          "text": "Serum vitamin B12 level",
+          "why": "Incorrect: Vitamin B12 deficiency causes macrocytic megaloblastic anemia, not circulating lymphoblasts."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Pallor, bone pain/refusal to walk, bruising/petechiae, lymphadenopathy, hepatosplenomegaly, leukocytosis with circulating lymphoblasts, anemia, and thrombocytopenia in a 5-year-old strongly indicate acute lymphoblastic leukemia (ALL). Bone marrow aspiration/biopsy with flow cytometry confirms the diagnosis and guides risk-stratified chemotherapy.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0017",
+      "specialty": "OB/GYN",
+      "topic": "OBGYN / Postpartum",
+      "stem": "A 29-year-old woman (G4P4) delivers a 4.2 kg male infant vaginally after a prolonged second stage of labor. Ten minutes after delivery of the placenta, she begins experiencing profuse bright red vaginal bleeding with an estimated blood loss exceeding 1,200 mL. On examination, her blood pressure is 88/54 mm Hg, pulse is 126/min, and abdominal palpation reveals a soft, enlarged, 'boggy' uterine fundus rising above the umbilicus. Speculum inspection shows no vaginal or cervical lacerations. Which of the following is the most likely cause of her postpartum hemorrhage and the appropriate immediate first-line action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Uterine atony; perform bimanual uterine massage and administer IV/IM oxytocin",
+          "why": "Correct: Grand multiparity, macrosomia (4.2 kg), prolonged labor, and a soft boggy uterus above the umbilicus with no genital tract lacerations confirm uterine atony—the most common cause of primary postpartum hemorrhage. Immediate uterine massage and uterotonic therapy (oxytocin) alongside resuscitation are first-line."
+        },
+        {
+          "letter": "B",
+          "text": "Cervical laceration; repair under general anesthesia immediately",
+          "why": "Incorrect: Inspection showed no vaginal or cervical lacerations."
+        },
+        {
+          "letter": "C",
+          "text": "Coagulopathy; discharge on oral iron",
+          "why": "Incorrect: Active hemorrhage with shock requires immediate hemostatic intervention and fluid/blood resuscitation."
+        },
+        {
+          "letter": "D",
+          "text": "Retained placenta; perform immediate hysterectomy",
+          "why": "Incorrect: The placenta has already been delivered, and hysterectomy is a last resort after failed medical/surgical measures."
+        },
+        {
+          "letter": "E",
+          "text": "Endometritis; administer oral amoxicillin",
+          "why": "Incorrect: Endometritis causes secondary (late) postpartum fever and foul lochia, not immediate profuse bleeding."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Grand multiparity, macrosomia (4.2 kg), prolonged labor, and a soft boggy uterus above the umbilicus with no genital tract lacerations confirm uterine atony—the most common cause of primary postpartum hemorrhage. Immediate uterine massage and uterotonic therapy (oxytocin) alongside resuscitation are first-line.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0018",
+      "specialty": "Surgery",
+      "topic": "Surgery / Vascular",
+      "stem": "A 72-year-old man with a 50-pack-year smoking history and hypertension is brought to the emergency department with sudden, tearing abdominal pain radiating directly to his back, followed by brief collapse at home. On examination, he is pale, diaphoretic, and anxious. His blood pressure is 78/48 mm Hg, pulse is 126/min, and abdominal palpation reveals a tender, pulsatile mass centered just above the umbilicus. Which of the following is the most appropriate immediate action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Arrange an immediate non-urgent outpatient abdominal ultrasound",
+          "why": "Incorrect: Outpatient imaging is fatal in a ruptured abdominal aortic aneurysm (AAA)."
+        },
+        {
+          "letter": "B",
+          "text": "Activate massive transfusion protocol, obtain large-bore IV access, notify vascular surgery immediately for emergency repair, and avoid aggressive hypertension (permissive hypotension)",
+          "why": "Correct: Sudden tearing abdominal/back pain, hypotension/collapse, and a pulsatile abdominal mass confirm a ruptured AAA. Immediate vascular surgery activation for emergency repair (open or EVAR), large-bore IV access, blood crossmatch, and permissive hypotension (to prevent blowing off the clot) are life-saving."
+        },
+        {
+          "letter": "C",
+          "text": "Give IV alteplase thrombolysis immediately",
+          "why": "Incorrect: Thrombolysis would cause catastrophic fatal hemorrhage."
+        },
+        {
+          "letter": "D",
+          "text": "Discharge home with oral analgesics",
+          "why": "Incorrect: Discharging a ruptured AAA patient is universally fatal."
+        },
+        {
+          "letter": "E",
+          "text": "Perform an urgent diagnostic colonoscopy",
+          "why": "Incorrect: Colonoscopy has no role and delays life-saving surgery."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Sudden tearing abdominal/back pain, hypotension/collapse, and a pulsatile abdominal mass confirm a ruptured AAA. Immediate vascular surgery activation for emergency repair (open or EVAR), large-bore IV access, blood crossmatch, and permissive hypotension (to prevent blowing off the clot) are life-saving.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0019",
+      "specialty": "Infectious Diseases",
+      "topic": "Internal Medicine / Infectious Disease",
+      "stem": "A 38-year-old man presents with a 5-week history of persistent cough occasionally streaked with blood, drenching night sweats, low-grade evening fevers, and unintentional weight loss of 6 kg. He recently immigrated from a region with high tuberculosis prevalence. On examination, he appears thin with mild dullness and bronchial breath sounds over the right upper lung zone. Chest X-ray demonstrates a 3 cm cavitary lesion in the right upper lobe. Which of the following is the most appropriate immediate infection-control measure alongside collecting three sputum samples for AFB smear/culture and GeneXpert?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Place the patient in an airborne isolation (negative-pressure) room",
+          "why": "Correct: Chronic cough with hemoptysis, night sweats, weight loss, and a cavitary upper-lobe lesion strongly indicate active pulmonary tuberculosis. Immediate airborne isolation (negative-pressure room, N95/FFP3 masks for staff) prevents nosocomial spread while awaiting sputum AFB/GeneXpert testing."
+        },
+        {
+          "letter": "B",
+          "text": "Place the patient in a shared open ward bed",
+          "why": "Incorrect: Sharing an open ward exposes vulnerable patients and staff to aerosolized Mycobacterium tuberculosis."
+        },
+        {
+          "letter": "C",
+          "text": "Start oral amoxicillin monotherapy and discharge home",
+          "why": "Incorrect: Amoxicillin is ineffective against TB and delays diagnosis/isolation."
+        },
+        {
+          "letter": "D",
+          "text": "No precautions are needed until cultures return in 6 weeks",
+          "why": "Incorrect: Waiting weeks for culture results allows unchecked transmission."
+        },
+        {
+          "letter": "E",
+          "text": "Perform routine contact precautions only without respiratory masks",
+          "why": "Incorrect: TB spreads via airborne droplet nuclei, requiring negative-pressure airborne isolation rather than contact precautions alone."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Chronic cough with hemoptysis, night sweats, weight loss, and a cavitary upper-lobe lesion strongly indicate active pulmonary tuberculosis. Immediate airborne isolation (negative-pressure room, N95/FFP3 masks for staff) prevents nosocomial spread while awaiting sputum AFB/GeneXpert testing.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0020",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics / Cardiology",
+      "stem": "A 3-year-old boy is brought to the pediatric emergency department with a 6-day history of persistent high fever (39.5°C), bilateral non-purulent conjunctival injection, dry cracked erythematous lips with a 'strawberry' tongue, a diffuse polymorphous rash over his trunk, swelling and redness of his palms and soles, and a single tender 2 cm right cervical lymph node. Rapid strep throat swab and blood cultures are negative. Which of the following is the most appropriate first-line treatment to prevent coronary artery aneurysms?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High-dose intravenous immunoglobulin (IVIG) plus high-dose oral aspirin",
+          "why": "Correct: The presentation is consistent with Kawasaki disease. Prompt IVIG reduces coronary complications; aspirin is also used during acute treatment, with dosing guided by the treating team and local guidelines."
+        },
+        {
+          "letter": "B",
+          "text": "Oral amoxicillin for 10 days",
+          "why": "Incorrect: Amoxicillin treats bacterial pharyngitis/scarlet fever, not Kawasaki disease."
+        },
+        {
+          "letter": "C",
+          "text": "Oral ibuprofen monotherapy",
+          "why": "Incorrect: Ibuprofen is avoided because it interferes with aspirin's antiplatelet effect and does not prevent coronary aneurysms."
+        },
+        {
+          "letter": "D",
+          "text": "Oral aciclovir",
+          "why": "Incorrect: Aciclovir treats viral herpes infections, not Kawasaki vasculitis."
+        },
+        {
+          "letter": "E",
+          "text": "Immediate discharge with paracetamol only",
+          "why": "Incorrect: Untreated Kawasaki disease carries a ~20–25% risk of coronary artery aneurysms."
+        }
+      ],
+      "correct": "A",
+      "pearl": "The presentation is consistent with Kawasaki disease. Prompt IVIG reduces coronary complications; aspirin is also used during acute treatment, with dosing guided by the treating team and local guidelines.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "mbbs-0021",
+      "specialty": "OB/GYN",
+      "topic": "OBGYN / Gynecology",
+      "stem": "A 24-year-old woman presents to the clinic with 3 days of bilateral lower abdominal pain, fever of 38.4°C, and mucopurulent vaginal discharge. She is sexually active with a new partner and uses condoms inconsistently. Urine pregnancy test is negative. On examination, there is bilateral lower abdominal tenderness without guarding. Speculum examination reveals a friable cervix with mucopurulent discharge, and bimanual examination elicits marked cervical motion tenderness and bilateral adnexal tenderness. Which of the following is the most appropriate empiric antibiotic regimen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Single-dose IM ceftriaxone plus oral doxycycline (14 days) and oral metronidazole (14 days)",
+          "why": "Correct: Bilateral lower abdominal pain, fever, mucopurulent discharge, cervical motion tenderness, and adnexal tenderness confirm pelvic inflammatory disease (PID). Empiric treatment covers Neisseria gonorrhoeae (IM ceftriaxone), Chlamydia trachomatis (doxycycline), and anaerobes (metronidazole) to prevent infertility and ectopic pregnancy."
+        },
+        {
+          "letter": "B",
+          "text": "Oral fluconazole single dose",
+          "why": "Incorrect: Fluconazole treats vaginal candidiasis, not bacterial PID."
+        },
+        {
+          "letter": "C",
+          "text": "Oral nitrofurantoin for 5 days",
+          "why": "Incorrect: Nitrofurantoin treats uncomplicated lower urinary tract infections, not upper genital tract PID."
+        },
+        {
+          "letter": "D",
+          "text": "Oral amoxicillin monotherapy",
+          "why": "Incorrect: Amoxicillin fails to cover Chlamydia, resistant gonococci, or anaerobes."
+        },
+        {
+          "letter": "E",
+          "text": "No antibiotics; reassure only",
+          "why": "Incorrect: Untreated PID causes tubo-ovarian abscess, chronic pelvic pain, and tubal factor infertility."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Bilateral lower abdominal pain, fever, mucopurulent discharge, cervical motion tenderness, and adnexal tenderness confirm pelvic inflammatory disease (PID). Empiric treatment covers Neisseria gonorrhoeae (IM ceftriaxone), Chlamydia trachomatis (doxycycline), and anaerobes (metronidazole) to prevent infertility and ectopic pregnancy.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
     }
   ],
-  "questionCount": 283
+  "questionCount": 302
 }

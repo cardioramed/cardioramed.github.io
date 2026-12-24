@@ -12809,7 +12809,767 @@
       "difficulty": "Very Hard",
       "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
       "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "plab-0003",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics / Infectious Disease",
+      "stem": "A 6-month-old boy is brought to the emergency department by his parents due to poor feeding, irritability, and a high fever of 39.2°C for the past 18 hours. He was born at term with no neonatal complications and has received his routine immunizations to date. On examination, he is lethargic, pale, and difficult to console. His heart rate is 168/min, respiratory rate is 54/min, capillary refill time is 3 seconds centrally, and oxygen saturation is 97% on air. His anterior fontanelle feels full and tense when he is calm, and there is a small cluster of non-blanching petechial spots on his lower legs. He has no audible wheeze or focal chest crackles. Which of the following is the most appropriate immediate management in this setting?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perform a lumbar puncture first, then start antibiotics after CSF results return",
+          "why": "Incorrect: In suspected bacterial meningitis or meningococcal sepsis with signs of shock/non-blanching rash, delaying antibiotics for a lumbar puncture significantly increases mortality."
+        },
+        {
+          "letter": "B",
+          "text": "Give intramuscular or intravenous broad-spectrum antibiotics (e.g., ceftriaxone) immediately without delaying for lumbar puncture",
+          "why": "Correct: Fever, lethargy, bulging fontanelle, prolonged capillary refill, and a non-blanching petechial rash indicate probable meningococcal sepsis/meningitis. Immediate parenteral broad-spectrum antibiotics (e.g., IV/IM ceftriaxone) plus urgent resuscitation are first-line."
+        },
+        {
+          "letter": "C",
+          "text": "Prescribe oral amoxicillin and advise parents to return if the rash spreads",
+          "why": "Incorrect: Oral antibiotics and discharge are unsafe for suspected acute bacterial meningitis/sepsis."
+        },
+        {
+          "letter": "D",
+          "text": "Arrange an urgent outpatient cranial ultrasound",
+          "why": "Incorrect: Cranial ultrasound does not guide urgent resuscitation or replace immediate antibiotic therapy."
+        },
+        {
+          "letter": "E",
+          "text": "Administer oral paracetamol and observe in the waiting room for 4 hours",
+          "why": "Incorrect: Antipyretics alone fail to treat life-threatening invasive bacterial infection."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Fever, lethargy, bulging fontanelle, prolonged capillary refill, and a non-blanching petechial rash indicate probable meningococcal sepsis/meningitis. Immediate parenteral broad-spectrum antibiotics (e.g., IV/IM ceftriaxone) plus urgent resuscitation are first-line.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0004",
+      "specialty": "OB/GYN",
+      "topic": "OBGYN / Acute Abdomen",
+      "stem": "A 29-year-old woman comes to the emergency department with sudden-onset severe right iliac fossa pain that began 3 hours ago, accompanied by nausea and one episode of light vaginal spotting. Her last menstrual period was 7 weeks ago, and her cycles are normally regular every 28 days. She has a history of pelvic inflammatory disease treated 3 years ago. On examination, she looks pale and anxious. Her blood pressure is 92/58 mm Hg, pulse is 118/min, temperature is 36.9°C, and respiratory rate is 22/min. Her abdomen is tender in the right lower quadrant with guarding and rebound tenderness. A urine beta-hCG test performed at triage is positive. Which of the following is the most appropriate immediate management step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Give intramuscular methotrexate immediately",
+          "why": "Incorrect: Methotrexate is strictly reserved for hemodynamically stable patients with unruptured ectopic pregnancy meeting strict criteria; this patient is in hemorrhagic shock."
+        },
+        {
+          "letter": "B",
+          "text": "Discharge with repeat serum beta-hCG in 48 hours",
+          "why": "Incorrect: Expectant management with serial beta-hCG is dangerous in a hypotensive, tachycardic patient with peritoneal signs."
+        },
+        {
+          "letter": "C",
+          "text": "Obtain two large-bore IV cannulas, crossmatch blood, start fluid resuscitation, and call urgent obstetrics/gynecology for emergency laparoscopy/laparotomy",
+          "why": "Correct: Positive pregnancy test, 7 weeks amenorrhea, unilateral pain, prior PID risk factor, hypotension, tachycardia, and peritonism strongly indicate a ruptured ectopic pregnancy requiring immediate resuscitation and surgical intervention."
+        },
+        {
+          "letter": "D",
+          "text": "Start oral doxycycline and metronidazole for recurrent pelvic inflammatory disease",
+          "why": "Incorrect: Positive pregnancy test and acute hemoperitoneum point to ectopic pregnancy rather than uncomplicated PID."
+        },
+        {
+          "letter": "E",
+          "text": "Schedule an elective transvaginal ultrasound for next week",
+          "why": "Incorrect: Delaying management for an outpatient ultrasound would be life-threatening."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Positive pregnancy test, 7 weeks amenorrhea, unilateral pain, prior PID risk factor, hypotension, tachycardia, and peritonism strongly indicate a ruptured ectopic pregnancy requiring immediate resuscitation and surgical intervention.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0005",
+      "specialty": "Neurology",
+      "topic": "Neurology / Acute Stroke",
+      "stem": "A 72-year-old woman is brought to the emergency department by ambulance after her daughter noticed sudden slurring of speech and drooping of the right side of her face while having breakfast 75 minutes ago. She has a history of well-controlled hypertension and osteoarthritis. She takes amlodipine and paracetamol. On examination, her blood pressure is 162/90 mm Hg, pulse is 78/min and regular, temperature is 36.8°C, and blood glucose is 6.4 mmol/L. Neurologic examination shows right-sided facial droop sparing the forehead, expressive dysphasia, and MRC grade 3/5 weakness of the right arm and 4/5 of the right leg. An urgent non-contrast CT head performed 15 minutes after arrival shows no intracranial hemorrhage or established infarction. Which of the following is the most appropriate immediate treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Administer oral aspirin 300 mg immediately and withhold thrombolysis",
+          "why": "Incorrect: Aspirin is given after 24 hours (following a repeat CT excluding hemorrhage) when IV thrombolysis is administered; giving it immediately is avoided when the patient is within the thrombolysis window."
+        },
+        {
+          "letter": "B",
+          "text": "Administer intravenous alteplase (thrombolysis) immediately",
+          "why": "Correct: Acute ischemic stroke presenting well within the 4.5-hour window, with disabling neurologic deficits (dysphasia, hemiparesis), no hemorrhage on CT, normal glucose, and BP <185/110 mm Hg is an indication for immediate IV alteplase thrombolysis."
+        },
+        {
+          "letter": "C",
+          "text": "Lower blood pressure rapidly to <120/80 mm Hg using IV labetalol",
+          "why": "Incorrect: Permissive hypertension is maintained in acute ischemic stroke (typically treating only if BP ≥185/110 mm Hg prior to thrombolysis). Aggressive lowering risks worsening penumbral ischemia."
+        },
+        {
+          "letter": "D",
+          "text": "Start subcutaneous therapeutic-dose enoxaparin immediately",
+          "why": "Incorrect: Therapeutic anticoagulation is contraindicated in acute ischemic stroke due to risk of hemorrhagic transformation."
+        },
+        {
+          "letter": "E",
+          "text": "Perform urgent lumbar puncture to exclude meningitis",
+          "why": "Incorrect: Sudden focal deficit with normal temperature is classic for stroke, not meningitis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Acute ischemic stroke presenting well within the 4.5-hour window, with disabling neurologic deficits (dysphasia, hemiparesis), no hemorrhage on CT, normal glucose, and BP <185/110 mm Hg is an indication for immediate IV alteplase thrombolysis.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0006",
+      "specialty": "Emergency & ICU",
+      "topic": "Emergency / Toxicology",
+      "stem": "A 21-year-old woman presents to the emergency department 6 hours after intentionally ingesting 30 tablets of 500 mg paracetamol (15 g total) following an argument. She reports mild nausea and two episodes of vomiting, with no abdominal pain. She weighs 60 kg and has no history of liver disease or chronic alcohol misuse. On examination, her blood pressure is 118/74 mm Hg, pulse is 88/min, respiratory rate is 16/min, and abdominal examination is soft and non-tender. A timed serum paracetamol level drawn 6 hours post-ingestion is markedly above the treatment line on the paracetamol toxicity nomogram. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Administer oral activated charcoal only",
+          "why": "Incorrect: Activated charcoal is only considered within 1–2 hours of ingestion and does not replace NAC once the serum level is above the treatment line."
+        },
+        {
+          "letter": "B",
+          "text": "Start intravenous N-acetylcysteine (NAC) immediately",
+          "why": "Correct: A timed paracetamol level above the nomogram treatment line requires immediate IV N-acetylcysteine to replenish hepatic glutathione stores and prevent fatal centrilobular hepatic necrosis."
+        },
+        {
+          "letter": "C",
+          "text": "Reassure and discharge because liver function tests are likely normal at 6 hours",
+          "why": "Incorrect: Transaminases typically remain normal in the first 24 hours; waiting for LFT elevation causes irreversible liver injury."
+        },
+        {
+          "letter": "D",
+          "text": "Give intravenous naloxone",
+          "why": "Incorrect: Naloxone is the antidote for opioid overdose, not paracetamol toxicity."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange urgent hemodialysis",
+          "why": "Incorrect: Hemodialysis is reserved for extreme, life-threatening overdoses with severe acidosis/coma, not standard paracetamol toxicity."
+        }
+      ],
+      "correct": "B",
+      "pearl": "A timed paracetamol level above the nomogram treatment line requires immediate IV N-acetylcysteine to replenish hepatic glutathione stores and prevent fatal centrilobular hepatic necrosis.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0007",
+      "specialty": "Cardiology",
+      "topic": "Cardiology / Acute Coronary Syndrome",
+      "stem": "A 63-year-old man presents to the emergency department with crushing central chest pain radiating to his left jaw and arm that started 40 minutes ago while gardening. He is sweaty and nauseous. He has a history of hypertension and smokes 20 cigarettes daily. On examination, his blood pressure is 138/84 mm Hg, pulse is 92/min and regular, respiratory rate is 20/min, and oxygen saturation is 96% on room air. Heart sounds are normal, and lungs are clear. A 12-lead ECG performed within 5 minutes of arrival shows 3 mm ST-segment elevation in leads II, III, and aVF with reciprocal ST depression in leads I and aVL. The nearest hospital with a 24/7 primary percutaneous coronary intervention (PCI) catheterization laboratory is 25 minutes away by ambulance. What is the most appropriate immediate reperfusion strategy alongside dual antiplatelet therapy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wait for high-sensitivity troponin results before arranging reperfusion",
+          "why": "Incorrect: In ST-elevation myocardial infarction (STEMI), reperfusion must never be delayed waiting for troponin results."
+        },
+        {
+          "letter": "B",
+          "text": "Immediate transfer for primary percutaneous coronary intervention (PCI)",
+          "why": "Correct: ST elevation in II, III, and aVF indicates an acute inferior STEMI. Per UK/NICE guidelines, primary PCI is the preferred reperfusion strategy when it can be delivered within 120 minutes of the time fibrinolysis could have been given (a 25-minute transfer easily fits this window)."
+        },
+        {
+          "letter": "C",
+          "text": "Administer oral nifedipine and repeat ECG in 2 hours",
+          "why": "Incorrect: Nifedipine does not reperfuse an occluded coronary artery and can cause reflex tachycardia."
+        },
+        {
+          "letter": "D",
+          "text": "Start subcutaneous therapeutic enoxaparin only and admit to a general medical ward",
+          "why": "Incorrect: Anticoagulation alone without urgent reperfusion (PCI or fibrinolysis) is inadequate for STEMI."
+        },
+        {
+          "letter": "E",
+          "text": "Discharge on sublingual GTN spray with an urgent outpatient cardiology referral",
+          "why": "Incorrect: Discharging an acute STEMI patient is dangerous and inappropriate."
+        }
+      ],
+      "correct": "B",
+      "pearl": "ST elevation in II, III, and aVF indicates an acute inferior STEMI. Per UK/NICE guidelines, primary PCI is the preferred reperfusion strategy when it can be delivered within 120 minutes of the time fibrinolysis could have been given (a 25-minute transfer easily fits this window).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0008",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Thyroid",
+      "stem": "A 34-year-old woman presents to her GP with a 3-month history of palpitations, heat intolerance, unintentional weight loss of 5 kg despite an increased appetite, and mild hand tremor. She also reports gritty sensation in her eyes and missed her last two menstrual periods. On examination, her pulse is 108/min and regular, blood pressure is 128/74 mm Hg, and she has a smooth, diffuse, non-tender goiter with mild bilateral exophthalmos and a fine resting tremor. Blood tests show TSH <0.01 mU/L (reference 0.4–4.0 mU/L), free T4 44 pmol/L (reference 12–22 pmol/L), and positive TSH receptor antibodies (TRAb). A urine pregnancy test is negative. Which of the following is the most appropriate first-line pharmacological treatment to induce euthyroidism alongside a beta-blocker for symptom relief?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral levothyroxine",
+          "why": "Incorrect: Levothyroxine is thyroid hormone replacement used for hypothyroidism, which would worsen thyrotoxicosis."
+        },
+        {
+          "letter": "B",
+          "text": "Oral carbimazole",
+          "why": "Correct: Suppressed TSH, elevated free T4, diffuse goiter, ophthalmopathy, and positive TRAb confirm Graves disease. In a non-pregnant patient in the UK, oral carbimazole (titration or block-and-replace) is first-line antithyroid therapy alongside a beta-blocker (e.g., propranolol) for tremor/palpitations. Always counsel on agranulocytosis (seek urgent FBC if sore throat/fever)."
+        },
+        {
+          "letter": "C",
+          "text": "Oral amiodarone",
+          "why": "Incorrect: Amiodarone is an iodine-rich antiarrhythmic that can itself cause severe thyroid dysfunction."
+        },
+        {
+          "letter": "D",
+          "text": "Immediate intravenous hydrocortisone",
+          "why": "Incorrect: IV hydrocortisone is reserved for life-threatening thyroid storm, not stable outpatient Graves disease."
+        },
+        {
+          "letter": "E",
+          "text": "Oral potassium iodide monotherapy",
+          "why": "Incorrect: Potassium iodide is used briefly pre-operatively or in thyroid storm, not as first-line chronic therapy."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Suppressed TSH, elevated free T4, diffuse goiter, ophthalmopathy, and positive TRAb confirm Graves disease. In a non-pregnant patient in the UK, oral carbimazole (titration or block-and-replace) is first-line antithyroid therapy alongside a beta-blocker (e.g., propranolol) for tremor/palpitations. Always counsel on agranulocytosis (seek urgent FBC if sore throat/fever).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0009",
+      "specialty": "Emergency & ICU",
+      "topic": "Psychiatry / Mental Health",
+      "stem": "A 27-year-old woman is brought to the emergency department by her sister because she has slept only 2 hours per night for the past week, has spent £6,000 on luxury items she cannot afford, and believes she has been selected to lead a global charity despite having no prior connection to it. She speaks rapidly and is difficult to interrupt, switching quickly between unrelated topics. She has no history of head trauma or substance misuse, and a urine toxicology screen is negative. Physical examination and baseline blood tests (FBC, U&Es, TFTs) are normal. Which of the following is the most appropriate first-line mood-stabilizing/antimanic medication for acute mania in this patient?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral fluoxetine",
+          "why": "Incorrect: SSRIs (fluoxetine) are contraindicated in acute mania because they can worsen manic symptoms and trigger rapid cycling."
+        },
+        {
+          "letter": "B",
+          "text": "Oral haloperidol or olanzapine (atypical/typical antipsychotic)",
+          "why": "Correct: For acute mania in a patient not already on long-term mood stabilizers, NICE guidelines recommend an antipsychotic (such as haloperidol, olanzapine, quetiapine, or risperidone) as first-line rapid antimanic therapy."
+        },
+        {
+          "letter": "C",
+          "text": "Oral amitriptyline",
+          "why": "Incorrect: Tricyclic antidepressants can precipitate or severely aggravate mania."
+        },
+        {
+          "letter": "D",
+          "text": "Oral buspirone",
+          "why": "Incorrect: Buspirone is an anxiolytic with no efficacy in acute mania."
+        },
+        {
+          "letter": "E",
+          "text": "Oral zopiclone monotherapy",
+          "why": "Incorrect: A hypnotic alone does not address the underlying manic episode or grandiose delusions."
+        }
+      ],
+      "correct": "B",
+      "pearl": "For acute mania in a patient not already on long-term mood stabilizers, NICE guidelines recommend an antipsychotic (such as haloperidol, olanzapine, quetiapine, or risperidone) as first-line rapid antimanic therapy.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0010",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory / Pulmonary Embolism",
+      "stem": "A 56-year-old woman presents to the emergency department with sudden-onset right-sided pleuritic chest pain and shortness of breath. She returned from a 12-hour flight 4 days ago and has a history of breast cancer currently in remission. On examination, her heart rate is 112/min, respiratory rate is 26/min, blood pressure is 124/78 mm Hg, oxygen saturation is 92% on room air, and temperature is 37.1°C. Her right calf is swollen and tender compared with the left. Chest X-ray is unremarkable. The clinician judges pulmonary embolism more likely than an alternative diagnosis. Her two-level Wells score is 7.5 ('PE likely'). What is the most appropriate next diagnostic investigation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "D-dimer blood test",
+          "why": "Incorrect: When Wells score is >4 ('PE likely'), D-dimer is bypassed because even a negative result does not safely exclude PE."
+        },
+        {
+          "letter": "B",
+          "text": "Computed tomography pulmonary angiogram (CTPA)",
+          "why": "Correct: A two-level Wells score above 4 indicates PE is likely and prompts CTPA. Here, clinical DVT signs (3), PE more likely than an alternative (3), and heart rate over 100/min (1.5) give 7.5. Consider interim anticoagulation if imaging is delayed, according to local guidance."
+        },
+        {
+          "letter": "C",
+          "text": "Sputum culture and sensitivity",
+          "why": "Incorrect: Pleuritic pain after long-haul travel with unilateral calf swelling points to PE, not pneumonia."
+        },
+        {
+          "letter": "D",
+          "text": "Repeat chest X-ray in 24 hours",
+          "why": "Incorrect: Chest X-ray is primarily used to exclude alternative diagnoses, not to confirm PE."
+        },
+        {
+          "letter": "E",
+          "text": "Peak expiratory flow rate",
+          "why": "Incorrect: PEFR assesses airway obstruction in asthma, not thromboembolism."
+        }
+      ],
+      "correct": "B",
+      "pearl": "A two-level Wells score above 4 indicates PE is likely and prompts CTPA. Here, clinical DVT signs (3), PE more likely than an alternative (3), and heart rate over 100/min (1.5) give 7.5. Consider interim anticoagulation if imaging is delayed, according to local guidance.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0011",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology / Lower GI",
+      "stem": "A 62-year-old man visits his GP reporting a 6-week history of looser stools, occasional dark red blood mixed in with the stool, and unintentional weight loss of 4 kg. He has no family history of bowel disease and feels mildly fatigued. On examination, his abdomen is soft with mild tenderness in the left iliac fossa and no palpable masses. Digital rectal examination shows no hemorrhoids or masses. Blood tests show hemoglobin 102 g/L (low) and MCV 74 fL (low). What is the most appropriate next step in management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Prescribe oral iron supplements and review in 6 months",
+          "why": "Incorrect: Treating unexplained iron-deficiency anemia in a 62-year-old man without investigating for malignancy delays diagnosis of colorectal cancer."
+        },
+        {
+          "letter": "B",
+          "text": "Arrange urgent suspected colorectal cancer assessment, including FIT and onward referral as clinically appropriate",
+          "why": "Correct: Rectal bleeding, changed bowel habit, weight loss and anaemia warrant urgent assessment. NICE recommends FIT for relevant symptomatic patients; strong clinical concern can justify suspected cancer referral even with a low FIT result or while awaiting testing."
+        },
+        {
+          "letter": "C",
+          "text": "Start oral mesalazine for presumed ulcerative colitis",
+          "why": "Incorrect: Ulcerative colitis requires endoscopic and histological confirmation before starting mesalazine, and malignancy must be ruled out first."
+        },
+        {
+          "letter": "D",
+          "text": "Reassure that bleeding is likely from internal hemorrhoids",
+          "why": "Incorrect: Dark red blood mixed with stool plus systemic weight loss and anemia cannot be attributed to hemorrhoids."
+        },
+        {
+          "letter": "E",
+          "text": "Prescribe a course of oral ciprofloxacin",
+          "why": "Incorrect: Chronic weight loss and anemia over 6 weeks are red flags for neoplasia, not self-limited infective gastroenteritis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Rectal bleeding, changed bowel habit, weight loss and anaemia warrant urgent assessment. NICE recommends FIT for relevant symptomatic patients; strong clinical concern can justify suspected cancer referral even with a low FIT result or while awaiting testing.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0012",
+      "specialty": "Infectious Diseases",
+      "topic": "Infectious Disease / Sepsis",
+      "stem": "A 78-year-old woman residing in a nursing home is brought to the emergency department with new-onset confusion, shivering, and reduced urine output over the past 12 hours. On examination, her temperature is 38.9°C, heart rate is 118/min, blood pressure is 86/54 mm Hg, respiratory rate is 26/min, and oxygen saturation is 94% on room air. She has mild suprapubic tenderness. Blood gas shows a serum lactate of 4.1 mmol/L. Urine dipstick is strongly positive for nitrites and leukocyte esterase. Which of the following is the most appropriate immediate bundle of care?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wait for urine and blood culture results before giving antibiotics",
+          "why": "Incorrect: In suspected sepsis with shock features, do not delay prompt antibiotics while waiting for culture results; obtain cultures first if this does not delay treatment."
+        },
+        {
+          "letter": "B",
+          "text": "Oral trimethoprim and discharge back to the nursing home",
+          "why": "Incorrect: Oral antibiotics and discharge are life-threateningly inadequate for urosepsis with septic shock."
+        },
+        {
+          "letter": "C",
+          "text": "Titrate oxygen if needed, obtain blood cultures, give prompt IV broad-spectrum antibiotics and IV fluids, and monitor urine output",
+          "why": "Correct: Hypotension, altered mental status, and elevated lactate with suspected infection require urgent sepsis assessment, prompt antibiotics, resuscitation and monitoring. Titrate oxygen to the appropriate target, and reassess response to fluids."
+        },
+        {
+          "letter": "D",
+          "text": "Administer oral paracetamol only and recheck observations in 4 hours",
+          "why": "Incorrect: Delaying resuscitation and antibiotics dramatically increases mortality."
+        },
+        {
+          "letter": "E",
+          "text": "Arrange an elective renal tract ultrasound",
+          "why": "Incorrect: Imaging does not replace immediate sepsis resuscitation."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Hypotension, altered mental status, and elevated lactate with suspected infection require urgent sepsis assessment, prompt antibiotics, resuscitation and monitoring. Titrate oxygen to the appropriate target, and reassess response to fluids.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0013",
+      "specialty": "Emergency & ICU",
+      "topic": "Ophthalmology / Emergency",
+      "stem": "A 66-year-old hypermetropic woman presents to the emergency department at 9:00 PM with sudden, severe right-sided eye pain, frontal headache, nausea, vomiting, and blurred vision with colored halos around lights that started after leaving a dimly lit cinema. On examination, her right eye is diffusely red, the cornea appears hazy, the pupil is mid-dilated and fixed (unreactive to light), and the right globe feels stony hard on gentle palpation compared with the left. Which of the following is the most appropriate immediate diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Acute anterior uveitis",
+          "why": "Incorrect: Uveitis causes a small, constricted pupil and ciliary flush without a stony hard globe or halos after dark-room exposure."
+        },
+        {
+          "letter": "B",
+          "text": "Acute angle-closure glaucoma",
+          "why": "Correct: Sudden severe eye pain, nausea/vomiting, halos around lights, hazy cornea, mid-dilated fixed pupil, and stony hard globe in a hypermetropic patient triggered by pupillary dilation (cinema) are classic for acute angle-closure glaucoma—an ophthalmic emergency requiring urgent IOP-lowering therapy."
+        },
+        {
+          "letter": "C",
+          "text": "Bacterial conjunctivitis",
+          "why": "Incorrect: Conjunctivitis causes painless grittiness/discharge with normal visual acuity and pupil reactivity."
+        },
+        {
+          "letter": "D",
+          "text": "Subconjunctival hemorrhage",
+          "why": "Incorrect: Subconjunctival hemorrhage is painless and benign."
+        },
+        {
+          "letter": "E",
+          "text": "Dry eye syndrome",
+          "why": "Incorrect: Dry eye causes mild burning, not acute severe pain with elevated intraocular pressure."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Sudden severe eye pain, nausea/vomiting, halos around lights, hazy cornea, mid-dilated fixed pupil, and stony hard globe in a hypermetropic patient triggered by pupillary dilation (cinema) are classic for acute angle-closure glaucoma—an ophthalmic emergency requiring urgent IOP-lowering therapy.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0014",
+      "specialty": "Cardiology",
+      "topic": "Cardiology / Syncope",
+      "stem": "A 76-year-old man is brought to the emergency department after collapsing suddenly while sitting in his armchair watching television. He regained consciousness within 15 seconds with no tongue biting, urinary incontinence, or post-ictal confusion. He has a history of hypertension and ischemic heart disease. On examination, his blood pressure is 114/68 mm Hg, pulse is 38/min and regular, and oxygen saturation is 97% on air. A 12-lead ECG shows complete dissociation between the P waves and the QRS complexes, with a regular ventricular escape rhythm at 38/min. Which of the following is the most appropriate definitive management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reassure and discharge with a 24-hour Holter monitor",
+          "why": "Incorrect: Complete (third-degree) AV block with syncope is a high-risk arrhythmia requiring urgent inpatient admission and pacing."
+        },
+        {
+          "letter": "B",
+          "text": "Immediate admission for temporary pacing if unstable and permanent dual-chamber pacemaker insertion",
+          "why": "Correct: AV dissociation with a slow ventricular escape rate (38/min) and sudden syncope confirms complete heart block (Stokes-Adams attack). Definitive management is permanent pacemaker implantation (with IV atropine/transcutaneous pacing if hemodynamically unstable)."
+        },
+        {
+          "letter": "C",
+          "text": "Start oral bisoprolol 5 mg daily",
+          "why": "Incorrect: Beta-blockers slow AV conduction and could precipitate fatal asystole."
+        },
+        {
+          "letter": "D",
+          "text": "Administer oral aspirin 300 mg and discharge home",
+          "why": "Incorrect: Aspirin alone does not treat complete heart block."
+        },
+        {
+          "letter": "E",
+          "text": "Perform an outpatient tilt-table test",
+          "why": "Incorrect: Tilt-table testing investigates vasovagal syncope, not third-degree AV block."
+        }
+      ],
+      "correct": "B",
+      "pearl": "AV dissociation with a slow ventricular escape rate (38/min) and sudden syncope confirms complete heart block (Stokes-Adams attack). Definitive management is permanent pacemaker implantation (with IV atropine/transcutaneous pacing if hemodynamically unstable).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0015",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Adrenal Crisis",
+      "stem": "A 41-year-old woman with known Addison disease taking oral hydrocortisone and fludrocortisone is brought to the emergency department with persistent vomiting, severe dizziness, and confusion following a viral gastroenteritis that prevented her from keeping tablets down for 2 days. On examination, she is drowsy, her blood pressure is 78/46 mm Hg, pulse is 128/min, temperature is 37.2°C, and capillary blood glucose is 2.8 mmol/L. Serum sodium is 126 mmol/L and potassium is 6.1 mmol/L. Which of the following is the most appropriate immediate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perform a short Synacthen test before administering any steroids",
+          "why": "Incorrect: Never delay life-saving steroids for diagnostic testing in suspected adrenal crisis."
+        },
+        {
+          "letter": "B",
+          "text": "Administer IV/IM hydrocortisone 100 mg immediately, IV 0.9% saline resuscitation, and IV dextrose for hypoglycemia",
+          "why": "Correct: Severe hypotension, vomiting, hyponatremia, hyperkalemia, and hypoglycemia in known Addison disease confirm acute adrenal crisis. Immediate IV/IM hydrocortisone (100 mg stat), rapid IV isotonic saline resuscitation, and glucose correction are first-line."
+        },
+        {
+          "letter": "C",
+          "text": "Double her oral hydrocortisone dose and ask her to sip water",
+          "why": "Incorrect: Persistent vomiting prevents reliable oral absorption; parenteral steroids are mandatory."
+        },
+        {
+          "letter": "D",
+          "text": "Start an IV insulin infusion immediately",
+          "why": "Incorrect: Insulin would worsen her severe hypoglycemia (2.8 mmol/L)."
+        },
+        {
+          "letter": "E",
+          "text": "Administer oral fludrocortisone only",
+          "why": "Incorrect: Oral fludrocortisone alone does not provide acute glucocorticoid stress coverage or volume resuscitation."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Severe hypotension, vomiting, hyponatremia, hyperkalemia, and hypoglycemia in known Addison disease confirm acute adrenal crisis. Immediate IV/IM hydrocortisone (100 mg stat), rapid IV isotonic saline resuscitation, and glucose correction are first-line.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0016",
+      "specialty": "Pediatrics",
+      "topic": "Pediatrics / GI Emergency",
+      "stem": "An 8-month-old infant is brought to the emergency department with episodic, severe crying spells during which he draws his knees up to his chest, lasting about 2 minutes and followed by periods of lethargy. Between episodes, he initially appeared comfortable but has now become pale and vomited greenish bile-stained fluid twice. Two hours ago, his mother noticed dark red, jelly-like stool in his nappy ('redcurrant jelly'). On examination, his abdomen is slightly distended with a palpable sausage-shaped mass in the right upper quadrant. Which of the following is the most appropriate first-line treatment once the infant is stabilized with IV fluids?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Air or hydrostatic (saline) enema reduction under radiological guidance",
+          "why": "Correct: Paroxysmal inconsolable crying with knees drawn up, bilious vomiting, redcurrant jelly stool, and a palpable RUQ sausage-shaped mass in an 8-month-old confirm intussusception. After IV fluid resuscitation, non-operative air/hydrostatic enema reduction is first-line (unless perforation or peritonitis is present, which requires surgery)."
+        },
+        {
+          "letter": "B",
+          "text": "Oral amoxicillin for 7 days",
+          "why": "Incorrect: Antibiotics do not reduce an intussuscepted bowel segment."
+        },
+        {
+          "letter": "C",
+          "text": "Immediate discharge with oral rehydration salts",
+          "why": "Incorrect: Untreated intussusception progresses to bowel ischemia, necrosis, and perforation."
+        },
+        {
+          "letter": "D",
+          "text": "Oral loperamide to stop bloody stool",
+          "why": "Incorrect: Antimotility agents are contraindicated in infants and in suspected bowel obstruction."
+        },
+        {
+          "letter": "E",
+          "text": "High-fiber diet advice",
+          "why": "Incorrect: Dietary advice has no role in acute intussusception."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Paroxysmal inconsolable crying with knees drawn up, bilious vomiting, redcurrant jelly stool, and a palpable RUQ sausage-shaped mass in an 8-month-old confirm intussusception. After IV fluid resuscitation, non-operative air/hydrostatic enema reduction is first-line (unless perforation or peritonitis is present, which requires surgery).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0017",
+      "specialty": "OB/GYN",
+      "topic": "OBGYN / Contraception",
+      "stem": "A 36-year-old woman visits her GP requesting reliable long-term contraception. She smokes 20 cigarettes per day and has a history of migraine with visual aura occurring once every 2 months. Her blood pressure is 128/78 mm Hg, and BMI is 27 kg/m². She has two children delivered vaginally and has no history of venous thromboembolism or breast cancer. Which of the following contraceptive methods is strictly contraindicated (UKMEC Category 4) in this patient?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Combined oral contraceptive pill (COCP)",
+          "why": "Correct: Migraine with aura at any age AND age ≥35 smoking ≥15 cigarettes/day are both UKMEC Category 4 absolute contraindications to estrogen-containing combined hormonal contraception (COCP) due to markedly elevated risk of ischemic stroke and VTE."
+        },
+        {
+          "letter": "B",
+          "text": "Copper intrauterine device (Cu-IUD)",
+          "why": "Incorrect: Copper IUD is hormone-free and completely safe (UKMEC 1)."
+        },
+        {
+          "letter": "C",
+          "text": "Levonorgestrel-releasing intrauterine system (LNG-IUS)",
+          "why": "Incorrect: LNG-IUS is progestogen-only and safe in migraine with aura and smokers."
+        },
+        {
+          "letter": "D",
+          "text": "Progestogen-only implant (etonogestrel)",
+          "why": "Incorrect: Progestogen-only implants do not carry the estrogen-related stroke risk."
+        },
+        {
+          "letter": "E",
+          "text": "Progestogen-only pill (desogestrel)",
+          "why": "Incorrect: Progestogen-only pills are safe alternatives for women with migraine with aura."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Migraine with aura at any age AND age ≥35 smoking ≥15 cigarettes/day are both UKMEC Category 4 absolute contraindications to estrogen-containing combined hormonal contraception (COCP) due to markedly elevated risk of ischemic stroke and VTE.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0018",
+      "specialty": "Pulmonology",
+      "topic": "Respiratory / Asthma",
+      "stem": "A 22-year-old university student with a history of asthma uses a salbutamol inhaler about 4 times a week for occasional wheezing and wakes up coughing twice a month. She has never required hospital admission or oral steroids. She uses no preventer inhaler. Her peak expiratory flow rate (PEFR) is 88% of predicted today, and her inhaler technique is good. According to UK (NICE/BTS) guidelines, what is the most appropriate next step in her asthma management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Continue salbutamol alone without any preventer",
+          "why": "Incorrect: Using SABA ≥3 times per week or having nocturnal symptoms indicates suboptimal asthma control requiring anti-inflammatory preventer therapy."
+        },
+        {
+          "letter": "B",
+          "text": "Switch to as-needed low-dose inhaled corticosteroid/formoterol (AIR therapy)",
+          "why": "Correct: BTS/NICE/SIGN guidance recommends switching people aged 12 or over who are using SABA alone to as-needed low-dose ICS/formoterol (AIR). Review symptoms and inhaler technique."
+        },
+        {
+          "letter": "C",
+          "text": "Start long-term oral prednisolone 10 mg daily",
+          "why": "Incorrect: Long-term oral steroids carry major systemic toxicity and are reserved for severe refractory asthma."
+        },
+        {
+          "letter": "D",
+          "text": "Start oral theophylline monotherapy",
+          "why": "Incorrect: Theophylline is a late add-on therapy, not a first-line preventer."
+        },
+        {
+          "letter": "E",
+          "text": "Refer urgently for bronchial thermoplasty",
+          "why": "Incorrect: Bronchial thermoplasty is only considered for severe refractory asthma in specialist centers."
+        }
+      ],
+      "correct": "B",
+      "pearl": "BTS/NICE/SIGN guidance recommends switching people aged 12 or over who are using SABA alone to as-needed low-dose ICS/formoterol (AIR). Review symptoms and inhaler technique.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0019",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology / Upper GI",
+      "stem": "A 45-year-old man visits his GP with a 3-month history of burning epigastric pain that improves temporarily after eating and occasionally wakes him at night. He has no dysphagia, weight loss, vomiting, anemia, or family history of gastric cancer. He takes no NSAIDs. Physical examination is normal. A urea breath test performed at the clinic is positive. According to NICE guidelines, what is the most appropriate first-line treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate urgent 2-week-wait gastroscopy",
+          "why": "Incorrect: In a patient under 55 with dyspepsia and NO alarm symptoms (no weight loss, dysphagia, anemia, persistent vomiting), the 'test and treat' strategy is used rather than urgent endoscopy."
+        },
+        {
+          "letter": "B",
+          "text": "H. pylori eradication triple therapy (PPI plus two antibiotics, e.g., amoxicillin and clarithromycin or metronidazole) for 7 days",
+          "why": "Correct: Positive H. pylori testing in uncomplicated dyspepsia/suspected duodenal ulcer is treated with 7-day triple eradication therapy (twice-daily PPI + two antibiotics per UK/NICE guidance)."
+        },
+        {
+          "letter": "C",
+          "text": "Oral ranitidine alone for 2 weeks",
+          "why": "Incorrect: Acid suppression alone does not eradicate H. pylori, leading to rapid ulcer recurrence."
+        },
+        {
+          "letter": "D",
+          "text": "Long-term oral antacids only",
+          "why": "Incorrect: Antacids provide only brief symptomatic relief without curing infection."
+        },
+        {
+          "letter": "E",
+          "text": "Refer for elective laparoscopic Nissen fundoplication",
+          "why": "Incorrect: Fundoplication is a surgical procedure for refractory GERD, not H. pylori peptic ulcer disease."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Positive H. pylori testing in uncomplicated dyspepsia/suspected duodenal ulcer is treated with 7-day triple eradication therapy (twice-daily PPI + two antibiotics per UK/NICE guidance).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0020",
+      "specialty": "Neurology",
+      "topic": "Neurology / Epilepsy",
+      "stem": "A 32-year-old man with known epilepsy is brought to the emergency department by ambulance having continuous generalized tonic-clonic seizure activity for the past 12 minutes. Paramedics have already given rectal diazepam 10 mg 5 minutes ago without stopping the seizure. On examination, he is actively convulsing, his airway is partially obstructed with secretions, SpO2 is 91% on high-flow oxygen, heart rate is 134/min, and capillary blood glucose is 5.8 mmol/L. IV access is now established. Which of the following is the most appropriate immediate IV medication?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IV lorazepam 4 mg",
+          "why": "Correct: Convulsive status epilepticus (>5 minutes continuous seizure) with IV access established requires immediate IV lorazepam (up to two doses, 10–20 minutes apart) while protecting the airway and giving high-flow oxygen."
+        },
+        {
+          "letter": "B",
+          "text": "Oral sodium valproate",
+          "why": "Incorrect: Oral medications cannot be administered safely during active generalized tonic-clonic seizures."
+        },
+        {
+          "letter": "C",
+          "text": "IV glucose 50% despite normal capillary blood glucose",
+          "why": "Incorrect: Blood glucose is already normal (5.8 mmol/L); IV dextrose is only indicated if hypoglycemic."
+        },
+        {
+          "letter": "D",
+          "text": "Oral carbamazepine",
+          "why": "Incorrect: Oral carbamazepine is unsafe and ineffective for acute status epilepticus."
+        },
+        {
+          "letter": "E",
+          "text": "IV naloxone",
+          "why": "Incorrect: Naloxone reverses opioid toxicity, not epileptic seizures."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Convulsive status epilepticus (>5 minutes continuous seizure) with IV access established requires immediate IV lorazepam (up to two doses, 10–20 minutes apart) while protecting the airway and giving high-flow oxygen.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "plab-0021",
+      "specialty": "Surgery",
+      "topic": "ENT / Emergency",
+      "stem": "A 24-year-old man presents to the emergency department with a 4-day history of worsening severe right-sided sore throat, fever of 38.8°C, muffled 'hot potato' voice, and difficulty opening his mouth (trismus). He has been unable to swallow liquids for the past 12 hours. On examination, he appears unwell and dehydrated. Inspection of the oropharynx reveals marked swelling and erythema of the right peritonsillar region, displacing the uvula toward the left side. There is tender right cervical lymphadenopathy. Which of the following is the most appropriate definitive management alongside IV fluids and IV antibiotics?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent needle aspiration or incision and drainage of the right peritonsillar space",
+          "why": "Correct: Severe unilateral throat pain, fever, trismus, muffled 'hot potato' voice, and uvular deviation away from the affected side confirm a peritonsillar abscess (quinsy). Management requires urgent ENT drainage (needle aspiration or incision & drainage) plus IV antibiotics and fluids."
+        },
+        {
+          "letter": "B",
+          "text": "Discharge home with oral penicillin V and throat lozenges",
+          "why": "Incorrect: Uncomplicated oral antibiotics without drainage are insufficient and unsafe in a patient unable to swallow with trismus."
+        },
+        {
+          "letter": "C",
+          "text": "Perform an urgent outpatient MRI neck in 2 weeks",
+          "why": "Incorrect: Delaying treatment risks airway compromise or spread into deep neck spaces."
+        },
+        {
+          "letter": "D",
+          "text": "Start oral aciclovir for suspected herpes pharyngitis",
+          "why": "Incorrect: Peritonsillar abscess is a bacterial complication of tonsillitis, not viral herpes."
+        },
+        {
+          "letter": "E",
+          "text": "Reassure that symptoms represent uncomplicated viral tonsillitis",
+          "why": "Incorrect: Uvular deviation and trismus rule out uncomplicated viral tonsillitis."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Severe unilateral throat pain, fever, trismus, muffled 'hot potato' voice, and uvular deviation away from the affected side confirm a peritonsillar abscess (quinsy). Management requires urgent ENT drainage (needle aspiration or incision & drainage) plus IV antibiotics and fluids.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
     }
   ],
-  "questionCount": 327
+  "questionCount": 346
 }

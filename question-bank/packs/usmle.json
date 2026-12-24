@@ -9574,7 +9574,767 @@
       "difficulty": "Very Hard",
       "contentOrigin": "User-uploaded batch; no independent copyright or medical accuracy review completed",
       "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "usmle-0003",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Pharmacology",
+      "stem": "A 61-year-old man with a 12-year history of type 2 diabetes mellitus, hypertension, and chronic kidney disease (stage 3a) presents for routine follow-up. He feels well and reports adherence to metformin and lisinopril. His blood pressure is 128/76 mm Hg, pulse is 74/min, and BMI is 31 kg/m². Physical examination is unremarkable with no peripheral edema. Laboratory evaluation shows HbA1c 7.9%, serum creatinine 1.3 mg/dL, eGFR 56 mL/min/1.73 m², potassium 4.5 mEq/L, and urine albumin-to-creatinine ratio (UACR) 185 mg/g. Which of the following medications should be added to best reduce his risk of progression of chronic kidney disease and heart failure hospitalization?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Glipizide",
+          "why": "Incorrect: Sulfonylureas (glipizide) lower glucose but carry hypoglycemia risk and do not provide proven renoprotection or heart failure mortality benefits."
+        },
+        {
+          "letter": "B",
+          "text": "Empagliflozin",
+          "why": "Correct: SGLT2 inhibitors (e.g., empagliflozin, dapagliflozin) reduce intraglomerular hypertension via tubuloglomerular feedback (afferent arteriolar vasoconstriction), significantly slowing CKD progression and reducing heart failure hospitalizations in T2DM with albuminuria."
+        },
+        {
+          "letter": "C",
+          "text": "Pioglitazone",
+          "why": "Incorrect: Thiazolidinediones (pioglitazone) cause fluid retention and can worsen or precipitate heart failure."
+        },
+        {
+          "letter": "D",
+          "text": "Sitagliptin",
+          "why": "Incorrect: DPP-4 inhibitors (sitagliptin) are weight-neutral and safe in CKD with dose adjustment, but lack the proven cardiorenal outcomes benefit of SGLT2 inhibitors."
+        },
+        {
+          "letter": "E",
+          "text": "Acarbose",
+          "why": "Incorrect: Alpha-glucosidase inhibitors (acarbose) reduce postprandial glucose spikes without conferring cardiorenal protection."
+        }
+      ],
+      "correct": "B",
+      "pearl": "SGLT2 inhibitors (e.g., empagliflozin, dapagliflozin) reduce intraglomerular hypertension via tubuloglomerular feedback (afferent arteriolar vasoconstriction), significantly slowing CKD progression and reducing heart failure hospitalizations in T2DM with albuminuria.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0004",
+      "specialty": "Neurology",
+      "topic": "Neurology / Neuroanatomy",
+      "stem": "A 66-year-old man with long-standing hypertension and poorly controlled diabetes mellitus is brought to the emergency department 90 minutes after sudden-onset vertigo, persistent hiccups, nausea, vomiting, and difficulty swallowing. He has no limb weakness. On neurologic examination, he has a hoarse voice, a drooping right eyelid with a constricted right pupil, diminished pain and temperature sensation over the right side of his face, and diminished pain and temperature sensation over the left arm and left leg. Muscle strength is 5/5 in all four extremities, and plantar reflexes are downgoing bilaterally. Which of the following arteries is most likely occluded?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Anterior spinal artery",
+          "why": "Incorrect: Anterior spinal artery occlusion typically affects the medial medulla, causing contralateral weakness and loss of vibration and proprioception, often with ipsilateral tongue weakness."
+        },
+        {
+          "letter": "B",
+          "text": "Basilar artery",
+          "why": "Incorrect: Basilar artery occlusion typically causes quadriparesis, locked-in syndrome, or coma."
+        },
+        {
+          "letter": "C",
+          "text": "Left middle cerebral artery",
+          "why": "Incorrect: Middle cerebral artery stroke causes contralateral face/arm weakness and aphasia (left hemisphere), not crossed sensory deficits or Horner syndrome."
+        },
+        {
+          "letter": "D",
+          "text": "Right posterior inferior cerebellar artery (PICA)",
+          "why": "Correct: Lateral medullary (Wallenberg) syndrome is classically caused by occlusion of the PICA (or vertebral artery), producing ipsilateral Horner syndrome, ipsilateral facial pain/temp loss (spinal trigeminal nucleus), contralateral body pain/temp loss (spinothalamic tract), dysphagia/hoarseness (nucleus ambiguus), and vertigo/hiccups."
+        },
+        {
+          "letter": "E",
+          "text": "Right anterior inferior cerebellar artery (AICA)",
+          "why": "Incorrect: AICA (lateral pontine) syndrome characteristically includes ipsilateral facial paralysis (CN VII) and ipsilateral hearing loss/tinnitus (CN VIII), which are absent here."
+        }
+      ],
+      "correct": "D",
+      "pearl": "Lateral medullary (Wallenberg) syndrome is classically caused by occlusion of the PICA (or vertebral artery), producing ipsilateral Horner syndrome, ipsilateral facial pain/temp loss (spinal trigeminal nucleus), contralateral body pain/temp loss (spinothalamic tract), dysphagia/hoarseness (nucleus ambiguus), and vertigo/hiccups.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0005",
+      "specialty": "Infectious Diseases",
+      "topic": "Microbiology / Infectious Disease",
+      "stem": "A 28-year-old woman presents to the clinic with 3 days of painful urination, urinary frequency, and suprapubic discomfort. She has no fever, chills, flank pain, nausea, or vaginal discharge. She is sexually active with one male partner and uses oral contraceptives. Urine pregnancy test is negative. Her temperature is 36.7°C, blood pressure is 112/68 mm Hg, and pulse is 72/min. Physical examination shows mild suprapubic tenderness and no costovertebral angle tenderness. Urinalysis demonstrates positive leukocyte esterase, positive nitrites, and >50 WBC/HPF. Which of the following is the most appropriate first-line antibiotic regimen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Intravenous ceftriaxone",
+          "why": "Incorrect: IV ceftriaxone is reserved for acute pyelonephritis or hospitalized/complicated UTIs, not uncomplicated cystitis."
+        },
+        {
+          "letter": "B",
+          "text": "Oral nitrofurantoin for 5 days",
+          "why": "Correct: Uncomplicated acute cystitis in a non-pregnant woman (dysuria, frequency, positive nitrites/LE, no fever or CVA tenderness) is treated first-line with nitrofurantoin (5 days), TMP-SMX (3 days, if local resistance <20%), or fosfomycin (single dose)."
+        },
+        {
+          "letter": "C",
+          "text": "Oral amoxicillin monotherapy",
+          "why": "Incorrect: Amoxicillin alone has high resistance rates among uropathogenic E. coli and is not recommended for empiric cystitis treatment."
+        },
+        {
+          "letter": "D",
+          "text": "Oral moxifloxacin for 10 days",
+          "why": "Incorrect: Fluoroquinolones are avoided as first-line for uncomplicated cystitis due to adverse effects and resistance; moreover, moxifloxacin achieves poor urinary concentrations."
+        },
+        {
+          "letter": "E",
+          "text": "Oral fluconazole single dose",
+          "why": "Incorrect: Fluconazole treats fungal (Candida) infections, whereas positive nitrites and pyuria point to gram-negative bacterial cystitis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Uncomplicated acute cystitis in a non-pregnant woman (dysuria, frequency, positive nitrites/LE, no fever or CVA tenderness) is treated first-line with nitrofurantoin (5 days), TMP-SMX (3 days, if local resistance <20%), or fosfomycin (single dose).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0006",
+      "specialty": "Cardiology",
+      "topic": "Cardiology / Arrhythmias",
+      "stem": "A 69-year-old man with a history of coronary artery disease and hypertension presents to the emergency department with palpitations and mild lightheadedness that began 2 hours ago. His blood pressure is 124/76 mm Hg, pulse is 138/min and irregularly irregular, respiratory rate is 16/min, and oxygen saturation is 98% on room air. Lung fields are clear, and there is no peripheral edema. An ECG confirms atrial fibrillation with a rapid ventricular response and no ST-segment elevations. His left ventricular ejection fraction on a recent echocardiogram was 55%. Which of the following is the most appropriate initial step to control his ventricular rate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate synchronized direct-current cardioversion",
+          "why": "Incorrect: Immediate cardioversion is reserved for hemodynamically unstable patients (hypotension, shock, acute pulmonary edema, or severe ischemia); this patient is stable."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous metoprolol or diltiazem",
+          "why": "Correct: For hemodynamically stable atrial fibrillation with RVR and preserved ejection fraction (55%), IV beta-blockers (e.g., metoprolol) or non-dihydropyridine calcium channel blockers (e.g., diltiazem) are first-line for rate control."
+        },
+        {
+          "letter": "C",
+          "text": "Intravenous adenosine",
+          "why": "Incorrect: Adenosine is used to terminate paroxysmal SVT involving the AV node, not atrial fibrillation."
+        },
+        {
+          "letter": "D",
+          "text": "Intravenous lidocaine",
+          "why": "Incorrect: Lidocaine is a class IB antiarrhythmic used for ventricular arrhythmias, not supraventricular rate control."
+        },
+        {
+          "letter": "E",
+          "text": "Subcutaneous atropine",
+          "why": "Incorrect: Atropine increases heart rate and is used for symptomatic bradycardia, not RVR."
+        }
+      ],
+      "correct": "B",
+      "pearl": "For hemodynamically stable atrial fibrillation with RVR and preserved ejection fraction (55%), IV beta-blockers (e.g., metoprolol) or non-dihydropyridine calcium channel blockers (e.g., diltiazem) are first-line for rate control.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0007",
+      "specialty": "Pulmonology",
+      "topic": "Pulmonology / Oncology",
+      "stem": "A 64-year-old man with a 45-pack-year smoking history presents with a 3-week history of progressive confusion, nausea, and generalized weakness. He has had a persistent cough and 7 kg weight loss over the past 3 months. Physical examination shows decreased breath sounds over the right mid-lung field, dry mucous membranes are absent, and he has no peripheral edema. Serum sodium is 119 mEq/L, potassium is 4.0 mEq/L, chloride is 87 mEq/L, bicarbonate is 23 mEq/L, BUN is 9 mg/dL, creatinine is 0.8 mg/dL, serum osmolality is 254 mOsm/kg, urine osmolality is 540 mOsm/kg, and urine sodium is 56 mEq/L. Chest X-ray demonstrates a 4 cm central right hilar mass. Which of the following is the most likely underlying tumor histology?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lung adenocarcinoma",
+          "why": "Incorrect: Adenocarcinoma is typically peripheral and less commonly causes SIADH."
+        },
+        {
+          "letter": "B",
+          "text": "Squamous cell carcinoma of the lung",
+          "why": "Incorrect: Squamous cell carcinoma is central and classically associated with hypercalcemia via PTHrP secretion, not hyponatremia from SIADH."
+        },
+        {
+          "letter": "C",
+          "text": "Small cell lung carcinoma",
+          "why": "Correct: Euvolemic hypotonic hyponatremia (Na 119, low serum osmolality) with inappropriately concentrated urine (urine osm 540, urine Na >40) defines SIADH. In a heavy smoker with a central hilar mass, small cell lung carcinoma (SCLC) is the classic cause of ectopic ADH secretion."
+        },
+        {
+          "letter": "D",
+          "text": "Large cell carcinoma",
+          "why": "Incorrect: Large cell carcinoma is usually peripheral and strongly associated with gynecomastia (beta-hCG), not SIADH."
+        },
+        {
+          "letter": "E",
+          "text": "Pulmonary carcinoid tumor",
+          "why": "Incorrect: Carcinoid tumors typically cause carcinoid syndrome (flushing, diarrhea, right-sided valvular disease) and are not strongly linked to heavy smoking."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Euvolemic hypotonic hyponatremia (Na 119, low serum osmolality) with inappropriately concentrated urine (urine osm 540, urine Na >40) defines SIADH. In a heavy smoker with a central hilar mass, small cell lung carcinoma (SCLC) is the classic cause of ectopic ADH secretion.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0008",
+      "specialty": "Pediatrics",
+      "topic": "Biochemistry / Genetics",
+      "stem": "A 6-month-old boy is brought to the pediatrician for evaluation of developmental delay and poor head control. He was born at term after an uncomplicated pregnancy and appeared normal at birth. Over the past 2 months, he has become increasingly irritable, has developed an exaggerated startle response to loud noises, and has lost the ability to roll over. Physical examination shows hypotonia, macrocephaly, and no hepatosplenomegaly. Fundoscopy reveals a bright red spot at the fovea surrounded by a pale, opaque white macula ('cherry-red spot') bilaterally. Which of the following enzymes is most likely deficient?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sphingomyelinase",
+          "why": "Incorrect: Sphingomyelinase deficiency (Niemann-Pick disease) also causes a cherry-red spot and neurodegeneration, but characteristically presents with prominent hepatosplenomegaly (absent here)."
+        },
+        {
+          "letter": "B",
+          "text": "Beta-hexosaminidase A",
+          "why": "Correct: Progressive neurodegeneration, exaggerated startle response (hyperacusis), hypotonia, cherry-red macula, and ABSENCE of hepatosplenomegaly are classic for Tay-Sachs disease, caused by deficiency of beta-hexosaminidase A (accumulation of GM2 ganglioside)."
+        },
+        {
+          "letter": "C",
+          "text": "Glucocerebrosidase",
+          "why": "Incorrect: Glucocerebrosidase deficiency (Gaucher disease) causes hepatosplenomegaly, pancytopenia, and bone crises ('crinkled paper' macrophages), without a cherry-red spot."
+        },
+        {
+          "letter": "D",
+          "text": "Alpha-galactosidase A",
+          "why": "Incorrect: Alpha-galactosidase A deficiency (Fabry disease) causes peripheral neuropathy, angiokeratomas, hypohidrosis, and renal/cardiac disease later in childhood/adolescence."
+        },
+        {
+          "letter": "E",
+          "text": "Alpha-L-iduronidase",
+          "why": "Incorrect: Alpha-L-iduronidase deficiency (Hurler syndrome) presents with coarse facial features, corneal clouding, and hepatosplenomegaly."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Progressive neurodegeneration, exaggerated startle response (hyperacusis), hypotonia, cherry-red macula, and ABSENCE of hepatosplenomegaly are classic for Tay-Sachs disease, caused by deficiency of beta-hexosaminidase A (accumulation of GM2 ganglioside).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0009",
+      "specialty": "Rheumatology",
+      "topic": "Immunology / Allergy",
+      "stem": "A 19-year-old college student comes to the clinic with recurrent episodes of painless swelling of his lips, tongue, and hands that began in early adolescence and typically resolve over 48–72 hours. The episodes are occasionally preceded by dental procedures or stressful exams and do not respond to diphenhydramine or epinephrine. He has no hives (urticaria) or wheezing during attacks. His father had similar episodes in his youth. Laboratory testing during an asymptomatic period shows a normal C3 level and a markedly decreased C4 level. Which of the following mediators is most directly responsible for the acute edema in this patient's condition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Histamine",
+          "why": "Incorrect: Histamine mediates allergic/urticarial angioedema and responds to antihistamines and epinephrine."
+        },
+        {
+          "letter": "B",
+          "text": "Bradykinin",
+          "why": "Correct: Recurrent non-pruritic angioedema without urticaria, autosomal dominant family history, poor response to antihistamines/epinephrine, and low C4 with normal C3 indicate hereditary angioedema (C1 esterase inhibitor deficiency). Unopposed kallikrein activation leads to excessive bradykinin, which drives vascular permeability and edema."
+        },
+        {
+          "letter": "C",
+          "text": "Leukotriene C4",
+          "why": "Incorrect: Leukotrienes mediate bronchoconstriction and allergic inflammation, not hereditary C1-INH angioedema."
+        },
+        {
+          "letter": "D",
+          "text": "Prostaglandin D2",
+          "why": "Incorrect: Prostaglandin D2 is released by mast cells in IgE-mediated reactions and systemic mastocytosis."
+        },
+        {
+          "letter": "E",
+          "text": "Immunoglobulin E (IgE)",
+          "why": "Incorrect: IgE mediates type I hypersensitivity, whereas hereditary angioedema is complement/kinin-mediated."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Recurrent non-pruritic angioedema without urticaria, autosomal dominant family history, poor response to antihistamines/epinephrine, and low C4 with normal C3 indicate hereditary angioedema (C1 esterase inhibitor deficiency). Unopposed kallikrein activation leads to excessive bradykinin, which drives vascular permeability and edema.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0010",
+      "specialty": "Gastroenterology",
+      "topic": "Gastroenterology / Pharmacology",
+      "stem": "A 58-year-old man with a history of chronic peptic ulcer disease presents with progressive muscle twitching, paresthesias around his mouth, and carpal spasm when a blood pressure cuff is inflated on his upper arm. He has taken high-dose omeprazole daily for 6 years and occasionally consumes alcohol. Vital signs are normal. Laboratory studies show serum calcium 7.2 mg/dL (low), serum magnesium 0.8 mg/dL (markedly low), serum potassium 3.0 mEq/L (low), and inappropriately low-normal parathyroid hormone (PTH). Intravenous calcium gluconate provides only temporary improvement in his symptoms. Which of the following is the most appropriate next step to permanently correct his refractory hypocalcemia and hypokalemia?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High-dose oral vitamin D supplementation alone",
+          "why": "Incorrect: Vitamin D does not overcome impaired PTH secretion caused by severe hypomagnesemia."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous magnesium sulfate repletion",
+          "why": "Correct: Chronic proton pump inhibitor use impairs intestinal magnesium absorption. Severe hypomagnesemia impairs PTH secretion and end-organ PTH responsiveness (causing refractory hypocalcemia) and prevents inhibition of ROMK channels in the distal nephron (causing refractory hypokalemia). Repleting magnesium is essential to fix both."
+        },
+        {
+          "letter": "C",
+          "text": "Long-term intravenous calcium infusion alone",
+          "why": "Incorrect: Without correcting magnesium, hypocalcemia will keep recurring."
+        },
+        {
+          "letter": "D",
+          "text": "Oral potassium chloride monotherapy",
+          "why": "Incorrect: Hypokalemia remains refractory to potassium alone until magnesium is restored."
+        },
+        {
+          "letter": "E",
+          "text": "Administer oral sodium bicarbonate",
+          "why": "Incorrect: Bicarbonate would raise blood pH and decrease ionized calcium, worsening tetany."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Chronic proton pump inhibitor use impairs intestinal magnesium absorption. Severe hypomagnesemia impairs PTH secretion and end-organ PTH responsiveness (causing refractory hypocalcemia) and prevents inhibition of ROMK channels in the distal nephron (causing refractory hypokalemia). Repleting magnesium is essential to fix both.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0011",
+      "specialty": "Cardiology",
+      "topic": "Cardiology / Congenital & Vascular",
+      "stem": "A 17-year-old boy is evaluated during a pre-participation sports physical for elevated blood pressure. He reports occasional leg cramps and fatigue when running track. On examination, blood pressure in the right arm is 158/94 mm Hg, while blood pressure in the right leg is 108/70 mm Hg. Femoral pulses are weak and delayed compared with radial pulses. Cardiac auscultation reveals a systolic murmur heard best over the left interscapular area on his back. Chest X-ray demonstrates bilateral 'notching' along the inferior borders of the posterior ribs. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Patent ductus arteriosus",
+          "why": "Incorrect: PDA produces a continuous 'machine-like' murmur and wide pulse pressure, not upper-extremity hypertension with rib notching."
+        },
+        {
+          "letter": "B",
+          "text": "Coarctation of the aorta",
+          "why": "Correct: Upper-extremity hypertension, lower-extremity hypotension with radiofemoral delay, interscapular systolic murmur, and inferior rib notching (from dilated intercostal collateral arteries) are textbook for coarctation of the aorta."
+        },
+        {
+          "letter": "C",
+          "text": "Atrial septal defect",
+          "why": "Incorrect: ASD presents with a wide, fixed split S2 and systolic ejection murmur over the pulmonary area."
+        },
+        {
+          "letter": "D",
+          "text": "Tetralogy of Fallot",
+          "why": "Incorrect: Tetralogy of Fallot causes cyanosis and a boot-shaped heart on X-ray."
+        },
+        {
+          "letter": "E",
+          "text": "Tricuspid atresia",
+          "why": "Incorrect: Tricuspid atresia presents in the newborn period with severe cyanosis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Upper-extremity hypertension, lower-extremity hypotension with radiofemoral delay, interscapular systolic murmur, and inferior rib notching (from dilated intercostal collateral arteries) are textbook for coarctation of the aorta.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0012",
+      "specialty": "Hematology/Oncology",
+      "topic": "Pathology / Oncology",
+      "stem": "A 48-year-old man presents with a 4-month history of painless left flank discomfort, unintentional weight loss of 5 kg, and intermittent gross hematuria. He has a 30-pack-year smoking history. Physical examination reveals a palpable left flank mass and a left-sided varicocele that does not empty when the patient lies supine. Laboratory results show hemoglobin 18.2 g/dL (elevated) and serum calcium 11.4 mg/dL (elevated). CT abdomen with contrast demonstrates a 6.5 cm heterogeneous, enhancing mass in the upper pole of the left kidney with extension into the left renal vein. Which of the following tumor types is most likely responsible?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urothelial (transitional cell) carcinoma",
+          "why": "Incorrect: Urothelial carcinoma arises in the renal pelvis/bladder and does not classically cause polycythemia or invade the renal vein to produce a non-decompressible left varicocele."
+        },
+        {
+          "letter": "B",
+          "text": "Clear cell renal cell carcinoma",
+          "why": "Correct: The classic triad (flank pain, palpable mass, hematuria), paraneoplastic syndromes (EPO-induced polycythemia, PTHrP-induced hypercalcemia), and left renal vein invasion obstructing the left gonadal vein (non-emptying left varicocele) are textbook for clear cell renal cell carcinoma (RCC)."
+        },
+        {
+          "letter": "C",
+          "text": "Wilms tumor (nephroblastoma)",
+          "why": "Incorrect: Wilms tumor occurs predominantly in young children (<5 years old)."
+        },
+        {
+          "letter": "D",
+          "text": "Renal oncocytoma",
+          "why": "Incorrect: Oncocytoma is a benign renal tumor with a central stellate scar."
+        },
+        {
+          "letter": "E",
+          "text": "Angiomyolipoma",
+          "why": "Incorrect: Angiomyolipoma is a benign hamartoma composed of fat, smooth muscle, and vessels associated with tuberous sclerosis."
+        }
+      ],
+      "correct": "B",
+      "pearl": "The classic triad (flank pain, palpable mass, hematuria), paraneoplastic syndromes (EPO-induced polycythemia, PTHrP-induced hypercalcemia), and left renal vein invasion obstructing the left gonadal vein (non-emptying left varicocele) are textbook for clear cell renal cell carcinoma (RCC).",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0013",
+      "specialty": "Hematology/Oncology",
+      "topic": "Immunology / Hematology",
+      "stem": "A 35-year-old man presents with dark-colored urine every morning upon waking, generalized fatigue, and two recent episodes of deep vein thrombosis despite no prolonged immobilization or surgery. Laboratory tests reveal hemoglobin 8.9 g/dL, reticulocyte count 6.2%, elevated LDH, markedly decreased haptoglobin, and positive urine hemosiderin. Flow cytometry of peripheral blood demonstrates a deficiency of CD55 and CD59 expression on red blood cells. Which of the following underlying genetic defects explains this patient's disorder?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mutation in the beta-globin gene (Glu6Val)",
+          "why": "Incorrect: Beta-globin mutation causes sickle cell disease, not complement-mediated loss of CD55/CD59."
+        },
+        {
+          "letter": "B",
+          "text": "Acquired somatic mutation in the PIGA gene",
+          "why": "Correct: Morning dark urine (intravascular hemolysis accelerated by mild sleep-related acidosis), venous thromboses, and loss of CD55 (DAF) and CD59 (MAC inhibitory protein) define paroxysmal nocturnal hemoglobinuria (PNH), caused by an acquired somatic mutation in the PIGA gene needed for GPI anchor synthesis."
+        },
+        {
+          "letter": "C",
+          "text": "Deficiency of glucose-6-phosphate dehydrogenase (G6PD)",
+          "why": "Incorrect: G6PD deficiency causes episodic oxidative hemolysis with bite cells and Heinz bodies, not PNH."
+        },
+        {
+          "letter": "D",
+          "text": "Autosomal dominant mutation in spectrin",
+          "why": "Incorrect: Spectrin defects cause hereditary spherocytosis (extravascular hemolysis with spherocytes and increased osmotic fragility)."
+        },
+        {
+          "letter": "E",
+          "text": "Mutation in the HFE gene (C282Y)",
+          "why": "Incorrect: HFE mutations cause hereditary hemochromatosis (iron overload)."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Morning dark urine (intravascular hemolysis accelerated by mild sleep-related acidosis), venous thromboses, and loss of CD55 (DAF) and CD59 (MAC inhibitory protein) define paroxysmal nocturnal hemoglobinuria (PNH), caused by an acquired somatic mutation in the PIGA gene needed for GPI anchor synthesis.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0014",
+      "specialty": "Pharmacology",
+      "topic": "Pharmacology / Toxicology",
+      "stem": "A 46-year-old man is brought to the emergency department 3 hours after ingesting an unknown liquid from his garage during a depressive episode. He complains of blurred vision, described as 'looking through a snowstorm', along with severe abdominal pain and nausea. On examination, his blood pressure is 110/68 mm Hg, pulse is 106/min, and respiratory rate is 26/min. Fundoscopy shows bilateral optic disc hyperemia and edema. Arterial blood gas reveals pH 7.16, PaCO2 24 mm Hg, bicarbonate 8 mEq/L, sodium 139 mEq/L, and chloride 99 mEq/L. Calculated serum osmolal gap is 32 mOsm/kg. Which of the following is the most appropriate antidote to administer immediately?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Naloxone",
+          "why": "Incorrect: Naloxone reverses opioid toxicity (pinpoint pupils, respiratory depression)."
+        },
+        {
+          "letter": "B",
+          "text": "Fomepizole",
+          "why": "Correct: High anion gap metabolic acidosis (139 - [99 + 8] = 32), elevated osmolal gap, abdominal pain, and 'snowstorm' visual blurring with optic disc hyperemia indicate methanol poisoning. Fomepizole competitively inhibits alcohol dehydrogenase, preventing conversion of methanol to toxic formic acid."
+        },
+        {
+          "letter": "C",
+          "text": "N-acetylcysteine",
+          "why": "Incorrect: N-acetylcysteine is the antidote for acetaminophen (paracetamol) overdose."
+        },
+        {
+          "letter": "D",
+          "text": "Flumazenil",
+          "why": "Incorrect: Flumazenil reverses benzodiazepines."
+        },
+        {
+          "letter": "E",
+          "text": "Deferoxamine",
+          "why": "Incorrect: Deferoxamine chelates iron in acute iron overdose."
+        }
+      ],
+      "correct": "B",
+      "pearl": "High anion gap metabolic acidosis (139 - [99 + 8] = 32), elevated osmolal gap, abdominal pain, and 'snowstorm' visual blurring with optic disc hyperemia indicate methanol poisoning. Fomepizole competitively inhibits alcohol dehydrogenase, preventing conversion of methanol to toxic formic acid.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0015",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Diabetes",
+      "stem": "A 68-year-old man with type 2 diabetes mellitus is brought to the emergency department by his daughter because of 2 days of progressive lethargy and confusion following a mild urinary tract infection. On examination, he is somnolent with dry mucous membranes and poor skin turgor. His blood pressure is 90/56 mm Hg, pulse is 118/min, temperature is 37.9°C, and respiratory rate is 18/min without Kussmaul respirations. Laboratory tests show serum glucose 980 mg/dL, sodium 146 mEq/L, potassium 4.6 mEq/L, bicarbonate 22 mEq/L, arterial pH 7.36, serum osmolality 348 mOsm/kg, and absent serum ketones. Which of the following is the most important initial step in his management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Immediate aggressive IV isotonic saline (0.9% NaCl) fluid resuscitation",
+          "why": "Correct: Severe hyperglycemia (980 mg/dL), marked hyperosmolality (348 mOsm/kg), altered mental status, hypotension, normal pH/bicarbonate, and absent ketones define hyperosmolar hyperglycemic state (HHS). Aggressive IV isotonic fluid resuscitation is the single most critical initial step to restore intravascular volume and tissue perfusion before/alongside IV regular insulin."
+        },
+        {
+          "letter": "B",
+          "text": "Intravenous sodium bicarbonate bolus",
+          "why": "Incorrect: Bicarbonate is not indicated because arterial pH is 7.36 (no acidosis)."
+        },
+        {
+          "letter": "C",
+          "text": "Subcutaneous long-acting insulin monotherapy",
+          "why": "Incorrect: Severe volume depletion requires IV isotonic fluids and IV regular insulin, not basal insulin alone."
+        },
+        {
+          "letter": "D",
+          "text": "Oral metformin 1000 mg immediately",
+          "why": "Incorrect: Metformin is contraindicated in acute unstable illness and severe dehydration due to lactic acidosis risk."
+        },
+        {
+          "letter": "E",
+          "text": "Fluid restriction with free water enemas",
+          "why": "Incorrect: Fluid restriction would rapidly worsen shock and cerebral hypoperfusion."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Severe hyperglycemia (980 mg/dL), marked hyperosmolality (348 mOsm/kg), altered mental status, hypotension, normal pH/bicarbonate, and absent ketones define hyperosmolar hyperglycemic state (HHS). Aggressive IV isotonic fluid resuscitation is the single most critical initial step to restore intravascular volume and tissue perfusion before/alongside IV regular insulin.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0016",
+      "specialty": "Neurology",
+      "topic": "Neurology / Peripheral Nerve",
+      "stem": "A 55-year-old man presents with progressive difficulty buttoning his shirt and dropping objects from his right hand over the past 4 months. He also notices numbness and tingling in his right pinky finger and the ulnar half of his ring finger, including reduced sensation over the dorsoulnar hand. On physical examination, there is wasting of the intrinsic hand muscles (interossei) and clawing of the fourth and fifth digits when he attempts to extend them. Asking him to hold a piece of paper between his right thumb and index finger causes marked flexion of the thumb's interphalangeal joint (positive Froment sign). Where is the most likely site of nerve compression?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Carpal tunnel at the wrist",
+          "why": "Incorrect: Carpal tunnel syndrome compresses the median nerve, causing numbness of the palmar thumb, index, middle, and radial half of the ring finger plus thenar atrophy."
+        },
+        {
+          "letter": "B",
+          "text": "Cubital tunnel at the medial epicondyle of the elbow",
+          "why": "Correct: The ulnar distribution of weakness and sensory loss, including the dorsoulnar hand, supports a lesion proximal to the wrist. The cubital tunnel is a common site; the clinical examination does not by itself establish the exact level with certainty."
+        },
+        {
+          "letter": "C",
+          "text": "Spiral groove of the humerus",
+          "why": "Incorrect: Spiral groove compression injures the radial nerve, causing wrist drop."
+        },
+        {
+          "letter": "D",
+          "text": "Axilla",
+          "why": "Incorrect: Axillary compression affects the radial/posterior cord or brachial plexus broadly."
+        },
+        {
+          "letter": "E",
+          "text": "Fibular neck",
+          "why": "Incorrect: Fibular neck compression injures the common peroneal nerve, causing foot drop."
+        }
+      ],
+      "correct": "B",
+      "pearl": "The ulnar distribution of weakness and sensory loss, including the dorsoulnar hand, supports a lesion proximal to the wrist. The cubital tunnel is a common site; the clinical examination does not by itself establish the exact level with certainty.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0017",
+      "specialty": "Infectious Diseases",
+      "topic": "Microbiology / Parasitology",
+      "stem": "A 32-year-old man presents with a 2-week history of watery, foul-smelling, greasy diarrhea, abdominal bloating, and flatulence that began 10 days after returning from a backcountry camping trip in Colorado where he drank untreated stream water. He has no fever or bloody stools. Stool examination for routine bacterial culture and white blood cells is negative. Stool antigen testing is positive for Giardia; microscopy also shows pear-shaped, flagellated trophozoites with two nuclei. Which of the following is the most appropriate first-line treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral metronidazole (or tinidazole)",
+          "why": "Correct: Foul-smelling greasy diarrhea (steatorrhea), bloating after drinking untreated stream water, and pear-shaped binucleated trophozoites confirm Giardia lamblia (giardiasis). First-line treatment is metronidazole or tinidazole."
+        },
+        {
+          "letter": "B",
+          "text": "Oral vancomycin",
+          "why": "Incorrect: Oral vancomycin is used for Clostridioides difficile colitis, not giardiasis."
+        },
+        {
+          "letter": "C",
+          "text": "Oral ciprofloxacin",
+          "why": "Incorrect: Fluoroquinolones treat invasive bacterial diarrhea, not protozoal Giardia."
+        },
+        {
+          "letter": "D",
+          "text": "Oral albendazole for 1 day",
+          "why": "Incorrect: Single-dose albendazole treats helminths (e.g., pinworm, ascariasis), not Giardia."
+        },
+        {
+          "letter": "E",
+          "text": "Oral azithromycin",
+          "why": "Incorrect: Azithromycin treats Campylobacter or traveler's diarrhea caused by bacteria."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Foul-smelling greasy diarrhea (steatorrhea), bloating after drinking untreated stream water, and pear-shaped binucleated trophozoites confirm Giardia lamblia (giardiasis). First-line treatment is metronidazole or tinidazole.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0018",
+      "specialty": "Cardiology",
+      "topic": "Cardiology / Pharmacology",
+      "stem": "A 74-year-old man with heart failure with reduced ejection fraction and chronic atrial fibrillation takes digoxin, furosemide, lisinopril, and metoprolol. He presents to the clinic with 3 days of nausea, vomiting, anorexia, confusion, and yellowish-green halos around bright lights. On examination, his blood pressure is 116/72 mm Hg and pulse is 44/min and regular. Serum chemistry shows potassium 3.0 mEq/L, creatinine 2.1 mg/dL (up from baseline 1.1 mg/dL), and markedly elevated serum digoxin level. An ECG demonstrates downsloping ST-segment depression ('scooped' appearance) in the lateral leads with frequent premature ventricular contractions. Which of the following is the most specific antidote to administer if life-threatening arrhythmias or hemodynamic instability develop?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Digoxin-specific antibody fragments (Digoxin Immune Fab)",
+          "why": "Correct: Nausea, xanthopsia (yellow-green halos), bradycardia, PVCs, hypokalemia (from furosemide sensitizing myocardium to digoxin), and acute kidney injury confirm digoxin toxicity. Digoxin-specific Fab fragments bind free digoxin and are the definitive antidote for severe toxicity."
+        },
+        {
+          "letter": "B",
+          "text": "Atropine monotherapy as definitive antidote",
+          "why": "Incorrect: Atropine may temporarily treat bradycardia but does not reverse digoxin binding or ventricular arrhythmias."
+        },
+        {
+          "letter": "C",
+          "text": "Intravenous calcium gluconate",
+          "why": "Incorrect: Calcium is not a specific antidote for digoxin toxicity. The historical 'stone heart' concern is not well supported by human evidence; severe hyperkalemia requires urgent specialist-guided management including digoxin immune Fab when indicated."
+        },
+        {
+          "letter": "D",
+          "text": "Protamine sulfate",
+          "why": "Incorrect: Protamine reverses unfractionated heparin."
+        },
+        {
+          "letter": "E",
+          "text": "Vitamin K",
+          "why": "Incorrect: Vitamin K reverses warfarin."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Nausea, xanthopsia (yellow-green halos), bradycardia, PVCs, hypokalemia (from furosemide sensitizing myocardium to digoxin), and acute kidney injury confirm digoxin toxicity. Digoxin-specific Fab fragments bind free digoxin and are the definitive antidote for severe toxicity.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0019",
+      "specialty": "Endocrinology",
+      "topic": "Endocrinology / Pituitary",
+      "stem": "A 31-year-old woman presents to the gynecology clinic with a 6-month history of secondary amenorrhea and bilateral milky nipple discharge. She denies headaches, visual changes, or pregnancy; a urine beta-hCG test is negative. She has no history of thyroid disease and takes no prescription medications except occasional over-the-counter ibuprofen. Physical examination is normal apart from expressible bilateral galactorrhea. Laboratory testing reveals serum prolactin 165 ng/mL (reference <25 ng/mL), normal TSH, and normal renal function. Brain MRI demonstrates a 6 mm pituitary microadenoma. Which of the following is the most appropriate first-line treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Oral cabergoline (or bromocriptine)",
+          "why": "Correct: Secondary amenorrhea, bilateral galactorrhea, negative pregnancy test, normal TSH, elevated prolactin (165 ng/mL), and a 6 mm pituitary microadenoma confirm a prolactinoma. Unlike most other pituitary tumors, dopamine agonists (cabergoline preferred over bromocriptine) are first-line therapy to normalize prolactin and shrink the tumor."
+        },
+        {
+          "letter": "B",
+          "text": "Urgent transsphenoidal surgical resection",
+          "why": "Incorrect: Surgery is reserved for patients who fail or cannot tolerate dopamine agonists, or have progressive visual loss."
+        },
+        {
+          "letter": "C",
+          "text": "Oral levothyroxine",
+          "why": "Incorrect: TSH is normal, so primary hypothyroidism is excluded."
+        },
+        {
+          "letter": "D",
+          "text": "High-dose radiation therapy",
+          "why": "Incorrect: Radiotherapy is a rare last-resort option for refractory tumors."
+        },
+        {
+          "letter": "E",
+          "text": "Oral medroxyprogesterone monotherapy",
+          "why": "Incorrect: Progestin does not lower prolactin or shrink the pituitary adenoma."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Secondary amenorrhea, bilateral galactorrhea, negative pregnancy test, normal TSH, elevated prolactin (165 ng/mL), and a 6 mm pituitary microadenoma confirm a prolactinoma. Unlike most other pituitary tumors, dopamine agonists (cabergoline preferred over bromocriptine) are first-line therapy to normalize prolactin and shrink the tumor.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0020",
+      "specialty": "Infectious Diseases",
+      "topic": "Immunology / Primary Immunodeficiency",
+      "stem": "A 4-year-old boy is evaluated for recurrent severe bacterial and fungal infections since infancy, including two episodes of Aspergillus pneumonia and a Staphylococcus aureus liver abscess. His older brother died of a severe pulmonary infection at age 5. Physical examination shows healed scars from prior lymph node abscesses. A complete blood count is normal. A nitroblue tetrazolium (NBT) dye reduction test fails to turn blue (remains colorless), and a dihydrorhodamine (DHR) flow cytometry assay shows severely reduced fluorescence. Which of the following enzyme complexes is most likely defective?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NADPH oxidase",
+          "why": "Correct: Recurrent infections with catalase-positive organisms (S. aureus, Aspergillus), X-linked family history, abnormal NBT test (fails to turn blue), and abnormal DHR flow cytometry define chronic granulomatous disease (CGD), caused by a defect in NADPH oxidase needed for the phagocyte respiratory burst."
+        },
+        {
+          "letter": "B",
+          "text": "Myeloperoxidase",
+          "why": "Incorrect: Myeloperoxidase deficiency is usually asymptomatic (mild Candida risk) and has a NORMAL NBT/DHR test because superoxide is still produced."
+        },
+        {
+          "letter": "C",
+          "text": "Adenosine deaminase",
+          "why": "Incorrect: Adenosine deaminase deficiency causes severe combined immunodeficiency (SCID) with lymphopenia."
+        },
+        {
+          "letter": "D",
+          "text": "Bruton tyrosine kinase",
+          "why": "Incorrect: Bruton tyrosine kinase defect causes X-linked agammaglobulinemia (absent B cells/immunoglobulins, not neutrophil oxidative burst failure)."
+        },
+        {
+          "letter": "E",
+          "text": "Complement C1 esterase inhibitor",
+          "why": "Incorrect: C1-INH deficiency causes hereditary angioedema."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Recurrent infections with catalase-positive organisms (S. aureus, Aspergillus), X-linked family history, abnormal NBT test (fails to turn blue), and abnormal DHR flow cytometry define chronic granulomatous disease (CGD), caused by a defect in NADPH oxidase needed for the phagocyte respiratory burst.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "usmle-0021",
+      "specialty": "Hematology/Oncology",
+      "topic": "Hematology / Anemia",
+      "stem": "A 26-year-old African American man presents with fatigue, dark tea-colored urine, and yellowing of his eyes that started 2 days after beginning oral trimethoprim-sulfamethoxazole for a urinary tract infection. On examination, he has scleral icterus and mild pallor without splenomegaly. Laboratory testing reveals hemoglobin 8.4 g/dL, reticulocytes 7.1%, elevated indirect bilirubin, elevated LDH, and markedly decreased haptoglobin. A peripheral blood smear demonstrates 'bite cells' (degmacytes) and erythrocytes containing dark blue inclusions (Heinz bodies) on supravital crystal violet stain. Which of the following is the most likely underlying enzyme deficiency?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Glucose-6-phosphate dehydrogenase (G6PD)",
+          "why": "Correct: Acute intravascular hemolysis triggered by an oxidative drug (sulfa antibiotic/TMP-SMX) with Heinz bodies (precipitated denatured hemoglobin) and bite cells (after splenic macrophage removal) is classic for X-linked G6PD deficiency."
+        },
+        {
+          "letter": "B",
+          "text": "Pyruvate kinase",
+          "why": "Incorrect: Pyruvate kinase deficiency causes chronic extravascular hemolysis without Heinz bodies or bite cells."
+        },
+        {
+          "letter": "C",
+          "text": "Hexokinase",
+          "why": "Incorrect: Hexokinase deficiency is a rare glycolytic defect causing chronic hemolytic anemia without classic sulfa-induced Heinz bodies."
+        },
+        {
+          "letter": "D",
+          "text": "Ferrochelatase",
+          "why": "Incorrect: Ferrochelatase deficiency causes erythropoietic protoporphyria (severe photosensitivity), not acute hemolytic anemia."
+        },
+        {
+          "letter": "E",
+          "text": "Dihydrofolate reductase",
+          "why": "Incorrect: Dihydrofolate reductase inhibition causes megaloblastic anemia."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Acute intravascular hemolysis triggered by an oxidative drug (sulfa antibiotic/TMP-SMX) with Heinz bodies (precipitated denatured hemoglobin) and bite cells (after splenic macrophage removal) is classic for X-linked G6PD deficiency.",
+      "ref": "No specific source supplied; verify against current authoritative clinical guidance.",
+      "difficulty": "Medium",
+      "contentOrigin": "User-supplied educational draft",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "verified_status": "original_draft_needs_SME_review"
     }
   ],
-  "questionCount": 244
+  "questionCount": 263
 }
