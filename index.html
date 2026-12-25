@@ -14,17 +14,21 @@ if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
 if (theme === 'dark') document.documentElement.classList.add('dark');
 })();
 </script>
-<title>CardioraMed | Medical Education & Study Resources</title>
-<meta name="description" content="Prepare for medical exams with CardioraMed: practise questions, explore clinical cases, use AI tutoring and turn lecture notes into study materials.">
+<title>CardioraMed | AI-Powered Medical Education & Exam Preparation</title>
+<meta name="description" content="Explore CardioraMed, an AI-powered medical education platform offering interactive question banks, clinical learning resources, intelligent study tools, and medical exam preparation for students.">
 <link rel="canonical" href="https://www.cardioramed.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CardioraMed">
-<meta property="og:title" content="CardioraMed | Medical Education &amp; Study Resources">
-<meta property="og:description" content="Prepare for medical exams with CardioraMed: practise questions, explore clinical cases, use AI tutoring and turn lecture notes into study materials.">
+<meta property="og:title" content="CardioraMed | AI-Powered Medical Education & Exam Preparation">
+<meta property="og:description" content="Explore CardioraMed, an AI-powered medical education platform offering interactive question banks, clinical learning resources, intelligent study tools, and medical exam preparation for students.">
 <meta property="og:url" content="https://www.cardioramed.com/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="CardioraMed | Medical Education &amp; Study Resources">
-<meta name="twitter:description" content="Prepare for medical exams with CardioraMed: practise questions, explore clinical cases, use AI tutoring and turn lecture notes into study materials.">
+<meta name="twitter:title" content="CardioraMed | AI-Powered Medical Education & Exam Preparation">
+<meta name="twitter:description" content="Explore CardioraMed, an AI-powered medical education platform offering interactive question banks, clinical learning resources, intelligent study tools, and medical exam preparation for students.">
+<meta name="keywords" content="medical education, exam preparation, AI tutoring, clinical learning, question bank, study platform, medical students">
+<meta name="author" content="Ahmad Abulawi">
+<meta property="og:image" content="https://www.cardioramed.com/assets/cardioramed-logo.png">
+<meta name="theme-color" content="#00D2FF">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,14 +38,31 @@ if (theme === 'dark') document.documentElement.classList.add('dark');
       "@id": "https://www.cardioramed.com/#organization",
       "name": "CardioraMed",
       "url": "https://www.cardioramed.com/",
-      "sameAs": ["https://www.instagram.com/cardioramed"]
+      "description": "CardioraMed is an innovative medical education and exam preparation platform designed to empower medical students through high-quality learning resources, interactive question banks, structured study experiences, and AI-powered educational assistance.",
+      "founder": { "@id": "https://www.cardioramed.com/#founder" },
+      "sameAs": [
+        "https://www.instagram.com/cardioramed",
+        "https://www.facebook.com/share/1HALD5BNgW/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Support",
+        "email": "cardioramed.info@gmail.com"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.cardioramed.com/#founder",
+      "name": "Ahmad Abulawi",
+      "affiliation": { "@id": "https://www.cardioramed.com/#organization" },
+      "url": "https://www.cardioramed.com/"
     },
     {
       "@type": "WebSite",
       "@id": "https://www.cardioramed.com/#website",
       "url": "https://www.cardioramed.com/",
       "name": "CardioraMed",
-      "description": "Medical education and exam preparation resources for students.",
+      "description": "CardioraMed is an AI-powered medical education and exam preparation platform offering interactive question banks, clinical learning resources, intelligent study tools, and medical exam preparation for students.",
       "publisher": { "@id": "https://www.cardioramed.com/#organization" }
     }
   ]
@@ -1379,10 +1400,11 @@ Choose Clinical Master — $79.99/yr
 <footer class="surface border-t py-6">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
 <div>
-<strong class="text-slate-900 dark:text-white">CardioraMed by Ahmad Abulawi</strong> • Educational use only, not medical advice.
+<strong class="text-slate-900 dark:text-white">CardioraMed</strong> — Founded by <strong class="text-slate-900 dark:text-white">Ahmad Abulawi</strong> • Educational use only, not medical advice.
 </div>
 <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-<button type="button" data-legal="terms" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Terms and Conditions</button><span class="text-slate-500">© 2026 CardioraMed — Original content and branding</span>
+<button type="button" data-legal="about" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">About & Founder</button>
+<button type="button" data-legal="terms" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Terms and Conditions</button><span class="text-slate-500">© 2026 CardioraMed</span>
 <button type="button" data-legal="privacy" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Privacy Policy</button>
 <button type="button" data-legal="disclaimer" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Medical Disclaimer</button>
 <button type="button" data-legal="contact" class="hover:text-[#0284C7] dark:hover:text-[#00D2FF] transition cursor-pointer">Contact Us</button>
@@ -5277,9 +5299,13 @@ disclaimer: {
 title: 'Medical Disclaimer',
 body: '<p><strong>Not Medical Advice:</strong> All content, clinical cases, lab reference ranges, and study guides on CardioraMed are designed solely for medical students and healthcare trainees.</p><p>Never use this platform to diagnose, treat, or make clinical decisions for real patients. Always consult official institutional protocols and current clinical guidelines.</p>'
 },
+about: {
+title: 'About CardioraMed & Founder',
+body: '<p><strong>What is CardioraMed?</strong></p><p>CardioraMed is an innovative medical education and exam preparation platform designed to empower medical students through high-quality learning resources, interactive question banks, structured study experiences, and AI-powered educational assistance.</p><p>By combining evidence-based medical learning with intelligent educational technology, CardioraMed helps students strengthen their clinical knowledge, develop critical thinking, and build confidence throughout their medical education journey.</p><p><strong>Our Mission:</strong></p><p>To make medical education more accessible, interactive, and intelligent through modern educational technology and AI-assisted learning.</p><p><strong>Founder & Owner:</strong></p><p><strong>Ahmad Abulawi</strong> founded CardioraMed with the vision of providing medical students with accessible, technology-driven medical education and intelligent study tools.</p><p><strong>Platform Features:</strong></p><p>• Interactive Question Banks: Comprehensive medical exam questions and clinical scenarios</p><p>• AI-Powered Tutoring: Personalized learning support and educational assistance</p><p>• Clinical Learning Resources: Structured medical education materials and case studies</p><p>• Study Sessions: Organized learning experiences with focused paths</p><p>• Exam Preparation: Targeted resources for medical certification and board examinations</p><p>• Multi-Language Support: Global accessibility with 8+ languages</p><p><strong>Official Website:</strong> <a href="https://www.cardioramed.com/" class="text-[#0284C7] dark:text-[#00D2FF] underline">www.cardioramed.com</a></p><p><strong>Connect with Us:</strong></p><p><a href="https://www.instagram.com/cardioramed/" target="_blank" rel="noopener noreferrer" class="text-[#0284C7] dark:text-[#00D2FF] underline">Instagram</a> · <a href="https://www.facebook.com/share/1HALD5BNgW/" target="_blank" rel="noopener noreferrer" class="text-[#0284C7] dark:text-[#00D2FF] underline">Facebook</a></p>'
+},
 contact: {
 title: 'Contact Us',
-body: '<p>Have a question, technical issue, or subscription inquiry? Reach out directly:</p><div class="p-3.5 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/30 font-mono text-xs space-y-1"><div><strong>Founder:</strong> Ahmad Abulawi</div><div><strong>Support Email:</strong> <a href="mailto:cardioramed.info@gmail.com" class="text-[#0284C7] dark:text-[#00D2FF] underline">cardioramed.info@gmail.com</a></div><div><strong>Platform:</strong> CardioraMed Global Medical Education</div><div><a href="https://www.instagram.com/cardioramed?bqrl=aG5nbGt1Y2J3dDVt&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-[#0284C7] dark:text-[#00D2FF] underline">Instagram</a> · <a href="https://www.facebook.com/share/1cA8F9UMNn/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="text-[#0284C7] dark:text-[#00D2FF] underline">Facebook</a></div></div>'
+body: '<p>Have a question, technical issue, or subscription inquiry? Reach out directly:</p><div class="p-3.5 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/30 font-mono text-xs space-y-1"><div><strong>Founder:</strong> Ahmad Abulawi</div><div><strong>Support Email:</strong> <a href="mailto:cardioramed.info@gmail.com" class="text-[#0284C7] dark:text-[#00D2FF] underline">cardioramed.info@gmail.com</a></div><div><strong>Platform:</strong> CardioraMed Global Medical Education</div><div><strong>Official Website:</strong> <a href="https://www.cardioramed.com/" class="text-[#0284C7] dark:text-[#00D2FF] underline">www.cardioramed.com</a></div><div><a href="https://www.instagram.com/cardioramed/" target="_blank" rel="noopener noreferrer" class="text-[#0284C7] dark:text-[#00D2FF] underline">Instagram</a> · <a href="https://www.facebook.com/share/1HALD5BNgW/" target="_blank" rel="noopener noreferrer" class="text-[#0284C7] dark:text-[#00D2FF] underline">Facebook</a></div></div>'
 }
 };
 document.querySelectorAll('[data-legal]').forEach(function (btn) {
