@@ -1,0 +1,38 @@
+[
+  { "structureId": "structure_heart", "diseaseId": "disease_atherosclerosis" },
+  { "structureId": "structure_heart", "diseaseId": "disease_cad" },
+  { "structureId": "structure_heart", "diseaseId": "disease_mi_lad" },
+  { "structureId": "structure_heart", "diseaseId": "disease_mi_lcx" },
+  { "structureId": "structure_heart", "diseaseId": "disease_mi_rca" },
+  { "structureId": "structure_heart", "diseaseId": "disease_heart_failure" },
+
+  { "structureId": "structure_lad", "diseaseId": "disease_atherosclerosis" },
+  { "structureId": "structure_lad", "diseaseId": "disease_cad" },
+  { "structureId": "structure_lad", "diseaseId": "disease_mi_lad" },
+
+  { "structureId": "structure_lcx", "diseaseId": "disease_atherosclerosis" },
+  { "structureId": "structure_lcx", "diseaseId": "disease_cad" },
+  { "structureId": "structure_lcx", "diseaseId": "disease_mi_lcx" },
+
+  { "structureId": "structure_rca", "diseaseId": "disease_atherosclerosis" },
+  { "structureId": "structure_rca", "diseaseId": "disease_cad" },
+  { "structureId": "structure_rca", "diseaseId": "disease_mi_rca" },
+
+  { "structureId": "structure_left_ventricle", "diseaseId": "disease_mi_lad" },
+  { "structureId": "structure_left_ventricle", "diseaseId": "disease_mi_lcx" },
+  { "structureId": "structure_left_ventricle", "diseaseId": "disease_heart_failure" },
+  { "structureId": "structure_left_ventricle", "diseaseId": "disease_atherosclerosis" },
+
+  { "structureId": "structure_right_ventricle", "diseaseId": "disease_mi_rca" },
+  { "structureId": "structure_right_ventricle", "diseaseId": "disease_heart_failure" },
+
+  { "structureId": "structure_interventricular_septum", "diseaseId": "disease_mi_lad" },
+  { "structureId": "structure_interventricular_septum", "diseaseId": "disease_mi_rca" },
+
+  { "structureId": "structure_mitral_valve", "diseaseId": "disease_heart_failure" },
+  { "structureId": "structure_aortic_valve", "diseaseId": "disease_heart_failure" },
+  { "structureId": "structure_tricuspid_valve", "diseaseId": "disease_heart_failure" },
+  { "structureId": "structure_pulmonary_valve", "diseaseId": "disease_heart_failure" },
+
+  { "structureId": "structure_aorta", "diseaseId": "disease_atherosclerosis" }
+]

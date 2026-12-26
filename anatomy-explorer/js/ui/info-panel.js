@@ -1,0 +1,306 @@
+/**
+ * InfoPanel - Displays detailed anatomy and disease information
+ */
+
+class InfoPanel {
+  constructor(panelSelector) {
+    this.panel = document.querySelector(panelSelector);
+    if (!this.panel) throw new Error('Panel not found: ' + panelSelector);
+
+    this.currentStructure = null;
+    this.currentDisease = null;
+  }
+
+  /**
+   * Display structure information
+   */
+  displayStructure(structureId) {
+    const structure = window.anatomyData.getStructure(structureId);
+    if (!structure) {
+      console.warn('Structure not found:', structureId);
+      return;
+    }
+
+    this.currentStructure = structure;
+    this.currentDisease = null;
+
+    const html = `
+      <div class="info-panel-structure">
+        <div class="panel-header">
+          <h2 class="panel-title">${this._escape(structure.name)}</h2>
+          <button class="btn-close" onclick="this.closest('.info-panel').style.display='none'">✕</button>
+        </div>
+
+        <div class="panel-content">
+          <!-- Anatomical Information -->
+          <section class="panel-section">
+            <h3 class="section-title">Anatomical Information</h3>
+            ${structure.definition ? `<div class="info-item"><strong>Definition:</strong> <p>${this._escape(structure.definition)}</p></div>` : ''}
+            ${structure.location ? `<div class="info-item"><strong>Location:</strong> <p>${this._escape(structure.location)}</p></div>` : ''}
+            ${structure.relations ? `<div class="info-item"><strong>Anatomical Relations:</strong> <p>${this._escape(structure.relations)}</p></div>` : ''}
+          </section>
+
+          <!-- Structure & Histology -->
+          ${structure.histology ? `
+          <section class="panel-section">
+            <h3 class="section-title">Structure & Histology</h3>
+            <p>${this._escape(structure.histology)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Vascular Supply -->
+          ${structure.bloodSupply || structure.venousDrainage ? `
+          <section class="panel-section">
+            <h3 class="section-title">Vascular Supply</h3>
+            ${structure.bloodSupply ? `<div class="info-item"><strong>Arterial Supply:</strong> <p>${this._escape(structure.bloodSupply)}</p></div>` : ''}
+            ${structure.venousDrainage ? `<div class="info-item"><strong>Venous Drainage:</strong> <p>${this._escape(structure.venousDrainage)}</p></div>` : ''}
+          </section>
+          ` : ''}
+
+          <!-- Innervation & Lymphatics -->
+          ${structure.nerveSup || structure.lymphatic ? `
+          <section class="panel-section">
+            <h3 class="section-title">Innervation & Lymphatics</h3>
+            ${structure.nerveSup ? `<div class="info-item"><strong>Nerve Supply:</strong> <p>${this._escape(structure.nerveSup)}</p></div>` : ''}
+            ${structure.lymphatic ? `<div class="info-item"><strong>Lymphatic Drainage:</strong> <p>${this._escape(structure.lymphatic)}</p></div>` : ''}
+          </section>
+          ` : ''}
+
+          <!-- Functions -->
+          ${structure.functions ? `
+          <section class="panel-section">
+            <h3 class="section-title">Physiological Functions</h3>
+            <p>${this._escape(structure.functions)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Variations -->
+          ${structure.variations ? `
+          <section class="panel-section">
+            <h3 class="section-title">Anatomical Variations</h3>
+            <p>${this._escape(structure.variations)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Clinical Significance -->
+          ${structure.clinical ? `
+          <section class="panel-section">
+            <h3 class="section-title">Clinical Significance</h3>
+            <p>${this._escape(structure.clinical)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Linked Diseases -->
+          ${structure.linkedDiseases && structure.linkedDiseases.length > 0 ? this._buildDiseaseList(structure.linkedDiseases) : ''}
+
+          <!-- References -->
+          ${structure.references && structure.references.length > 0 ? `
+          <section class="panel-section">
+            <h3 class="section-title">References</h3>
+            <ul class="reference-list">
+              ${structure.references.map(ref => `<li>${this._escape(ref)}</li>`).join('')}
+            </ul>
+          </section>
+          ` : ''}
+        </div>
+      </div>
+    `;
+
+    this.panel.innerHTML = html;
+    this.panel.style.display = 'block';
+    this.panel.classList.add('active');
+  }
+
+  /**
+   * Display disease information
+   */
+  displayDisease(diseaseId) {
+    const disease = window.anatomyData.getDisease(diseaseId);
+    if (!disease) {
+      console.warn('Disease not found:', diseaseId);
+      return;
+    }
+
+    this.currentDisease = disease;
+
+    const html = `
+      <div class="info-panel-disease">
+        <div class="panel-header">
+          <div class="breadcrumb">
+            ${this.currentStructure ? `<button class="btn-breadcrumb" onclick="infoPanel.displayStructure('${this.currentStructure.id}')">← Back to ${this._escape(this.currentStructure.name)}</button>` : ''}
+          </div>
+          <h2 class="panel-title">${this._escape(disease.name)}</h2>
+          <button class="btn-close" onclick="this.closest('.info-panel').style.display='none'">✕</button>
+        </div>
+
+        <div class="panel-content">
+          <!-- Overview -->
+          ${disease.overview ? `
+          <section class="panel-section">
+            <h3 class="section-title">Overview</h3>
+            <p>${this._escape(disease.overview)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Definition -->
+          ${disease.definition ? `
+          <section class="panel-section">
+            <h3 class="section-title">Definition</h3>
+            <p>${this._escape(disease.definition)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Relevant Anatomy -->
+          ${disease.relevantAnatomy ? `
+          <section class="panel-section">
+            <h3 class="section-title">Relevant Anatomy</h3>
+            <p>${this._escape(disease.relevantAnatomy)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Etiology & Risk Factors -->
+          ${disease.etiology || disease.riskFactors ? `
+          <section class="panel-section">
+            <h3 class="section-title">Etiology & Risk Factors</h3>
+            ${disease.etiology ? `<div class="info-item"><strong>Etiology:</strong> <p>${this._escape(disease.etiology)}</p></div>` : ''}
+            ${disease.riskFactors ? `<div class="info-item"><strong>Risk Factors:</strong> <p>${this._escape(disease.riskFactors)}</p></div>` : ''}
+          </section>
+          ` : ''}
+
+          <!-- Pathophysiology -->
+          ${disease.pathophysiology ? `
+          <section class="panel-section">
+            <h3 class="section-title">Pathophysiology</h3>
+            <p>${this._escape(disease.pathophysiology)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Classification -->
+          ${disease.classification ? `
+          <section class="panel-section">
+            <h3 class="section-title">Classification & Types</h3>
+            <p>${this._escape(disease.classification)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Clinical Presentation -->
+          ${disease.clinical || disease.symptoms ? `
+          <section class="panel-section">
+            <h3 class="section-title">Clinical Presentation</h3>
+            ${disease.clinical ? `<div class="info-item"><strong>Signs & Symptoms:</strong> <p>${this._escape(disease.clinical)}</p></div>` : ''}
+            ${disease.symptoms ? `<div class="info-item"><strong>Key Symptoms:</strong> <p>${this._escape(disease.symptoms)}</p></div>` : ''}
+          </section>
+          ` : ''}
+
+          <!-- Diagnosis -->
+          ${disease.diagnosis ? `
+          <section class="panel-section">
+            <h3 class="section-title">Diagnostic Approach</h3>
+            <p>${this._escape(disease.diagnosis)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Investigations -->
+          ${disease.investigations ? `
+          <section class="panel-section">
+            <h3 class="section-title">Investigations & Tests</h3>
+            <p>${this._escape(disease.investigations)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Management -->
+          ${disease.management || disease.treatment ? `
+          <section class="panel-section">
+            <h3 class="section-title">Management & Treatment</h3>
+            ${disease.management ? `<div class="info-item"><strong>Treatment Approach:</strong> <p>${this._escape(disease.management)}</p></div>` : ''}
+            ${disease.treatment ? `<div class="info-item"><strong>Specific Treatment:</strong> <p>${this._escape(disease.treatment)}</p></div>` : ''}
+          </section>
+          ` : ''}
+
+          <!-- Complications -->
+          ${disease.complications ? `
+          <section class="panel-section">
+            <h3 class="section-title">Complications & Prognosis</h3>
+            <p>${this._escape(disease.complications)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Prevention -->
+          ${disease.prevention ? `
+          <section class="panel-section">
+            <h3 class="section-title">Prevention</h3>
+            <p>${this._escape(disease.prevention)}</p>
+          </section>
+          ` : ''}
+
+          <!-- Clinical Pearls -->
+          ${disease.pearls ? `
+          <section class="panel-section">
+            <h3 class="section-title">High-Yield Clinical Pearls</h3>
+            <p>${this._escape(disease.pearls)}</p>
+          </section>
+          ` : ''}
+
+          <!-- References -->
+          ${disease.references && disease.references.length > 0 ? `
+          <section class="panel-section">
+            <h3 class="section-title">References</h3>
+            <ul class="reference-list">
+              ${disease.references.map(ref => `<li>${this._escape(ref)}</li>`).join('')}
+            </ul>
+          </section>
+          ` : ''}
+        </div>
+      </div>
+    `;
+
+    this.panel.innerHTML = html;
+    this.panel.style.display = 'block';
+    this.panel.classList.add('active');
+  }
+
+  /**
+   * Build disease list from linked diseases
+   */
+  _buildDiseaseList(diseaseIds) {
+    const diseases = diseaseIds
+      .map(id => window.anatomyData.getDisease(id))
+      .filter(Boolean);
+
+    if (diseases.length === 0) return '';
+
+    return `
+      <section class="panel-section">
+        <h3 class="section-title">Associated Diseases & Conditions</h3>
+        <div class="disease-list">
+          ${diseases.map(disease => `
+            <button class="disease-link" onclick="infoPanel.displayDisease('${disease.id}')">
+              <span class="disease-name">${this._escape(disease.name)}</span>
+              <span class="disease-category">${this._escape(disease.category)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  /**
+   * Close the panel
+   */
+  close() {
+    this.panel.style.display = 'none';
+    this.panel.classList.remove('active');
+  }
+
+  /**
+   * Escape HTML special characters
+   */
+  _escape(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+}
+
+window.InfoPanel = InfoPanel;

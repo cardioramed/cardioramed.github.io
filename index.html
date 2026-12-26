@@ -322,6 +322,7 @@ Sign Out
 <nav aria-label="Platform Sections" class="border-t border-blue-200/60 dark:border-white/10 bg-slate-50/90 dark:bg-[#071026]">
 <div id="tabBar" class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap text-xs font-bold">
 <button type="button" data-nav="overview" data-i18n="navOverview" class="nav-tab px-3.5 py-1.5 rounded-xl bg-[#2563EB] text-white cursor-pointer">Overview</button>
+<button type="button" data-nav="anatomy" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">🫀 Anatomy Explorer</button>
 <button type="button" data-nav="qbank" data-i18n="navQbank" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Q-Bank (1–40)</button>
 <button type="button" data-nav="pdf-engine" data-i18n="navPdfEngine" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">PDF Engine</button>
 <button type="button" data-nav="clinical-cases" data-i18n="navCases" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Clinical Cases</button>
@@ -518,6 +519,16 @@ Search / Build Clinical Case
 </div>
 </section>
 </section>
+
+<!-- ANATOMY EXPLORER -->
+<section id="view-anatomy" class="view-panel">
+  <iframe 
+    src="./anatomy-explorer/index.html"
+    style="width: 100%; height: 100vh; border: none; margin: 0; padding: 0;"
+    title="Anatomy Explorer - Interactive 3D Medical Anatomy and Disease Learning"
+  ></iframe>
+</section>
+
 <!-- 2. AI MEDICAL Q-BANK -->
 <section id="view-qbank" class="view-panel space-y-6">
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">

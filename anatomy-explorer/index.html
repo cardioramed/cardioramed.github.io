@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioraMed - Anatomy Explorer</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #1F2937;
+      height: 100%;
+      width: 100%;
+    }
+
+    body.dark {
+      background-color: #0F172A;
+      color: #F1F5F9;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="anatomyExplorer" class="container">
+    <!-- Header -->
+    <header class="anatomy-header">
+      <h1 class="anatomy-title">🫀 Anatomy Explorer</h1>
+      
+      <div class="anatomy-controls">
+        <div class="search-container">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Search anatomy or diseases..."
+            aria-label="Search anatomy and diseases"
+          >
+          <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <button class="btn btn-primary" id="resetViewBtn" title="Reset camera to default view">
+          Reset View
+        </button>
+
+        <button class="btn btn-secondary" id="toggleSystemsBtn" title="Show/hide anatomical systems">
+          Systems
+        </button>
+
+        <button class="btn" id="toggleThemeBtn" title="Toggle light/dark mode">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="anatomy-body">
+      <!-- 3D Viewer -->
+      <div id="anatomyViewer">
+        <div class="viewer-loading" id="viewerLoading">
+          <div class="loading-spinner"></div>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div id="infoPanel" class="info-panel"></div>
+    </div>
+  </div>
+
+  <!-- Load Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@r128/examples/js/loaders/GLTFLoader.js"></script>
+
+  <!-- Load Core Modules -->
+  <script src="./js/core/anatomy-data.js"></script>
+  <script src="./js/core/search-engine.js"></script>
+  <script src="./js/3d/scene-manager.js"></script>
+  <script src="./js/ui/info-panel.js"></script>
+
+  <!-- Main Application -->
+  <script>
+    // Global app state
+    const app = {
+      sceneManager: null,
+      anatomyData: null,
+      anatomySearch: null,
+      infoPanel: null,
+      isDarkMode: false
+    };
+
+    /**
+     * Initialize the Anatomy Explorer application
+     */
+    async function initializeApp() {
+      try {
+        console.log('Initializing Anatomy Explorer...');
+
+        // Check for dark mode preference
+        app.isDarkMode = localStorage.getItem('cm_theme') === 'dark' || 
+                        document.documentElement.classList.contains('dark');
+        applyTheme();
+
+        // Initialize data layer
+        await window.anatomyData.initialize();
+        console.log('✓ Anatomy data loaded');
+
+        // Initialize search
+        const search = new window.AnatomySearch();
+        await search.initialize();
+        window.anatomySearch = search;
+        console.log('✓ Search engine initialized');
+
+        // Initialize 3D scene
+        const scene = new window.SceneManager('#anatomyViewer');
+        await scene.initialize();
+        app.sceneManager = scene;
+        console.log('✓ 3D scene initialized');
+
+        // Initialize info panel
+        const panel = new window.InfoPanel('#infoPanel');
+        app.infoPanel = panel;
+        console.log('✓ Info panel initialized');
+
+        // Set up scene interactions
+        scene.onSelection((structureId, object) => {
+          console.log('Selected structure:', structureId);
+          panel.displayStructure(structureId);
+        });
+
+        // Set up UI controls
+        setupUIControls();
+
+        // Load initial models (start with heart)
+        await loadInitialModels();
+
+        // Hide loading indicator
+        document.getElementById('viewerLoading').style.display = 'none';
+
+        console.log('✓ Anatomy Explorer initialized successfully');
+      } catch (error) {
+        console.error('Failed to initialize Anatomy Explorer:', error);
+        showError('Failed to initialize the Anatomy Explorer. Please refresh the page.');
+      }
+    }
+
+    /**
+     * Load initial models for demonstration
+     */
+    async function loadInitialModels() {
+      try {
+        // Create a simple sphere representing the heart for now
+        // In production, this will load actual 3D models
+
+        // Create heart geometry
+        const geometry = new THREE.IcosahedronGeometry(2, 4);
+        const material = new THREE.MeshStandardMaterial({
+          color: 0xFF4D6D,
+          metalness: 0.3,
+          roughness: 0.7
+        });
+        const heart = new THREE.Mesh(geometry, material);
+        heart.userData.structureId = 'structure_heart';
+        heart.userData.structureName = 'Heart';
+        
+        app.sceneManager.scene.add(heart);
+        app.sceneManager.models.set('structure_heart', heart);
+
+        // Create LAD artery representation
+        const ladGeometry = new THREE.CylinderGeometry(0.2, 0.2, 2, 16);
+        const ladMaterial = new THREE.MeshStandardMaterial({
+          color: 0xFF6B35,
+          metalness: 0.4,
+          roughness: 0.6
+        });
+        const lad = new THREE.Mesh(ladGeometry, ladMaterial);
+        lad.position.set(1.5, -1, 0);
+        lad.rotation.z = Math.PI / 2.5;
+        lad.userData.structureId = 'structure_lad';
+        lad.userData.structureName = 'Left Anterior Descending Artery';
+        
+        app.sceneManager.scene.add(lad);
+        app.sceneManager.models.set('structure_lad', lad);
+
+        // Create other coronary arteries
+        const lcxGeometry = new THREE.CylinderGeometry(0.15, 0.15, 1.8, 16);
+        const lcxMaterial = new THREE.MeshStandardMaterial({
+          color: 0xFFA500,
+          metalness: 0.4,
+          roughness: 0.6
+        });
+        const lcx = new THREE.Mesh(lcxGeometry, lcxMaterial);
+        lcx.position.set(-1.2, -0.5, 0.5);
+        lcx.rotation.z = -Math.PI / 3;
+        lcx.userData.structureId = 'structure_lcx';
+        lcx.userData.structureName = 'Left Circumflex Artery';
+        
+        app.sceneManager.scene.add(lcx);
+        app.sceneManager.models.set('structure_lcx', lcx);
+
+        const rcaGeometry = new THREE.CylinderGeometry(0.15, 0.15, 1.5, 16);
+        const rcaMaterial = new THREE.MeshStandardMaterial({
+          color: 0xFFD700,
+          metalness: 0.4,
+          roughness: 0.6
+        });
+        const rca = new THREE.Mesh(rcaGeometry, rcaMaterial);
+        rca.position.set(-0.5, -1.5, -1);
+        rca.rotation.z = -Math.PI / 2.2;
+        rca.userData.structureId = 'structure_rca';
+        rca.userData.structureName = 'Right Coronary Artery';
+        
+        app.sceneManager.scene.add(rca);
+        app.sceneManager.models.set('structure_rca', rca);
+
+        // Fit camera to view all objects
+        app.sceneManager.fitCameraToView();
+
+        console.log('✓ Initial models loaded (placeholder geometry)');
+      } catch (error) {
+        console.error('Failed to load initial models:', error);
+      }
+    }
+
+    /**
+     * Set up UI control handlers
+     */
+    function setupUIControls() {
+      // Reset view button
+      document.getElementById('resetViewBtn').addEventListener('click', () => {
+        app.sceneManager.resetCamera();
+      });
+
+      // Toggle theme
+      document.getElementById('toggleThemeBtn').addEventListener('click', () => {
+        app.isDarkMode = !app.isDarkMode;
+        applyTheme();
+      });
+
+      // Search functionality
+      const searchInput = document.getElementById('searchInput');
+      const searchResults = document.getElementById('searchResults');
+
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim();
+        
+        if (query.length < 2) {
+          searchResults.classList.remove('active');
+          return;
+        }
+
+        const results = window.anatomySearch.search(query);
+        
+        if (results.structures.length === 0 && results.diseases.length === 0) {
+          searchResults.classList.remove('active');
+          return;
+        }
+
+        // Build search results HTML
+        let html = '';
+
+        // Add structures
+        results.structures.forEach(struct => {
+          html += `
+            <button class="search-result-item" onclick="searchResultClicked('${struct.id}', 'structure')">
+              <div class="result-name">${escapeHtml(struct.name)}</div>
+              <div class="result-category">${escapeHtml(struct.category)}</div>
+            </button>
+          `;
+        });
+
+        // Add diseases
+        results.diseases.forEach(disease => {
+          html += `
+            <button class="search-result-item" onclick="searchResultClicked('${disease.id}', 'disease')">
+              <div class="result-name">${escapeHtml(disease.name)}</div>
+              <div class="result-type">Disease</div>
+              <div class="result-category">${escapeHtml(disease.category)}</div>
+            </button>
+          `;
+        });
+
+        searchResults.innerHTML = html;
+        searchResults.classList.add('active');
+      });
+
+      // Close search results when clicking elsewhere
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-container')) {
+          searchResults.classList.remove('active');
+        }
+      });
+    }
+
+    /**
+     * Handle search result click
+     */
+    window.searchResultClicked = function(id, type) {
+      if (type === 'structure') {
+        app.infoPanel.displayStructure(id);
+      } else if (type === 'disease') {
+        app.infoPanel.displayDisease(id);
+      }
+      
+      // Clear search
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchResults').classList.remove('active');
+    };
+
+    /**
+     * Apply theme
+     */
+    function applyTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('toggleThemeBtn');
+      
+      if (app.isDarkMode) {
+        html.classList.add('dark');
+        btn.textContent = '☀️';
+        localStorage.setItem('cm_theme', 'dark');
+      } else {
+        html.classList.remove('dark');
+        btn.textContent = '🌙';
+        localStorage.setItem('cm_theme', 'light');
+      }
+    }
+
+    /**
+     * Escape HTML special characters
+     */
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /**
+     * Show error message
+     */
+    function showError(message) {
+      const errorDiv = document.createElement('div');
+      errorDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: #EF4444;
+        color: white;
+        padding: 16px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        z-index: 999;
+        max-width: 400px;
+      `;
+      errorDiv.textContent = message;
+      document.body.appendChild(errorDiv);
+      
+      setTimeout(() => {
+        errorDiv.remove();
+      }, 5000);
+    }
+
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeApp);
+    } else {
+      initializeApp();
+    }
+  </script>
+</body>
+</html>
