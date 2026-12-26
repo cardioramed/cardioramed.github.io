@@ -972,6 +972,7 @@ E Book
 </div>
 <div class="flex flex-wrap items-center gap-2">
 <button type="button" id="editStudyProfileBtn" class="px-3 py-2 rounded-xl surface text-xs font-bold">Study profile</button>
+<button type="button" id="qbNewBlockBtn" class="hidden px-3 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white text-xs font-extrabold">New question block</button>
 <span id="qbankDailyBadge" hidden class="px-3.5 py-2 rounded-2xl bg-amber-500/15 border border-amber-500/40 font-mono text-xs font-bold text-amber-700 dark:text-amber-300">Sign in to start your 3-day trial</span>
 </div>
 </div>
@@ -3632,6 +3633,26 @@ if (block.remainingSeconds <= 0) { stopQbankTimer(); endQbankBlock(true); }
 }, 1000);
 updateQbankSessionControls();
 }
+function updateQbankSetupVisibility() {
+var block = state.activeBlock;
+var setup = document.getElementById('qbankForm');
+var newBlockBtn = document.getElementById('qbNewBlockBtn');
+if (setup) setup.classList.toggle('hidden', Boolean(block));
+if (newBlockBtn) newBlockBtn.classList.toggle('hidden', !block || (!block.completed && !block.ended));
+}
+function startNewQbankBlock() {
+var block = state.activeBlock;
+if (!block || (!block.completed && !block.ended)) return;
+state.activeBlock = null;
+state.questions = [];
+state.qIdx = 0;
+state.pickedOpt = null;
+state.submitted = {};
+state.score = 0;
+state.attempted = 0;
+renderQuestion();
+scheduleCloudSync();
+}
 function resumeSavedBlock(blockId) {
 var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
 var saved = history.find(function (entry) { return entry && entry.id === blockId; });
@@ -3662,6 +3683,7 @@ var timerBadge = document.getElementById('qbTimerBadge');
 var isClosed = Boolean(block && (block.completed || block.ended));
 var hasActiveQuestions = Boolean(block && Array.isArray(state.questions) && state.questions.length && !isClosed);
 var answered = Object.keys(state.submitted || {}).filter(function (key) { return Boolean(state.submitted[key]); }).length;
+updateQbankSetupVisibility();
 if (source) {
 var label = mode === 'Online Bank' ? 'ONLINE AI' : 'CARDIORA BANK';
 if (state.qbankGenerating) label += mode === 'Online Bank' ? ' • GENERATING' : ' • LOADING PACK';
@@ -5542,6 +5564,7 @@ document.getElementById('qbExamStyle').value,
 });
 document.getElementById('qbPauseBtn').addEventListener('click', toggleQbankPause);
 document.getElementById('qbEndBtn').addEventListener('click', function () { endQbankBlock(false); });
+document.getElementById('qbNewBlockBtn').addEventListener('click', startNewQbankBlock);
 function refreshQbankTimeUI() {
 var timed = document.querySelector('input[name="qbSessionMode"]:checked');
 var timedSelected = timed && timed.value === 'timed';
