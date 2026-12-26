@@ -94,6 +94,24 @@ test('female anatomy batches and selectable source structures are consistent', (
   assert.ok(female.systems.endocrine.some(part => part.name.includes('Pineal body')));
 });
 
+test('female complete-body surface is a standard glTF skin mesh with a skin material', () => {
+  const file = path.join(__dirname, '../anatomy-explorer/models/female/overview.glb');
+  const gltf = glbMetadata(file);
+  assert.deepEqual(gltf.meshes.map(mesh => mesh.name), ['batch_0']);
+  const primitive = gltf.meshes[0].primitives[0];
+  assert.equal(primitive.mode, 4);
+  assert.ok(primitive.attributes.POSITION !== undefined);
+  assert.ok(primitive.attributes.NORMAL !== undefined);
+  assert.equal(gltf.accessors[primitive.indices].count % 3, 0);
+  const color = gltf.materials[primitive.material].pbrMetallicRoughness.baseColorFactor;
+  assert.deepEqual(color, [0.84, 0.68, 0.58, 1]);
+  const positions = gltf.accessors[primitive.attributes.POSITION];
+  assert.ok(positions.count > 30000);
+  assert.ok(positions.min[1] >= 0);
+  assert.ok(positions.max[1] > 1.6);
+  assert.match(gltf.asset.copyright, /MakeHuman \(CC0\).*open-anatomy-3d \(CC BY 4.0\)/);
+});
+
 test('picking a batched triangle selects its corresponding structure', () => {
   const elements = new Map();
   const document = { getElementById(id) {

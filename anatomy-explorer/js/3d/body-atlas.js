@@ -8,6 +8,7 @@ class BodyAtlas {
     this.panel = panel;
     this.groups = new Map();
     this.pending = new Map();
+    this.partsBySystem = new Map();
     this.generation = 0;
     this.current = 'body';
     this.reference = document.getElementById('atlasReference').value;
@@ -36,7 +37,7 @@ class BodyAtlas {
     if (bounds.isEmpty() || !size.y) throw new Error('The body surface model has no geometry.');
     this.scale = 4 / size.y;
     this.offset = center.multiplyScalar(-this.scale);
-    this.positionGroup(surface);
+    this.positionGroup(surface, this.surfaceSystem);
     this.scene.atlas = this;
     this.setupControls();
     await this.showSystem('body');
@@ -56,25 +57,30 @@ class BodyAtlas {
       document.getElementById('atlasBorrowedLabel').hidden = false;
       document.getElementById('atlasDonorLabel').hidden = false;
       document.getElementById('atlasDisclaimer').textContent =
-        'Adult female reference: the complete-body surface is cosmetically reshaped, not an anatomical reference. System views use the original surface and selected organs, partial skeleton and muscles. The endocrine view includes pineal body, pancreas and ovaries; thyroid, adrenals and pituitary are unavailable. Donor bones and muscles are optional supplements. Disease coverage is limited. Educational use only; not medical advice.';
+        'Adult female reference: the complete-body view uses a refined female surface model; system views retain the original Human Reference Atlas surface aligned with the selected organs, partial skeleton and muscles. The endocrine view includes pineal body, pancreas and ovaries; thyroid, adrenals and pituitary are unavailable. Donor bones and muscles are optional supplements. Disease coverage is limited. Educational use only; not medical advice.';
       document.getElementById('atlasCredit').innerHTML =
-        'Human Reference Atlas / HuBMAP, Browne &amp; Schlehlein; supplements: DBCLS and Andreassen et al. ' +
+        'Female body: MakeHuman (CC0), modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener noreferrer">open-anatomy-3d</a>; organs: Human Reference Atlas / HuBMAP, Browne &amp; Schlehlein; supplements: DBCLS and Andreassen et al. ' +
         '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · ' +
         '<a href="./models/ATLAS-SOURCE.md" target="_blank" rel="noopener noreferrer">Sources and limitations</a>';
     }
   }
 
-  positionGroup(group) {
-    group.scale.setScalar(this.scale);
-    group.position.copy(this.offset);
+  positionGroup(group, system) {
+    if (system === 'overview') {
+      group.scale.setScalar(this.overviewScale);
+      group.position.copy(this.overviewOffset);
+    } else {
+      group.scale.setScalar(this.scale);
+      group.position.copy(this.offset);
+    }
     group.updateMatrixWorld(true);
   }
 
   loadGroup(system) {
     if (this.groups.has(system)) return Promise.resolve(this.groups.get(system));
     if (this.pending.has(system)) return this.pending.get(system);
-    const parts = this.manifest.systems[system];
-    if (!parts) return Promise.reject(new Error(`Unknown system: ${system}`));
+    const sourceParts = this.manifest.systems[system];
+    if (!sourceParts && system !== 'overview') return Promise.reject(new Error(`Unknown system: ${system}`));
     const promise = new Promise((resolve, reject) => {
       new THREE.GLTFLoader().load(`${this.basePath}/${system}.glb`, gltf => {
         const group = gltf.scene;
@@ -89,6 +95,32 @@ class BodyAtlas {
             batches.set(mesh.name, mesh);
           }
         });
+        let parts = sourceParts;
+        if (system === 'overview') {
+          const batch = group.getObjectByName('batch_0');
+          const bounds = new THREE.Box3().setFromObject(group);
+          const size = bounds.getSize(new THREE.Vector3());
+          if (!batch || !batch.geometry.index || bounds.isEmpty() || !size.y) {
+            reject(new Error('The refined female body surface has no valid geometry.'));
+            return;
+          }
+          const center = bounds.getCenter(new THREE.Vector3());
+          this.overviewScale = 4 / size.y;
+          this.overviewOffset = new THREE.Vector3(
+            -center.x * this.overviewScale,
+            -bounds.min.y * this.overviewScale,
+            -center.z * this.overviewScale
+          );
+          parts = [{
+            id: 'female_surface_overview',
+            name: 'Adult female body surface',
+            category: 'integumentary',
+            batch: batch.name,
+            indexStart: 0,
+            indexCount: batch.geometry.index.count,
+            bounds: [bounds.min.toArray(), bounds.max.toArray()]
+          }];
+        }
         for (const part of parts) {
           const batch = batches.get(part.batch);
           if (!batch || part.indexStart + part.indexCount > batch.geometry.index.count) {
@@ -100,8 +132,9 @@ class BodyAtlas {
         }
         group.visible = false;
         this.scene.scene.add(group);
-        if (this.scale) this.positionGroup(group);
+        if (this.scale) this.positionGroup(group, system);
         this.groups.set(system, group);
+        this.partsBySystem.set(system, parts);
         resolve(group);
       }, undefined, error => {
         reject(new Error(`Could not load ${system} model${error && error.message ? ': ' + error.message : '. Check your connection.'}`));
@@ -245,7 +278,8 @@ class BodyAtlas {
 
   async showSystem(system) {
     const generation = ++this.generation;
-    const keys = system === 'body' ? [this.surfaceSystem]
+    const keys = system === 'body'
+      ? [this.reference === 'female' ? 'overview' : this.surfaceSystem]
       : system === 'musculoskeletal' ? ['skeletal', 'muscular'] : [system];
     if (this.reference === 'female' && (system === 'skeletal' || system === 'musculoskeletal') &&
         this.borrowedInput.checked) keys.push('borrowed');
@@ -260,7 +294,7 @@ class BodyAtlas {
       this.clearSelection();
       this.current = system;
       this.keys = keys;
-      this.parts = keys.flatMap(key => this.manifest.systems[key]);
+      this.parts = keys.flatMap(key => this.partsBySystem.get(key));
       this.choices = [...this.parts];
       if (system === 'cardiovascular') {
         const maleHeartIds = [
@@ -278,7 +312,7 @@ class BodyAtlas {
         });
       }
       this.partGroups = new Map(keys.flatMap(key =>
-        this.manifest.systems[key].map(part => [part.id, key])));
+        this.partsBySystem.get(key).map(part => [part.id, key])));
       this.activeBatches = [];
       keys.forEach(key => this.groups.get(key).traverse(mesh => {
         if (mesh.isMesh && mesh.userData.parts) this.activeBatches.push(mesh);
@@ -301,6 +335,7 @@ class BodyAtlas {
   applyVisibility() {
     this.groups.forEach((group, key) => {
       const context = key === this.surfaceSystem && !this.keys.includes(key) &&
+        this.current !== 'body' &&
         this.current !== 'integumentary' &&
         this.contextInput.value === 'transparent' && !this.isolated;
       group.visible = this.keys.includes(key) || context;
@@ -386,8 +421,11 @@ class BodyAtlas {
       box.expandByPoint(new THREE.Vector3().fromArray(part.bounds[1]));
     });
     if (box.isEmpty()) return;
-    box.min.multiplyScalar(this.scale).add(this.offset);
-    box.max.multiplyScalar(this.scale).add(this.offset);
+    const useOverviewTransform = this.reference === 'female' && this.current === 'body';
+    const scale = useOverviewTransform ? this.overviewScale : this.scale;
+    const offset = useOverviewTransform ? this.overviewOffset : this.offset;
+    box.min.multiplyScalar(scale).add(offset);
+    box.max.multiplyScalar(scale).add(offset);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const camera = this.scene.camera;

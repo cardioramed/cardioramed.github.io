@@ -33,11 +33,18 @@ meshes simplified, and normals quantized in that source. Here meshes are
 regrouped into batches, colored, and converted to GLB.
 Rebuild with `tools/build-body-atlas.py MODEL_DIRECTORY female` and numpy.
 
-The complete-body overview applies a cosmetic waist and abdomen deformation
-to a copy of the female skin at runtime. It is not a validated anatomical
-model and does not represent the donor's original body shape. All system views,
-including the transparent body context, use the unmodified reference skin and
-internal structures.
+The female complete-body overview uses the skin surface extracted from
+`MervinR07/open-anatomy-3d`, revision
+`c050aa7b1bc56ceed668199b01ea017341928d7b`. The upstream adult female
+MakeHuman body is posed and subdivided, and its anatomy model aligns organs to
+that surface with a thin-plate-spline warp. HumanX uses only its standalone
+body surface in the complete-body view; every system view retains the
+unmodified Human Reference Atlas skin and internal structures. The extracted
+surface was transformed to world coordinates and given a skin material; no
+upstream internal anatomy is included in this asset. The upstream model is
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Required attribution: “female body: MakeHuman (CC0). Modified by
+open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0.”
 
 This reference contains selected organs, not a complete body. Its skeleton
 and musculature are partial. Its endocrine view reuses the source's pineal
