@@ -874,8 +874,8 @@ Search / Build Clinical Case
 <span>25 mm/s • 10 mm/mV</span>
 </div>
 <div class="overflow-hidden w-full h-14">
-<svg id="ecgTrackSvg" class="h-14 ecg-track" viewBox="0 0 600 50" preserveAspectRatio="none">
-<path d="M0 28 H30 Q38 22 46 28 H60 L66 31 L73 6 L80 44 L86 28 H105 Q118 16 132 28 H180 Q188 22 196 28 H210 L216 31 L223 6 L230 44 L236 28 H255 Q268 16 282 28 H330 Q338 22 346 28 H360 L366 31 L373 6 L380 44 L386 28 H405 Q418 16 432 28 H480 Q488 22 496 28 H510 L516 31 L523 6 L530 44 L536 28 H555 Q568 16 582 28 H600" stroke="#10B981" stroke-width="2.5" fill="none"/>
+<svg id="ecgTrackSvg" class="h-14 ecg-track" viewBox="0 0 600 50" preserveAspectRatio="none" role="img" aria-label="Lead II ECG simulation, normal sinus rhythm">
+<path d="M0 28 H600" stroke="#10B981" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </div>
 </div>
@@ -2734,7 +2734,7 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function isPreviewAllowedElement(el) {
 if (!el || !window.cardioraAccessLocked) return true;
-return Boolean(el.closest('[data-nav], #trialBanner, #authModal, #studyProfileModal, #tutorialModal, #legalModal, #checkoutModal, header, footer, #openAuthBtn, #previewSignInBtn'));
+return Boolean(el.closest('[data-nav], #cardiacHeroCard, #trialBanner, #authModal, #studyProfileModal, #tutorialModal, #legalModal, #checkoutModal, header, footer, #openAuthBtn, #previewSignInBtn'));
 }
 function showPreviewLockNotice() {
 showToast('Preview only — start your 3-day free trial or choose a paid plan to use this feature.');
@@ -5195,6 +5195,107 @@ collapseButton.querySelector('.sidebar-label').textContent = collapsed ? 'Expand
 window.dispatchEvent(new CustomEvent('cardiora:sidebarstate'));
 }
 // Global Click Delegation
+function createLeadIISimulation(mode) {
+var rhythm = mode === 'tachy' || mode === 'afib' ? mode : 'nsr';
+var width = 600;
+var unitsPerSecond = 100;
+var afibIntervals = [58, 82, 49, 70, 56, 91, 63, 47, 76, 54];
+var rrPixels = rhythm === 'tachy' ? 60 / 118 * unitsPerSecond : 60 / 72 * unitsPerSecond;
+var qrsTimes = [];
+var time = 40;
+var beatIndex = 0;
+while (time < width) {
+qrsTimes.push(Number(time.toFixed(2)));
+if (rhythm === 'afib') time += afibIntervals[beatIndex % afibIntervals.length];
+else time += rrPixels;
+beatIndex++;
+}
+
+function pulse(x, start, end, amplitude) {
+if (x < start || x > end) return 0;
+var phase = (x - start) / (end - start);
+return amplitude * Math.sin(Math.PI * phase) * Math.sin(Math.PI * phase);
+}
+function qrsDeflection(offset) {
+if (offset < 0 || offset > 9) return 0;
+var points = [[0, 0], [1, 2], [2.5, -21], [4.5, 12], [6.5, 0], [9, 0]];
+for (var index = 1; index < points.length; index++) {
+var previous = points[index - 1];
+var next = points[index];
+if (offset <= next[0]) {
+var fraction = (offset - previous[0]) / (next[0] - previous[0]);
+return previous[1] + (next[1] - previous[1]) * fraction;
+}
+}
+return 0;
+}
+
+var samples = [];
+for (var x = 0; x <= width; x++) {
+var y = 28;
+if (rhythm === 'afib') {
+y += 0.7 * Math.sin(x * 0.68) + 0.5 * Math.sin(x * 1.13) + 0.25 * Math.sin(x * 0.31);
+}
+qrsTimes.forEach(function (qrsTime) {
+var offset = x - qrsTime;
+if (rhythm !== 'afib') y -= pulse(x, qrsTime - 16, qrsTime - 8, 3.5);
+y += qrsDeflection(offset);
+y -= pulse(x, qrsTime + 11, qrsTime + 32, 8);
+});
+samples.push(Number(y.toFixed(2)));
+}
+
+var rrIntervalsMs = [];
+for (var rrIndex = 1; rrIndex < qrsTimes.length; rrIndex++) {
+rrIntervalsMs.push(Math.round((qrsTimes[rrIndex] - qrsTimes[rrIndex - 1]) / unitsPerSecond * 1000));
+}
+return {
+lead: 'II',
+rhythm: rhythm,
+path: samples.map(function (sample, index) {
+return (index === 0 ? 'M' : 'L') + index + ' ' + sample;
+}).join(' '),
+samples: samples,
+qrsTimes: qrsTimes,
+rrIntervalsMs: rrIntervalsMs,
+prIntervalsMs: rhythm === 'afib' ? [] : qrsTimes.map(function () { return 160; }),
+qrsDurationMs: 90,
+pWaveCount: rhythm === 'afib' ? 0 : qrsTimes.length,
+hasFibrillatoryBaseline: rhythm === 'afib'
+};
+}
+
+function setTelemetryRhythm(mode) {
+var rhythm = mode === 'tachy' || mode === 'afib' ? mode : 'nsr';
+var card = document.getElementById('cardiacHeroCard');
+var svg = document.getElementById('ecgTrackSvg');
+var path = svg.querySelector('path');
+var simulation = createLeadIISimulation(rhythm);
+var settings = {
+nsr: { beat: '0.83s', label: '72 BPM • NORMAL SINUS' },
+tachy: { beat: '0.51s', label: '118 BPM • SINUS TACHY' },
+afib: { beat: '0.65s', label: 'IRREGULAR • ATRIAL FIB' }
+};
+card.style.setProperty('--beat-speed', settings[rhythm].beat);
+card.style.setProperty('--ecg-speed', '3s');
+document.getElementById('rhythmStatus').textContent = settings[rhythm].label;
+path.setAttribute('d', simulation.path);
+svg.setAttribute('aria-label', 'Lead II ECG simulation, ' + (rhythm === 'afib' ? 'atrial fibrillation' : rhythm === 'tachy' ? 'sinus tachycardia' : 'normal sinus rhythm'));
+svg.dataset.rhythm = simulation.rhythm;
+svg.dataset.lead = simulation.lead;
+svg.dataset.rrIntervalsMs = simulation.rrIntervalsMs.join(',');
+svg.dataset.prIntervalsMs = simulation.prIntervalsMs.join(',');
+svg.dataset.qrsDurationMs = String(simulation.qrsDurationMs);
+svg.dataset.pWaveCount = String(simulation.pWaveCount);
+svg.dataset.fibrillatoryBaseline = String(simulation.hasFibrillatoryBaseline);
+document.querySelectorAll('.rhythm-btn').forEach(function (button) {
+var active = button.getAttribute('data-rhythm') === rhythm;
+button.className = active
+? 'rhythm-btn py-2 px-2 rounded-xl bg-[#10B981]/20 border border-[#10B981] text-[#10B981] font-bold cursor-pointer'
+: 'rhythm-btn py-2 px-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 cursor-pointer';
+});
+}
+setTelemetryRhythm('nsr');
 document.addEventListener('click', function (e) {
 var navBtn = e.target.closest('[data-nav]');
 if (navBtn) {
@@ -5209,26 +5310,7 @@ return;
 }
 var rBtn = e.target.closest('.rhythm-btn');
 if (rBtn) {
-var r = rBtn.getAttribute('data-rhythm');
-var card = document.getElementById('cardiacHeroCard');
-if (r === 'tachy') {
-card.style.setProperty('--beat-speed', '0.50s');
-card.style.setProperty('--ecg-speed', '1.9s');
-document.getElementById('rhythmStatus').textContent = '118 BPM • SINUS TACHY';
-} else if (r === 'afib') {
-card.style.setProperty('--beat-speed', '0.62s');
-card.style.setProperty('--ecg-speed', '2.3s');
-document.getElementById('rhythmStatus').textContent = 'IRREGULAR • ATRIAL FIB';
-} else {
-card.style.setProperty('--beat-speed', '0.83s');
-card.style.setProperty('--ecg-speed', '3.2s');
-document.getElementById('rhythmStatus').textContent = '72 BPM • NORMAL SINUS';
-}
-document.querySelectorAll('.rhythm-btn').forEach(function (b) {
-b.className = b === rBtn
-? 'rhythm-btn py-2 px-2 rounded-xl bg-[#10B981]/20 border border-[#10B981] text-[#10B981] font-bold cursor-pointer'
-: 'rhythm-btn py-2 px-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:border-white/25 cursor-pointer';
-});
+setTelemetryRhythm(rBtn.getAttribute('data-rhythm'));
 return;
 }
 var qpBtn = e.target.closest('.qpreset-btn');
