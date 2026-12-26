@@ -191,14 +191,50 @@
     }
 
     /**
+     * Wait for required classes to be loaded
+     */
+    async function waitForClasses() {
+      const maxWait = 10000; // 10 seconds
+      const startTime = Date.now();
+      const requiredClasses = [
+        'LoadingManager',
+        'anatomyData',
+        'AnatomySearch',
+        'SceneManager',
+        'InfoPanel'
+      ];
+
+      while (Date.now() - startTime < maxWait) {
+        const allLoaded = requiredClasses.every(cls => {
+          if (cls === 'anatomyData') {
+            return window.anatomyData !== undefined;
+          }
+          return window[cls] !== undefined;
+        });
+
+        if (allLoaded) {
+          console.log('✓ All required classes loaded');
+          return true;
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+
+      throw new Error('Required classes failed to load within timeout');
+    }
+
+    /**
      * Initialize the HumanX application
      */
     async function initializeApp() {
       try {
-        app.loadingManager = new window.LoadingManager();
-
         showLoading('Initializing HumanX...');
         console.log('🫀 Starting HumanX initialization...');
+
+        // Wait for all required classes to load
+        await waitForClasses();
+
+        app.loadingManager = new window.LoadingManager();
 
         // Detect theme
         detectTheme();

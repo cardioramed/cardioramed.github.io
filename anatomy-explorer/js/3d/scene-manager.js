@@ -29,6 +29,22 @@ class SceneManager {
     if (this.isInitialized) return;
 
     try {
+      // Ensure container has dimensions
+      if (!this.container.clientWidth || !this.container.clientHeight) {
+        // Container might not be visible or rendered yet
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+
+      if (!this.container.clientWidth || !this.container.clientHeight) {
+        throw new Error(`Container has invalid dimensions: ${this.container.clientWidth}x${this.container.clientHeight}`);
+      }
+
+      // Clear any existing canvas or renderer
+      const existingCanvas = this.container.querySelector('canvas');
+      if (existingCanvas) {
+        existingCanvas.remove();
+      }
+
       // Detect current theme from parent window or document
       this._detectTheme();
 
@@ -39,6 +55,9 @@ class SceneManager {
       // Set up camera
       const width = this.container.clientWidth;
       const height = this.container.clientHeight;
+      
+      console.log(`Creating camera with dimensions: ${width}x${height}`);
+      
       this.camera = new THREE.PerspectiveCamera(
         75,
         width / height,
@@ -59,6 +78,8 @@ class SceneManager {
       this.renderer.shadowMap.type = THREE.PCFShadowShadowMap;
       this.renderer.outputColorSpace = THREE.SRGBColorSpace;
       this.container.appendChild(this.renderer.domElement);
+      
+      console.log('WebGL renderer created successfully');
 
       // Add lights
       this._setupLights();
@@ -79,8 +100,9 @@ class SceneManager {
       this._animate();
 
       this.isInitialized = true;
+      console.log('✓ SceneManager initialization complete');
     } catch (error) {
-      console.error('Failed to initialize SceneManager:', error);
+      console.error('SceneManager initialization failed:', error);
       throw error;
     }
   }
