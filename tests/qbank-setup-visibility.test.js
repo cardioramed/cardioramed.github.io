@@ -47,7 +47,14 @@ function element() {
 
 const setup = element();
 const newBlockButton = element();
-const elements = { qbankForm: setup, qbNewBlockBtn: newBlockButton };
+const historyPanel = element();
+const renameCurrentButton = element();
+const elements = {
+  qbankForm: setup,
+  qbNewBlockBtn: newBlockButton,
+  qbBlockHistoryPanel: historyPanel,
+  qbRenameCurrentBlockBtn: renameCurrentButton,
+};
 const context = {
   state: { activeBlock: null },
   document: { getElementById: (id) => elements[id] },
@@ -63,6 +70,8 @@ context.renderQuestion = () => context.updateQbankSetupVisibility();
 context.updateQbankSetupVisibility();
 assert.equal(setup.classList.contains('hidden'), false, 'show setup before a block exists');
 assert.equal(newBlockButton.classList.contains('hidden'), true);
+assert.equal(historyPanel.classList.contains('hidden'), false, 'show block history outside a session');
+assert.equal(renameCurrentButton.classList.contains('hidden'), true);
 
 for (const activeBlock of [
   { paused: false, completed: false, ended: false },
@@ -72,6 +81,8 @@ for (const activeBlock of [
   context.updateQbankSetupVisibility();
   assert.equal(setup.classList.contains('hidden'), true, 'hide setup for active or paused blocks');
   assert.equal(newBlockButton.classList.contains('hidden'), true, 'do not offer a new block mid-session');
+  assert.equal(historyPanel.classList.contains('hidden'), true, 'hide block history during a session');
+  assert.equal(renameCurrentButton.classList.contains('hidden'), false, 'allow renaming the current block');
 }
 
 for (const activeBlock of [
@@ -82,6 +93,7 @@ for (const activeBlock of [
   context.updateQbankSetupVisibility();
   assert.equal(setup.classList.contains('hidden'), true, 'keep setup hidden for closed blocks');
   assert.equal(newBlockButton.classList.contains('hidden'), false, 'offer an explicit new-block action');
+  assert.equal(historyPanel.classList.contains('hidden'), true, 'keep history hidden until a new block starts');
 }
 
 const settings = { specialty: 'Cardiology', topics: ['Asthma'], examStyle: 'USMLE' };

@@ -1088,7 +1088,7 @@ Generate
 <span class="font-mono text-[11px] text-[#0284C7] dark:text-[#00D2FF]">14 Specialties • A–E Explanations</span>
 </div>
 </form>
-<div class="surface rounded-3xl p-5 space-y-3">
+<div id="qbBlockHistoryPanel" class="surface rounded-3xl p-5 space-y-3">
 <div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-extrabold text-base">My block history</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Paused, ended, and completed blocks are saved with your account. Review a saved block without changing your current session.</p></div><span id="qbBlockCount" class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">0 blocks</span></div>
 <div id="qbBlockHistory" class="space-y-2 text-xs"><p class="text-slate-500">Pause, end &amp; save, or complete a question block to save it here.</p></div>
 <div id="qbHistoryReview" class="hidden space-y-3 border-t border-blue-200/60 dark:border-white/10 pt-4" aria-live="polite"></div>
@@ -1108,6 +1108,7 @@ Generate
 <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-blue-500/5 px-3 py-2">
 <span id="qbSessionStatus" class="text-xs text-slate-500" aria-live="polite">No active block</span>
 <div class="flex gap-2">
+<button type="button" id="qbRenameCurrentBlockBtn" class="hidden px-3 py-2 rounded-lg surface font-bold text-xs cursor-pointer">Rename block</button>
 <button type="button" id="qbPauseBtn" class="hidden px-3 py-2 rounded-lg surface font-bold text-xs cursor-pointer">Pause</button>
 <button type="button" id="qbEndBtn" class="hidden px-3 py-2 rounded-lg bg-[#FF4D6D]/15 border border-[#FF4D6D]/40 text-[#FF4D6D] font-bold text-xs cursor-pointer">End &amp; Save</button>
 </div>
@@ -3552,13 +3553,15 @@ var pct = b.total ? Math.round((b.score / b.total) * 100) : 0;
 var answered = Number.isFinite(Number(b.answered)) ? Number(b.answered) : Number(b.total || 0);
 var dateValue = b.lastUpdatedAt || b.completedAt || b.endedAt || b.pausedAt || '';
 var dateLabel = dateValue && !isNaN(new Date(dateValue).getTime()) ? new Date(dateValue).toLocaleString() : '';
+var displayName = b.name || b.topic || 'Question block';
 var reviewAction = Array.isArray(b.questions) && b.questions.length && b.id
 ? '<button type="button" data-review-block="' + escapeHtml(b.id) + '" class="px-3 py-1.5 rounded-lg bg-blue-500/10 text-[#0284C7] dark:text-[#00D2FF] font-bold hover:bg-blue-500/20">Review</button>'
 : '<span class="text-[10px] text-slate-400">Review not available</span>';
 var canResume = b.id && !b.completed && !b.ended && (b.status === 'Paused' || b.status === 'In progress');
 var resumeAction = canResume ? '<button type="button" data-resume-block="' + escapeHtml(b.id) + '" class="px-3 py-1.5 rounded-lg bg-[#10B981]/15 text-[#047857] dark:text-[#10B981] font-bold hover:bg-[#10B981]/25">Resume</button>' : '';
+var renameAction = b.id ? '<button type="button" data-rename-block="' + escapeHtml(b.id) + '" class="px-3 py-1.5 rounded-lg surface font-bold hover:bg-blue-500/10">Rename</button>' : '';
 var removeAction = b.id ? '<button type="button" data-remove-block="' + escapeHtml(b.id) + '" class="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-300 font-bold hover:bg-rose-500/20">Remove</button>' : '';
-return '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-500/5 border border-blue-200/50 dark:border-white/10"><div class="min-w-0 flex-1"><div class="font-bold">' + escapeHtml(b.specialty || 'All specialties') + ' • ' + escapeHtml(b.topic || 'Mixed topics') + ' • ' + escapeHtml(b.examStyle || 'College/MBBS') + ' • ' + escapeHtml(b.bankMode || 'Online Bank') + ' • ' + Number(b.total || 0) + ' questions</div><div class="mt-1 text-slate-500">' + escapeHtml(b.status || 'Completed') + ' • ' + answered + '/' + Number(b.total || 0) + ' answered' + (dateLabel ? ' • ' + escapeHtml(dateLabel) : '') + '</div></div><span class="font-mono text-[#10B981] font-bold">' + Number(b.score || 0) + '/' + Number(b.total || 0) + ' (' + pct + '%)</span><div class="flex items-center gap-2">' + resumeAction + reviewAction + removeAction + '</div></div>';
+return '<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-500/5 border border-blue-200/50 dark:border-white/10"><div class="min-w-0 flex-1"><div class="font-bold">' + escapeHtml(displayName) + '</div><div class="mt-1 text-slate-500">' + escapeHtml(b.specialty || 'All specialties') + ' • ' + escapeHtml(b.examStyle || 'College/MBBS') + ' • ' + escapeHtml(b.bankMode || 'Online Bank') + ' • ' + Number(b.total || 0) + ' questions</div><div class="mt-1 text-slate-500">' + escapeHtml(b.status || 'Completed') + ' • ' + answered + '/' + Number(b.total || 0) + ' answered' + (dateLabel ? ' • ' + escapeHtml(dateLabel) : '') + '</div></div><span class="font-mono text-[#10B981] font-bold">' + Number(b.score || 0) + '/' + Number(b.total || 0) + ' (' + pct + '%)</span><div class="flex items-center gap-2">' + renameAction + resumeAction + reviewAction + removeAction + '</div></div>';
 }).join('') : '<p class="text-slate-500">Pause, end &amp; save, or complete a question block to save it here.</p>';
 }
 function pruneBlockHistoryReviewData() {
@@ -3637,8 +3640,12 @@ function updateQbankSetupVisibility() {
 var block = state.activeBlock;
 var setup = document.getElementById('qbankForm');
 var newBlockBtn = document.getElementById('qbNewBlockBtn');
+var historyPanel = document.getElementById('qbBlockHistoryPanel');
+var renameCurrentBtn = document.getElementById('qbRenameCurrentBlockBtn');
 if (setup) setup.classList.toggle('hidden', Boolean(block));
 if (newBlockBtn) newBlockBtn.classList.toggle('hidden', !block || (!block.completed && !block.ended));
+if (historyPanel) historyPanel.classList.toggle('hidden', Boolean(block));
+if (renameCurrentBtn) renameCurrentBtn.classList.toggle('hidden', !block);
 }
 function startNewQbankBlock() {
 var block = state.activeBlock;
@@ -3670,6 +3677,30 @@ renderQuestion();
 saveCurrentBlockToHistory('In progress');
 showToast('Block resumed');
 }
+function renameQbankBlock(blockId) {
+var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
+var saved = history.find(function (entry) { return entry && entry.id === blockId; });
+var current = state.activeBlock && state.activeBlock.id === blockId ? state.activeBlock : null;
+var block = current || saved;
+if (!block) return;
+var proposed = window.prompt('Rename this question block:', block.name || block.topic || 'Question block');
+if (proposed === null) return;
+var name = String(proposed).trim().slice(0, 100);
+if (!name) { showToast('Enter a name for this question block.'); return; }
+block.name = name;
+if (current && saved) saved.name = name;
+if (current && (state.questions.length || current.historySaved)) {
+saveCurrentBlockToHistory(current.status || 'In progress');
+} else {
+if (saved) {
+renderBlockHistory();
+if (!current && typeof window.saveQbankBlockToCloud === 'function') window.saveQbankBlockToCloud(saved);
+}
+scheduleCloudSync();
+}
+if (current) updateQbankSessionControls();
+showToast('Question block renamed');
+}
 function updateQbankSessionControls() {
 var block = state.activeBlock;
 var selectedModeEl = document.querySelector('input[name="qbBankMode"]:checked');
@@ -3696,7 +3727,7 @@ source.textContent = label;
 source.className = 'px-2.5 py-1 rounded-full font-bold ' + (mode === 'Online Bank' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-violet-500/15 text-violet-700 dark:text-violet-300');
 }
 if (status) status.textContent = block
-? (block.completed ? 'Completed' : (block.ended ? 'Ended and saved' : (block.paused ? 'Paused' : (state.qbankGenerating ? 'Generating questions…' : 'In progress')))) + ' • ' + (block.sessionMode === 'timed' ? 'Timed' : 'Tutor mode') + ' • ' + answered + '/' + (state.questions.length || block.requestedCount || 0) + ' answered' + (state.questions.length ? ' • Question ' + (state.qIdx + 1) + '/' + state.questions.length : '')
+? (block.name ? block.name + ' • ' : '') + (block.completed ? 'Completed' : (block.ended ? 'Ended and saved' : (block.paused ? 'Paused' : (state.qbankGenerating ? 'Generating questions…' : 'In progress')))) + ' • ' + (block.sessionMode === 'timed' ? 'Timed' : 'Tutor mode') + ' • ' + answered + '/' + (state.questions.length || block.requestedCount || 0) + ' answered' + (state.questions.length ? ' • Question ' + (state.qIdx + 1) + '/' + state.questions.length : '')
 : (state.qbankGenerating ? 'Generating your question block…' : 'No active block');
 if (timerBadge) {
 var showTimer = Boolean(block && block.sessionMode === 'timed');
@@ -3719,7 +3750,7 @@ var score = state.questions.reduce(function (sum, question, index) { return sum 
 var now = new Date().toISOString();
 block.status = status;
 block.historySaved = true;
-var record = { id: block.id, specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', sessionMode: block.sessionMode || 'tutor', durationMinutes: block.durationMinutes || null, remainingSeconds: block.remainingSeconds == null ? null : block.remainingSeconds, timerEndsAt: block.timerEndsAt || null, total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), submitted: Object.assign({}, state.submitted || {}), flaggedQuestions: qbankFlaggedIndexes(block, state.questions.length), currentQuestionIndex: Number(state.qIdx) || 0 };
+var record = { id: block.id, name: block.name || '', specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', sessionMode: block.sessionMode || 'tutor', durationMinutes: block.durationMinutes || null, remainingSeconds: block.remainingSeconds == null ? null : block.remainingSeconds, timerEndsAt: block.timerEndsAt || null, total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), submitted: Object.assign({}, state.submitted || {}), flaggedQuestions: qbankFlaggedIndexes(block, state.questions.length), currentQuestionIndex: Number(state.qIdx) || 0 };
 if (!Array.isArray(state.blockHistory)) state.blockHistory = [];
 var existing = state.blockHistory.findIndex(function (item) { return item.id === record.id; });
 if (existing >= 0) state.blockHistory[existing] = record;
@@ -5564,6 +5595,7 @@ document.getElementById('qbExamStyle').value,
 });
 document.getElementById('qbPauseBtn').addEventListener('click', toggleQbankPause);
 document.getElementById('qbEndBtn').addEventListener('click', function () { endQbankBlock(false); });
+document.getElementById('qbRenameCurrentBlockBtn').addEventListener('click', function () { if (state.activeBlock) renameQbankBlock(state.activeBlock.id); });
 document.getElementById('qbNewBlockBtn').addEventListener('click', startNewQbankBlock);
 function refreshQbankTimeUI() {
 var timed = document.querySelector('input[name="qbSessionMode"]:checked');
@@ -5578,6 +5610,8 @@ document.getElementById('qbTimeLimit').addEventListener('change', refreshQbankTi
 refreshQbankTimeUI();
 var qbBlockHistoryEl = document.getElementById('qbBlockHistory');
 if (qbBlockHistoryEl) qbBlockHistoryEl.addEventListener('click', function (event) {
+var renameButton = event.target.closest('[data-rename-block]');
+if (renameButton && qbBlockHistoryEl.contains(renameButton)) { renameQbankBlock(renameButton.getAttribute('data-rename-block')); return; }
 var reviewButton = event.target.closest('[data-review-block]');
 if (reviewButton && qbBlockHistoryEl.contains(reviewButton)) { reviewSavedBlock(reviewButton.getAttribute('data-review-block')); return; }
 var resumeButton = event.target.closest('[data-resume-block]');
