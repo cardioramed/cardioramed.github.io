@@ -236,6 +236,181 @@ body * { visibility: hidden; }
   box-shadow: 0 2px 12px rgba(0, 210, 255, 0.35);
 }
 
+/* Responsive platform navigation */
+:root {
+  --sidebar-expanded-width: 264px;
+  --sidebar-collapsed-width: 76px;
+  --sidebar-current-width: var(--sidebar-expanded-width);
+}
+body.sidebar-collapsed { --sidebar-current-width: var(--sidebar-collapsed-width); }
+#topHeader { z-index: 60; }
+#topHeader .header-inner {
+  max-width: none;
+  min-height: 64px;
+  padding-inline: 1.25rem;
+  transition: margin-left 0.22s ease, width 0.22s ease;
+}
+#topHeader .header-inner > button[data-nav="overview"] { margin-right: auto; margin-left: 0.65rem; }
+#topHeader .header-actions { margin-left: auto; }
+#navSidebar {
+  position: fixed;
+  z-index: 50;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar-current-width);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-right: 1px solid rgba(37, 99, 235, 0.14);
+  box-shadow: 8px 0 26px -24px rgba(15, 23, 42, 0.3);
+  transition: width 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+}
+.dark #navSidebar {
+  background: #0B1530;
+  border-color: rgba(0, 210, 255, 0.15);
+  box-shadow: 8px 0 26px -24px rgba(2, 6, 23, 0.8);
+}
+.sidebar-scroll { overflow-y: auto; padding: 1rem 0.75rem; }
+.sidebar-group + .sidebar-group { margin-top: 1.25rem; }
+.sidebar-heading {
+  padding: 0 0.75rem;
+  margin-bottom: 0.45rem;
+  color: #64748B;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dark .sidebar-heading { color: #94A3B8; }
+.sidebar-link {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+  white-space: nowrap;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.dark .sidebar-link { color: #CBD5E1; }
+.sidebar-link:hover {
+  color: #1D4ED8;
+  background: #EFF6FF;
+  transform: translateX(2px);
+}
+.sidebar-link:focus-visible {
+  outline: 2px solid #0891B2;
+  outline-offset: 2px;
+}
+.dark .sidebar-link:hover { color: #67E8F9; background: #13224A; }
+.sidebar-link.active {
+  color: #1D4ED8;
+  background: #EAF2FF;
+  border-color: rgba(37, 99, 235, 0.14);
+  font-weight: 750;
+}
+.dark .sidebar-link.active {
+  color: #67E8F9;
+  background: rgba(0, 210, 255, 0.1);
+  border-color: rgba(0, 210, 255, 0.2);
+}
+.sidebar-icon { width: 20px; height: 20px; flex: 0 0 20px; }
+.sidebar-label { overflow: hidden; text-overflow: ellipsis; }
+.sidebar-link.nav-humanx {
+  color: #0F766E;
+  background: linear-gradient(105deg, rgba(20, 184, 166, 0.11), rgba(0, 210, 255, 0.07));
+  border-color: rgba(20, 184, 166, 0.2);
+  font-weight: 800;
+}
+.dark .sidebar-link.nav-humanx {
+  color: #5EEAD4;
+  background: linear-gradient(105deg, rgba(20, 184, 166, 0.14), rgba(0, 210, 255, 0.08));
+  border-color: rgba(45, 212, 191, 0.22);
+}
+.sidebar-link.nav-humanx:hover,
+.sidebar-link.nav-humanx.active {
+  color: #0F766E;
+  background: rgba(20, 184, 166, 0.18);
+  border-color: rgba(20, 184, 166, 0.36);
+}
+.dark .sidebar-link.nav-humanx:hover,
+.dark .sidebar-link.nav-humanx.active {
+  color: #99F6E4;
+  background: rgba(20, 184, 166, 0.2);
+  border-color: rgba(45, 212, 191, 0.4);
+}
+.sidebar-footer { margin-top: auto; padding: 0.75rem; border-top: 1px solid rgba(148, 163, 184, 0.2); }
+.sidebar-plans { color: #92400E; background: rgba(245, 158, 11, 0.1); }
+.dark .sidebar-plans { color: #FCD34D; background: rgba(245, 158, 11, 0.12); }
+.sidebar-plans.active { color: #92400E; background: rgba(245, 158, 11, 0.2); }
+.dark .sidebar-plans.active { color: #FDE68A; background: rgba(245, 158, 11, 0.2); }
+#sidebarOverlay { display: none; }
+#appWorkspace { min-width: 0; transition: margin-left 0.22s ease, width 0.22s ease; }
+.sidebar-toggle { display: inline-flex; width: 38px; height: 38px; flex: 0 0 38px; align-items: center; justify-content: center; border-radius: 0.75rem; }
+.sidebar-close { display: none; }
+body.sidebar-collapsed .sidebar-heading,
+body.sidebar-collapsed .sidebar-label,
+body.sidebar-collapsed .sidebar-footer .sidebar-label { display: none; }
+body.sidebar-collapsed .sidebar-scroll { padding-inline: 0.65rem; }
+body.sidebar-collapsed .sidebar-link { justify-content: center; padding-inline: 0.4rem; }
+body.sidebar-collapsed .sidebar-group + .sidebar-group { margin-top: 0.9rem; }
+body.sidebar-collapsed #topHeader .header-inner { margin-left: var(--sidebar-collapsed-width); width: calc(100% - var(--sidebar-collapsed-width)); }
+
+@media (min-width: 1024px) {
+  #topHeader .header-inner { margin-left: var(--sidebar-expanded-width); width: calc(100% - var(--sidebar-expanded-width)); }
+  body.sidebar-collapsed #topHeader .header-inner { margin-left: var(--sidebar-collapsed-width); width: calc(100% - var(--sidebar-collapsed-width)); }
+  #appWorkspace { margin-left: var(--sidebar-current-width); width: calc(100% - var(--sidebar-current-width)); }
+  html[dir="rtl"] #navSidebar { left: auto; right: 0; border-right: 0; border-left: 1px solid rgba(37, 99, 235, 0.14); }
+  html[dir="rtl"].dark #navSidebar { border-left-color: rgba(0, 210, 255, 0.15); }
+  html[dir="rtl"] #appWorkspace { margin-left: 0; margin-right: var(--sidebar-current-width); }
+  html[dir="rtl"] #topHeader .header-inner { margin-left: 0; margin-right: var(--sidebar-current-width); }
+}
+@media (max-width: 1023px) {
+  #navSidebar { width: min(290px, 86vw); transform: translateX(-102%); top: 64px; bottom: 0; }
+  body.drawer-open #navSidebar { transform: translateX(0); }
+  body.sidebar-collapsed #navSidebar { width: min(290px, 86vw); }
+  body.sidebar-collapsed .sidebar-heading,
+  body.sidebar-collapsed .sidebar-label { display: block; }
+  body.sidebar-collapsed .sidebar-link { justify-content: flex-start; padding-inline: 0.75rem; }
+  body.drawer-open #sidebarOverlay {
+    display: block;
+    position: fixed;
+    z-index: 45;
+    inset: 64px 0 0;
+    background: rgba(2, 6, 23, 0.42);
+  }
+  #appWorkspace { margin-left: 0; width: 100%; }
+  #topHeader .header-inner { margin-left: 0; width: 100%; }
+  .sidebar-close { display: inline-flex; }
+  html[dir="rtl"] #navSidebar { left: auto; right: 0; transform: translateX(102%); border-right: 0; border-left: 1px solid rgba(37, 99, 235, 0.14); }
+  html[dir="rtl"].dark #navSidebar { border-left-color: rgba(0, 210, 255, 0.15); }
+  html[dir="rtl"] body.drawer-open #navSidebar { transform: translateX(0); }
+}
+@media (max-width: 640px) {
+  #topHeader .header-inner { min-height: 64px; height: auto; flex-wrap: wrap; gap: 0.45rem; padding: 0.55rem 0.75rem; }
+  #topHeader .header-actions { width: 100%; justify-content: flex-end; gap: 0.45rem; }
+    #topHeader .header-inner > button[data-nav="overview"] { margin-left: 0.1rem; }
+  #topHeader [data-nav="pricing"].header-pricing { display: none; }
+  #langSelect { width: 76px; padding-inline: 0.35rem; }
+  #openAuthBtn { max-width: 82px; white-space: normal; line-height: 1.15; }
+  #trialBanner { padding-inline: 0.75rem; }
+  main { padding-inline: 0.75rem !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #navSidebar, #appWorkspace, #topHeader .header-inner, .sidebar-link { transition-duration: 0.01ms; }
+}
+
 </style>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6cf6ee26d674487d84512dfdf8638a99"}'></script>
 </head>
@@ -262,8 +437,11 @@ Global Medical Education & AI Study Studio
 <span class="font-mono text-[10px] text-slate-400 mt-3">INITIALIZING TELEMETRY • TAP ANYWHERE TO ENTER</span>
 </div>
 <!-- ================= TOP NAVIGATION HEADER ================= -->
-<header class="sticky top-0 z-40 surface border-b">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+<header id="topHeader" class="sticky top-0 z-40 surface border-b">
+<div class="header-inner flex items-center justify-between gap-2 whitespace-nowrap">
+<button id="sidebarToggle" type="button" class="sidebar-toggle border border-blue-200 dark:border-cyan-400/25 bg-blue-50 dark:bg-[#13224A] text-slate-700 dark:text-cyan-200 hover:border-[#00D2FF] cursor-pointer" aria-label="Open navigation" aria-controls="navSidebar" aria-expanded="false" title="Open navigation">
+<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
 <!-- Brand -->
 <button type="button" data-nav="overview" class="flex items-center gap-2.5 text-left shrink-0 group cursor-pointer" dir="ltr">
 <svg class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -280,10 +458,10 @@ Cardiora<span class="text-[#00D2FF]">Med</span>
 </div>
 </button>
 <!-- Status Badges, Auth, Language & Theme -->
-<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+<div class="header-actions flex items-center gap-1.5 sm:gap-2 shrink-0">
 <div class="hidden" aria-hidden="true"><span id="xpBadge">0 XP</span></div>
 <!-- Prominent Header Upgrade / Pricing Button -->
-<button type="button" data-nav="pricing" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-extrabold text-xs shadow-sm hover:opacity-95 cursor-pointer whitespace-nowrap shrink-0">
+<button type="button" data-nav="pricing" class="header-pricing inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-extrabold text-xs shadow-sm hover:opacity-95 cursor-pointer whitespace-nowrap shrink-0">
 <span>★</span>
 <span data-i18n="navPricing">Pricing ($)</span>
 </button>
@@ -318,30 +496,56 @@ Sign Out
 <button type="button" id="openTutorialBtn" aria-label="Open CardioraMed tutorial" title="Open tutorial" class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-[#13224A] border border-blue-200 dark:border-cyan-400/25 flex items-center justify-center text-slate-700 dark:text-cyan-300 hover:border-[#00D2FF] cursor-pointer shrink-0">?</button>
 </div>
 </div>
-<!-- Horizontal Section Navigation -->
-<nav aria-label="Platform Sections" class="border-t border-blue-200/60 dark:border-white/10 bg-slate-50/90 dark:bg-[#071026]">
-<div id="tabBar" class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap text-xs font-bold">
-<button type="button" data-nav="overview" data-i18n="navOverview" class="nav-tab px-3.5 py-1.5 rounded-xl bg-[#2563EB] text-white cursor-pointer">Overview</button>
-<button type="button" data-nav="anatomy" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">🫀 HumanX</button>
-<button type="button" data-nav="qbank" data-i18n="navQbank" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Q-Bank (1–40)</button>
-<button type="button" data-nav="pdf-engine" data-i18n="navPdfEngine" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">PDF Engine</button>
-<button type="button" data-nav="clinical-cases" data-i18n="navCases" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Clinical Cases</button>
-<button type="button" data-nav="clinical-keywords" data-i18n="navKeywords" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Clinical Keywords</button>
-<button type="button" data-nav="weakness-tracker" data-i18n="navWeakness" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Weakness & Error Review</button>
-<button type="button" data-nav="pdfs" data-i18n="navFreePdfs" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Free Guides (14)</button>
-<button type="button" data-nav="flashcards" data-i18n="navFlashcards" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">3D Flashcards</button>
-<button type="button" data-nav="courses" data-i18n="navCourses" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Courses</button>
-<button type="button" data-nav="tutor" data-i18n="navTutor" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">AI Tutor</button>
-<button type="button" data-nav="study-lab" data-i18n="navStudyLab" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">Study Lab</button>
-<button type="button" data-nav="references" data-i18n="navRefs" class="nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer">References</button>
-</div>
-</nav>
 </header>
+<nav id="navSidebar" aria-label="Platform navigation">
+  <div class="sidebar-scroll">
+    <button id="sidebarClose" type="button" class="sidebar-close sidebar-link mb-2" aria-label="Close navigation">
+      <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="sidebar-label">Close menu</span>
+    </button>
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Main</h2>
+      <button type="button" data-nav="overview" class="nav-tab sidebar-link active" aria-current="page" title="Overview">
+        <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 10.5L12 3.5L20.5 10.5V20H14.5V14H9.5V20H3.5V10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navOverview">Overview</span>
+      </button>
+      <button type="button" data-nav="anatomy" class="nav-tab sidebar-link nav-humanx" title="HumanX" aria-label="HumanX by CardioraMed">
+        <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 8.7c0 5.2-8.2 11-8.2 11s-8.2-5.8-8.2-11A4.3 4.3 0 0 1 12 6.2a4.3 4.3 0 0 1 8.2 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.5 12h5l1.6-3.2 2.4 6.5 1.7-3.3h6.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label">HumanX</span>
+      </button>
+    </div>
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Learning</h2>
+      <button type="button" data-nav="qbank" class="nav-tab sidebar-link" title="Q-Bank"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 12h5M8 16h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navQbank">Q-Bank (1–40)</span></button>
+      <button type="button" data-nav="courses" class="nav-tab sidebar-link" title="Courses"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 5.5V20M8 7h8M8 11h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navCourses">Courses</span></button>
+      <button type="button" data-nav="flashcards" class="nav-tab sidebar-link" title="3D Flashcards"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h11A2.5 2.5 0 0 1 20.5 7v11A2.5 2.5 0 0 1 18 20.5H7A2.5 2.5 0 0 1 4.5 18V7A2.5 2.5 0 0 1 7 4.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h9M8 13h6M7 3v3M17 3v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sidebar-label" data-i18n="navFlashcards">3D Flashcards</span></button>
+      <button type="button" data-nav="pdfs" class="nav-tab sidebar-link" title="Free Medical Guides"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M8 12h7M8 16h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sidebar-label" data-i18n="navFreePdfs">Free Medical Guides (14)</span></button>
+    </div>
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Clinical</h2>
+      <button type="button" data-nav="clinical-cases" class="nav-tab sidebar-link" title="Clinical Cases"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5h14v15H5zM9 3.5h6v4H9zM8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navCases">Clinical Cases</span></button>
+      <button type="button" data-nav="clinical-keywords" class="nav-tab sidebar-link" title="Clinical Keywords"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sidebar-label" data-i18n="navKeywords">Clinical Keywords</span></button>
+      <button type="button" data-nav="references" class="nav-tab sidebar-link" title="References"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 0 5 22.5v-18ZM5 4.5v16M9 6h7M9 10h7M9 14h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navRefs">References</span></button>
+    </div>
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">AI &amp; Tools</h2>
+      <button type="button" data-nav="tutor" class="nav-tab sidebar-link" title="AI Tutor"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v2M5.5 6l1.4 1.4M3 12h2M18.5 7.4 20 6M19 12h2M7 18l-2 2M17 18l2 2M8 15a4 4 0 1 1 8 0c0 1.1-.5 1.9-1.2 2.5-.5.4-.8.9-.8 1.5h-4c0-.6-.3-1.1-.8-1.5A3.2 3.2 0 0 1 8 15ZM10 22h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navTutor">AI Tutor</span></button>
+      <button type="button" data-nav="pdf-engine" class="nav-tab sidebar-link" title="PDF Learning Engine"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sidebar-label" data-i18n="navPdfEngine">PDF Learning Engine</span></button>
+      <button type="button" data-nav="study-lab" class="nav-tab sidebar-link" title="Study Lab"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 3.5h6M10 3.5v6l-5.5 9A1.8 1.8 0 0 0 6 21h12a1.8 1.8 0 0 0 1.5-2.5l-5.5-9v-6M8 15h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navStudyLab">Study Lab</span></button>
+    </div>
+    <div class="sidebar-group">
+      <h2 class="sidebar-heading">Progress &amp; Review</h2>
+      <button type="button" data-nav="weakness-tracker" class="nav-tab sidebar-link" title="Weakness &amp; Error Review"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5h16M6.5 16V11M12 16V5M17.5 16V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m5.5 8 5-4 4 2 4-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navWeakness">Weakness &amp; Error Review</span></button>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <button type="button" data-nav="pricing" class="nav-tab sidebar-link sidebar-plans" title="Plans &amp; Pricing"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navPricing">Plans &amp; Pricing ($)</span></button>
+  </div>
+</nav>
+<button id="sidebarOverlay" type="button" aria-label="Close navigation drawer" tabindex="-1"></button>
+<div id="appWorkspace">
 <div id="trialBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-3" role="status">
 <div class="rounded-2xl border border-amber-400/45 bg-amber-50 dark:bg-amber-950/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div><p id="trialBannerTitle" class="font-extrabold text-sm text-amber-900 dark:text-amber-200">Start your 3-day free trial</p><p id="trialBannerText" class="text-xs text-amber-800/80 dark:text-amber-100/80 mt-0.5">Get full access for 72 hours. Your progress stays saved after the trial.</p></div>
 <div class="flex items-center gap-2 shrink-0"><button id="startTrialBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#00D2FF] text-white font-extrabold text-xs cursor-pointer">Start 3 Days Free Trial</button><button type="button" data-nav="pricing" class="px-3.5 py-2 rounded-xl border border-amber-400/50 text-amber-900 dark:text-amber-200 font-bold text-xs cursor-pointer">View plans</button></div>
-</div>
 </div>
 </div>
 <!-- ================= MAIN CONTAINER ================= -->
@@ -473,6 +677,26 @@ Search / Build Clinical Case
 </div>
 </div>
 </div>
+<!-- HumanX flagship spotlight remains on the Overview and opens the same anatomy view. -->
+<section class="relative overflow-hidden rounded-3xl border border-teal-500/20 bg-white dark:bg-[#0B1530] p-5 sm:p-7 shadow-sm" aria-labelledby="humanxSpotlightTitle">
+  <div class="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-teal-500/10 to-transparent pointer-events-none" aria-hidden="true"></div>
+  <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+    <div class="flex items-start gap-4">
+      <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-teal-500/20 bg-teal-500/10 text-teal-700 dark:text-teal-300">
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 8.7c0 5.2-8.2 11-8.2 11s-8.2-5.8-8.2-11A4.3 4.3 0 0 1 12 6.2a4.3 4.3 0 0 1 8.2 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 12h5l1.6-3.2 2.4 6.5 1.7-3.3h6.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <span class="font-mono text-[10px] font-extrabold tracking-[0.16em] text-teal-700 dark:text-teal-300">FLAGSHIP LEARNING EXPERIENCE</span>
+        <h2 id="humanxSpotlightTitle" class="mt-1 font-extrabold text-xl sm:text-2xl">HumanX by CardioraMed</h2>
+        <p class="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">The Human Body. Every Detail. Every Disease.</p>
+        <p class="mt-2 max-w-2xl text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400">Explore interactive anatomy and connect structures to the diseases, mechanisms, and clinical learning that bring them to life.</p>
+      </div>
+    </div>
+    <button type="button" data-nav="anatomy" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400">
+      Explore HumanX <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</section>
 <!-- Quick Launch Grid -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 <button type="button" data-nav="qbank" class="surface surface-hover p-5 rounded-3xl text-left space-y-2 cursor-pointer">
@@ -520,12 +744,12 @@ Search / Build Clinical Case
 </section>
 </section>
 
-<!-- ANATOMY EXPLORER -->
+<!-- HUMANX -->
 <section id="view-anatomy" class="view-panel">
   <iframe 
     src="./anatomy-explorer/index.html"
     style="width: 100%; height: 100vh; border: none; margin: 0; padding: 0;"
-    title="Anatomy Explorer - Interactive 3D Medical Anatomy and Disease Learning"
+    title="HumanX by CardioraMed - Interactive 3D Medical Anatomy and Disease Learning"
   ></iframe>
 </section>
 
@@ -1407,6 +1631,7 @@ Choose Clinical Master — $79.99/yr
 </div>
 </section>
 </main>
+</div>
 <!-- ================= FOOTER ================= -->
 <footer class="surface border-t py-6">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
@@ -2283,10 +2508,9 @@ sec.classList.toggle('active', sec.id === 'view-' + viewName);
 });
 document.querySelectorAll('.nav-tab').forEach(function (btn) {
 var act = btn.getAttribute('data-nav') === viewName;
-var isPrice = btn.getAttribute('data-nav') === 'pricing';
-btn.className = act
-? 'nav-tab px-3.5 py-1.5 rounded-xl bg-[#2563EB] text-white cursor-pointer'
-: 'nav-tab px-3.5 py-1.5 rounded-xl hover:bg-blue-500/10 cursor-pointer ' + (isPrice ? 'text-amber-700 dark:text-amber-400' : '');
+btn.classList.toggle('active', act);
+if (act) btn.setAttribute('aria-current', 'page');
+else btn.removeAttribute('aria-current');
 });
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -2323,8 +2547,8 @@ showPreviewLockNotice();
 var I18N = {
                 en: {
                     dir: 'ltr',
-                    navOverview: 'Overview', navQbank: 'Q-Bank (1–40)', navPdfEngine: 'PDF Engine',
-                    navCases: 'Clinical Cases', navKeywords: 'Clinical Keywords', navWeakness: 'Weakness & Error Review', navFreePdfs: 'Free Guides (14)',
+                    navOverview: 'Overview', navQbank: 'Q-Bank (1–40)', navPdfEngine: 'PDF Learning Engine',
+                    navCases: 'Clinical Cases', navKeywords: 'Clinical Keywords', navWeakness: 'Weakness & Error Review', navFreePdfs: 'Free Medical Guides (14)',
                     navFlashcards: '3D Flashcards', navCourses: 'Courses', navTutor: 'AI Tutor',
                     navStudyLab: 'Study Lab', navRefs: 'References', navPricing: 'Pricing ($)',
                     heroBadge: 'CardioraMed • Global Medical Education',
@@ -2336,8 +2560,8 @@ var I18N = {
                 },
                 ar: {
                     dir: 'rtl',
-                    navOverview: 'الرئيسية', navQbank: 'بنك الأسئلة (1–40)', navPdfEngine: 'محرك PDF',
-                    navCases: 'الحالات السريرية', navKeywords: 'الكلمات المفتاحية', navWeakness: 'تحليل الأخطاء', navFreePdfs: 'ملفات مجانية (14)',
+                    navOverview: 'الرئيسية', navQbank: 'بنك الأسئلة (1–40)', navPdfEngine: 'محرك تعلم PDF',
+                    navCases: 'الحالات السريرية', navKeywords: 'الكلمات المفتاحية', navWeakness: 'تحليل الأخطاء', navFreePdfs: 'أدلة طبية مجانية (14)',
                     navFlashcards: 'البطاقات التعليمية', navCourses: 'الكورسات', navTutor: 'المعلم الذكي',
                     navStudyLab: 'مختبر الدراسة', navRefs: 'المراجع', navPricing: 'الباقات ($)',
                     heroBadge: 'CardioraMed • التعليم الطبي العالمي',
@@ -2349,8 +2573,8 @@ var I18N = {
                 },
                 ru: {
                     dir: 'ltr',
-                    navOverview: 'Обзор', navQbank: 'Банк вопросов (1–40)', navPdfEngine: 'PDF Движок',
-                    navCases: 'Клинические случаи', navKeywords: 'Ключевые слова', navWeakness: 'Анализ ошибок', navFreePdfs: 'Бесплатные PDF (14)',
+                    navOverview: 'Обзор', navQbank: 'Банк вопросов (1–40)', navPdfEngine: 'Платформа обучения по PDF',
+                    navCases: 'Клинические случаи', navKeywords: 'Ключевые слова', navWeakness: 'Анализ ошибок', navFreePdfs: 'Бесплатные медицинские руководства (14)',
                     navFlashcards: '3D Карточки', navCourses: 'Курсы', navTutor: 'ИИ-Репетитор',
                     navStudyLab: 'Лаборатория', navRefs: 'Источники', navPricing: 'Тарифы ($)',
                     heroBadge: 'CardioraMed • Глобальное медицинское образование',
@@ -2362,8 +2586,8 @@ var I18N = {
                 },
                 es: {
                     dir: 'ltr',
-                    navOverview: 'Inicio', navQbank: 'Banco IA (1–40)', navPdfEngine: 'Motor PDF',
-                    navCases: 'Casos Clínicos', navKeywords: 'Palabras Clave', navWeakness: 'Análisis IA', navFreePdfs: 'PDFs Gratis (14)',
+                    navOverview: 'Inicio', navQbank: 'Banco IA (1–40)', navPdfEngine: 'Motor de aprendizaje PDF',
+                    navCases: 'Casos Clínicos', navKeywords: 'Palabras Clave', navWeakness: 'Análisis IA', navFreePdfs: 'Guías médicas gratuitas (14)',
                     navFlashcards: 'Tarjetas 3D', navCourses: 'Cursos', navTutor: 'Tutor IA',
                     navStudyLab: 'Laboratorio', navRefs: 'Referencias', navPricing: 'Precios ($)',
                     heroBadge: 'CardioraMed • Educación Médica Global',
@@ -2375,8 +2599,8 @@ var I18N = {
                 },
                 fr: {
                     dir: 'ltr',
-                    navOverview: 'Aperçu', navQbank: 'Banque QCM (1–40)', navPdfEngine: 'Moteur PDF',
-                    navCases: 'Cas Cliniques', navKeywords: 'Mots-clés Cliniques', navWeakness: 'Erreurs & IA', navFreePdfs: 'PDF Gratuits (14)',
+                    navOverview: 'Aperçu', navQbank: 'Banque QCM (1–40)', navPdfEngine: 'Moteur d’apprentissage PDF',
+                    navCases: 'Cas Cliniques', navKeywords: 'Mots-clés Cliniques', navWeakness: 'Erreurs & IA', navFreePdfs: 'Guides médicaux gratuits (14)',
                     navFlashcards: 'Flashcards 3D', navCourses: 'Cours', navTutor: 'Tuteur IA',
                     navStudyLab: 'Labo Étude', navRefs: 'Références', navPricing: 'Tarifs ($)',
                     heroBadge: 'CardioraMed • Éducation Médicale Mondiale',
@@ -2388,8 +2612,8 @@ var I18N = {
                 },
                 de: {
                     dir: 'ltr',
-                    navOverview: 'Übersicht', navQbank: 'KI-Fragenbank (1–40)', navPdfEngine: 'PDF-Engine',
-                    navCases: 'Klinische Fälle', navKeywords: 'Klinische Keywords', navWeakness: 'Fehler-Analyse', navFreePdfs: 'Gratis-PDFs (14)',
+                    navOverview: 'Übersicht', navQbank: 'KI-Fragenbank (1–40)', navPdfEngine: 'PDF-Lernplattform',
+                    navCases: 'Klinische Fälle', navKeywords: 'Klinische Keywords', navWeakness: 'Fehler-Analyse', navFreePdfs: 'Kostenlose medizinische Leitfäden (14)',
                     navFlashcards: '3D-Lernkarten', navCourses: 'Kurse', navTutor: 'KI-Tutor',
                     navStudyLab: 'Lernlabor', navRefs: 'Referenzen', navPricing: 'Preise ($)',
                     heroBadge: 'CardioraMed • Globale Medizinische Ausbildung',
@@ -2401,8 +2625,8 @@ var I18N = {
                 },
                 tr: {
                     dir: 'ltr',
-                    navOverview: 'Genel Bakış', navQbank: 'YZ Soru Bankası (1–40)', navPdfEngine: 'PDF Motoru',
-                    navCases: 'Klinik Vakalar', navKeywords: 'Klinik Anahtar Kelimeler', navWeakness: 'Hata Analizi', navFreePdfs: 'Ücretsiz PDF (14)',
+                    navOverview: 'Genel Bakış', navQbank: 'YZ Soru Bankası (1–40)', navPdfEngine: 'PDF Öğrenme Motoru',
+                    navCases: 'Klinik Vakalar', navKeywords: 'Klinik Anahtar Kelimeler', navWeakness: 'Hata Analizi', navFreePdfs: 'Ücretsiz Tıbbi Rehberler (14)',
                     navFlashcards: '3D Kartlar', navCourses: 'Kurslar', navTutor: 'YZ Eğitmen',
                     navStudyLab: 'Çalışma Labı', navRefs: 'Kaynaklar', navPricing: 'Fiyatlar ($)',
                     heroBadge: 'CardioraMed • Küresel Tıp Eğitimi',
@@ -2414,8 +2638,8 @@ var I18N = {
                 },
                 hi: {
                     dir: 'ltr',
-                    navOverview: 'अवलोकन', navQbank: 'AI प्रश्न बैंक (1–40)', navPdfEngine: 'PDF इंजन',
-                    navCases: 'क्लिनिकल केस', navKeywords: 'क्लिनिकल कीवर्ड्स', navWeakness: 'त्रुटि विश्लेषण', navFreePdfs: 'मुफ़्त PDF (14)',
+                    navOverview: 'अवलोकन', navQbank: 'AI प्रश्न बैंक (1–40)', navPdfEngine: 'PDF लर्निंग इंजन',
+                    navCases: 'क्लिनिकल केस', navKeywords: 'क्लिनिकल कीवर्ड्स', navWeakness: 'त्रुटि विश्लेषण', navFreePdfs: 'मुफ़्त चिकित्सा गाइड (14)',
                     navFlashcards: '3D फ्लैशकार्ड', navCourses: 'कोर्स', navTutor: 'AI ट्यूटर',
                     navStudyLab: 'स्टडी लैब', navRefs: 'संदर्भ', navPricing: 'प्लान ($)',
                     heroBadge: 'CardioraMed • वैश्विक चिकित्सा शिक्षा',
@@ -4635,11 +4859,73 @@ var clh = parseFloat(document.getElementById('inClHco3').value) || 0;
 document.getElementById('outMap').textContent = ((sbp + 2 * dbp) / 3).toFixed(1) + ' mmHg';
 document.getElementById('outAg').textContent = (na - clh).toFixed(1) + ' mEq/L';
 }
+function initializeSidebarNavigation() {
+var toggle = document.getElementById('sidebarToggle');
+var closeButton = document.getElementById('sidebarClose');
+var overlay = document.getElementById('sidebarOverlay');
+var sidebar = document.getElementById('navSidebar');
+if (!toggle || !sidebar) return;
+
+var mobileQuery = window.matchMedia('(max-width: 1023px)');
+try {
+if (!mobileQuery.matches && localStorage.getItem('cm_sidebar_collapsed') === 'true') {
+document.body.classList.add('sidebar-collapsed');
+}
+} catch (error) {}
+
+function updateToggleState() {
+var mobile = mobileQuery.matches;
+var expanded = mobile ? document.body.classList.contains('drawer-open') : !document.body.classList.contains('sidebar-collapsed');
+toggle.setAttribute('aria-expanded', String(expanded));
+toggle.setAttribute('aria-label', mobile ? (expanded ? 'Close navigation' : 'Open navigation') : (expanded ? 'Collapse navigation' : 'Expand navigation'));
+toggle.title = mobile ? (expanded ? 'Close navigation' : 'Open navigation') : (expanded ? 'Collapse navigation' : 'Expand navigation');
+}
+function closeDrawer(restoreFocus) {
+document.body.classList.remove('drawer-open');
+updateToggleState();
+if (restoreFocus) toggle.focus();
+}
+
+toggle.addEventListener('click', function () {
+if (mobileQuery.matches) {
+document.body.classList.toggle('drawer-open');
+if (document.body.classList.contains('drawer-open')) {
+var firstLink = sidebar.querySelector('[data-nav]');
+if (firstLink) firstLink.focus();
+} else {
+toggle.focus();
+}
+} else {
+var collapsed = document.body.classList.toggle('sidebar-collapsed');
+try { localStorage.setItem('cm_sidebar_collapsed', String(collapsed)); } catch (error) {}
+}
+updateToggleState();
+});
+if (closeButton) closeButton.addEventListener('click', function () { closeDrawer(true); });
+if (overlay) overlay.addEventListener('click', function () { closeDrawer(true); });
+document.addEventListener('keydown', function (event) {
+if (event.key === 'Escape' && document.body.classList.contains('drawer-open')) closeDrawer(true);
+});
+var handleBreakpointChange = function () {
+document.body.classList.remove('drawer-open');
+updateToggleState();
+};
+if (typeof mobileQuery.addEventListener === 'function') mobileQuery.addEventListener('change', handleBreakpointChange);
+else if (typeof mobileQuery.addListener === 'function') mobileQuery.addListener(handleBreakpointChange);
+updateToggleState();
+}
+initializeSidebarNavigation();
 // Global Click Delegation
 document.addEventListener('click', function (e) {
 var navBtn = e.target.closest('[data-nav]');
 if (navBtn) {
 switchView(navBtn.getAttribute('data-nav'));
+if (navBtn.closest('#navSidebar') && window.matchMedia('(max-width: 1023px)').matches) {
+document.body.classList.remove('drawer-open');
+var menuToggle = document.getElementById('sidebarToggle');
+menuToggle.setAttribute('aria-expanded', 'false');
+menuToggle.focus();
+}
 return;
 }
 var rBtn = e.target.closest('.rhythm-btn');

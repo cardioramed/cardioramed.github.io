@@ -94,9 +94,7 @@
       anatomySearch: null,
       infoPanel: null,
       loadingManager: null,
-      isDarkMode: false,
-      retryCount: 0,
-      maxRetries: 3
+      isDarkMode: false
     };
 
     /**
@@ -201,18 +199,16 @@
         'anatomyData',
         'AnatomySearch',
         'SceneManager',
-        'InfoPanel'
+        'InfoPanel',
+        'THREE'
       ];
+      const missingClasses = () => requiredClasses.filter(cls => {
+        if (cls === 'anatomyData') return window.anatomyData === undefined;
+        return window[cls] === undefined;
+      });
 
       while (Date.now() - startTime < maxWait) {
-        const allLoaded = requiredClasses.every(cls => {
-          if (cls === 'anatomyData') {
-            return window.anatomyData !== undefined;
-          }
-          return window[cls] !== undefined;
-        });
-
-        if (allLoaded) {
+        if (missingClasses().length === 0) {
           console.log('✓ All required classes loaded');
           return true;
         }
@@ -220,7 +216,7 @@
         await new Promise(resolve => setTimeout(resolve, 100));
       }
 
-      throw new Error('Required classes failed to load within timeout');
+      throw new Error(`Required components timed out: ${missingClasses().join(', ')}`);
     }
 
     /**
@@ -300,25 +296,10 @@
           console.log('✅ HumanX initialized successfully');
         }, 500);
 
-        app.retryCount = 0;
       } catch (error) {
         console.error('Failed to initialize HumanX:', error);
-        const retryCount = ++app.retryCount;
-        
-        if (retryCount < app.maxRetries) {
-          showError(
-            `Initialization failed. Retrying... (${retryCount}/${app.maxRetries})`,
-            true
-          );
-          setTimeout(() => {
-            window.location.reload();
-          }, 2000);
-        } else {
-          showError(
-            'Failed to initialize HumanX. Please ensure JavaScript is enabled and try refreshing the page.',
-            true
-          );
-        }
+        const reason = error && error.message ? ` ${error.message}.` : '';
+        showError(`HumanX could not initialize.${reason} Check your connection and retry.`, true);
       }
     }
 

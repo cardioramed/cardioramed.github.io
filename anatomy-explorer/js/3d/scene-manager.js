@@ -5,7 +5,9 @@
 
 class SceneManager {
   constructor(containerSelector) {
-    this.container = document.querySelector(containerSelector);
+    this.container = typeof containerSelector === 'string'
+      ? document.querySelector(containerSelector)
+      : containerSelector;
     if (!this.container) throw new Error('Container not found: ' + containerSelector);
 
     this.scene = null;

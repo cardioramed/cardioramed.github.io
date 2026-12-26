@@ -17,17 +17,17 @@ class AnatomyData {
     
     try {
       // Load anatomical structures
-      const structuresResponse = await fetch('./anatomy-explorer/data/structures.json');
+      const structuresResponse = await fetch('./data/structures.json');
       const structuresData = await structuresResponse.json();
       this._registerStructures(structuresData);
 
       // Load disease database
-      const diseasesResponse = await fetch('./anatomy-explorer/data/diseases.json');
+      const diseasesResponse = await fetch('./data/diseases.json');
       const diseasesData = await diseasesResponse.json();
       this._registerDiseases(diseasesData);
 
       // Load relationships
-      const relationsResponse = await fetch('./anatomy-explorer/data/relationships.json');
+      const relationsResponse = await fetch('./data/relationships.json');
       const relationsData = await relationsResponse.json();
       this._buildRelationships(relationsData);
 
