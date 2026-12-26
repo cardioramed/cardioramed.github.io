@@ -726,7 +726,7 @@ Sign Out
       <button type="button" data-nav="qbank" class="nav-tab sidebar-link" title="Q-Bank"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 12h5M8 16h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navQbank">Q-Bank (1–40)</span></button>
       <button type="button" data-nav="courses" class="nav-tab sidebar-link" title="Courses"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 5.5V20M8 7h8M8 11h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sidebar-label" data-i18n="navCourses">Courses</span></button>
       <button type="button" data-nav="flashcards" class="nav-tab sidebar-link" title="3D Flashcards"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h11A2.5 2.5 0 0 1 20.5 7v11A2.5 2.5 0 0 1 18 20.5H7A2.5 2.5 0 0 1 4.5 18V7A2.5 2.5 0 0 1 7 4.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h9M8 13h6M7 3v3M17 3v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sidebar-label" data-i18n="navFlashcards">3D Flashcards</span></button>
-      <button type="button" data-nav="pdfs" class="nav-tab sidebar-link" title="Free Medical Guides"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M8 12h7M8 16h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sidebar-label" data-i18n="navFreePdfs">Free Medical Guides (14)</span></button>
+      <button type="button" data-nav="pdfs" class="nav-tab sidebar-link" title="E Book"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5v4h4M8 12h7M8 16h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sidebar-label" data-i18n="navFreePdfs">E Book</span></button>
     </div>
     <div class="sidebar-group">
       <h2 class="sidebar-heading">Clinical</h2>
@@ -786,7 +786,7 @@ Start Q-Bank • 3-Day Trial
 Search / Build Clinical Case
 </button>
 <button type="button" data-nav="pdfs" data-i18n="ctaFreePdfs" class="px-4 py-3.5 rounded-2xl bg-[#10B981]/15 border border-[#10B981]/35 text-emerald-800 dark:text-[#10B981] font-bold text-xs sm:text-sm hover:bg-[#10B981]/25 cursor-pointer">
-14 Free Medical Guides
+E Book
 </button>
 <button type="button" data-nav="pricing" class="px-4 py-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-300 font-extrabold text-xs sm:text-sm hover:bg-amber-500/25 cursor-pointer">
 ★ <span data-i18n="navPricing">Plans & Pricing ($)</span>
@@ -961,14 +961,6 @@ Search / Build Clinical Case
     style="width: 100%; height: 100vh; border: none; margin: 0; padding: 0;"
     title="HumanX by CardioraMed - Interactive 3D Medical Anatomy and Disease Learning"
   ></iframe>
-  <script>
-    // Load HumanX only when it is first opened, so it initializes in a visible frame.
-    document.addEventListener('click', function (event) {
-      if (!event.target.closest || !event.target.closest('[data-nav="anatomy"]')) return;
-      var frame = document.querySelector('#view-anatomy iframe');
-      if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
-    }, true);
-  </script>
 </section>
 
 <!-- 2. AI MEDICAL Q-BANK -->
@@ -1512,23 +1504,8 @@ Diagnose My Mistake (+20 XP)
 </div>
 </div>
 </section>
-<!-- 6. 14 FREE MEDICAL GUIDES -->
-<section id="view-pdfs" class="view-panel space-y-6">
-<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-<div>
-<span class="font-mono text-xs font-bold text-[#10B981]">100% FREE ($0) FOR ALL STUDENTS</span>
-<h2 class="font-extrabold text-2xl sm:text-3xl mt-1">High-Yield English Medical Guides</h2>
-</div>
-<div id="pdfFilterBar" class="flex flex-wrap gap-1.5 text-xs">
-<button type="button" data-pdf-cat="all" class="pdf-cat px-3 py-2 rounded-xl bg-[#10B981] text-[#050B1A] font-extrabold cursor-pointer">All (14)</button>
-<button type="button" data-pdf-cat="Cardiology" class="pdf-cat px-3 py-2 rounded-xl surface font-bold cursor-pointer">Cardiology</button>
-<button type="button" data-pdf-cat="Internal Medicine" class="pdf-cat px-3 py-2 rounded-xl surface font-bold cursor-pointer">Internal Medicine</button>
-<button type="button" data-pdf-cat="Pharmacology" class="pdf-cat px-3 py-2 rounded-xl surface font-bold cursor-pointer">Pharmacology</button>
-<button type="button" data-pdf-cat="Emergency" class="pdf-cat px-3 py-2 rounded-xl surface font-bold cursor-pointer">Emergency</button>
-</div>
-</div>
-<div id="pdfsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-</section>
+<!-- 6. E BOOK -->
+<section id="view-pdfs" class="view-panel"></section>
 <!-- 7. 3D FLASHCARDS -->
 <section id="view-flashcards" class="view-panel space-y-6">
 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -1803,8 +1780,8 @@ Welcome to <strong>CardioraMed</strong>! Ask any medical question in English, Ar
 <ul class="space-y-2 text-xs sm:text-sm mb-6">
 <li>✓ 3-day full-access trial after sign-in</li>
 <li>✓ No daily free AI or Q-Bank allowance</li>
-<li>✓ 14 Free High-Yield English Medical Guides</li>
-<li>✓ Platform preview and 14 free medical guides</li>
+<li>✓ E Book section</li>
+<li>✓ Platform preview</li>
 </ul>
 </div>
 <button id="pricingFreeButton" type="button" data-nav="qbank" class="w-full py-3 rounded-2xl bg-blue-500/10 font-bold text-xs cursor-pointer">Preview Q-Bank • Start Trial</button>
@@ -2070,7 +2047,7 @@ en: { name: 'English', start: 'Start tour', next: 'Next', back: 'Back', skip: 'S
 { title: '7. Review Clinical Keywords', text: "Search for a condition or choose a suggested topic to review key clues, how the condition works, useful tests and first-line management. You'll also find complications and common exam pitfalls. It's a study resource, so check clinical guidance against current trusted sources.", target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Track weaknesses and review errors', text: "Weakness & Error Review brings together questions you've missed and topics to revisit. Read the quick review, then choose Practice Weakest System to start focused Q-Bank practice. AI Error Explainer can help you spot the clue you missed and understand your reasoning.", target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
 { title: '9. Turn notes into a study pack', text: "In PDF Engine, upload a PDF or text file, paste in your notes, or try a sample lecture. Create a study pack with a high-yield summary, an A–E quiz and flashcards, then switch between the tabs to review each one.", target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '10. Open the free medical guides', text: "Browse the 14 free English-language medical guides, and filter them by subject, such as Cardiology, Internal Medicine, Pharmacology or Emergency Medicine. Open a guide to read it or save it for later.", target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '10. Open E Book', text: 'The E Book section is currently empty.', target: '[data-nav="pdfs"]', view: 'pdfs' },
 { title: '11. Practise with 3D Flashcards', text: "Add a deck or topic, put a question on the front and its answer on the back. Tap a card to reveal the answer, rate how well you remembered it, then use Previous or Next to move through your deck.", target: '[data-nav="flashcards"]', view: 'flashcards' },
 { title: '12. Browse medical courses', text: "Browse Courses by category, then open a course that interests you and work through the available material at your own pace.", target: '[data-nav="courses"]', view: 'courses' },
 { title: '13. Ask the AI Tutor', text: "Ask the AI Tutor a focused study question, or request an explanation or comparison. You can ask follow-up questions, too. AI responses may be incomplete or incorrect, so check important information with trusted references. The tutor isn't a substitute for clinical care.", target: '[data-nav="tutor"]', view: 'tutor' },
@@ -2099,7 +2076,7 @@ es: { name: 'Español', start: 'Iniciar tour', next: 'Siguiente', back: 'Atrás'
 { title: '7. Repasa Clinical Keywords', text: 'Escribe una enfermedad o elige un tema rápido para revisar pistas importantes, fisiopatología, pruebas diagnósticas, manejo de primera línea, complicaciones y trampas frecuentes de examen. Comprueba las decisiones clínicas con guías actuales.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Revisa tus puntos débiles y errores', text: 'Weakness & Error Review resume las preguntas de Q-Bank que fallaste y los temas que conviene repasar. Lee la perla de revisión y pulsa Practice Weakest System para practicar ese sistema en Q-Bank. AI Error Explainer te ayuda a identificar la pista que pasaste por alto y el razonamiento del error.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
 { title: '9. Convierte apuntes en un paquete de estudio', text: 'En PDF Engine, sube un PDF o archivo de texto, pega apuntes o carga una clase de muestra. Genera un paquete con un resumen de alto rendimiento, un cuestionario A–E y tarjetas; cambia de pestaña para revisar cada resultado.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '10. Consulta las guías médicas gratuitas', text: 'Explora las catorce guías médicas gratuitas en inglés y fíltralas por categoría, como Cardiología, Medicina Interna, Farmacología o Urgencias. Abre una guía para leerla o guardarla para estudiar.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '10. Abre E Book', text: 'La sección E Book está vacía actualmente.', target: '[data-nav="pdfs"]', view: 'pdfs' },
 { title: '11. Practica con 3D Flashcards', text: 'Crea una tarjeta con un mazo o tema, una pregunta delante y una respuesta detrás. Pulsa la tarjeta para revelar la respuesta, valora tu recuerdo como Again, Good o Mastered y usa Previous o Next para recorrer el mazo.', target: '[data-nav="flashcards"]', view: 'flashcards' },
 { title: '12. Explora los cursos médicos', text: 'Usa Courses para explorar contenidos médicos estructurados por categoría. Abre el curso que te interese y estudia el material disponible a tu ritmo.', target: '[data-nav="courses"]', view: 'courses' },
 { title: '13. Pregunta al AI Tutor', text: 'En AI Tutor puedes plantear una pregunta concreta de estudio, pedir una explicación o comparación y hacer preguntas de seguimiento. Las respuestas de IA pueden ser incompletas o incorrectas; contrástalas con fuentes fiables y no las uses para sustituir la atención clínica.', target: '[data-nav="tutor"]', view: 'tutor' },
@@ -2116,7 +2093,7 @@ fr: { name: 'Français', start: 'Commencer', next: 'Suivant', back: 'Retour', sk
 { title: '7. Réviser Clinical Keywords', text: 'Saisissez une maladie ou choisissez un sujet rapide pour revoir les indices importants, la physiopathologie, les examens diagnostiques, la prise en charge de première intention, les complications et les pièges d’examen. Vérifiez les décisions cliniques à l’aide de recommandations à jour.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Suivre ses points faibles et ses erreurs', text: 'Weakness & Error Review récapitule les questions Q-Bank manquées et les notions à revoir. Consultez la fiche de révision, puis choisissez Practice Weakest System pour lancer un entraînement ciblé. AI Error Explainer aide à retrouver l’indice oublié et le raisonnement qui explique l’erreur.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
 { title: '9. Transformer des notes en dossier de révision', text: 'Dans PDF Engine, importez un PDF ou un fichier texte, collez des notes ou chargez un exemple de cours. Générez un dossier comprenant un résumé à retenir, un quiz A–E et des cartes, puis passez d’un onglet à l’autre pour tout réviser.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '10. Consulter les guides médicaux gratuits', text: 'Parcourez les quatorze guides médicaux gratuits en anglais et filtrez-les par catégorie, par exemple Cardiologie, Médecine interne, Pharmacologie ou Urgences. Ouvrez un guide pour le lire ou le conserver pour vos révisions.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '10. Ouvrir E Book', text: 'La section E Book est actuellement vide.', target: '[data-nav="pdfs"]', view: 'pdfs' },
 { title: '11. S’entraîner avec 3D Flashcards', text: 'Créez une carte avec un paquet ou un thème, une question au recto et une réponse au verso. Touchez la carte pour révéler la réponse, évaluez votre rappel avec Again, Good ou Mastered, puis utilisez Previous ou Next pour parcourir le paquet.', target: '[data-nav="flashcards"]', view: 'flashcards' },
 { title: '12. Parcourir les cours médicaux', text: 'Utilisez Courses pour découvrir des contenus médicaux structurés par catégorie. Ouvrez le cours qui vous intéresse et suivez les ressources proposées à votre rythme.', target: '[data-nav="courses"]', view: 'courses' },
 { title: '13. Poser une question à AI Tutor', text: 'Dans AI Tutor, posez une question ciblée, demandez une explication ou une comparaison, puis poursuivez avec des questions complémentaires. Les réponses de l’IA peuvent être incomplètes ou erronées : vérifiez les informations importantes dans des sources fiables et ne remplacez jamais un avis clinique par le tuteur.', target: '[data-nav="tutor"]', view: 'tutor' },
@@ -2133,7 +2110,7 @@ de: { name: 'Deutsch', start: 'Tour starten', next: 'Weiter', back: 'Zurück', s
 { title: '7. Clinical Keywords wiederholen', text: 'Geben Sie eine Krankheit ein oder wählen Sie ein Schnellthema, um wichtige Hinweise, Pathophysiologie, diagnostische Tests, Erstlinienbehandlung, Komplikationen und typische Prüfungsfallen zu wiederholen. Prüfen Sie klinische Entscheidungen anhand aktueller Leitlinien.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Schwächen und Fehler überprüfen', text: 'Weakness & Error Review fasst verpasste Q-Bank-Fragen und Themen zum Wiederholen zusammen. Lesen Sie den Merksatz und starten Sie mit Practice Weakest System ein gezieltes Training. AI Error Explainer hilft Ihnen, den übersehenen Hinweis und den Denkfehler hinter einer falschen Antwort zu erkennen.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
 { title: '9. Notizen in ein Lernpaket umwandeln', text: 'Laden Sie in PDF Engine eine PDF- oder Textdatei hoch, fügen Sie Notizen ein oder öffnen Sie eine Beispielvorlesung. Erstellen Sie ein Paket mit einer High-Yield-Zusammenfassung, einem A–E-Quiz und Karteikarten. Wechseln Sie zwischen den Ergebnisreitern, um alles durchzugehen.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '10. Kostenlose medizinische Leitfäden öffnen', text: 'Durchsuchen Sie die vierzehn kostenlosen englischen medizinischen Leitfäden und filtern Sie nach Kategorie, etwa Kardiologie, Innere Medizin, Pharmakologie oder Notfallmedizin. Öffnen Sie einen Leitfaden zum Lesen oder Wiederholen.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '10. E Book öffnen', text: 'Der Bereich E Book ist derzeit leer.', target: '[data-nav="pdfs"]', view: 'pdfs' },
 { title: '11. Mit 3D Flashcards lernen', text: 'Erstellen Sie eine Karte mit Thema oder Stapel, einer Frage auf der Vorderseite und einer Antwort auf der Rückseite. Tippen Sie die Karte an, um die Antwort zu sehen, bewerten Sie Ihre Erinnerung mit Again, Good oder Mastered und blättern Sie mit Previous oder Next weiter.', target: '[data-nav="flashcards"]', view: 'flashcards' },
 { title: '12. Medizinische Kurse durchsehen', text: 'Unter Courses finden Sie strukturierte medizinische Lerninhalte nach Kategorie. Öffnen Sie einen passenden Kurs und bearbeiten Sie die verfügbaren Materialien in Ihrem eigenen Tempo.', target: '[data-nav="courses"]', view: 'courses' },
 { title: '13. Den AI Tutor fragen', text: 'Stellen Sie dem AI Tutor eine gezielte Lernfrage, bitten Sie um eine Erklärung oder einen Vergleich und stellen Sie Rückfragen. KI-Antworten können unvollständig oder falsch sein. Prüfen Sie wichtige Informationen anhand verlässlicher Quellen und nutzen Sie den Tutor nicht als Ersatz für medizinische Betreuung.', target: '[data-nav="tutor"]', view: 'tutor' },
@@ -2150,7 +2127,7 @@ ru: { name: 'Русский', start: 'Начать тур', next: 'Далее', 
 { title: '7. Повторите Clinical Keywords', text: 'Введите заболевание или выберите быструю тему, чтобы повторить важные признаки, патофизиологию, диагностические тесты, первую линию лечения, осложнения и типичные экзаменационные ловушки. Клинические решения сверяйте с актуальными рекомендациями.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Отслеживайте слабые места и ошибки', text: 'Weakness & Error Review показывает пропущенные вопросы Q-Bank и темы для повторения. Прочитайте краткую подсказку и нажмите Practice Weakest System, чтобы потренировать нужную систему. AI Error Explainer помогает найти упущенный признак и понять ход рассуждений при неверном ответе.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
 { title: '9. Создайте учебный набор из конспекта', text: 'В PDF Engine загрузите PDF или текстовый файл, вставьте конспект либо откройте пример лекции. Создайте набор с кратким конспектом, тестом A–E и карточками, затем переключайтесь между вкладками результатов.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '10. Откройте бесплатные медицинские руководства', text: 'Просмотрите четырнадцать бесплатных медицинских руководств на английском языке и отфильтруйте их по разделу: кардиология, внутренняя медицина, фармакология или неотложная помощь. Откройте руководство для чтения и повторения.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '10. Откройте E Book', text: 'Раздел E Book сейчас пуст.', target: '[data-nav="pdfs"]', view: 'pdfs' },
 { title: '11. Учитесь с 3D Flashcards', text: 'Создайте карточку: укажите колоду или тему, вопрос на лицевой стороне и ответ на обратной. Нажмите на карточку, чтобы увидеть ответ, оцените воспоминание как Again, Good или Mastered и переходите кнопками Previous или Next.', target: '[data-nav="flashcards"]', view: 'flashcards' },
 { title: '12. Изучите медицинские курсы', text: 'В разделе Courses просматривайте структурированные медицинские материалы по категориям. Откройте подходящий курс и изучайте доступные материалы в удобном темпе.', target: '[data-nav="courses"]', view: 'courses' },
 { title: '13. Задайте вопрос AI Tutor', text: 'В AI Tutor задайте конкретный учебный вопрос, попросите объяснение или сравнение и задавайте уточняющие вопросы. Ответы ИИ могут быть неполными или неверными: проверяйте важные сведения по надёжным источникам и не заменяйте ими медицинскую помощь.', target: '[data-nav="tutor"]', view: 'tutor' },
@@ -2167,7 +2144,7 @@ tr: { name: 'Türkçe', start: 'Turu başlat', next: 'İleri', back: 'Geri', ski
 { title: '7. Clinical Keywords bölümünü kullanın', text: 'Bir hastalık yazın veya hızlı konu seçin; önemli ipuçlarını, patofizyolojiyi, tanı testlerini, ilk basamak yönetimini, komplikasyonları ve sınav tuzaklarını gözden geçirin. Klinik kararları güncel kaynaklarla doğrulayın.', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. Zayıf alan ve hatalarınızı izleyin', text: 'Weakness & Error Review, kaçırdığınız Q-Bank sorularını ve tekrar etmeniz gereken konuları özetler. Hızlı tekrar notunu okuyup Practice Weakest System ile hedefli soru çözümüne geçin. AI Error Explainer, gözden kaçan ipucunu ve yanlış seçimin arkasındaki düşünceyi anlamanıza yardımcı olur.', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
 { title: '9. Notlardan çalışma paketi oluşturun', text: 'PDF Engine’de PDF veya metin dosyası yükleyin, notları yapıştırın ya da örnek ders açın. Önemli noktaların özeti, A–E testi ve kartlardan oluşan bir paket üretin; sonuçları görmek için sekmeler arasında geçiş yapın.', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '10. Ücretsiz tıp rehberlerini açın', text: 'İngilizce on dört ücretsiz tıp rehberine göz atın ve Kardiyoloji, Dahiliye, Farmakoloji veya Acil gibi kategorilere göre filtreleyin. Okumak ya da tekrar etmek için bir rehber açın.', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '10. E Book bölümünü açın', text: 'E Book bölümü şu anda boş.', target: '[data-nav="pdfs"]', view: 'pdfs' },
 { title: '11. 3D Flashcards ile tekrar yapın', text: 'Bir deste veya konu, ön yüze bir soru ve arka yüze bir yanıt girerek kart oluşturun. Yanıtı görmek için karta dokunun, hatırlamanızı Again, Good veya Mastered olarak değerlendirin ve destede Previous ya da Next ile ilerleyin.', target: '[data-nav="flashcards"]', view: 'flashcards' },
 { title: '12. Tıp kurslarını inceleyin', text: 'Courses bölümünde kategorilere göre düzenlenmiş tıp öğrenme içeriklerini bulun. İlginizi çeken bir kursu açın ve mevcut materyalleri kendi hızınızda takip edin.', target: '[data-nav="courses"]', view: 'courses' },
 { title: '13. AI Tutor’a soru sorun', text: 'AI Tutor’a odaklı bir çalışma sorusu yazın, açıklama veya karşılaştırma isteyin ve takip soruları sorun. AI yanıtları eksik ya da hatalı olabilir; önemli bilgileri güvenilir kaynaklardan doğrulayın ve klinik bakım yerine kullanmayın.', target: '[data-nav="tutor"]', view: 'tutor' },
@@ -2184,7 +2161,7 @@ hi: { name: 'हिन्दी', start: 'टूर शुरू करें', 
 { title: '7. Clinical Keywords दोहराएँ', text: 'किसी बीमारी का नाम लिखें या quick topic चुनें। महत्वपूर्ण clues, pathophysiology, diagnostic tests, first-line management, complications और आम exam traps देखें। क्लिनिकल निर्णयों को वर्तमान और भरोसेमंद दिशानिर्देशों से जाँचें।', target: '[data-nav="clinical-keywords"]', view: 'clinical-keywords' },
 { title: '8. कमजोर विषय और गलतियाँ देखें', text: 'Weakness & Error Review छूटे हुए Q-Bank सवाल और दोहराने योग्य विषय दिखाता है। rapid-review pearl पढ़ें और Practice Weakest System से उस system पर अभ्यास करें। AI Error Explainer छूटा हुआ clue और गलत जवाब के पीछे की सोच समझने में मदद करता है।', target: '[data-nav="weakness-tracker"]', view: 'weakness-tracker' },
 { title: '9. नोट्स से study pack बनाएँ', text: 'PDF Engine में PDF या text file अपलोड करें, नोट्स पेस्ट करें या sample lecture चुनें। High-yield summary, A–E quiz और flashcards वाला pack बनाएँ; हर नतीजे को देखने के लिए tabs बदलें।', target: '[data-nav="pdf-engine"]', view: 'pdf-engine' },
-{ title: '10. मुफ़्त मेडिकल गाइड खोलें', text: 'अंग्रेज़ी की चौदह मुफ़्त medical guides देखें और Cardiology, Internal Medicine, Pharmacology या Emergency जैसी category से filter करें। पढ़ने या दोहराने के लिए कोई गाइड खोलें।', target: '[data-nav="pdfs"]', view: 'pdfs' },
+{ title: '10. E Book खोलें', text: 'E Book अनुभाग अभी खाली है।', target: '[data-nav="pdfs"]', view: 'pdfs' },
 { title: '11. 3D Flashcards से अभ्यास करें', text: 'एक deck या topic, सामने एक सवाल और पीछे उसका जवाब देकर कार्ड बनाएँ। जवाब देखने के लिए कार्ड पर टैप करें, अपनी याददाश्त को Again, Good या Mastered रेट करें और Previous या Next से आगे बढ़ें।', target: '[data-nav="flashcards"]', view: 'flashcards' },
 { title: '12. मेडिकल courses देखें', text: 'Courses में category के अनुसार व्यवस्थित मेडिकल सीखने की सामग्री देखें। अपनी रुचि का course खोलें और उपलब्ध सामग्री अपनी गति से पढ़ें।', target: '[data-nav="courses"]', view: 'courses' },
 { title: '13. AI Tutor से पूछें', text: 'AI Tutor में पढ़ाई से जुड़ा स्पष्ट सवाल पूछें, explanation या comparison माँगें और follow-up सवाल करें। AI के जवाब अधूरे या गलत हो सकते हैं; महत्वपूर्ण जानकारी भरोसेमंद स्रोत से जाँचें और इसे clinical care का विकल्प न बनाएँ।', target: '[data-nav="tutor"]', view: 'tutor' },
@@ -2717,8 +2694,30 @@ function renderPreviewModeNotice() {
 var notice = document.getElementById('previewModeNotice');
 if (notice) notice.classList.toggle('hidden', !window.cardioraAccessLocked || state.view === 'overview' || state.view === 'pricing');
 }
+function requireHumanXAccess() {
+if (!window.currentCardioraUser) {
+var authModal = document.getElementById('authModal');
+var authMessage = document.getElementById('authMessage');
+if (authModal) {
+authModal.classList.remove('hidden');
+authModal.classList.add('flex');
+}
+if (authMessage) {
+authMessage.style.color = '#F59E0B';
+authMessage.textContent = 'Sign in, then start your 3-day free trial or choose a paid plan to access HumanX.';
+}
+return false;
+}
+if (window.cardioraAccessLocked) {
+switchView('pricing');
+showToast('Start your 3-day free trial or choose a paid plan to access HumanX.');
+return false;
+}
+return true;
+}
 function switchView(viewName) {
 if (!document.getElementById('view-' + viewName)) viewName = 'overview';
+if (viewName === 'anatomy' && !requireHumanXAccess()) return false;
 state.view = viewName;
 renderPreviewModeNotice();
 document.querySelectorAll('.view-panel').forEach(function (sec) {
@@ -2730,6 +2729,10 @@ btn.classList.toggle('active', act);
 if (act) btn.setAttribute('aria-current', 'page');
 else btn.removeAttribute('aria-current');
 });
+if (viewName === 'anatomy') {
+var frame = document.querySelector('#view-anatomy iframe');
+if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+}
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function isPreviewAllowedElement(el) {
@@ -2766,105 +2769,105 @@ var I18N = {
                 en: {
                     dir: 'ltr',
                     navOverview: 'Overview', navQbank: 'Q-Bank (1–40)', navPdfEngine: 'PDF Learning Engine',
-                    navCases: 'Clinical Cases', navKeywords: 'Clinical Keywords', navWeakness: 'Weakness & Error Review', navFreePdfs: 'Free Medical Guides (14)',
+                    navCases: 'Clinical Cases', navKeywords: 'Clinical Keywords', navWeakness: 'Weakness & Error Review', navFreePdfs: 'E Book',
                     navFlashcards: '3D Flashcards', navCourses: 'Courses', navTutor: 'AI Tutor',
                     navStudyLab: 'Study Lab', navRefs: 'References', navPricing: 'Pricing ($)',
                     heroBadge: 'CardioraMed • Global Medical Education',
                     heroTitle: 'Learn Smarter. <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Think Clinically.</span> Excel in Medicine.',
                     heroDesc: 'Study smarter with targeted questions, clinical cases, AI tutoring, and lecture-to-quiz tools. Track your progress and turn weak spots into strengths.',
                     trialSignInCta: 'Sign in to start your 3-day free trial',
-                    ctaQbank: 'Start Q-Bank • 3-Day Trial', ctaCases: 'Search / Build Clinical Case', ctaFreePdfs: '14 Free Medical Guides',
+                    ctaQbank: 'Start Q-Bank • 3-Day Trial', ctaCases: 'Search / Build Clinical Case', ctaFreePdfs: 'E Book',
                     serviceNotice: "AI-generated content may contain errors. Subscription access is verified after payment. Read the 14 free English study guides in the Study Engine.",
                 },
                 ar: {
                     dir: 'rtl',
                     navOverview: 'الرئيسية', navQbank: 'بنك الأسئلة (1–40)', navPdfEngine: 'محرك تعلم PDF',
-                    navCases: 'الحالات السريرية', navKeywords: 'الكلمات المفتاحية', navWeakness: 'تحليل الأخطاء', navFreePdfs: 'أدلة طبية مجانية (14)',
+                    navCases: 'الحالات السريرية', navKeywords: 'الكلمات المفتاحية', navWeakness: 'تحليل الأخطاء', navFreePdfs: 'E Book',
                     navFlashcards: 'البطاقات التعليمية', navCourses: 'الكورسات', navTutor: 'المعلم الذكي',
                     navStudyLab: 'مختبر الدراسة', navRefs: 'المراجع', navPricing: 'الباقات ($)',
                     heroBadge: 'CardioraMed • التعليم الطبي العالمي',
                     heroTitle: 'أتقن الطب بوضوح في <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">جميع مراحل تدريبك السريري</span>',
                     heroDesc: 'منصة مصممة لطلاب الطب حول العالم. تدرّب على أسئلة سريرية بمستويات سهل ومتوسط وصعب (من 1 إلى 40 سؤالاً في 14 تخصصاً طبياً) مع شرح مفصل لكل خيار A–E، وحوّل ملفات PDF إلى ملخصات واختبارات.',
                     trialSignInCta: 'سجّل الدخول لبدء تجربتك المجانية لمدة ٣ أيام',
-                    ctaQbank: 'ابدأ بنك الأسئلة', ctaCases: 'ابحث / أنشئ حالة سريرية', ctaFreePdfs: '14 ملف PDF طبي مجاني',
+                    ctaQbank: 'ابدأ بنك الأسئلة', ctaCases: 'ابحث / أنشئ حالة سريرية', ctaFreePdfs: 'E Book',
                     serviceNotice: "ميزات الذكاء الاصطناعي والدفع غير متاحة حاليًا. بنك الأسئلة مجموعة تجريبية ثابتة ومحدودة؛ ملفات PDF الإنجليزية متاحة للتنزيل. ترجمة الواجهة جزئية.",
                 },
                 ru: {
                     dir: 'ltr',
                     navOverview: 'Обзор', navQbank: 'Банк вопросов (1–40)', navPdfEngine: 'Платформа обучения по PDF',
-                    navCases: 'Клинические случаи', navKeywords: 'Ключевые слова', navWeakness: 'Анализ ошибок', navFreePdfs: 'Бесплатные медицинские руководства (14)',
+                    navCases: 'Клинические случаи', navKeywords: 'Ключевые слова', navWeakness: 'Анализ ошибок', navFreePdfs: 'E Book',
                     navFlashcards: '3D Карточки', navCourses: 'Курсы', navTutor: 'ИИ-Репетитор',
                     navStudyLab: 'Лаборатория', navRefs: 'Источники', navPricing: 'Тарифы ($)',
                     heroBadge: 'CardioraMed • Глобальное медицинское образование',
                     heroTitle: 'Осваивайте медицину уверенно на <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">каждом этапе обучения</span>',
                     heroDesc: 'Создано для студентов-медиков по всему миру. Решайте тесты по 14 специальностям (от 1 до 40 вопросов) с разбором вариантов A–E, разбирайте клинические случаи и скачивайте 14 бесплатных PDF-руководств.',
                     trialSignInCta: 'Войдите, чтобы начать бесплатный трёхдневный пробный период',
-                    ctaQbank: 'Начать тесты (5 бесплатно/день)', ctaCases: 'Клинические случаи', ctaFreePdfs: '14 бесплатных PDF',
+                    ctaQbank: 'Начать тесты (5 бесплатно/день)', ctaCases: 'Клинические случаи', ctaFreePdfs: 'E Book',
                     serviceNotice: "Функции ИИ и оплата сейчас недоступны. Банк вопросов — небольшой фиксированный демонстрационный набор; английские PDF доступны для скачивания. Перевод интерфейса частичный.",
                 },
                 es: {
                     dir: 'ltr',
                     navOverview: 'Inicio', navQbank: 'Banco IA (1–40)', navPdfEngine: 'Motor de aprendizaje PDF',
-                    navCases: 'Casos Clínicos', navKeywords: 'Palabras Clave', navWeakness: 'Análisis IA', navFreePdfs: 'Guías médicas gratuitas (14)',
+                    navCases: 'Casos Clínicos', navKeywords: 'Palabras Clave', navWeakness: 'Análisis IA', navFreePdfs: 'E Book',
                     navFlashcards: 'Tarjetas 3D', navCourses: 'Cursos', navTutor: 'Tutor IA',
                     navStudyLab: 'Laboratorio', navRefs: 'Referencias', navPricing: 'Precios ($)',
                     heroBadge: 'CardioraMed • Educación Médica Global',
                     heroTitle: 'Domina la Medicina con Claridad en <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Cada Etapa Clínica</span>',
                     heroDesc: 'Diseñado para estudiantes de medicina en todo el mundo. Practica sesiones de 1 a 40 preguntas en 14 especialidades con explicaciones A–E.',
                     trialSignInCta: 'Inicia sesión para comenzar tu prueba gratuita de 3 días',
-                    ctaQbank: 'Iniciar Banco IA (5 Gratis/Día)', ctaCases: 'Crear Caso Clínico', ctaFreePdfs: '14 PDFs Médicos Gratis',
+                    ctaQbank: 'Iniciar Banco IA (5 Gratis/Día)', ctaCases: 'Crear Caso Clínico', ctaFreePdfs: 'E Book',
                     serviceNotice: "Las funciones de IA y los pagos no están disponibles. El banco es una pequeña demo fija; los PDF en inglés se pueden descargar. La traducción de la interfaz es parcial.",
                 },
                 fr: {
                     dir: 'ltr',
                     navOverview: 'Aperçu', navQbank: 'Banque QCM (1–40)', navPdfEngine: 'Moteur d’apprentissage PDF',
-                    navCases: 'Cas Cliniques', navKeywords: 'Mots-clés Cliniques', navWeakness: 'Erreurs & IA', navFreePdfs: 'Guides médicaux gratuits (14)',
+                    navCases: 'Cas Cliniques', navKeywords: 'Mots-clés Cliniques', navWeakness: 'Erreurs & IA', navFreePdfs: 'E Book',
                     navFlashcards: 'Flashcards 3D', navCourses: 'Cours', navTutor: 'Tuteur IA',
                     navStudyLab: 'Labo Étude', navRefs: 'Références', navPricing: 'Tarifs ($)',
                     heroBadge: 'CardioraMed • Éducation Médicale Mondiale',
                     heroTitle: 'Maîtrisez la Médecine à <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Chaque Étape de Formation</span>',
                     heroDesc: 'Conçu pour les étudiants en médecine du monde entier. Entraînez-vous sur 14 spécialités médicales avec explications détaillées A–E.',
                     trialSignInCta: 'Connectez-vous pour commencer votre essai gratuit de 3 jours',
-                    ctaQbank: 'Lancer QCM IA (5 Gratuits/Jour)', ctaCases: 'Créer un Cas Clinique', ctaFreePdfs: '14 PDF Médicaux Gratuits',
+                    ctaQbank: 'Lancer QCM IA (5 Gratuits/Jour)', ctaCases: 'Créer un Cas Clinique', ctaFreePdfs: 'E Book',
                     serviceNotice: "Les fonctions d’IA et les paiements sont indisponibles. La banque de questions est une petite démo fixe ; les PDF anglais sont téléchargeables. La traduction de l’interface est partielle.",
                 },
                 de: {
                     dir: 'ltr',
                     navOverview: 'Übersicht', navQbank: 'KI-Fragenbank (1–40)', navPdfEngine: 'PDF-Lernplattform',
-                    navCases: 'Klinische Fälle', navKeywords: 'Klinische Keywords', navWeakness: 'Fehler-Analyse', navFreePdfs: 'Kostenlose medizinische Leitfäden (14)',
+                    navCases: 'Klinische Fälle', navKeywords: 'Klinische Keywords', navWeakness: 'Fehler-Analyse', navFreePdfs: 'E Book',
                     navFlashcards: '3D-Lernkarten', navCourses: 'Kurse', navTutor: 'KI-Tutor',
                     navStudyLab: 'Lernlabor', navRefs: 'Referenzen', navPricing: 'Preise ($)',
                     heroBadge: 'CardioraMed • Globale Medizinische Ausbildung',
                     heroTitle: 'Medizin Sicher Beherrschen in <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Jeder Ausbildungsphase</span>',
                     heroDesc: 'Für Medizinstudierende weltweit entwickelt. Üben Sie 1–40 Fragen aus 14 Fachgebieten mit A–E-Erklärungen und klinischen Fallsimulationen.',
                     trialSignInCta: 'Melden Sie sich für Ihre kostenlose 3-tägige Testphase an',
-                    ctaQbank: 'KI-Fragenbank starten', ctaCases: 'Klinischen Fall erstellen', ctaFreePdfs: '14 Kostenlose PDFs',
+                    ctaQbank: 'KI-Fragenbank starten', ctaCases: 'Klinischen Fall erstellen', ctaFreePdfs: 'E Book',
                     serviceNotice: "KI-Funktionen und Zahlungen sind derzeit nicht verfügbar. Der Fragenpool ist eine kleine feste Demo; englische PDFs können heruntergeladen werden. Die Übersetzung der Oberfläche ist teilweise.",
                 },
                 tr: {
                     dir: 'ltr',
                     navOverview: 'Genel Bakış', navQbank: 'YZ Soru Bankası (1–40)', navPdfEngine: 'PDF Öğrenme Motoru',
-                    navCases: 'Klinik Vakalar', navKeywords: 'Klinik Anahtar Kelimeler', navWeakness: 'Hata Analizi', navFreePdfs: 'Ücretsiz Tıbbi Rehberler (14)',
+                    navCases: 'Klinik Vakalar', navKeywords: 'Klinik Anahtar Kelimeler', navWeakness: 'Hata Analizi', navFreePdfs: 'E Book',
                     navFlashcards: '3D Kartlar', navCourses: 'Kurslar', navTutor: 'YZ Eğitmen',
                     navStudyLab: 'Çalışma Labı', navRefs: 'Kaynaklar', navPricing: 'Fiyatlar ($)',
                     heroBadge: 'CardioraMed • Küresel Tıp Eğitimi',
                     heroTitle: 'Tıbbı Eğitiminizin <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">Her Aşamasında Uzmanlaşın</span>',
                     heroDesc: 'Dünya çapındaki tıp öğrencileri için tasarlandı. 14 tıbbi uzmanlık alanında A–E açıklamalı sorular çözün ve klinik vakaları simüle edin.',
                     trialSignInCta: '3 günlük ücretsiz denemenizi başlatmak için giriş yapın',
-                    ctaQbank: 'Soru Bankasını Başlat', ctaCases: 'Klinik Vaka Oluştur', ctaFreePdfs: '14 Ücretsiz Tıbbi PDF',
+                    ctaQbank: 'Soru Bankasını Başlat', ctaCases: 'Klinik Vaka Oluştur', ctaFreePdfs: 'E Book',
                     serviceNotice: "Yapay zekâ özellikleri ve ödemeler şu anda kullanılamıyor. Soru bankası küçük ve sabit bir demo setidir; İngilizce PDF’ler indirilebilir. Arayüz çevirisi kısmen tamamlandı.",
                 },
                 hi: {
                     dir: 'ltr',
                     navOverview: 'अवलोकन', navQbank: 'AI प्रश्न बैंक (1–40)', navPdfEngine: 'PDF लर्निंग इंजन',
-                    navCases: 'क्लिनिकल केस', navKeywords: 'क्लिनिकल कीवर्ड्स', navWeakness: 'त्रुटि विश्लेषण', navFreePdfs: 'मुफ़्त चिकित्सा गाइड (14)',
+                    navCases: 'क्लिनिकल केस', navKeywords: 'क्लिनिकल कीवर्ड्स', navWeakness: 'त्रुटि विश्लेषण', navFreePdfs: 'E Book',
                     navFlashcards: '3D फ्लैशकार्ड', navCourses: 'कोर्स', navTutor: 'AI ट्यूटर',
                     navStudyLab: 'स्टडी लैब', navRefs: 'संदर्भ', navPricing: 'प्लान ($)',
                     heroBadge: 'CardioraMed • वैश्विक चिकित्सा शिक्षा',
                     heroTitle: 'प्रशिक्षण के हर चरण में <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#00D2FF]">चिकित्सा विज्ञान में महारत हासिल करें</span>',
                     heroDesc: 'दुनिया भर के मेडिकल छात्रों के लिए निर्मित। 14 चिकित्सा विशेषज्ञताओं में A–E व्याख्याओं के साथ अभ्यास करें।',
                     trialSignInCta: '3 दिन का मुफ़्त ट्रायल शुरू करने के लिए साइन इन करें',
-                    ctaQbank: 'AI प्रश्न बैंक शुरू करें', ctaCases: 'क्लिनिकल केस बनाएं', ctaFreePdfs: '14 मुफ़्त मेडिकल PDF',
+                    ctaQbank: 'AI प्रश्न बैंक शुरू करें', ctaCases: 'क्लिनिकल केस बनाएं', ctaFreePdfs: 'E Book',
                     serviceNotice: "AI सुविधाएँ और भुगतान अभी उपलब्ध नहीं हैं। प्रश्न बैंक एक छोटा स्थिर डेमो सेट है; अंग्रेज़ी PDF डाउनलोड किए जा सकते हैं। इंटरफ़ेस का अनुवाद आंशिक है.",
                 }
             };
@@ -4704,7 +4707,9 @@ var PDF_GUIDES = [
 ];
 function renderPdfs(cat) {
   var list = PDF_GUIDES.filter(function (p) { return !cat || cat === "all" || p.cat === cat || (cat === "Emergency" && /Emergency|Trauma|Stroke|Sepsis|Toxicology/.test(p.title)); });
-  document.getElementById("pdfsGrid").innerHTML = list.map(function (p) {
+  var grid = document.getElementById("pdfsGrid");
+  if (!grid) return;
+  grid.innerHTML = list.map(function (p) {
     return '<article class="surface surface-hover rounded-3xl p-5 flex flex-col justify-between space-y-4">' +
       '<div class="space-y-2"><div class="flex items-center justify-between font-mono text-[11px]">' +
       '<span class="px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981] font-bold">' + escapeHtml(p.cat) + '</span>' +
