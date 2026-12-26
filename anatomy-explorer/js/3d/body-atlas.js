@@ -141,6 +141,21 @@ class BodyAtlas {
       ? { ...parent, id: part.id, name: part.name,
           definition: `This mesh represents ${part.name}. The following information concerns its broader anatomical structure. ${parent.definition}` }
       : { id: part.id, name: part.name, system, atlasOnly: true };
+    if (['FJ1289', 'FJ1340', 'HRAF0041', 'HRAF0050'].includes(part.id)) {
+      Object.assign(structure, {
+        definition: 'The cornea is the transparent, avascular front surface of the eye. Together with the tear film and lens, it helps focus light.',
+        location: 'The cornea forms the anterior outer surface of the eye and meets the sclera at the limbus.',
+        histology: 'The traditional five layers are epithelium, Bowman layer, stroma, Descemet membrane and endothelium. The non-keratinised stratified squamous epithelium is a barrier. The collagen-rich stroma makes up most of the thickness; endothelial pumps help keep it relatively dehydrated and transparent.',
+        embryology: 'The corneal epithelium develops from surface ectoderm; stromal keratocytes and endothelial cells are derived from neural crest.',
+        bloodSupply: 'The normal central cornea is avascular; the tear film and aqueous humour help supply oxygen and nutrients.',
+        nerveSup: 'Sensory fibres reach the cornea through long ciliary nerves, via the ophthalmic division of the trigeminal nerve. Corneal sensation forms the afferent limb of the blink reflex.',
+        clinical: 'Disruption of the epithelial barrier can predispose to infection and ulceration. Stromal scarring or oedema can reduce transparency and impair vision.',
+        references: [
+          'Sridhar MS. Anatomy of cornea and ocular surface. Indian J Ophthalmol. 2018;66:190–194. doi:10.4103/ijo.IJO_646_17.',
+          'StatPearls. Corneal Reflex. NCBI Bookshelf: https://www.ncbi.nlm.nih.gov/books/NBK534247/.'
+        ]
+      });
+    }
     structure.linkedDiseases = [...new Set([...(structure.linkedDiseases || []),
       ...(window.atlasReading[part.id] || [])])];
     if (system === 'borrowed') structure.provenance = 'Fitted male-derived bone supplement; not this reference individual.';

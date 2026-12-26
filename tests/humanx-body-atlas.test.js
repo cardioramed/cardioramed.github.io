@@ -120,6 +120,26 @@ test('picking a batched triangle selects its corresponding structure', () => {
   assert.equal(atlas.selected.id, 'b');
 });
 
+test('cornea source meshes receive shared detailed anatomy and keep disease links', () => {
+  const elements = new Map();
+  const document = { getElementById(id) {
+    if (!elements.has(id)) elements.set(id, {});
+    return elements.get(id);
+  } };
+  const structures = new Map();
+  const window = {
+    atlasReading: { HRAF0041: ['atlas_disease_corneal_ulcer'] },
+    anatomyData: { structures, getStructure: id => structures.get(id) }
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/body-atlas.js'), 'utf8'), { window, document });
+  const atlas = new window.BodyAtlas({}, {});
+  atlas.registerPart({ id: 'HRAF0041', name: 'Cornea (right)' }, 'sensory');
+  const cornea = structures.get('HRAF0041');
+  assert.match(cornea.histology, /stroma/i);
+  assert.match(cornea.embryology, /neural crest/i);
+  assert.ok(cornea.linkedDiseases.includes('atlas_disease_corneal_ulcer'));
+});
+
 test('touch tap selects without a synthetic click, but a drag does not', () => {
   const window = {};
   const source = fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/scene-manager.js'), 'utf8');

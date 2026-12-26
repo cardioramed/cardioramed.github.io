@@ -53,7 +53,7 @@ Neither reference is a substitute for clinical or surgical guidance.
 ## Disease catalog
 
 The local catalog contains a small, manually mapped set of conditions and
-MedlinePlus references. Four have brief source-based in-app profiles; the
+MedlinePlus references. Four have source-based in-app profiles; the
 others provide reference links only. It does not cover every structure or
 condition, and is not independently clinically reviewed. An absent mapping
 must not be interpreted as evidence that a condition cannot involve a structure.
@@ -61,3 +61,6 @@ Profiles are loaded on demand from `data/atlas-disease-profiles.json`; source
 and structure mappings are in `js/core/atlas-reading.js`. Educational material
 is not medical advice. Source links are to the U.S. National Library of
 Medicine's MedlinePlus; descriptions are short original summaries.
+The meningitis profile also cites the 2025 WHO meningitis guideline and the
+CDC. The cornea's anatomy text cites an anatomical review and NCBI Bookshelf.
+These entries are not a substitute for clinical review or current local guidance.

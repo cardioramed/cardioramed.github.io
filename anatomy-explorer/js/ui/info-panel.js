@@ -49,6 +49,7 @@ class InfoPanel {
             <p>${this._escape(structure.histology)}</p>
           </section>
           ` : ''}
+          ${structure.embryology ? `<section class="panel-section"><h3 class="section-title">Embryology</h3><p>${this._escape(structure.embryology)}</p></section>` : ''}
 
           <!-- Vascular Supply -->
           ${structure.bloodSupply || structure.venousDrainage ? `
@@ -156,7 +157,7 @@ class InfoPanel {
         </div>
 
         <div class="panel-content">
-          <section class="panel-section"><p>Educational use only, not medical advice. ${disease.atlasCatalog ? `This ${disease.hasAtlasProfile ? 'brief, source-based profile is not comprehensive or independently clinically reviewed' : 'catalog entry has no in-app clinical profile yet'}.` : 'This legacy profile is not independently clinically reviewed and may be incomplete or outdated.'} Consult the source and current clinical guidance.</p></section>
+          <section class="panel-section"><p>Educational use only, not medical advice. ${disease.atlasCatalog ? `This ${disease.hasAtlasProfile ? 'source-based profile is not comprehensive or independently clinically reviewed' : 'catalog entry has no in-app clinical profile yet'}.` : 'This legacy profile is not independently clinically reviewed and may be incomplete or outdated.'} Consult the source and current clinical guidance.</p></section>
           <!-- Overview -->
           ${disease.overview ? `
           <section class="panel-section">
