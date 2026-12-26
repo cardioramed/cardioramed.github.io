@@ -106,3 +106,48 @@ test('a selected structure opens a detailed disease profile and can be restored'
   assert.equal(panel.currentDisease, null);
   assert.match(element.innerHTML, /Kidney cortex/);
 });
+
+test('female pelvic anatomy and newly detailed conditions remain connected to their source meshes', async () => {
+  const window = catalog();
+  const structures = new Map();
+  const diseases = new Map(window.atlasDiseaseCatalog.map(topic => [topic.id, topic]));
+  window.anatomyData = {
+    structures,
+    getStructure: id => structures.get(id),
+    getDisease: id => diseases.get(id)
+  };
+  const elements = new Map();
+  const panelElement = { innerHTML: '', style: {}, classList: { add() {}, remove() {} } };
+  const document = {
+    getElementById(id) {
+      if (!elements.has(id)) elements.set(id, {});
+      return elements.get(id);
+    },
+    querySelector: () => panelElement,
+    createElement: () => ({ set textContent(value) { this.innerHTML = value; }, innerHTML: '' })
+  };
+  const profiles = JSON.parse(read('data/atlas-disease-profiles.json'));
+  vm.runInNewContext(read('js/3d/body-atlas.js'), { window, document });
+  vm.runInNewContext(read('js/ui/info-panel.js'), {
+    window, document, fetch: async () => ({ ok: true, json: async () => profiles }), console
+  });
+  const atlas = new window.BodyAtlas({}, {});
+  const panel = new window.InfoPanel('#infoPanel');
+  for (const [id, name, system, disease, expected] of [
+    ['HRAF0432', 'Left ovary', 'reproductive', 'atlas_disease_endometriosis', /normal examination or ultrasound does not rule out/i],
+    ['HRAF0494', 'Body of pancreas', 'endocrine', 'atlas_disease_diabetes', /insulin/i],
+    ['HRAF0911', 'Femur (right)', 'skeletal', 'atlas_disease_osteoporosis', /DXA/]
+  ]) {
+    atlas.registerPart({ id, name }, system);
+    assert.ok(structures.get(id).linkedDiseases.includes(disease));
+    panel.displayStructure(id);
+    await panel.displayDisease(disease);
+    assert.match(panelElement.innerHTML, expected);
+    assert.ok(panelElement.innerHTML.includes(`Back to ${name}`));
+    panel.displayStructure(id);
+    assert.equal(panel.currentDisease, null);
+  }
+  assert.match(structures.get('HRAF0432').histology, /follicles/i);
+  atlas.registerPart({ id: 'HRAF0435', name: 'Body of uterus' }, 'reproductive');
+  assert.match(structures.get('HRAF0435').embryology, /paramesonephric/i);
+});

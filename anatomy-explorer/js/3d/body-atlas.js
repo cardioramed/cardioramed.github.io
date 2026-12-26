@@ -156,6 +156,37 @@ class BodyAtlas {
         ]
       });
     }
+    if (['HRAF0435', 'HRAF0436', 'HRAF0439', 'HRAF0440'].includes(part.id)) {
+      Object.assign(structure, {
+        definition: `This mesh represents ${part.name}; the following description concerns the uterus as a whole.`,
+        location: 'The uterus lies in the pelvis, posterior to the bladder and anterior to the rectum. Its parts include the fundus, body, isthmus and cervix.',
+        relations: 'The uterine tubes connect near the fundus. The cervix extends toward the vagina. Uterine position varies between individuals.',
+        histology: 'The uterine wall has an inner endometrium, a middle smooth-muscle myometrium and an outer perimetrium. The functional endometrium changes through the menstrual cycle; the basal layer contributes to its regeneration.',
+        embryology: 'The uterus develops from the fused paramesonephric (Müllerian) ducts. Developmental differences can lead to congenital uterine variants.',
+        bloodSupply: 'The uterine arteries, usually branches of the internal iliac arteries, are the principal supply. They have connections with ovarian arteries.',
+        functions: 'The uterus responds to reproductive hormones, supports pregnancy and contracts during labour.',
+        clinical: 'Uterine anatomy is relevant to abnormal bleeding, fibroids, adenomyosis, pregnancy and pelvic surgery.',
+        references: [
+          'StatPearls. Anatomy, Abdomen and Pelvis: Uterus. NCBI Bookshelf: https://www.ncbi.nlm.nih.gov/books/NBK470297/.',
+          'StatPearls. Embryology, Uterus. NCBI Bookshelf: https://www.ncbi.nlm.nih.gov/books/NBK547748/.'
+        ]
+      });
+    }
+    if (['HRAF0432', 'HRAF0433'].includes(part.id)) {
+      Object.assign(structure, {
+        definition: `This mesh represents ${part.name}; the following description concerns ovarian anatomy in general.`,
+        location: 'The ovaries are paired pelvic organs situated near the lateral walls of the pelvis and adjacent to the uterine tubes.',
+        histology: 'The ovary contains follicles at different developmental stages, with oocytes and supporting cells in the ovarian cortex.',
+        bloodSupply: 'The ovarian arteries normally arise from the abdominal aorta and travel to the ovaries in the suspensory ligaments.',
+        functions: 'The ovaries support oocyte development and ovulation and produce hormones including oestrogens and progesterone.',
+        clinical: 'Ovarian endometriomas, cysts and torsion are among the conditions involving ovarian anatomy. Their evaluation depends on symptoms, examination and appropriate investigations.',
+        references: [
+          'StatPearls. Anatomy, Abdomen and Pelvis, Ovary. NCBI Bookshelf: https://www.ncbi.nlm.nih.gov/books/NBK545187/.',
+          'StatPearls. Anatomy, Abdomen and Pelvis: Arteries and Veins. NCBI Bookshelf: https://www.ncbi.nlm.nih.gov/books/NBK560486/.',
+          'U.S. National Library of Medicine. MedlinePlus: Ovarian Diseases. https://medlineplus.gov/ovariandiseases.html.'
+        ]
+      });
+    }
     structure.linkedDiseases = [...new Set([...(structure.linkedDiseases || []),
       ...(window.atlasReading[part.id] || [])])];
     if (system === 'borrowed') structure.provenance = 'Fitted male-derived bone supplement; not this reference individual.';

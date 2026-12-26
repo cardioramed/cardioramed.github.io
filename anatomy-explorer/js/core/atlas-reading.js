@@ -69,7 +69,8 @@
     'Fungal keratitis': ['Special senses', 'Cornea', 'Ophthalmology'],
     'Corneal dystrophies': ['Special senses', 'Cornea', 'Ophthalmology']
   };
-  const profiles = new Set(['Asthma', 'Chronic kidney disease', 'Meningitis', 'Corneal ulcer']);
+  const profiles = new Set(['Asthma', 'Chronic kidney disease', 'Meningitis', 'Corneal ulcer',
+    'Endometriosis', 'Diabetes', 'Osteoporosis']);
   const reading = {};
   window.atlasDiseaseCatalog = topics.map(({ title, url, ids }) => {
     const [system, organ, specialty] = classification[title];
