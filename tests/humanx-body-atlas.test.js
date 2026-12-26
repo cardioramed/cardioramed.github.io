@@ -140,6 +140,57 @@ test('cornea source meshes receive shared detailed anatomy and keep disease link
   assert.ok(cornea.linkedDiseases.includes('atlas_disease_corneal_ulcer'));
 });
 
+test('female overview reshapes a copy and system views restore the reference geometry', () => {
+  const window = {};
+  const document = { getElementById: () => ({}) };
+  const THREE = { MathUtils: { smoothstep(value, min, max) {
+    const t = Math.max(0, Math.min(1, (value - min) / (max - min)));
+    return t * t * (3 - 2 * t);
+  } } };
+  const source = fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/body-atlas.js'), 'utf8');
+  vm.runInNewContext(source, { window, document, THREE });
+  const points = [[0.12, 0.99, 0.07], [0.3, 0.99, 0.07], [0.03, 1.65, 0]];
+  const original = {
+    clone() {
+      const copy = points.map(point => [...point]);
+      return {
+        attributes: { position: {
+          count: copy.length,
+          getX: i => copy[i][0], getY: i => copy[i][1], getZ: i => copy[i][2],
+          setXYZ: (i, x, y, z) => { copy[i] = [x, y, z]; }
+        } },
+        points: copy, computeVertexNormals() {}, computeBoundingBox() {}, computeBoundingSphere() {}
+      };
+    }
+  };
+  const overview = window.BodyAtlas.makeFemaleOverview(original);
+  assert.ok(overview.points[0][0] < points[0][0]);
+  assert.ok(overview.points[0][2] < points[0][2]);
+  assert.deepEqual(overview.points[1], points[1]);
+  assert.ok(Math.abs(overview.points[2][0] - points[2][0]) < 1e-8);
+  assert.deepEqual(points[0], [0.12, 0.99, 0.07]);
+
+  const mesh = { isMesh: true, geometry: original,
+    userData: { parts: [], referenceGeometry: original, overviewGeometry: overview }, material: {} };
+  const group = { traverse: callback => callback(mesh) };
+  const atlas = new window.BodyAtlas({ invalidate() {} }, {});
+  atlas.groups.set('surface', group);
+  atlas.surfaceSystem = 'surface';
+  atlas.contextInput = { value: 'transparent' };
+  atlas.keys = ['surface'];
+  atlas.current = 'body';
+  atlas.applyVisibility();
+  assert.equal(mesh.geometry, overview);
+  atlas.keys = ['reproductive'];
+  atlas.current = 'reproductive';
+  atlas.applyVisibility();
+  assert.equal(mesh.geometry, original);
+  atlas.keys = ['surface'];
+  atlas.current = 'body';
+  atlas.applyVisibility();
+  assert.equal(mesh.geometry, overview);
+});
+
 test('touch tap selects without a synthetic click, but a drag does not', () => {
   const window = {};
   const source = fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/scene-manager.js'), 'utf8');

@@ -56,7 +56,7 @@ class BodyAtlas {
       document.getElementById('atlasBorrowedLabel').hidden = false;
       document.getElementById('atlasDonorLabel').hidden = false;
       document.getElementById('atlasDisclaimer').textContent =
-        'Adult female reference: selected organs, partial skeleton and muscles. The endocrine view includes pineal body, pancreas and ovaries; thyroid, adrenals and pituitary are unavailable. Donor bones and muscles are optional supplements. Disease coverage is limited. Educational use only; not medical advice.';
+        'Adult female reference: the complete-body surface is cosmetically reshaped, not an anatomical reference. System views use the original surface and selected organs, partial skeleton and muscles. The endocrine view includes pineal body, pancreas and ovaries; thyroid, adrenals and pituitary are unavailable. Donor bones and muscles are optional supplements. Disease coverage is limited. Educational use only; not medical advice.';
       document.getElementById('atlasCredit').innerHTML =
         'Human Reference Atlas / HuBMAP, Browne &amp; Schlehlein; supplements: DBCLS and Andreassen et al. ' +
         '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · ' +
@@ -82,6 +82,10 @@ class BodyAtlas {
         group.traverse(mesh => {
           if (mesh.isMesh) {
             mesh.userData.parts = [];
+            if (this.reference === 'female' && system === 'surface') {
+              mesh.userData.referenceGeometry = mesh.geometry;
+              mesh.userData.overviewGeometry = BodyAtlas.makeFemaleOverview(mesh.geometry);
+            }
             batches.set(mesh.name, mesh);
           }
         });
@@ -106,6 +110,26 @@ class BodyAtlas {
     this.pending.set(system, promise);
     promise.finally(() => this.pending.delete(system)).catch(() => {});
     return promise;
+  }
+
+  static makeFemaleOverview(reference) {
+    const geometry = reference.clone();
+    const positions = geometry.attributes.position;
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i);
+      const y = positions.getY(i);
+      const z = positions.getZ(i);
+      const waist = Math.exp(-Math.pow((y - 0.99) / 0.15, 2));
+      const torso = 1 - THREE.MathUtils.smoothstep(Math.abs(x), 0.16, 0.23);
+      const amount = waist * torso;
+      positions.setXYZ(i, x * (1 - 0.16 * amount), y,
+        z - Math.max(0, z + 0.08) * 0.30 * amount);
+    }
+    positions.needsUpdate = true;
+    geometry.computeVertexNormals();
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
+    return geometry;
   }
 
   registerPart(part, system) {
@@ -282,6 +306,10 @@ class BodyAtlas {
       group.visible = this.keys.includes(key) || context;
       group.traverse(mesh => {
         if (!mesh.isMesh || !mesh.userData.parts) return;
+        if (mesh.userData.overviewGeometry) {
+          mesh.geometry = this.current === 'body'
+            ? mesh.userData.overviewGeometry : mesh.userData.referenceGeometry;
+        }
         mesh.visible = !this.isolated;
         mesh.material.transparent = context;
         mesh.material.opacity = context ? 0.12 : 1;

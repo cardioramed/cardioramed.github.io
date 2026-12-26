@@ -33,6 +33,12 @@ meshes simplified, and normals quantized in that source. Here meshes are
 regrouped into batches, colored, and converted to GLB.
 Rebuild with `tools/build-body-atlas.py MODEL_DIRECTORY female` and numpy.
 
+The complete-body overview applies a cosmetic waist and abdomen deformation
+to a copy of the female skin at runtime. It is not a validated anatomical
+model and does not represent the donor's original body shape. All system views,
+including the transparent body context, use the unmodified reference skin and
+internal structures.
+
 This reference contains selected organs, not a complete body. Its skeleton
 and musculature are partial. Its endocrine view reuses the source's pineal
 body, pancreas and ovaries from their original system groups; thyroid,
