@@ -216,6 +216,22 @@
   height: 100%;
 }
 
+/* Stop iPad/mobile browsers from scrolling the page while the model is dragged */
+.humanx-viewer canvas {
+  display: block;
+  touch-action: none;
+}
+
+.humanx-credit {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.5rem;
+  z-index: 2;
+  font-size: 0.7rem;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
 /* Loading Overlay */
 .loading-overlay {
   position: absolute;

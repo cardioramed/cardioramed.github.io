@@ -31,15 +31,8 @@ class SceneManager {
     if (this.isInitialized) return;
 
     try {
-      // Ensure container has dimensions
-      if (!this.container.clientWidth || !this.container.clientHeight) {
-        // Container might not be visible or rendered yet
-        await new Promise(resolve => setTimeout(resolve, 100));
-      }
-
-      if (!this.container.clientWidth || !this.container.clientHeight) {
-        throw new Error(`Container has invalid dimensions: ${this.container.clientWidth}x${this.container.clientHeight}`);
-      }
+      // The viewer can start inside a hidden tab (0x0). Wait for real layout instead of failing.
+      await this._waitForLayout();
 
       // Clear any existing canvas or renderer
       const existingCanvas = this.container.querySelector('canvas');
@@ -75,11 +68,19 @@ class SceneManager {
         powerPreference: 'high-performance'
       });
       this.renderer.setSize(width, height);
-      this.renderer.setPixelRatio(window.devicePixelRatio);
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       this.renderer.shadowMap.enabled = true;
-      this.renderer.shadowMap.type = THREE.PCFShadowShadowMap;
-      this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+      this.renderer.shadowMap.type = THREE.PCFShadowMap;
+      this.renderer.outputEncoding = THREE.sRGBEncoding; // Three.js r128 API
       this.container.appendChild(this.renderer.domElement);
+
+      this.renderer.domElement.addEventListener('webglcontextlost', (event) => {
+        event.preventDefault();
+        this.isInitialized = false;
+        this.container.dispatchEvent(new CustomEvent('humanx-scene-error', {
+          detail: 'The 3D graphics context was lost.'
+        }));
+      });
       
       console.log('WebGL renderer created successfully');
 
@@ -92,8 +93,9 @@ class SceneManager {
       // Set up interaction
       this._setupInteraction();
 
-      // Handle window resize
-      window.addEventListener('resize', () => this._onWindowResize());
+      // Track container size changes (window resize, orientation change, panel show/hide)
+      this._resizeObserver = new ResizeObserver(() => this._onWindowResize());
+      this._resizeObserver.observe(this.container);
 
       // Monitor theme changes from parent window
       this._monitorThemeChanges();
@@ -107,6 +109,19 @@ class SceneManager {
       console.error('SceneManager initialization failed:', error);
       throw error;
     }
+  }
+
+  _waitForLayout() {
+    if (this.container.clientWidth && this.container.clientHeight) return Promise.resolve();
+    return new Promise(resolve => {
+      const observer = new ResizeObserver(() => {
+        if (this.container.clientWidth && this.container.clientHeight) {
+          observer.disconnect();
+          resolve();
+        }
+      });
+      observer.observe(this.container);
+    });
   }
 
   _detectTheme() {
@@ -353,7 +368,18 @@ class SceneManager {
   }
 
   _setupInteraction() {
+    // A drag rotates the model; releasing it should not also select a structure.
+    let pressPoint = null;
+    this.container.addEventListener('mousedown', (e) => {
+      pressPoint = { x: e.clientX, y: e.clientY };
+    });
+    this.container.addEventListener('touchstart', (e) => {
+      pressPoint = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+
     this.container.addEventListener('click', (event) => {
+      if (pressPoint && Math.hypot(event.clientX - pressPoint.x, event.clientY - pressPoint.y) > 6) return;
+
       const rect = this.renderer.domElement.getBoundingClientRect();
       this.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       this.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
@@ -417,6 +443,7 @@ class SceneManager {
   _onWindowResize() {
     const width = this.container.clientWidth;
     const height = this.container.clientHeight;
+    if (!width || !height) return;
 
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
@@ -431,51 +458,53 @@ class SceneManager {
   }
 
   /**
-   * Load a 3D model (GLTF/GLB format) with error handling
+   * Load a GLB whose meshes are named by structure ID (see tools/build-cardiac-model.py).
+   * Each named mesh becomes one selectable structure, scaled to fit the view.
    */
-  async loadModel(modelPath, structureData) {
-    try {
-      const loader = new THREE.GLTFLoader();
-      
-      return new Promise((resolve, reject) => {
-        loader.load(
-          modelPath,
-          (gltf) => {
-            const model = gltf.scene;
-            
-            // Tag all meshes with structure data
-            model.traverse((node) => {
-              if (node.isMesh) {
-                node.userData.structureId = structureData.id;
-                node.userData.structureName = structureData.name;
-                
-                // Enable shadows
-                node.castShadow = true;
-                node.receiveShadow = true;
-              }
-            });
+  loadStructureModel(url, { onProgress } = {}) {
+    return new Promise((resolve, reject) => {
+      new THREE.GLTFLoader().load(
+        url,
+        (gltf) => {
+          const root = gltf.scene;
+          root.updateMatrixWorld(true);
 
-            this.scene.add(model);
-            this.models.set(structureData.id, model);
-
-            console.log(`✓ Loaded model: ${structureData.name}`);
-            resolve(model);
-          },
-          (progress) => {
-            const percent = (progress.loaded / progress.total * 100).toFixed(0);
-            console.log(`Loading ${structureData.id}: ${percent}%`);
-          },
-          (error) => {
-            const errorMsg = `Failed to load model: ${modelPath} - ${error.message || error}`;
-            console.error(errorMsg);
-            reject(new Error(errorMsg));
+          const box = new THREE.Box3().setFromObject(root);
+          if (box.isEmpty()) {
+            reject(new Error(`Model contains no geometry: ${url}`));
+            return;
           }
-        );
-      });
-    } catch (error) {
-      console.error('Model loading error:', error);
-      throw error;
-    }
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const scale = 4 / Math.max(size.x, size.y, size.z);
+          root.scale.setScalar(scale);
+          root.position.copy(center).multiplyScalar(-scale);
+          root.updateMatrixWorld(true);
+
+          let count = 0;
+          root.traverse((node) => {
+            if (!node.isMesh || !node.name.startsWith('structure_')) return;
+            node.userData.structureId = node.name;
+            node.castShadow = false;
+            node.receiveShadow = false;
+            this.models.set(node.name, node);
+            count++;
+          });
+
+          this.scene.add(root);
+          this.modelRoot = root;
+          console.log(`✓ Loaded ${count} selectable structures`);
+          resolve(count);
+        },
+        (event) => {
+          if (onProgress && event.total) onProgress(event.loaded / event.total);
+        },
+        (error) => {
+          const detail = error && error.message ? ` ${error.message}` : ' Check your connection.';
+          reject(new Error(`Could not download the 3D model (${url}).${detail}`));
+        }
+      );
+    });
   }
 
   /**
@@ -496,14 +525,16 @@ class SceneManager {
    * Reset camera to default view
    */
   resetCamera() {
-    this.camera.position.set(0, 0, 25);
+    this.camera.position.set(0, 0, this.defaultCameraZ || 25);
     this.camera.lookAt(0, 0, 0);
   }
+
 
   /**
    * Fit camera to view all objects
    */
   fitCameraToView() {
+    this.scene.updateMatrixWorld(true);
     const box = new THREE.Box3();
     
     this.models.forEach(model => {
@@ -522,6 +553,7 @@ class SceneManager {
 
     cameraZ *= 1.5; // Add padding
 
+    this.defaultCameraZ = cameraZ;
     this.camera.position.z = cameraZ;
     this.camera.lookAt(0, 0, 0);
   }

@@ -67,6 +67,7 @@
 
         <!-- 3D Canvas Container -->
         <canvas id="humanxCanvas"></canvas>
+        <p class="humanx-credit">3D anatomy: BodyParts3D © Life Science Database Archive, CC BY 4.0</p>
       </div>
 
       <!-- Info Panel -->
@@ -75,8 +76,8 @@
   </div>
 
   <!-- Load Three.js Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@r128/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/GLTFLoader.js"></script>
 
   <!-- Load Core Modules -->
   <script src="./js/core/loading-manager.js"></script>
@@ -88,6 +89,7 @@
   <!-- Main Application -->
   <script>
     // Global app state
+    const MODEL_URL = './models/heart-cardiac.glb';
     const app = {
       sceneManager: null,
       anatomyData: null,
@@ -239,7 +241,10 @@
 
         // Initialize data layer
         app.loadingManager.startLoading('Loading anatomical database...');
-        app.loadingManager.on('progress', (data) => updateLoadingProgress(data.progress));
+        app.loadingManager.on('progress', (data) => {
+          updateLoadingProgress(data.progress);
+          document.getElementById('loadingText').textContent = data.task;
+        });
 
         await window.anatomyData.initialize();
         app.loadingManager.updateProgress(30, 'Building search index...');
@@ -257,7 +262,10 @@
         const scene = new window.SceneManager(sceneContainer);
         await scene.initialize();
         app.sceneManager = scene;
-        app.loadingManager.updateProgress(70, 'Loading anatomical models...');
+        sceneContainer.addEventListener('humanx-scene-error', (event) => {
+          showError(`${event.detail} Retry to reload the 3D viewer.`, true);
+        });
+        app.loadingManager.updateProgress(70, 'Downloading anatomical model...');
         console.log('✓ 3D scene initialized');
 
         // Initialize info panel
@@ -304,56 +312,18 @@
     }
 
     /**
-     * Load initial models with proper rendering
+     * Download the cardiac model (retrying on network errors) and make its structures selectable
      */
     async function loadInitialModels() {
-      try {
-        // Create heart (primary structure)
-        const heartGeometry = new THREE.IcosahedronGeometry(2, 4);
-        const heartMaterial = new THREE.MeshStandardMaterial({
-          color: 0xFF4D6D,
-          metalness: 0.3,
-          roughness: 0.7
-        });
-        const heart = new THREE.Mesh(heartGeometry, heartMaterial);
-        heart.userData.structureId = 'structure_heart';
-        heart.userData.structureName = 'Heart';
-        heart.castShadow = true;
-        heart.receiveShadow = true;
-        
-        app.sceneManager.scene.add(heart);
-        app.sceneManager.models.set('structure_heart', heart);
-
-        // Create coronary arteries
-        const arteries = [
-          { id: 'structure_lad', name: 'Left Anterior Descending Artery', color: 0xFF6B35, pos: [1.5, -1, 0], rot: Math.PI / 2.5 },
-          { id: 'structure_lcx', name: 'Left Circumflex Artery', color: 0xFFA500, pos: [-1.2, -0.5, 0.5], rot: -Math.PI / 3 },
-          { id: 'structure_rca', name: 'Right Coronary Artery', color: 0xFFD700, pos: [-0.5, -1.5, -1], rot: -Math.PI / 2.2 }
-        ];
-
-        arteries.forEach((artery, idx) => {
-          const geo = new THREE.CylinderGeometry(0.15 - idx * 0.05, 0.15 - idx * 0.05, 1.8 - idx * 0.2, 16);
-          const mat = new THREE.MeshStandardMaterial({ color: artery.color, metalness: 0.4, roughness: 0.6 });
-          const mesh = new THREE.Mesh(geo, mat);
-          mesh.position.set(...artery.pos);
-          mesh.rotation.z = artery.rot;
-          mesh.userData.structureId = artery.id;
-          mesh.userData.structureName = artery.name;
-          mesh.castShadow = true;
-          mesh.receiveShadow = true;
-          
-          app.sceneManager.scene.add(mesh);
-          app.sceneManager.models.set(artery.id, mesh);
-        });
-
-        // Fit camera to view
-        app.sceneManager.fitCameraToView();
-
-        console.log('✓ Initial models loaded (placeholder geometry)');
-      } catch (error) {
-        console.error('Failed to load initial models:', error);
-        throw error;
-      }
+      const count = await app.loadingManager.retryWithBackoff(
+        () => app.sceneManager.loadStructureModel(MODEL_URL, {
+          onProgress: (fraction) => updateLoadingProgress(70 + fraction * 20)
+        }),
+        3,
+        800
+      );
+      app.sceneManager.fitCameraToView();
+      console.log(`✓ Anatomical model ready (${count} structures)`);
     }
 
     /**

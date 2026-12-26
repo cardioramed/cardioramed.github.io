@@ -954,10 +954,18 @@ Search / Build Clinical Case
 <!-- HUMANX -->
 <section id="view-anatomy" class="view-panel">
   <iframe 
-    src="./anatomy-explorer/index.html"
+    data-src="./anatomy-explorer/index.html"
     style="width: 100%; height: 100vh; border: none; margin: 0; padding: 0;"
     title="HumanX by CardioraMed - Interactive 3D Medical Anatomy and Disease Learning"
   ></iframe>
+  <script>
+    // Load HumanX only when it is first opened, so it initializes in a visible frame.
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest || !event.target.closest('[data-nav="anatomy"]')) return;
+      var frame = document.querySelector('#view-anatomy iframe');
+      if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+    }, true);
+  </script>
 </section>
 
 <!-- 2. AI MEDICAL Q-BANK -->
