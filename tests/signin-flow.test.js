@@ -15,6 +15,7 @@ const user = { uid: 'user1', emailVerified: true, providerData: [] };
 let modalClosed = 0;
 let loadAccount;
 let onAuth;
+let recoveredProgressSyncs = 0;
 let sendVerification = async () => {};
 let signoutCount = 0;
 const context = {
@@ -51,6 +52,7 @@ const context = {
   reload: async () => {},
   signOut: async () => { signoutCount++; context.auth.currentUser = null; },
   loadAccountProgress: (...args) => loadAccount(...args),
+  syncProgressToFirestoreNow: async () => { recoveredProgressSyncs++; },
   watchSubscriptionDocument: () => {},
   checkPaidAccessInFirestore: async () => {},
   formatFirebaseError: (error) => error.message,
@@ -81,13 +83,14 @@ async function main() {
 
   context.auth.currentUser = user;
   context.window.currentCardioraUser = user;
-  loadAccount = async () => ({ progress: null });
+  loadAccount = async () => ({ progress: null, recoveredLocalProgress: true });
   user.emailVerified = false;
   context.reload = async () => { user.emailVerified = true; };
   await handlers.email({ preventDefault() {} });
   assert.equal(modalClosed, 1, 'freshly verified email sign-in completes account setup');
   assert.equal(context.previewSignInBtn.classList.hidden, true, 'the overview sign-in prompt hides after sign-in');
   assert.equal(context.emailSubmitBtn.disabled, false);
+  assert.equal(recoveredProgressSyncs, 1, 'a recovered local snapshot is synced back to the account');
 
   context.auth.currentUser = user;
   context.setSignUp(true);

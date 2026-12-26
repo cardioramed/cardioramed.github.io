@@ -57,6 +57,7 @@ const elements = {
 };
 const context = {
   state: { activeBlock: null },
+  window: { syncCardioraProgressNow() {} },
   document: { getElementById: (id) => elements[id] },
   scheduleCloudSync() {},
 };

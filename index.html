@@ -3659,6 +3659,7 @@ state.score = 0;
 state.attempted = 0;
 renderQuestion();
 scheduleCloudSync();
+if (typeof window.syncCardioraProgressNow === 'function') window.syncCardioraProgressNow();
 }
 function resumeSavedBlock(blockId) {
 var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
@@ -6840,7 +6841,7 @@ const user = auth.currentUser;
 if (!user || !cloudSyncReady || typeof window.exportCardioraProgressSnapshot !== "function") return;
 const syncSequence = ++cloudSyncSequence;
 const userRef = doc(db, "users", user.uid);
-const snapshot = window.exportCardioraProgressSnapshot();
+const snapshot = Object.assign({}, window.exportCardioraProgressSnapshot(), { savedAt: Date.now() });
 try {
 localStorage.setItem("cardioramed_backup_" + user.uid, JSON.stringify(snapshot));
 } catch (e) {}
@@ -6900,13 +6901,16 @@ return { allowed: true, progress: initialProgress, userData: { hasPaid: false, p
 
 const userData = docSnap.data() || {};
 let savedProgress = userData.progress || null;
-if (!savedProgress) {
+let localProgress = null;
 try {
 const localRaw = localStorage.getItem("cardioramed_backup_" + user.uid);
-if (localRaw) savedProgress = JSON.parse(localRaw);
+if (localRaw) localProgress = JSON.parse(localRaw);
 } catch (e) {}
-}
-return { allowed: true, progress: savedProgress, userData };
+const localIsNewer = Boolean(localProgress && (
+!savedProgress || Number(localProgress.savedAt) > Number(savedProgress.savedAt || 0)
+));
+if (localIsNewer) savedProgress = localProgress;
+return { allowed: true, progress: savedProgress, userData, recoveredLocalProgress: localIsNewer };
 }
 
 const openAuthBtn = document.getElementById("openAuthBtn");
@@ -7319,6 +7323,8 @@ await window.syncAllQbankBlocksToCloud();
 console.error("Could not sync question blocks during sign-in:", err);
 }
 if (authSequence !== authStateSequence || auth.currentUser !== user) return;
+if (account.recoveredLocalProgress) await syncProgressToFirestoreNow();
+
 await checkPaidAccessInFirestore(user);
 
 if (typeof window.clearPendingCheckout === "function") {
