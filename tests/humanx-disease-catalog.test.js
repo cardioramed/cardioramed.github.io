@@ -79,3 +79,30 @@ test('a late profile response does not replace a newly selected structure', asyn
   assert.equal(panel.currentStructure.id, structure.id);
   assert.match(element.innerHTML, /Dura mater/);
 });
+
+test('a selected structure opens a detailed disease profile and can be restored', async () => {
+  const window = catalog();
+  const disease = window.atlasDiseaseCatalog.find(item => item.name === 'Chronic kidney disease');
+  const structure = { id: 'HRAF0553', name: 'Kidney cortex', atlasOnly: true, linkedDiseases: [disease.id] };
+  window.anatomyData = {
+    getDisease: id => id === disease.id ? disease : undefined,
+    getStructure: id => id === structure.id ? structure : undefined
+  };
+  const element = { innerHTML: '', style: {}, classList: { add() {}, remove() {} } };
+  const document = {
+    querySelector: () => element,
+    createElement: () => ({ set textContent(value) { this.innerHTML = value; }, innerHTML: '' })
+  };
+  const profiles = JSON.parse(read('data/atlas-disease-profiles.json'));
+  const fetch = async () => ({ ok: true, json: async () => profiles });
+  vm.runInNewContext(read('js/ui/info-panel.js'), { window, document, fetch, console });
+  const panel = new window.InfoPanel('#infoPanel');
+  panel.displayStructure(structure.id);
+  await panel.displayDisease(disease.id);
+  assert.match(element.innerHTML, /Classification &amp; Types|Classification & Types/);
+  assert.match(element.innerHTML, /albumin-to-creatinine/);
+  assert.match(element.innerHTML, /Back to Kidney cortex/);
+  panel.displayStructure(structure.id);
+  assert.equal(panel.currentDisease, null);
+  assert.match(element.innerHTML, /Kidney cortex/);
+});

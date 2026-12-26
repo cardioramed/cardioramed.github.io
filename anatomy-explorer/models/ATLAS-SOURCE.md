@@ -63,4 +63,6 @@ is not medical advice. Source links are to the U.S. National Library of
 Medicine's MedlinePlus; descriptions are short original summaries.
 The meningitis profile also cites the 2025 WHO meningitis guideline and the
 CDC. The cornea's anatomy text cites an anatomical review and NCBI Bookshelf.
+The asthma and chronic kidney disease profiles additionally cite WHO, NHLBI,
+CDC, and KDIGO sources as listed in their profiles.
 These entries are not a substitute for clinical review or current local guidance.
