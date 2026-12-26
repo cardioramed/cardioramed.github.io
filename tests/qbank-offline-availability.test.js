@@ -214,6 +214,8 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   });
   vm.runInNewContext(`
     ${extract('function saveCurrentBlockToHistory(', '\nfunction removeSavedBlock')}
+    ${extract('function startNewQbankBlock()', '\nfunction resumeSavedBlock')}
+    ${extract('function finishCurrentBlockIfComplete()', '\nfunction toggleQbankPause')}
     ${extract('function endQbankBlock(', '\nvar selectedTopicChoices')}
     ${extract('function reviewSavedBlock(', '\nfunction formatQbankTime')}
   `, renderContext);
@@ -229,7 +231,9 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), false);
   confirmed = true;
   renderContext.endQbankBlock(false);
-  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), true, 'ending hides the active question panel');
+  assert.equal(renderState.activeBlock, null, 'ending returns to the setup state');
+  assert.deepEqual([...renderState.questions], [], 'ending clears only the in-memory question block');
+  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), false, 'ending restores the question bank landing panel');
   assert.equal(renderState.blockHistory[0].status, 'Ended early');
   assert.equal(renderState.blockHistory[0].questions.length, 2, 'answered and unanswered questions remain saved');
   assert.equal(renderState.blockHistory[0].submitted[0], 'A');
@@ -238,13 +242,21 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   renderContext.reviewSavedBlock('block-1');
   assert.match(renderElement('qbHistoryReview').innerHTML, /Saved question/);
   assert.match(renderElement('qbHistoryReview').innerHTML, /Unanswered question/);
-  renderContext.renderQuestion();
-  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), true, 'restoring an ended block keeps its panel hidden');
   renderState.activeBlock = { id: 'block-2', bankMode: 'Online Bank', sessionMode: 'timed', remainingSeconds: 0 };
+  renderState.questions = [{ ...savedQuestion }];
+  renderState.submitted = {};
   renderContext.renderQuestion();
   assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), false, 'a new block displays the question panel');
   renderContext.endQbankBlock(true);
-  assert.equal(renderElement('qbQuestionPanel').classList.contains('hidden'), true, 'timer expiry also hides the ended block');
+  assert.equal(renderState.activeBlock, null, 'timer expiry also returns to setup');
   assert.equal(renderState.blockHistory[1].status, 'Time expired');
+
+  renderState.activeBlock = { id: 'block-3', bankMode: 'Online Bank' };
+  renderState.questions = [{ ...savedQuestion }];
+  renderState.submitted = { 0: 'A' };
+  renderState.score = 1;
+  renderContext.finishCurrentBlockIfComplete();
+  assert.equal(renderState.activeBlock, null, 'completing all questions returns to setup');
+  assert.equal(renderState.blockHistory[2].status, 'Completed', 'completed block is retained in history');
   console.log('Offline question availability checks passed.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

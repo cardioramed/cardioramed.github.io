@@ -3778,10 +3778,11 @@ if (!b || b.completed || b.ended || !Array.isArray(state.questions) || !state.qu
 for (var i = 0; i < state.questions.length; i++) if (!state.submitted[i]) return;
 b.completed = true;
 b.paused = false;
+var score = state.score;
+var total = state.questions.length;
 saveCurrentBlockToHistory('Completed');
-updateQbankSessionControls();
-renderQuestion();
-showToast('Block complete • Score ' + state.score + '/' + state.questions.length);
+startNewQbankBlock();
+showToast('Block complete • Score ' + score + '/' + total);
 }
 function toggleQbankPause() {
 var block = state.activeBlock;
@@ -3812,8 +3813,7 @@ block.paused = false;
 block.timerEndsAt = null;
 if (block.sessionMode === 'timed') block.remainingSeconds = Math.max(0, Number(block.remainingSeconds) || 0);
 saveCurrentBlockToHistory(fromTimer ? 'Time expired' : 'Ended early');
-updateQbankSessionControls();
-renderQuestion();
+startNewQbankBlock();
 showToast('Block ended and saved to your history');
 }
 var selectedTopicChoices = [];
