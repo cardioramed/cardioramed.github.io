@@ -1,0 +1,105 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '../anatomy-explorer/models/body');
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json')));
+
+function glbMetadata(file) {
+  const buffer = fs.readFileSync(file);
+  assert.equal(buffer.readUInt32LE(0), 0x46546c67);
+  assert.equal(buffer.readUInt32LE(4), 2);
+  assert.equal(buffer.readUInt32LE(8), buffer.length);
+  const length = buffer.readUInt32LE(12);
+  assert.equal(buffer.readUInt32LE(16), 0x4e4f534a);
+  return JSON.parse(buffer.subarray(20, 20 + length).toString('utf8'));
+}
+
+test('all systems have valid pickable triangle ranges', () => {
+  const expected = ['cardiovascular', 'nervous', 'respiratory', 'digestive', 'muscular',
+    'skeletal', 'endocrine', 'urinary', 'reproductive', 'lymphatic', 'integumentary', 'sensory'];
+  assert.deepEqual(Object.keys(manifest.systems).sort(), expected.sort());
+  const ids = new Set();
+  for (const [system, parts] of Object.entries(manifest.systems)) {
+    const gltf = glbMetadata(path.join(root, `${system}.glb`));
+    const meshes = new Map(gltf.meshes.map(mesh => [mesh.name, mesh]));
+    const next = new Map();
+    assert.ok(parts.length > 0, system);
+    for (const part of parts) {
+      assert.ok(!ids.has(part.id), `duplicate ${part.id}`);
+      ids.add(part.id);
+      assert.ok(part.name && part.bounds.flat().every(Number.isFinite));
+      const mesh = meshes.get(part.batch);
+      assert.ok(mesh, `${system}: ${part.id} has no batch`);
+      assert.equal(part.indexStart, next.get(part.batch) || 0);
+      assert.equal(part.indexCount % 3, 0);
+      const indexCount = gltf.accessors[mesh.primitives[0].indices].count;
+      assert.ok(part.indexStart + part.indexCount <= indexCount);
+      next.set(part.batch, part.indexStart + part.indexCount);
+    }
+    for (const [name, mesh] of meshes) {
+      assert.equal(next.get(name), gltf.accessors[mesh.primitives[0].indices].count);
+    }
+  }
+  assert.ok(ids.size > 2000);
+});
+
+test('surface and corrected cerebral structures are in the right systems', () => {
+  assert.ok(manifest.systems.integumentary.some(part => part.id === 'FJ2810' && part.name === 'Skin'));
+  for (const id of ['FJ1730', 'FJ1731', 'FJ1752', 'FJ1767', 'FJ1814']) {
+    assert.ok(manifest.systems.nervous.some(part => part.id === id));
+    assert.ok(!manifest.systems.cardiovascular.some(part => part.id === id));
+  }
+});
+
+test('picking a batched triangle selects its corresponding structure', () => {
+  const elements = new Map();
+  const document = { getElementById(id) {
+    if (!elements.has(id)) elements.set(id, {});
+    return elements.get(id);
+  } };
+  const window = {};
+  const source = fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/body-atlas.js'), 'utf8');
+  vm.runInNewContext(source, { window, document });
+  const canvas = { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) };
+  const first = { id: 'a', indexStart: 0, indexCount: 6 };
+  const second = { id: 'b', indexStart: 6, indexCount: 3 };
+  const hit = { faceIndex: 2, object: { userData: { parts: [first, second] } } };
+  const scene = {
+    renderer: { domElement: canvas },
+    mouse: { set() {} },
+    raycaster: { setFromCamera() {}, intersectObjects: () => [hit] },
+    camera: {}
+  };
+  const atlas = new window.BodyAtlas(scene, {});
+  atlas.activeBatches = [hit.object];
+  atlas.select = part => { atlas.selected = part; };
+  atlas.pick({ target: canvas, clientX: 50, clientY: 50 });
+  assert.equal(atlas.selected.id, 'b');
+});
+
+test('touch tap selects without a synthetic click, but a drag does not', () => {
+  const window = {};
+  const source = fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/scene-manager.js'), 'utf8');
+  vm.runInNewContext(source, { window, THREE: {}, Date, Math });
+  const listeners = {};
+  const canvas = {};
+  const manager = Object.create(window.SceneManager.prototype);
+  manager.container = { addEventListener(name, callback) { listeners[name] = callback; } };
+  manager.renderer = { domElement: canvas };
+  const picks = [];
+  manager.atlas = { pick(event) { picks.push(event); } };
+  manager._setupInteraction();
+  const touch = (x, y) => ({ clientX: x, clientY: y });
+  listeners.touchstart({ target: canvas, touches: [touch(10, 20)] });
+  listeners.touchend({ changedTouches: [touch(10, 20)] });
+  assert.equal(picks.length, 1);
+  listeners.click({ clientX: 10, clientY: 20 });
+  assert.equal(picks.length, 1);
+  listeners.touchstart({ target: canvas, touches: [touch(10, 20)] });
+  listeners.touchmove({ touches: [touch(50, 20)] });
+  listeners.touchend({ changedTouches: [touch(50, 20)] });
+  assert.equal(picks.length, 1);
+});

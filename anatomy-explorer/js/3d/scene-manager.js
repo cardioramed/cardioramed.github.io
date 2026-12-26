@@ -19,6 +19,7 @@ class SceneManager {
     this.raycaster = new THREE.Raycaster();
     this.mouse = new THREE.Vector2();
     this.isInitialized = false;
+    this.needsRender = true;
     this.isDarkMode = false;
     this.lights = {}; // Store light references for theme switching
 
@@ -88,7 +89,7 @@ class SceneManager {
       this._setupLights();
 
       // Set up controls (simple orbit controls)
-      this._setupControls();
+      this._setupOrbitControls();
 
       // Set up interaction
       this._setupInteraction();
@@ -187,6 +188,7 @@ class SceneManager {
 
   _applyThemeToScene() {
     if (!this.scene) return;
+    this.invalidate();
 
     if (this.isDarkMode) {
       // Dark mode theme
@@ -266,6 +268,15 @@ class SceneManager {
       this.scene.add(pointLight);
       this.lights.point = pointLight;
     }
+  }
+
+  _setupOrbitControls() {
+    this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.addEventListener('change', () => this.invalidate());
+    this.controls.enableDamping = true;
+    this.controls.minDistance = 0.05;
+    this.controls.maxDistance = 40;
+    this.controls.screenSpacePanning = true;
   }
 
   _setupControls() {
@@ -370,15 +381,42 @@ class SceneManager {
   _setupInteraction() {
     // A drag rotates the model; releasing it should not also select a structure.
     let pressPoint = null;
+    let touchTap = null;
+    let lastTouchTap = 0;
     this.container.addEventListener('mousedown', (e) => {
       pressPoint = { x: e.clientX, y: e.clientY };
     });
     this.container.addEventListener('touchstart', (e) => {
       pressPoint = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      touchTap = e.touches.length === 1 && e.target === this.renderer.domElement
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
     }, { passive: true });
+    this.container.addEventListener('touchmove', (e) => {
+      if (!touchTap) return;
+      if (e.touches.length !== 1 ||
+          Math.hypot(e.touches[0].clientX - touchTap.x, e.touches[0].clientY - touchTap.y) > 10) {
+        touchTap = null;
+      }
+    }, { passive: true });
+    this.container.addEventListener('touchend', (e) => {
+      if (touchTap && e.changedTouches.length === 1 && this.atlas) {
+        const touch = e.changedTouches[0];
+        if (Math.hypot(touch.clientX - touchTap.x, touch.clientY - touchTap.y) <= 10) {
+          this.atlas.pick({ target: this.renderer.domElement, clientX: touch.clientX, clientY: touch.clientY });
+          lastTouchTap = Date.now();
+        }
+      }
+      touchTap = null;
+    }, { passive: true });
+    this.container.addEventListener('touchcancel', () => { touchTap = null; }, { passive: true });
 
     this.container.addEventListener('click', (event) => {
+      if (Date.now() - lastTouchTap < 700) return;
       if (pressPoint && Math.hypot(event.clientX - pressPoint.x, event.clientY - pressPoint.y) > 6) return;
+      if (this.atlas) {
+        this.atlas.pick(event);
+        return;
+      }
 
       const rect = this.renderer.domElement.getBoundingClientRect();
       this.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
@@ -387,7 +425,7 @@ class SceneManager {
       this.raycaster.setFromCamera(this.mouse, this.camera);
 
       // Get all selectable objects
-      const selectableObjects = Array.from(this.models.values()).flat();
+      const selectableObjects = Array.from(this.models.values()).filter(object => object.visible);
       const intersects = this.raycaster.intersectObjects(selectableObjects, true);
 
       if (intersects.length > 0) {
@@ -406,10 +444,9 @@ class SceneManager {
 
     // Add highlight
     const originalMaterial = object.material;
-    const highlightMaterial = new THREE.MeshStandardMaterial({
-      emissive: 0x00d2ff,
-      emissiveIntensity: 0.5
-    });
+    const highlightMaterial = originalMaterial.clone();
+    highlightMaterial.emissive.setHex(0x00aabb);
+    highlightMaterial.emissiveIntensity = 0.65;
     object.userData.originalMaterial = originalMaterial;
     object.material = highlightMaterial;
     this.highlightedObjects.push(object);
@@ -425,7 +462,9 @@ class SceneManager {
     if (this.selectedObject) {
       this.highlightedObjects.forEach(obj => {
         if (obj.userData.originalMaterial) {
+          obj.material.dispose();
           obj.material = obj.userData.originalMaterial;
+          delete obj.userData.originalMaterial;
         }
       });
       this.highlightedObjects = [];
@@ -437,7 +476,15 @@ class SceneManager {
 
   _animate() {
     requestAnimationFrame(() => this._animate());
-    this.renderer.render(this.scene, this.camera);
+    if (this.controls) this.controls.update();
+    if (this.needsRender) {
+      this.needsRender = false;
+      this.renderer.render(this.scene, this.camera);
+    }
+  }
+
+  invalidate() {
+    this.needsRender = true;
   }
 
   _onWindowResize() {
@@ -448,6 +495,7 @@ class SceneManager {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
+    this.invalidate();
   }
 
   /**

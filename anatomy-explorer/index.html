@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HumanX by CardioraMed - Interactive 3D Anatomy & Disease Explorer</title>
-  <link rel="stylesheet" href="./css/main.css">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/main.css?v=body-atlas-2">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
@@ -24,7 +25,7 @@
     <header class="humanx-header">
       <div class="header-left">
         <h1 class="humanx-title">🫀 HumanX</h1>
-        <p class="humanx-tagline">The Human Body. Every Detail. Every Disease.</p>
+        <p class="humanx-tagline">Interactive anatomy and clinical learning</p>
       </div>
       
       <div class="header-controls">
@@ -39,6 +40,43 @@
         <button class="btn" id="toggleThemeBtn" title="Toggle light/dark mode">🌙</button>
       </div>
     </header>
+
+    <div class="atlas-toolbar" aria-label="Anatomy controls">
+      <label>System
+        <select id="atlasSystem">
+          <option value="body">Complete body</option>
+          <option value="cardiovascular">Cardiovascular</option>
+          <option value="nervous">Nervous</option>
+          <option value="respiratory">Respiratory</option>
+          <option value="digestive">Digestive</option>
+          <option value="musculoskeletal">Musculoskeletal</option>
+          <option value="skeletal">Skeletal</option>
+          <option value="endocrine">Endocrine</option>
+          <option value="urinary">Urinary</option>
+          <option value="reproductive">Reproductive</option>
+          <option value="lymphatic">Lymphatic</option>
+          <option value="integumentary">Integumentary</option>
+          <option value="sensory">Special senses</option>
+        </select>
+      </label>
+      <label>Surroundings
+        <select id="atlasContext">
+          <option value="isolated">Isolated system</option>
+          <option value="transparent">Transparent body</option>
+        </select>
+      </label>
+      <label>Structure
+        <select id="atlasStructure" aria-label="Choose a structure"><option value="">Select a structure</option></select>
+      </label>
+      <button class="btn" type="button" id="atlasIsolate" disabled>Isolate structure</button>
+      <button class="btn" type="button" data-atlas-view="front">Front</button>
+      <button class="btn" type="button" data-atlas-view="back">Back</button>
+      <button class="btn" type="button" data-atlas-view="side">Side</button>
+      <button class="btn" type="button" id="atlasBody">Full body</button>
+      <span id="atlasStatus" role="status" aria-live="polite"></span>
+      <button class="btn" type="button" id="atlasRetry" hidden>Retry system</button>
+    </div>
+    <p class="atlas-disclaimer">BodyParts3D adult male reference. Not a complete clinical atlas: whole lungs, cerebral cortex, spinal cord, meninges and female reproductive anatomy are not available. Clinical details are currently limited to selected cardiac structures.</p>
 
     <!-- Main Content -->
     <div class="humanx-body">
@@ -67,7 +105,7 @@
 
         <!-- 3D Canvas Container -->
         <canvas id="humanxCanvas"></canvas>
-        <p class="humanx-credit">3D anatomy: BodyParts3D © Life Science Database Archive, CC BY 4.0</p>
+        <p class="humanx-credit">BodyParts3D © DBCLS, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · adapted from <a href="https://github.com/ashemag/human-atlas" target="_blank" rel="noopener noreferrer">Human Atlas</a></p>
       </div>
 
       <!-- Info Panel -->
@@ -78,18 +116,19 @@
   <!-- Load Three.js Libraries -->
   <script src="./vendor/three.min.js"></script>
   <script src="./vendor/GLTFLoader.js"></script>
+  <script src="./vendor/OrbitControls.js"></script>
 
   <!-- Load Core Modules -->
   <script src="./js/core/loading-manager.js"></script>
-  <script src="./js/core/anatomy-data.js"></script>
+  <script src="./js/core/anatomy-data.js?v=body-atlas-2"></script>
   <script src="./js/core/search-engine.js"></script>
-  <script src="./js/3d/scene-manager.js"></script>
-  <script src="./js/ui/info-panel.js"></script>
+  <script src="./js/3d/scene-manager.js?v=body-atlas-2"></script>
+  <script src="./js/3d/body-atlas.js?v=body-atlas-2"></script>
+  <script src="./js/ui/info-panel.js?v=body-atlas-2"></script>
 
   <!-- Main Application -->
   <script>
     // Global app state
-    const MODEL_URL = './models/heart-cardiac.glb';
     const app = {
       sceneManager: null,
       anatomyData: null,
@@ -271,6 +310,7 @@
         // Initialize info panel
         const panel = new window.InfoPanel('#infoPanel');
         app.infoPanel = panel;
+        window.infoPanel = panel;
         app.loadingManager.updateProgress(80, 'Setting up interactions...');
         console.log('✓ Info panel initialized');
 
@@ -285,7 +325,7 @@
           if (app.infoPanel) {
             // Refresh info panel styling on theme change
             if (app.infoPanel.currentStructure) {
-              app.infoPanel.displayStructure(app.infoPanel.currentStructure);
+              app.infoPanel.displayStructure(app.infoPanel.currentStructure.id);
             }
           }
         });
@@ -295,7 +335,8 @@
         app.loadingManager.updateProgress(90, 'Loading initial models...');
 
         // Load initial models
-        await loadInitialModels();
+        app.atlas = new window.BodyAtlas(scene, panel);
+        await app.atlas.initialize();
         app.loadingManager.updateProgress(100, 'Complete');
 
         // Hide loading indicator after a brief delay
@@ -312,27 +353,12 @@
     }
 
     /**
-     * Download the cardiac model (retrying on network errors) and make its structures selectable
-     */
-    async function loadInitialModels() {
-      const count = await app.loadingManager.retryWithBackoff(
-        () => app.sceneManager.loadStructureModel(MODEL_URL, {
-          onProgress: (fraction) => updateLoadingProgress(70 + fraction * 20)
-        }),
-        3,
-        800
-      );
-      app.sceneManager.fitCameraToView();
-      console.log(`✓ Anatomical model ready (${count} structures)`);
-    }
-
-    /**
      * Set up UI control handlers
      */
     function setupUIControls() {
       // Reset view button
       document.getElementById('resetViewBtn').addEventListener('click', () => {
-        app.sceneManager.resetCamera();
+        if (app.atlas && app.atlas.parts) app.atlas.resetView();
       });
 
       // Toggle theme button
@@ -358,9 +384,15 @@
           return;
         }
 
+        if (!window.anatomySearch) return;
         const results = window.anatomySearch.search(query);
+        const atlasResults = app.atlas && app.atlas.manifest
+          ? Object.entries(app.atlas.manifest.systems).flatMap(([system, parts]) =>
+              parts.filter(part => part.name.toLowerCase().includes(query.toLowerCase()))
+                .map(part => ({ ...part, system }))).slice(0, 20)
+          : [];
         
-        if (results.structures.length === 0 && results.diseases.length === 0) {
+        if (results.structures.length === 0 && results.diseases.length === 0 && atlasResults.length === 0) {
           searchResults.classList.remove('active');
           return;
         }
@@ -372,6 +404,9 @@
         results.diseases.forEach(disease => {
           html += `<button class="search-result-item" onclick="searchResultClicked('${disease.id}', 'disease')"><div class="result-name">${escapeHtml(disease.name)}</div><div class="result-type">Disease</div></button>`;
         });
+        atlasResults.forEach(part => {
+          html += `<button class="search-result-item" onclick="atlasSearchResultClicked('${part.id}', '${part.system}')"><div class="result-name">${escapeHtml(part.name)}</div><div class="result-category">3D · ${escapeHtml(part.system)}</div></button>`;
+        });
 
         searchResults.innerHTML = html;
         searchResults.classList.add('active');
@@ -381,11 +416,6 @@
         if (!e.target.closest('.search-container')) {
           searchResults.classList.remove('active');
         }
-      });
-
-      // Retry button
-      document.getElementById('retryButton').addEventListener('click', () => {
-        window.location.reload();
       });
 
       // Monitor theme changes from parent window
@@ -415,10 +445,21 @@
       if (type === 'structure') {
         app.infoPanel.displayStructure(id);
       } else if (type === 'disease') {
+        app.infoPanel.currentStructure = null;
         app.infoPanel.displayDisease(id);
       }
       document.getElementById('searchInput').value = '';
       document.getElementById('searchResults').classList.remove('active');
+    };
+
+    window.atlasSearchResultClicked = async function(id, system) {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchResults').classList.remove('active');
+      app.atlas.systemInput.value = system;
+      await app.atlas.showSystem(system);
+      if (app.atlas.current !== system) return;
+      const part = app.atlas.parts.find(item => item.id === id);
+      if (part) app.atlas.select(part, true);
     };
 
     /**
@@ -431,6 +472,7 @@
     }
 
     // Initialize when DOM is ready
+    document.getElementById('retryButton').addEventListener('click', () => window.location.reload());
     document.addEventListener('DOMContentLoaded', initializeApp);
     
     // Also try to initialize if already loaded

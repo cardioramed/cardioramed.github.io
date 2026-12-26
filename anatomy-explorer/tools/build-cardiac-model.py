@@ -117,7 +117,7 @@ def write_glb(meshes, out_path):
     binary = b''.join(chunks)
     gltf = {
         'asset': {'version': '2.0', 'generator': 'tools/build-cardiac-model.py',
-                  'copyright': 'BodyParts3D © Life Science Database Archive, licensed under CC BY 4.0'},
+                  'copyright': 'BodyParts3D © Database Center for Life Science (DBCLS), CC BY 4.0'},
         'scene': 0,
         'scenes': [{'nodes': list(range(len(nodes)))}],
         'nodes': nodes,

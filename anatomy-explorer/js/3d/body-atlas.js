@@ -1,0 +1,294 @@
+/**
+ * BodyParts3D meshes share a coordinate system. Batches reduce draw calls;
+ * the manifest maps triangle ranges back to individual named structures.
+ */
+class BodyAtlas {
+  constructor(scene, panel) {
+    this.scene = scene;
+    this.panel = panel;
+    this.groups = new Map();
+    this.pending = new Map();
+    this.generation = 0;
+    this.current = 'body';
+    this.systemInput = document.getElementById('atlasSystem');
+    this.contextInput = document.getElementById('atlasContext');
+    this.structureInput = document.getElementById('atlasStructure');
+    this.status = document.getElementById('atlasStatus');
+    this.isolateButton = document.getElementById('atlasIsolate');
+    this.retryButton = document.getElementById('atlasRetry');
+  }
+
+  async initialize() {
+    const response = await fetch('./models/body/manifest.json');
+    if (!response.ok) throw new Error(`Anatomy manifest: HTTP ${response.status}`);
+    this.manifest = await response.json();
+    const surface = await this.loadGroup('integumentary');
+    surface.updateMatrixWorld(true);
+    const bounds = new THREE.Box3().setFromObject(surface);
+    const size = bounds.getSize(new THREE.Vector3());
+    const center = bounds.getCenter(new THREE.Vector3());
+    if (bounds.isEmpty() || !size.y) throw new Error('The body surface model has no geometry.');
+    this.scale = 4 / size.y;
+    this.offset = center.multiplyScalar(-this.scale);
+    this.positionGroup(surface);
+    this.scene.atlas = this;
+    this.setupControls();
+    await this.showSystem('body');
+  }
+
+  positionGroup(group) {
+    group.scale.setScalar(this.scale);
+    group.position.copy(this.offset);
+    group.updateMatrixWorld(true);
+  }
+
+  loadGroup(system) {
+    if (this.groups.has(system)) return Promise.resolve(this.groups.get(system));
+    if (this.pending.has(system)) return this.pending.get(system);
+    const parts = this.manifest.systems[system];
+    if (!parts) return Promise.reject(new Error(`Unknown system: ${system}`));
+    const promise = new Promise((resolve, reject) => {
+      new THREE.GLTFLoader().load(`./models/body/${system}.glb`, gltf => {
+        const group = gltf.scene;
+        const batches = new Map();
+        group.traverse(mesh => {
+          if (mesh.isMesh) {
+            mesh.userData.parts = [];
+            batches.set(mesh.name, mesh);
+          }
+        });
+        for (const part of parts) {
+          const batch = batches.get(part.batch);
+          if (!batch || part.indexStart + part.indexCount > batch.geometry.index.count) {
+            reject(new Error(`${system}: invalid geometry for ${part.name}.`));
+            return;
+          }
+          batch.userData.parts.push(part);
+          this.registerPart(part, system);
+        }
+        group.visible = false;
+        this.scene.scene.add(group);
+        if (this.scale) this.positionGroup(group);
+        this.groups.set(system, group);
+        resolve(group);
+      }, undefined, error => {
+        reject(new Error(`Could not load ${system} model${error && error.message ? ': ' + error.message : '. Check your connection.'}`));
+      });
+    });
+    this.pending.set(system, promise);
+    promise.finally(() => this.pending.delete(system)).catch(() => {});
+    return promise;
+  }
+
+  registerPart(part, system) {
+    // These are exact source structures whose broader parent has existing clinical content.
+    const clinicalParents = {
+      FJ2631: 'structure_lad', FJ2723: 'structure_rca',
+      FJ2649: 'structure_lcx', FJ2650: 'structure_lcx',
+      FJ2651: 'structure_lcx', FJ2652: 'structure_lcx',
+      FJ2653: 'structure_lcx', FJ2654: 'structure_lcx',
+      FJ2966: 'structure_pulmonary_artery',
+      FJ3411: 'structure_aorta', FJ3413: 'structure_aorta',
+      FJ3441: 'structure_vena_cava_inferior', FJ3659: 'structure_vena_cava_inferior',
+      FJ3645: 'structure_vena_cava_superior',
+      FJ2422: 'structure_left_ventricle', FJ2423: 'structure_right_ventricle',
+      FJ2424: 'structure_right_atrium', FJ2425: 'structure_left_atrium',
+      FJ2438: 'structure_left_atrium', FJ2439: 'structure_right_atrium',
+      FJ2420: 'structure_mitral_valve', FJ2432: 'structure_mitral_valve',
+      FJ2421: 'structure_tricuspid_valve', FJ2433: 'structure_tricuspid_valve',
+      FJ2436: 'structure_tricuspid_valve',
+      FJ2426: 'structure_aortic_valve', FJ2431: 'structure_aortic_valve',
+      FJ2435: 'structure_aortic_valve',
+      FJ2417: 'structure_pulmonary_valve', FJ2427: 'structure_pulmonary_valve',
+      FJ2434: 'structure_pulmonary_valve'
+    };
+    const parent = window.anatomyData.getStructure(clinicalParents[part.id]);
+    const structure = parent
+      ? { ...parent, id: part.id, name: part.name,
+          definition: `This mesh represents ${part.name}. The following information concerns its broader anatomical structure. ${parent.definition}` }
+      : { id: part.id, name: part.name, system, atlasOnly: true };
+    window.anatomyData.structures.set(part.id, structure);
+  }
+
+  setupControls() {
+    this.systemInput.addEventListener('change', () => this.showSystem(this.systemInput.value));
+    this.contextInput.addEventListener('change', () => this.applyVisibility());
+    this.structureInput.addEventListener('change', () => {
+      const part = this.choices.find(item => item.id === this.structureInput.value);
+      if (part) this.select(part, true);
+    });
+    this.isolateButton.addEventListener('click', () => {
+      if (!this.selected) return;
+      this.isolated = true;
+      this.applyVisibility();
+      this.fit(this.selected.members || [this.selected]);
+    });
+    this.retryButton.addEventListener('click', () => this.showSystem(this.systemInput.value));
+    document.getElementById('atlasBody').addEventListener('click', () => {
+      this.systemInput.value = 'body';
+      this.showSystem('body');
+    });
+    document.querySelectorAll('[data-atlas-view]').forEach(button => {
+      button.addEventListener('click', () => this.setView(button.dataset.atlasView));
+    });
+  }
+
+  async showSystem(system) {
+    const generation = ++this.generation;
+    const keys = system === 'body' ? ['integumentary']
+      : system === 'musculoskeletal' ? ['skeletal', 'muscular'] : [system];
+    this.retryButton.hidden = true;
+    this.status.textContent = 'Loading anatomy…';
+    try {
+      await Promise.all(keys.map(key => this.loadGroup(key)));
+      if (generation !== this.generation) return;
+      this.clearSelection();
+      this.current = system;
+      this.keys = keys;
+      this.parts = keys.flatMap(key => this.manifest.systems[key]);
+      this.choices = [...this.parts];
+      if (system === 'cardiovascular') {
+        const heartIds = new Set([
+          'FJ2417', 'FJ2420', 'FJ2421', 'FJ2422', 'FJ2423', 'FJ2424', 'FJ2425',
+          'FJ2426', 'FJ2427', 'FJ2428', 'FJ2431', 'FJ2432', 'FJ2433', 'FJ2434',
+          'FJ2435', 'FJ2436', 'FJ2438', 'FJ2439', 'FJ2631', 'FJ2723'
+        ]);
+        this.choices.push({
+          id: 'structure_heart', name: 'Heart (available components)',
+          members: this.parts.filter(part => heartIds.has(part.id))
+        });
+      }
+      this.partGroups = new Map(keys.flatMap(key =>
+        this.manifest.systems[key].map(part => [part.id, key])));
+      this.activeBatches = [];
+      keys.forEach(key => this.groups.get(key).traverse(mesh => {
+        if (mesh.isMesh && mesh.userData.parts) this.activeBatches.push(mesh);
+      }));
+      this.structureInput.replaceChildren(new Option('Select a structure', ''));
+      [...this.choices].sort((a, b) => a.name.localeCompare(b.name)).forEach(part => {
+        this.structureInput.add(new Option(part.name, part.id));
+      });
+      this.applyVisibility();
+      this.fit(this.parts);
+      this.status.textContent = `${this.parts.length} source structures available`;
+    } catch (error) {
+      if (generation !== this.generation) return;
+      console.error('Unable to load anatomical system:', error);
+      this.status.textContent = `${error.message} Choose Retry or another system.`;
+      this.retryButton.hidden = false;
+    }
+  }
+
+  applyVisibility() {
+    this.groups.forEach((group, key) => {
+      const context = key === 'integumentary' && !this.keys.includes(key) &&
+        this.contextInput.value === 'transparent' && !this.isolated;
+      group.visible = this.keys.includes(key) || context;
+      group.traverse(mesh => {
+        if (!mesh.isMesh || !mesh.userData.parts) return;
+        mesh.visible = !this.isolated;
+        mesh.material.transparent = context;
+        mesh.material.opacity = context ? 0.12 : 1;
+        mesh.material.depthWrite = !context;
+        mesh.material.needsUpdate = true;
+      });
+    });
+    this.scene.invalidate();
+  }
+
+  pick(event) {
+    if (event.target !== this.scene.renderer.domElement || this.isolated) return;
+    const rect = this.scene.renderer.domElement.getBoundingClientRect();
+    this.scene.mouse.set((event.clientX - rect.left) / rect.width * 2 - 1,
+      -(event.clientY - rect.top) / rect.height * 2 + 1);
+    this.scene.raycaster.setFromCamera(this.scene.mouse, this.scene.camera);
+    const hit = this.scene.raycaster.intersectObjects(this.activeBatches, false)[0];
+    if (!hit) {
+      this.clearSelection();
+      return;
+    }
+    const index = hit.faceIndex * 3;
+    const part = hit.object.userData.parts.find(item =>
+      index >= item.indexStart && index < item.indexStart + item.indexCount);
+    if (part) this.select(part, false);
+  }
+
+  select(part, focus) {
+    this.clearSelection();
+    this.highlights = (part.members || [part]).map(member => {
+      const group = this.groups.get(this.partGroups.get(member.id));
+      const batch = group.getObjectByName(member.batch);
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', batch.geometry.attributes.position);
+      geometry.setAttribute('normal', batch.geometry.attributes.normal);
+      const indices = batch.geometry.index.array.subarray(member.indexStart, member.indexStart + member.indexCount);
+      geometry.setIndex(new THREE.BufferAttribute(indices, 1));
+      const material = batch.material.clone();
+      material.emissive.setHex(0x00aabb);
+      material.emissiveIntensity = 0.8;
+      material.polygonOffset = true;
+      material.polygonOffsetFactor = -2;
+      const highlight = new THREE.Mesh(geometry, material);
+      group.add(highlight);
+      return highlight;
+    });
+    this.selected = part;
+    this.structureInput.value = part.id;
+    this.isolateButton.disabled = false;
+    this.panel.displayStructure(part.id);
+    this.applyVisibility();
+    if (focus) this.fit(part.members || [part]);
+  }
+
+  clearSelection() {
+    (this.highlights || []).forEach(highlight => {
+      highlight.parent.remove(highlight);
+      highlight.geometry.dispose();
+      highlight.material.dispose();
+    });
+    this.highlights = [];
+    this.selected = null;
+    this.isolated = false;
+    this.structureInput.value = '';
+    this.isolateButton.disabled = true;
+    this.panel.close();
+    if (this.keys) this.applyVisibility();
+  }
+
+  fit(parts) {
+    const box = new THREE.Box3();
+    parts.forEach(part => {
+      box.expandByPoint(new THREE.Vector3().fromArray(part.bounds[0]));
+      box.expandByPoint(new THREE.Vector3().fromArray(part.bounds[1]));
+    });
+    if (box.isEmpty()) return;
+    box.min.multiplyScalar(this.scale).add(this.offset);
+    box.max.multiplyScalar(this.scale).add(this.offset);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const camera = this.scene.camera;
+    const fov = THREE.MathUtils.degToRad(camera.fov);
+    const distance = Math.max(size.y, size.x / camera.aspect) / (2 * Math.tan(fov / 2)) + size.z / 2;
+    const direction = camera.position.clone().sub(this.scene.controls.target).normalize();
+    if (!direction.lengthSq()) direction.set(0, 0, 1);
+    this.scene.controls.target.copy(center);
+    camera.position.copy(center).addScaledVector(direction, Math.max(distance * 1.3, 0.1));
+    this.scene.controls.update();
+  }
+
+  setView(view) {
+    const controls = this.scene.controls;
+    const distance = this.scene.camera.position.distanceTo(controls.target);
+    const direction = view === 'back' ? [0, 0, -1] : view === 'side' ? [1, 0, 0] : [0, 0, 1];
+    this.scene.camera.position.copy(controls.target).addScaledVector(new THREE.Vector3(...direction), distance);
+    controls.update();
+  }
+
+  resetView() {
+    this.clearSelection();
+    this.fit(this.parts);
+    this.setView('front');
+  }
+}
+
+window.BodyAtlas = BodyAtlas;

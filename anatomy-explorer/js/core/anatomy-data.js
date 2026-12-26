@@ -18,16 +18,19 @@ class AnatomyData {
     try {
       // Load anatomical structures
       const structuresResponse = await fetch('./data/structures.json');
+      if (!structuresResponse.ok) throw new Error(`Anatomy structures: HTTP ${structuresResponse.status}`);
       const structuresData = await structuresResponse.json();
       this._registerStructures(structuresData);
 
       // Load disease database
       const diseasesResponse = await fetch('./data/diseases.json');
+      if (!diseasesResponse.ok) throw new Error(`Disease data: HTTP ${diseasesResponse.status}`);
       const diseasesData = await diseasesResponse.json();
       this._registerDiseases(diseasesData);
 
       // Load relationships
       const relationsResponse = await fetch('./data/relationships.json');
+      if (!relationsResponse.ok) throw new Error(`Anatomy relationships: HTTP ${relationsResponse.status}`);
       const relationsData = await relationsResponse.json();
       this._buildRelationships(relationsData);
 

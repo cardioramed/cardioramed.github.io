@@ -92,6 +92,7 @@ class InfoPanel {
 
           <!-- Linked Diseases -->
           ${structure.linkedDiseases && structure.linkedDiseases.length > 0 ? this._buildDiseaseList(structure.linkedDiseases) : ''}
+          ${structure.atlasOnly ? '<section class="panel-section"><p>Detailed anatomical and associated disease information has not yet been added for this structure.</p></section>' : ''}
 
           <!-- References -->
           ${structure.references && structure.references.length > 0 ? `
