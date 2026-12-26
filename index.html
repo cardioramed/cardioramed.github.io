@@ -4104,6 +4104,47 @@ function currentLearningOwner() {
 var user = window.currentCardioraUser;
 return user && user.uid ? user.uid : 'guest';
 }
+function normalizePdfStudySummary(reply) {
+var payload = parseOnlineJson(reply);
+function cleanList(value, maxItems) {
+if (!Array.isArray(value)) return [];
+return value.map(function (item) {
+return typeof item === 'string' ? item.trim().slice(0, 500) : '';
+}).filter(Boolean).slice(0, maxItems);
+}
+var coreConcepts = cleanList(payload && (payload.coreConcepts || payload.summary), 6);
+if (!coreConcepts.length) {
+coreConcepts = String(reply || '').split(/\n+/).map(function (line) {
+return line.replace(/^[-*•\d.)\s]+/, '').trim().slice(0, 500);
+}).filter(function (line) { return line.length > 10; }).slice(0, 6);
+}
+if (!coreConcepts.length) throw new Error('AI summary contained no usable core concepts.');
+var selfCheck = payload && Array.isArray(payload.selfCheck) ? payload.selfCheck.map(function (item) {
+if (!item || typeof item.question !== 'string' || typeof item.answer !== 'string') return null;
+var question = item.question.trim().slice(0, 500);
+var answer = item.answer.trim().slice(0, 700);
+return question && answer ? { question: question, answer: answer } : null;
+}).filter(Boolean).slice(0, 4) : [];
+var confusionPairs = payload && Array.isArray(payload.confusionPairs) ? payload.confusionPairs.map(function (item) {
+if (!item || typeof item.conceptA !== 'string' || typeof item.conceptB !== 'string' ||
+typeof item.distinction !== 'string' || typeof item.checkQuestion !== 'string' || typeof item.answerWhy !== 'string') return null;
+var pair = {
+conceptA: item.conceptA.trim().slice(0, 160),
+conceptB: item.conceptB.trim().slice(0, 160),
+distinction: item.distinction.trim().slice(0, 700),
+checkQuestion: item.checkQuestion.trim().slice(0, 500),
+answerWhy: item.answerWhy.trim().slice(0, 700)
+};
+return Object.keys(pair).every(function (key) { return Boolean(pair[key]); }) ? pair : null;
+}).filter(Boolean).slice(0, 4) : [];
+return {
+coreConcepts: coreConcepts,
+examPearls: cleanList(payload && payload.examPearls, 5),
+commonPitfalls: cleanList(payload && payload.commonPitfalls, 5),
+selfCheck: selfCheck,
+confusionPairs: confusionPairs
+};
+}
 function buildEnginePack(title, rawText) {
 currentPackOwner = currentLearningOwner();
 var clean = String(rawText || '').replace(/\s+/g, ' ').trim();
@@ -4116,6 +4157,10 @@ var p = PRESETS[key];
 currentPack = {
 title: title || p.title,
 summary: p.summary,
+examPearls: [],
+commonPitfalls: [],
+selfCheck: [],
+confusionPairs: [],
 quiz: p.q,
 cards: p.cards,
 ans: null
@@ -4152,6 +4197,10 @@ b: pt
 currentPack = {
 title: title || 'Custom Lecture Study Pack',
 summary: summaryPoints,
+examPearls: [],
+commonPitfalls: [],
+selfCheck: [],
+confusionPairs: [],
 quiz: dynamicQuiz,
 cards: dynamicCards,
 ans: null
@@ -4167,9 +4216,30 @@ document.getElementById('engStudySubject').value = currentPack.studySubject || '
 document.getElementById('engStudyTopic').value = currentPack.studyTopic || '';
 renderedEnginePack = currentPack;
 }
-document.getElementById('engTabSum').innerHTML = '<ul class="space-y-2">' + currentPack.summary.map(function (s) {
+var summaryMarkup = '<section class="space-y-2"><h3 class="font-extrabold text-sm">Core concepts</h3><ul class="space-y-2">' + currentPack.summary.map(function (s) {
 return '<li class="p-3 rounded-2xl bg-blue-500/10 border border-[#00D2FF]/20">• ' + escapeHtml(s) + '</li>';
-}).join('') + '</ul>';
+}).join('') + '</ul></section>';
+if (currentPack.examPearls && currentPack.examPearls.length) {
+summaryMarkup += '<section class="rounded-2xl border border-amber-400/30 bg-amber-500/5 p-4 space-y-2"><h3 class="font-extrabold text-sm text-amber-700 dark:text-amber-300">High-yield exam pearls</h3><ul class="list-disc pl-5 space-y-1">' + currentPack.examPearls.map(function (item) {
+return '<li>' + escapeHtml(item) + '</li>';
+}).join('') + '</ul></section>';
+}
+if (currentPack.commonPitfalls && currentPack.commonPitfalls.length) {
+summaryMarkup += '<section class="rounded-2xl border border-rose-400/25 bg-rose-500/5 p-4 space-y-2"><h3 class="font-extrabold text-sm">Common exam pitfalls</h3><ul class="list-disc pl-5 space-y-1">' + currentPack.commonPitfalls.map(function (item) {
+return '<li>' + escapeHtml(item) + '</li>';
+}).join('') + '</ul></section>';
+}
+if (currentPack.selfCheck && currentPack.selfCheck.length) {
+summaryMarkup += '<section class="space-y-2"><h3 class="font-extrabold text-sm">Quick self-check</h3>' + currentPack.selfCheck.map(function (item) {
+return '<details class="rounded-2xl border border-blue-200/60 dark:border-white/10 p-3"><summary class="font-semibold cursor-pointer">' + escapeHtml(item.question) + '</summary><p class="mt-2 text-slate-600 dark:text-slate-300">' + escapeHtml(item.answer) + '</p></details>';
+}).join('') + '</section>';
+}
+if (currentPack.confusionPairs && currentPack.confusionPairs.length) {
+summaryMarkup += '<section class="rounded-2xl border border-violet-400/30 bg-violet-500/5 p-4 space-y-3"><div><h3 class="font-extrabold text-sm text-violet-700 dark:text-violet-300">Confusion Finder</h3><p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Compare similar concepts from your notes, then check whether you can tell them apart.</p></div>' + currentPack.confusionPairs.map(function (pair) {
+return '<article class="rounded-xl border border-blue-200/60 dark:border-white/10 bg-white/50 dark:bg-[#060D1F]/60 p-3 space-y-3"><div class="grid grid-cols-2 gap-2"><div class="rounded-lg bg-blue-500/10 p-2"><span class="block text-[10px] font-bold uppercase text-slate-500">Concept A</span><strong>' + escapeHtml(pair.conceptA) + '</strong></div><div class="rounded-lg bg-cyan-500/10 p-2"><span class="block text-[10px] font-bold uppercase text-slate-500">Concept B</span><strong>' + escapeHtml(pair.conceptB) + '</strong></div></div><p class="text-xs"><strong>How to tell them apart:</strong> ' + escapeHtml(pair.distinction) + '</p><details class="border-t border-blue-200/60 dark:border-white/10 pt-2"><summary class="font-semibold text-xs cursor-pointer">Test yourself: ' + escapeHtml(pair.checkQuestion) + '</summary><p class="mt-2 text-xs text-slate-600 dark:text-slate-300">' + escapeHtml(pair.answerWhy) + '</p></details></article>';
+}).join('') + '</section>';
+}
+document.getElementById('engTabSum').innerHTML = summaryMarkup;
 var q = currentPack.quiz;
 document.getElementById('engTabQuiz').innerHTML =
 '<p class="font-bold text-sm">' + escapeHtml(q.stem) + '</p>' +
@@ -5758,21 +5828,20 @@ if (txt.length >= 40) {
 document.getElementById('engTitleBadge').textContent = 'AI ANALYZING LECTURE...';
 queryOnlineMedicalAI({
 mode: 'pdf_summary',
-prompt: 'Summarize these medical lecture notes into 4 concise high-yield bullet points:\n\n' + txt.slice(0, 3000),
-message: 'Summarize these medical lecture notes into 4 concise high-yield bullet points:\n\n' + txt.slice(0, 3000),
+prompt: 'Create a structured high-yield study summary from these medical lecture notes. Use only information supported by the notes; do not add unsupported diagnoses, recommendations, or citations. Return JSON only with this shape: {"coreConcepts":["4-6 concise key concepts"],"examPearls":["3-5 testable distinctions or takeaways"],"commonPitfalls":["up to 4 likely learner confusions, grounded in the notes"],"selfCheck":[{"question":"short active-recall question","answer":"concise answer from the notes"}],"confusionPairs":[{"conceptA":"first similar concept from the notes","conceptB":"second similar concept from the notes","distinction":"the decisive difference, using source-supported facts","checkQuestion":"a short question that requires distinguishing the pair","answerWhy":"the correct distinction and reasoning"}]}. Include up to 4 self-check questions and up to 4 confusion pairs. Only include confusion pairs when both concepts and a meaningful distinction are explicitly supported in the notes; otherwise return an empty array. Keep each item concise. If any other section is not supported by the source, return an empty array for it. Notes:\n\n' + txt.slice(0, 3000),
+message: 'Create a structured high-yield study summary from these medical lecture notes. Use only information supported by the notes; do not add unsupported diagnoses, recommendations, or citations. Return JSON only with this shape: {"coreConcepts":["4-6 concise key concepts"],"examPearls":["3-5 testable distinctions or takeaways"],"commonPitfalls":["up to 4 likely learner confusions, grounded in the notes"],"selfCheck":[{"question":"short active-recall question","answer":"concise answer from the notes"}],"confusionPairs":[{"conceptA":"first similar concept from the notes","conceptB":"second similar concept from the notes","distinction":"the decisive difference, using source-supported facts","checkQuestion":"a short question that requires distinguishing the pair","answerWhy":"the correct distinction and reasoning"}]}. Include up to 4 self-check questions and up to 4 confusion pairs. Only include confusion pairs when both concepts and a meaningful distinction are explicitly supported in the notes; otherwise return an empty array. Keep each item concise. If any other section is not supported by the source, return an empty array for it. Notes:\n\n' + txt.slice(0, 3000),
 lang: state.lang
 }).then(function (reply) {
 if (currentPack !== requestedPack) return;
 if (reply.length > 8000) throw new Error('AI summary exceeds the study pack size limit.');
-var bullets = reply.split(/\n+/).map(function (line) {
-return line.replace(/^[-*•\d.)\s]+/, '').trim();
-}).filter(function (line) { return line.length > 10; }).slice(0, 5);
-if (!bullets.length) throw new Error('AI summary contained no usable bullet points.');
-if (bullets.length > 0) {
-currentPack.summary = bullets;
+var structuredSummary = normalizePdfStudySummary(reply);
+currentPack.summary = structuredSummary.coreConcepts;
+currentPack.examPearls = structuredSummary.examPearls;
+currentPack.commonPitfalls = structuredSummary.commonPitfalls;
+currentPack.selfCheck = structuredSummary.selfCheck;
+currentPack.confusionPairs = structuredSummary.confusionPairs;
 renderEnginePack();
 scheduleCloudSync();
-}
 document.getElementById('engTitleBadge').textContent = packTitle.toUpperCase() + ' • AI ENHANCED';
 }).catch(function (error) {
 if (currentPack !== requestedPack) return;
