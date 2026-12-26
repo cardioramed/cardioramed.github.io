@@ -243,6 +243,10 @@
   background: var(--bg-secondary);
 }
 .atlas-toolbar label { display: flex; flex-direction: column; gap: .2rem; font-size: .72rem; color: var(--text-secondary); }
+.atlas-toolbar label.atlas-supplement:not([hidden]) { flex-direction: row; align-items: center; max-width: 13rem; }
+.disease-filters { font-size: .75rem; color: var(--text-secondary); }
+.disease-filters summary { cursor: pointer; }
+.disease-filters[open] { display: flex; flex-wrap: wrap; gap: .3rem; }
 .atlas-toolbar select { max-width: 13rem; min-height: 2rem; border: 1px solid var(--border-color); border-radius: .4rem; padding: .25rem; background: var(--bg-primary); color: var(--text-primary); }
 .atlas-toolbar .btn { padding: .45rem .65rem; }
 #atlasStatus { font-size: .75rem; color: var(--text-secondary); }

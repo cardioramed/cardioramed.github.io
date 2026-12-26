@@ -1,0 +1,40 @@
+{
+  "atlas_disease_meningitis": {
+    "overview": "Meningitis is inflammation of the membranes surrounding the brain and spinal cord.",
+    "etiology": "It can be caused by infections including viruses and bacteria. Viral meningitis is more common; bacterial meningitis can be deadly.",
+    "symptoms": "Possible symptoms include fever, severe headache, stiff neck, vomiting, sensitivity to light and changes in mental status.",
+    "investigations": "Assessment may include blood tests, imaging and lumbar puncture to examine cerebrospinal fluid.",
+    "management": "Suspected bacterial meningitis requires urgent hospital assessment and treatment.",
+    "treatment": "Antibiotics treat bacterial meningitis. Antiviral medication can help some types of viral meningitis; supportive treatment may also be needed.",
+    "complications": "Serious complications can include hearing loss, stroke and brain damage.",
+    "pearls": "Early treatment can reduce the risk of serious complications. Symptoms and treatment vary with the cause.",
+    "references": ["U.S. National Library of Medicine, MedlinePlus: Meningitis."]
+  },
+  "atlas_disease_corneal_ulcer": {
+    "overview": "A corneal ulcer is an open sore on the outer layer of the cornea, the transparent tissue at the front of the eye.",
+    "etiology": "Infection with bacteria, viruses, fungi or parasites can cause an ulcer. Contact lens use, particularly overnight wear, is a risk factor.",
+    "symptoms": "Symptoms can include eye pain, redness, watering, sensitivity to light and blurred vision. A white area may be visible on the cornea.",
+    "management": "Prompt professional assessment and treatment are important to reduce the risk of corneal scarring.",
+    "treatment": "Treatment depends on the cause and may include antimicrobial eye drops. Severe ulcers sometimes require corneal transplantation.",
+    "complications": "Corneal scarring can affect vision.",
+    "references": ["U.S. National Library of Medicine, MedlinePlus: Corneal Disorders; Corneal ulcers and infections."]
+  },
+  "atlas_disease_asthma": {
+    "overview": "Asthma is a chronic disease affecting the airways that carry air into and out of the lungs.",
+    "pathophysiology": "Airway inflammation and narrowing can make breathing difficult. Symptoms may worsen during a flare-up.",
+    "symptoms": "Wheezing, coughing, shortness of breath and chest tightness are possible symptoms.",
+    "management": "Treatment plans can include medicines to relieve symptoms quickly and controller medicines to reduce inflammation and help prevent symptoms.",
+    "complications": "Severe asthma attacks can be life-threatening.",
+    "references": ["U.S. National Library of Medicine, MedlinePlus: Asthma."]
+  },
+  "atlas_disease_chronic_kidney_disease": {
+    "overview": "Chronic kidney disease involves kidney damage that impairs the kidneys' ability to filter blood.",
+    "etiology": "Diabetes and high blood pressure are common causes.",
+    "pathophysiology": "Reduced kidney filtration can allow waste products to accumulate in the body.",
+    "investigations": "Blood and urine tests are used to check for kidney disease.",
+    "management": "Treatment aims to slow progression and can include medicines to manage blood pressure, blood sugar and cholesterol.",
+    "treatment": "If kidney failure develops, dialysis or kidney transplantation may be necessary.",
+    "prognosis": "Chronic kidney disease can progress over time despite treatment.",
+    "references": ["U.S. National Library of Medicine, MedlinePlus: Chronic Kidney Disease and Kidney Diseases."]
+  }
+}

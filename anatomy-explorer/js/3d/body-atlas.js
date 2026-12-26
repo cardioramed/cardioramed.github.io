@@ -10,19 +10,25 @@ class BodyAtlas {
     this.pending = new Map();
     this.generation = 0;
     this.current = 'body';
+    this.reference = document.getElementById('atlasReference').value;
+    this.basePath = this.reference === 'female' ? './models/female' : './models/body';
+    this.surfaceSystem = this.reference === 'female' ? 'surface' : 'integumentary';
     this.systemInput = document.getElementById('atlasSystem');
     this.contextInput = document.getElementById('atlasContext');
     this.structureInput = document.getElementById('atlasStructure');
     this.status = document.getElementById('atlasStatus');
     this.isolateButton = document.getElementById('atlasIsolate');
     this.retryButton = document.getElementById('atlasRetry');
+    this.borrowedInput = document.getElementById('atlasBorrowed');
+    this.donorInput = document.getElementById('atlasDonor');
   }
 
   async initialize() {
-    const response = await fetch('./models/body/manifest.json');
+    const response = await fetch(`${this.basePath}/manifest.json`);
     if (!response.ok) throw new Error(`Anatomy manifest: HTTP ${response.status}`);
     this.manifest = await response.json();
-    const surface = await this.loadGroup('integumentary');
+    this.configureReference();
+    const surface = await this.loadGroup(this.surfaceSystem);
     surface.updateMatrixWorld(true);
     const bounds = new THREE.Box3().setFromObject(surface);
     const size = bounds.getSize(new THREE.Vector3());
@@ -34,6 +40,28 @@ class BodyAtlas {
     this.scene.atlas = this;
     this.setupControls();
     await this.showSystem('body');
+  }
+
+  configureReference() {
+    const female = this.reference === 'female';
+    const extras = new Set(['borrowed', 'donor_muscle', 'pregnancy']);
+    Array.from(this.systemInput.options).forEach(option => {
+      if (extras.has(option.value)) option.hidden = !female;
+      if (option.value === 'body' || option.value === 'musculoskeletal') return;
+      const available = !!this.manifest.systems[option.value];
+      option.disabled = !available;
+      if (!available && !extras.has(option.value)) option.textContent += ' (not available)';
+    });
+    if (female) {
+      document.getElementById('atlasBorrowedLabel').hidden = false;
+      document.getElementById('atlasDonorLabel').hidden = false;
+      document.getElementById('atlasDisclaimer').textContent =
+        'Adult female reference: selected organs, partial skeleton and muscles. The endocrine view includes pineal body, pancreas and ovaries; thyroid, adrenals and pituitary are unavailable. Donor bones and muscles are optional supplements. Disease coverage is limited. Educational use only; not medical advice.';
+      document.getElementById('atlasCredit').innerHTML =
+        'Human Reference Atlas / HuBMAP, Browne &amp; Schlehlein; supplements: DBCLS and Andreassen et al. ' +
+        '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · ' +
+        '<a href="./models/ATLAS-SOURCE.md" target="_blank" rel="noopener noreferrer">Sources and limitations</a>';
+    }
   }
 
   positionGroup(group) {
@@ -48,7 +76,7 @@ class BodyAtlas {
     const parts = this.manifest.systems[system];
     if (!parts) return Promise.reject(new Error(`Unknown system: ${system}`));
     const promise = new Promise((resolve, reject) => {
-      new THREE.GLTFLoader().load(`./models/body/${system}.glb`, gltf => {
+      new THREE.GLTFLoader().load(`${this.basePath}/${system}.glb`, gltf => {
         const group = gltf.scene;
         const batches = new Map();
         group.traverse(mesh => {
@@ -100,19 +128,31 @@ class BodyAtlas {
       FJ2426: 'structure_aortic_valve', FJ2431: 'structure_aortic_valve',
       FJ2435: 'structure_aortic_valve',
       FJ2417: 'structure_pulmonary_valve', FJ2427: 'structure_pulmonary_valve',
-      FJ2434: 'structure_pulmonary_valve'
+      FJ2434: 'structure_pulmonary_valve',
+      HRAF0615: 'structure_interventricular_septum',
+      HRAF0616: 'structure_left_atrium', HRAF0617: 'structure_left_ventricle',
+      HRAF0618: 'structure_right_atrium', HRAF0619: 'structure_right_ventricle',
+      HRAF0625: 'structure_aortic_valve', HRAF0626: 'structure_pulmonary_valve',
+      HRAF0627: 'structure_mitral_valve', HRAF0628: 'structure_tricuspid_valve',
+      HRAF0722: 'structure_lcx', HRAF0724: 'structure_rca'
     };
     const parent = window.anatomyData.getStructure(clinicalParents[part.id]);
     const structure = parent
       ? { ...parent, id: part.id, name: part.name,
           definition: `This mesh represents ${part.name}. The following information concerns its broader anatomical structure. ${parent.definition}` }
       : { id: part.id, name: part.name, system, atlasOnly: true };
+    structure.linkedDiseases = [...new Set([...(structure.linkedDiseases || []),
+      ...(window.atlasReading[part.id] || [])])];
+    if (system === 'borrowed') structure.provenance = 'Fitted male-derived bone supplement; not this reference individual.';
+    if (system === 'donor_muscle') structure.provenance = 'Fitted leg muscle from another donor; not this reference individual.';
     window.anatomyData.structures.set(part.id, structure);
   }
 
   setupControls() {
     this.systemInput.addEventListener('change', () => this.showSystem(this.systemInput.value));
     this.contextInput.addEventListener('change', () => this.applyVisibility());
+    this.borrowedInput.addEventListener('change', () => this.showSystem(this.systemInput.value));
+    this.donorInput.addEventListener('change', () => this.showSystem(this.systemInput.value));
     this.structureInput.addEventListener('change', () => {
       const part = this.choices.find(item => item.id === this.structureInput.value);
       if (part) this.select(part, true);
@@ -135,8 +175,13 @@ class BodyAtlas {
 
   async showSystem(system) {
     const generation = ++this.generation;
-    const keys = system === 'body' ? ['integumentary']
+    const keys = system === 'body' ? [this.surfaceSystem]
       : system === 'musculoskeletal' ? ['skeletal', 'muscular'] : [system];
+    if (this.reference === 'female' && (system === 'skeletal' || system === 'musculoskeletal') &&
+        this.borrowedInput.checked) keys.push('borrowed');
+    if (this.reference === 'female' && system === 'musculoskeletal' && this.donorInput.checked) {
+      keys.push('donor_muscle');
+    }
     this.retryButton.hidden = true;
     this.status.textContent = 'Loading anatomy…';
     try {
@@ -148,11 +193,15 @@ class BodyAtlas {
       this.parts = keys.flatMap(key => this.manifest.systems[key]);
       this.choices = [...this.parts];
       if (system === 'cardiovascular') {
-        const heartIds = new Set([
+        const maleHeartIds = [
           'FJ2417', 'FJ2420', 'FJ2421', 'FJ2422', 'FJ2423', 'FJ2424', 'FJ2425',
           'FJ2426', 'FJ2427', 'FJ2428', 'FJ2431', 'FJ2432', 'FJ2433', 'FJ2434',
           'FJ2435', 'FJ2436', 'FJ2438', 'FJ2439', 'FJ2631', 'FJ2723'
-        ]);
+        ];
+        const femaleHeartIds = ['HRAF0615', 'HRAF0616', 'HRAF0617', 'HRAF0618', 'HRAF0619',
+          'HRAF0620', 'HRAF0621', 'HRAF0622', 'HRAF0623', 'HRAF0624',
+          'HRAF0625', 'HRAF0626', 'HRAF0627', 'HRAF0628'];
+        const heartIds = new Set(this.reference === 'female' ? femaleHeartIds : maleHeartIds);
         this.choices.push({
           id: 'structure_heart', name: 'Heart (available components)',
           members: this.parts.filter(part => heartIds.has(part.id))
@@ -181,7 +230,8 @@ class BodyAtlas {
 
   applyVisibility() {
     this.groups.forEach((group, key) => {
-      const context = key === 'integumentary' && !this.keys.includes(key) &&
+      const context = key === this.surfaceSystem && !this.keys.includes(key) &&
+        this.current !== 'integumentary' &&
         this.contextInput.value === 'transparent' && !this.isolated;
       group.visible = this.keys.includes(key) || context;
       group.traverse(mesh => {

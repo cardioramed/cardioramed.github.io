@@ -78,7 +78,7 @@ def read_part(buf, p):
     return pos.astype(np.float32), nrm.astype(np.float32) / 32767.0, idx.astype(np.uint32)
 
 
-def write_glb(meshes, out_path):
+def write_glb(meshes, out_path, copyright_text='BodyParts3D © Database Center for Life Science (DBCLS), CC BY 4.0'):
     """meshes: list of (name, positions Nx3, normals Nx3, indices Mx3, rgba)."""
     chunks, views, accessors, gltf_meshes, nodes, materials = [], [], [], [], [], []
     offset = 0
@@ -101,14 +101,15 @@ def write_glb(meshes, out_path):
                                                    'metallicFactor': 0.0, 'roughnessFactor': 0.55}})
         pos_v = add_view(pos.astype('<f4'))
         nrm_v = add_view(nrm.astype('<f4'))
-        assert len(pos) <= 65535, name
-        idx_v = add_view(idx.astype('<u2'))
+        small_indices = len(pos) <= 65535
+        idx_v = add_view(idx.astype('<u2' if small_indices else '<u4'))
         base = len(accessors)
         accessors += [
             {'bufferView': pos_v, 'componentType': 5126, 'count': len(pos), 'type': 'VEC3',
              'min': pos.min(axis=0).tolist(), 'max': pos.max(axis=0).tolist()},
             {'bufferView': nrm_v, 'componentType': 5126, 'count': len(nrm), 'type': 'VEC3'},
-            {'bufferView': idx_v, 'componentType': 5123, 'count': int(idx.size), 'type': 'SCALAR'},
+            {'bufferView': idx_v, 'componentType': 5123 if small_indices else 5125,
+             'count': int(idx.size), 'type': 'SCALAR'},
         ]
         gltf_meshes.append({'name': name, 'primitives': [{
             'attributes': {'POSITION': base, 'NORMAL': base + 1}, 'indices': base + 2, 'material': i}]})
@@ -117,7 +118,7 @@ def write_glb(meshes, out_path):
     binary = b''.join(chunks)
     gltf = {
         'asset': {'version': '2.0', 'generator': 'tools/build-cardiac-model.py',
-                  'copyright': 'BodyParts3D © Database Center for Life Science (DBCLS), CC BY 4.0'},
+                  'copyright': copyright_text},
         'scene': 0,
         'scenes': [{'nodes': list(range(len(nodes)))}],
         'nodes': nodes,

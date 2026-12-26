@@ -41,12 +41,16 @@ class AnatomySearch {
 
     // Index all diseases
     for (const disease of window.anatomyData.diseases.values()) {
+      const legacyCardiac = ['cardiovascular_pathology', 'acute_coronary_syndrome'].includes(disease.category);
       index.push({
         type: 'disease',
         id: disease.id,
         name: disease.name,
         aliases: disease.aliases || [],
         category: disease.category,
+        system: disease.system || (legacyCardiac ? 'Cardiovascular' : 'Unclassified'),
+        organ: disease.organ || (legacyCardiac ? 'Heart and arteries' : 'Unclassified'),
+        specialty: disease.specialty || (legacyCardiac ? 'Cardiology' : 'Unclassified'),
         searchText: this._buildSearchText(disease.name, disease.aliases)
       });
     }
@@ -64,12 +68,13 @@ class AnatomySearch {
   /**
    * Search for structures and diseases
    */
-  search(query) {
-    if (!query || query.length < 2) {
+  search(query, filters = {}) {
+    const filtered = Object.values(filters).some(Boolean);
+    if ((!query || query.length < 2) && !filtered) {
       return { structures: [], diseases: [] };
     }
 
-    const lowerQuery = query.toLowerCase();
+    const lowerQuery = (query || '').toLowerCase();
     const results = {
       structures: [],
       diseases: []
@@ -77,9 +82,11 @@ class AnatomySearch {
 
     // Simple substring search with scoring
     const scored = this.searchIndex
+      .filter(item => !filtered || (item.type === 'disease' &&
+        Object.entries(filters).every(([key, value]) => !value || item[key] === value)))
       .map(item => ({
         ...item,
-        score: this._scoreMatch(lowerQuery, item.searchText, item.name)
+        score: lowerQuery.length >= 2 ? this._scoreMatch(lowerQuery, item.searchText, item.name) : 1
       }))
       .filter(item => item.score > 0)
       .sort((a, b) => b.score - a.score);

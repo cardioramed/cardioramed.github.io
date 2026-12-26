@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HumanX by CardioraMed - Interactive 3D Anatomy & Disease Explorer</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./css/main.css?v=body-atlas-2">
+  <link rel="stylesheet" href="./css/main.css?v=body-atlas-3">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
@@ -42,6 +42,12 @@
     </header>
 
     <div class="atlas-toolbar" aria-label="Anatomy controls">
+      <label>Reference
+        <select id="atlasReference" aria-label="Choose a reference body">
+          <option value="male">Adult male</option>
+          <option value="female">Adult female</option>
+        </select>
+      </label>
       <label>System
         <select id="atlasSystem">
           <option value="body">Complete body</option>
@@ -57,6 +63,9 @@
           <option value="lymphatic">Lymphatic</option>
           <option value="integumentary">Integumentary</option>
           <option value="sensory">Special senses</option>
+          <option value="borrowed" hidden>Supplement: fitted male-derived bones</option>
+          <option value="donor_muscle" hidden>Supplement: fitted donor leg muscles</option>
+          <option value="pregnancy" hidden>Pregnancy reference</option>
         </select>
       </label>
       <label>Surroundings
@@ -68,6 +77,18 @@
       <label>Structure
         <select id="atlasStructure" aria-label="Choose a structure"><option value="">Select a structure</option></select>
       </label>
+      <label id="atlasBorrowedLabel" class="atlas-supplement" hidden>
+        <input type="checkbox" id="atlasBorrowed"> Include fitted male-derived bones
+      </label>
+      <label id="atlasDonorLabel" class="atlas-supplement" hidden>
+        <input type="checkbox" id="atlasDonor"> Include fitted donor leg muscles
+      </label>
+      <details class="disease-filters">
+        <summary>Disease filters</summary>
+        <label>System <select id="diseaseSystem"><option value="">All systems</option></select></label>
+        <label>Organ <select id="diseaseOrgan"><option value="">All organs</option></select></label>
+        <label>Specialty <select id="diseaseSpecialty"><option value="">All specialties</option></select></label>
+      </details>
       <button class="btn" type="button" id="atlasIsolate" disabled>Isolate structure</button>
       <button class="btn" type="button" data-atlas-view="front">Front</button>
       <button class="btn" type="button" data-atlas-view="back">Back</button>
@@ -76,7 +97,7 @@
       <span id="atlasStatus" role="status" aria-live="polite"></span>
       <button class="btn" type="button" id="atlasRetry" hidden>Retry system</button>
     </div>
-    <p class="atlas-disclaimer">BodyParts3D adult male reference. Not a complete clinical atlas: whole lungs, cerebral cortex, spinal cord, meninges and female reproductive anatomy are not available. Clinical details are currently limited to selected cardiac structures.</p>
+    <p id="atlasDisclaimer" class="atlas-disclaimer">BodyParts3D adult male reference. Not a complete clinical atlas: whole lungs, cerebral cortex, spinal cord, meninges and female reproductive anatomy are not available. Disease coverage is limited. Educational use only; not medical advice.</p>
 
     <!-- Main Content -->
     <div class="humanx-body">
@@ -105,7 +126,7 @@
 
         <!-- 3D Canvas Container -->
         <canvas id="humanxCanvas"></canvas>
-        <p class="humanx-credit">BodyParts3D © DBCLS, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · adapted from <a href="https://github.com/ashemag/human-atlas" target="_blank" rel="noopener noreferrer">Human Atlas</a></p>
+        <p id="atlasCredit" class="humanx-credit">BodyParts3D © DBCLS, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · adapted from <a href="https://github.com/ashemag/human-atlas" target="_blank" rel="noopener noreferrer">Human Atlas</a></p>
       </div>
 
       <!-- Info Panel -->
@@ -120,11 +141,12 @@
 
   <!-- Load Core Modules -->
   <script src="./js/core/loading-manager.js"></script>
-  <script src="./js/core/anatomy-data.js?v=body-atlas-2"></script>
-  <script src="./js/core/search-engine.js"></script>
-  <script src="./js/3d/scene-manager.js?v=body-atlas-2"></script>
-  <script src="./js/3d/body-atlas.js?v=body-atlas-2"></script>
-  <script src="./js/ui/info-panel.js?v=body-atlas-2"></script>
+  <script src="./js/core/anatomy-data.js?v=body-atlas-3"></script>
+  <script src="./js/core/search-engine.js?v=body-atlas-3"></script>
+  <script src="./js/core/atlas-reading.js?v=body-atlas-3"></script>
+  <script src="./js/3d/scene-manager.js?v=body-atlas-3"></script>
+  <script src="./js/3d/body-atlas.js?v=body-atlas-3"></script>
+  <script src="./js/ui/info-panel.js?v=body-atlas-3"></script>
 
   <!-- Main Application -->
   <script>
@@ -137,6 +159,15 @@
       loadingManager: null,
       isDarkMode: false
     };
+
+    const atlasReference = document.getElementById('atlasReference');
+    atlasReference.value = new URLSearchParams(location.search).get('reference') === 'female' ? 'female' : 'male';
+    atlasReference.addEventListener('change', () => {
+      const url = new URL(location.href);
+      if (atlasReference.value === 'female') url.searchParams.set('reference', 'female');
+      else url.searchParams.delete('reference');
+      location.assign(url.href);
+    });
 
     /**
      * Detect current theme from storage or parent window
@@ -375,25 +406,39 @@
       // Search functionality
       const searchInput = document.getElementById('searchInput');
       const searchResults = document.getElementById('searchResults');
+      const filters = {
+        system: document.getElementById('diseaseSystem'),
+        organ: document.getElementById('diseaseOrgan'),
+        specialty: document.getElementById('diseaseSpecialty')
+      };
+      Object.entries(filters).forEach(([key, select]) => {
+        const values = new Set(window.anatomySearch.searchIndex
+          .filter(item => item.type === 'disease').map(item => item[key]).filter(Boolean));
+        [...values].sort().forEach(value => select.add(new Option(value, value)));
+        select.addEventListener('change', updateSearch);
+      });
 
-      searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.trim();
+      function updateSearch() {
+        const query = searchInput.value.trim();
+        const selectedFilters = Object.fromEntries(Object.entries(filters).map(([key, select]) => [key, select.value]));
+        const filtering = Object.values(selectedFilters).some(Boolean);
         
-        if (query.length < 2) {
+        if (query.length < 2 && !filtering) {
           searchResults.classList.remove('active');
           return;
         }
 
         if (!window.anatomySearch) return;
-        const results = window.anatomySearch.search(query);
-        const atlasResults = app.atlas && app.atlas.manifest
-          ? Object.entries(app.atlas.manifest.systems).flatMap(([system, parts]) =>
+        const results = window.anatomySearch.search(query, selectedFilters);
+        const atlasResults = !filtering && query.length >= 2 && app.atlas && app.atlas.manifest
+          ? Object.entries(app.atlas.manifest.systems).filter(([system]) => system !== 'surface').flatMap(([system, parts]) =>
               parts.filter(part => part.name.toLowerCase().includes(query.toLowerCase()))
                 .map(part => ({ ...part, system }))).slice(0, 20)
           : [];
         
         if (results.structures.length === 0 && results.diseases.length === 0 && atlasResults.length === 0) {
-          searchResults.classList.remove('active');
+          searchResults.innerHTML = '<div class="search-result-item">No matching diseases or structures.</div>';
+          searchResults.classList.add('active');
           return;
         }
 
@@ -410,10 +455,11 @@
 
         searchResults.innerHTML = html;
         searchResults.classList.add('active');
-      });
+      }
+      searchInput.addEventListener('input', updateSearch);
 
       document.addEventListener('click', (e) => {
-        if (!e.target.closest('.search-container')) {
+        if (!e.target.closest('.search-container') && !e.target.closest('.disease-filters')) {
           searchResults.classList.remove('active');
         }
       });

@@ -15,6 +15,7 @@ class InfoPanel {
    * Display structure information
    */
   displayStructure(structureId) {
+    this.viewVersion = (this.viewVersion || 0) + 1;
     const structure = window.anatomyData.getStructure(structureId);
     if (!structure) {
       console.warn('Structure not found:', structureId);
@@ -28,13 +29,14 @@ class InfoPanel {
       <div class="info-panel-structure">
         <div class="panel-header">
           <h2 class="panel-title">${this._escape(structure.name)}</h2>
-          <button class="btn-close" onclick="this.closest('.info-panel').style.display='none'">✕</button>
+          <button class="btn-close" onclick="infoPanel.close()">✕</button>
         </div>
 
         <div class="panel-content">
           <!-- Anatomical Information -->
           <section class="panel-section">
             <h3 class="section-title">Anatomical Information</h3>
+            ${structure.provenance ? `<p>${this._escape(structure.provenance)}</p>` : ''}
             ${structure.definition ? `<div class="info-item"><strong>Definition:</strong> <p>${this._escape(structure.definition)}</p></div>` : ''}
             ${structure.location ? `<div class="info-item"><strong>Location:</strong> <p>${this._escape(structure.location)}</p></div>` : ''}
             ${structure.relations ? `<div class="info-item"><strong>Anatomical Relations:</strong> <p>${this._escape(structure.relations)}</p></div>` : ''}
@@ -92,7 +94,7 @@ class InfoPanel {
 
           <!-- Linked Diseases -->
           ${structure.linkedDiseases && structure.linkedDiseases.length > 0 ? this._buildDiseaseList(structure.linkedDiseases) : ''}
-          ${structure.atlasOnly ? '<section class="panel-section"><p>Detailed anatomical and associated disease information has not yet been added for this structure.</p></section>' : ''}
+          ${structure.atlasOnly ? '<section class="panel-section"><p>Anatomical and disease coverage is incomplete. An absent condition does not mean it is unrelated.</p></section>' : ''}
 
           <!-- References -->
           ${structure.references && structure.references.length > 0 ? `
@@ -115,7 +117,8 @@ class InfoPanel {
   /**
    * Display disease information
    */
-  displayDisease(diseaseId) {
+  async displayDisease(diseaseId) {
+    const version = this.viewVersion = (this.viewVersion || 0) + 1;
     const disease = window.anatomyData.getDisease(diseaseId);
     if (!disease) {
       console.warn('Disease not found:', diseaseId);
@@ -123,6 +126,24 @@ class InfoPanel {
     }
 
     this.currentDisease = disease;
+    if (disease.hasAtlasProfile && !disease.profileLoaded) {
+      this.panel.innerHTML = '<div class="panel-content" role="status">Loading disease profile… <button class="btn" onclick="infoPanel.close()">Close</button></div>';
+      this.panel.style.display = 'block';
+      this.panel.classList.add('active');
+      try {
+        const response = await fetch('./data/atlas-disease-profiles.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const profiles = await response.json();
+        if (!profiles[diseaseId]) throw new Error('Profile not found');
+        Object.assign(disease, profiles[diseaseId], { profileLoaded: true });
+      } catch (error) {
+        if (version !== this.viewVersion) return;
+        console.error('Unable to load disease profile:', error);
+        this.panel.innerHTML = `<div class="panel-content"><p>Unable to load the disease profile. Check your connection.</p><button class="btn" onclick="infoPanel.displayDisease('${diseaseId}')">Retry</button>${this.currentStructure ? `<button class="btn" onclick="infoPanel.displayStructure('${this.currentStructure.id}')">Back to structure</button>` : ''}</div>`;
+        return;
+      }
+      if (version !== this.viewVersion) return;
+    }
 
     const html = `
       <div class="info-panel-disease">
@@ -131,10 +152,11 @@ class InfoPanel {
             ${this.currentStructure ? `<button class="btn-breadcrumb" onclick="infoPanel.displayStructure('${this.currentStructure.id}')">← Back to ${this._escape(this.currentStructure.name)}</button>` : ''}
           </div>
           <h2 class="panel-title">${this._escape(disease.name)}</h2>
-          <button class="btn-close" onclick="this.closest('.info-panel').style.display='none'">✕</button>
+          <button class="btn-close" onclick="infoPanel.close()">✕</button>
         </div>
 
         <div class="panel-content">
+          <section class="panel-section"><p>Educational use only, not medical advice. ${disease.atlasCatalog ? `This ${disease.hasAtlasProfile ? 'brief, source-based profile is not comprehensive or independently clinically reviewed' : 'catalog entry has no in-app clinical profile yet'}.` : 'This legacy profile is not independently clinically reviewed and may be incomplete or outdated.'} Consult the source and current clinical guidance.</p></section>
           <!-- Overview -->
           ${disease.overview ? `
           <section class="panel-section">
@@ -225,6 +247,7 @@ class InfoPanel {
             <p>${this._escape(disease.complications)}</p>
           </section>
           ` : ''}
+          ${disease.prognosis ? `<section class="panel-section"><h3 class="section-title">Prognosis</h3><p>${this._escape(disease.prognosis)}</p></section>` : ''}
 
           <!-- Prevention -->
           ${disease.prevention ? `
@@ -251,6 +274,7 @@ class InfoPanel {
             </ul>
           </section>
           ` : ''}
+          ${disease.sourceUrl ? `<section class="panel-section"><h3 class="section-title">Source and further reading</h3><a href="${this._escape(disease.sourceUrl)}" target="_blank" rel="noopener noreferrer">MedlinePlus: ${this._escape(disease.name)}</a></section>` : ''}
         </div>
       </div>
     `;
@@ -277,7 +301,7 @@ class InfoPanel {
           ${diseases.map(disease => `
             <button class="disease-link" onclick="infoPanel.displayDisease('${disease.id}')">
               <span class="disease-name">${this._escape(disease.name)}</span>
-              <span class="disease-category">${this._escape(disease.category)}</span>
+              <span class="disease-category">${this._escape(disease.category)}${disease.atlasCatalog ? (disease.hasAtlasProfile ? ' · brief profile' : ' · reference only') : ''}</span>
             </button>
           `).join('')}
         </div>
@@ -289,6 +313,7 @@ class InfoPanel {
    * Close the panel
    */
   close() {
+    this.viewVersion = (this.viewVersion || 0) + 1;
     this.panel.style.display = 'none';
     this.panel.classList.remove('active');
   }

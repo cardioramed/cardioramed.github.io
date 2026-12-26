@@ -54,6 +54,46 @@ test('surface and corrected cerebral structures are in the right systems', () =>
   }
 });
 
+test('female anatomy batches and selectable source structures are consistent', () => {
+  const dir = path.join(__dirname, '../anatomy-explorer/models/female');
+  const female = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json')));
+  const expected = ['surface', 'integumentary', 'sensory', 'nervous', 'muscular', 'pregnancy',
+    'reproductive', 'digestive', 'urinary', 'cardiovascular', 'respiratory', 'lymphatic',
+    'skeletal', 'borrowed', 'donor_muscle', 'endocrine'];
+  assert.deepEqual(Object.keys(female.systems).sort(), expected.sort());
+  const seen = new Set();
+  for (const [system, parts] of Object.entries(female.systems)) {
+    const gltf = glbMetadata(path.join(dir, `${system}.glb`));
+    const meshes = new Map(gltf.meshes.map(mesh => [mesh.name, mesh]));
+    const next = new Map();
+    assert.ok(parts.length > 0, system);
+    for (const part of parts) {
+      if (system !== 'surface' && system !== 'endocrine') {
+        assert.ok(!seen.has(part.id), `duplicate ${part.id}`);
+        seen.add(part.id);
+      }
+      assert.ok(part.name && part.bounds.flat().every(Number.isFinite));
+      const mesh = meshes.get(part.batch);
+      assert.ok(mesh, `${system}: ${part.id} has no batch`);
+      assert.equal(part.indexStart, next.get(part.batch) || 0);
+      assert.equal(part.indexCount % 3, 0);
+      const count = gltf.accessors[mesh.primitives[0].indices].count;
+      assert.ok(part.indexStart + part.indexCount <= count);
+      next.set(part.batch, part.indexStart + part.indexCount);
+    }
+    for (const [name, mesh] of meshes) {
+      assert.equal(next.get(name), gltf.accessors[mesh.primitives[0].indices].count);
+    }
+  }
+  assert.equal(female.systems.surface[0].name, 'Skin');
+  assert.ok(female.systems.nervous.some(part => part.name.includes('frontal gyrus')));
+  assert.ok(female.systems.nervous.some(part => part.name.includes('spinal cord')));
+  assert.ok(female.systems.respiratory.some(part => part.name.includes('bronchopulmonary segment')));
+  assert.ok(female.systems.reproductive.some(part => part.name === 'Left ovary'));
+  assert.ok(female.systems.endocrine.some(part => part.name === 'Left ovary'));
+  assert.ok(female.systems.endocrine.some(part => part.name.includes('Pineal body')));
+});
+
 test('picking a batched triangle selects its corresponding structure', () => {
   const elements = new Map();
   const document = { getElementById(id) {

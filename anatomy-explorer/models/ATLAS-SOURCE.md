@@ -16,3 +16,48 @@ This is not a complete clinical atlas: source structures, systems and
 variants are incomplete. In particular it does not include whole lung,
 cerebral cortex, spinal cord, or meningeal meshes. The male reference does
 not represent female reproductive anatomy.
+
+## Adult female reference
+
+Kristen Browne and Heidi Schlehlein, Human Reference Atlas / HuBMAP,
+*3D Reference Organ Set for Female*, v1.10 (2026),
+[doi:10.48539/HBM637.DWBM.744](https://doi.org/10.48539/HBM637.DWBM.744),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source is based
+on the National Library of Medicine Visible Human Female. Eight pelvic meshes
+are restored from v1.5.
+
+The browser-ready geometry is adapted from
+[slorksmo/Human-Atlas](https://github.com/slorksmo/Human-Atlas), revision
+`5bb5713aab18d7fe9380c3339eb09f173491ea06`. Node transforms were baked,
+meshes simplified, and normals quantized in that source. Here meshes are
+regrouped into batches, colored, and converted to GLB.
+Rebuild with `tools/build-body-atlas.py MODEL_DIRECTORY female` and numpy.
+
+This reference contains selected organs, not a complete body. Its skeleton
+and musculature are partial. Its endocrine view reuses the source's pineal
+body, pancreas and ovaries from their original system groups; thyroid,
+adrenal and pituitary meshes are not included. Two
+optional, separately labelled supplements are **not this individual's
+anatomy**: male-derived bones from BodyParts3D (DBCLS, CC BY 4.0), and fitted
+lower-limb muscles from Andreassen et al., *Three Dimensional Lower Extremity
+Musculoskeletal Geometry of the Visible Human Female and Male* (2023),
+[doi:10.1038/s41597-022-01905-2](https://doi.org/10.1038/s41597-022-01905-2),
+CC BY 4.0. These supplements were fitted to the reference by the upstream
+project; they are not shown by default. Pregnancy structures are also a
+separate optional system.
+
+See the upstream project's full
+[attribution and adaptation details](https://github.com/slorksmo/Human-Atlas/blob/5bb5713aab18d7fe9380c3339eb09f173491ea06/public/ATTRIBUTION.md).
+Neither reference is a substitute for clinical or surgical guidance.
+
+## Disease catalog
+
+The local catalog contains a small, manually mapped set of conditions and
+MedlinePlus references. Four have brief source-based in-app profiles; the
+others provide reference links only. It does not cover every structure or
+condition, and is not independently clinically reviewed. An absent mapping
+must not be interpreted as evidence that a condition cannot involve a structure.
+Profiles are loaded on demand from `data/atlas-disease-profiles.json`; source
+and structure mappings are in `js/core/atlas-reading.js`. Educational material
+is not medical advice. Source links are to the U.S. National Library of
+Medicine's MedlinePlus; descriptions are short original summaries.

@@ -33,6 +33,7 @@ class AnatomyData {
       if (!relationsResponse.ok) throw new Error(`Anatomy relationships: HTTP ${relationsResponse.status}`);
       const relationsData = await relationsResponse.json();
       this._buildRelationships(relationsData);
+      this._registerDiseases(window.atlasDiseaseCatalog);
 
       this.initialized = true;
       console.log('AnatomyData initialized successfully');
