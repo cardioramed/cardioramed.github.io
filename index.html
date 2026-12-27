@@ -1212,6 +1212,61 @@ Generate Study Pack (+30 XP)
 <div id="engTabCards" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 </div>
 </div>
+<!-- Quiz Generator Configuration Modal -->
+<div id="pdfQuizConfigModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+<div class="surface rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto space-y-5 p-5 sm:p-6">
+<div class="flex items-center justify-between gap-3">
+<div><span class="font-mono text-xs font-bold text-[#8B5CF6]">QUIZ GENERATOR</span><h3 class="font-extrabold text-lg mt-1">Customize Your Quiz</h3></div>
+<button type="button" id="pdfQuizConfigClose" class="px-3 py-1.5 rounded-xl bg-slate-500/10 font-bold text-xs cursor-pointer">✕ Close</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2"><label class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Number of Questions</label>
+<div class="grid grid-cols-3 gap-2">
+<button type="button" data-quiz-count="5" class="quiz-count-btn px-2 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">5</button>
+<button type="button" data-quiz-count="10" class="quiz-count-btn px-2 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">10</button>
+<button type="button" data-quiz-count="15" class="quiz-count-btn px-2 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">15</button>
+<button type="button" data-quiz-count="20" class="quiz-count-btn px-2 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">20</button>
+<button type="button" data-quiz-count="30" class="quiz-count-btn px-2 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">30</button>
+<button type="button" data-quiz-count="50" class="quiz-count-btn px-2 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">50</button>
+</div>
+<div class="flex gap-2"><input type="number" id="pdfQuizCustomCount" min="1" max="200" placeholder="Custom" class="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs"><button type="button" id="pdfQuizCustomBtn" class="px-3 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">Set</button></div>
+<input type="hidden" id="pdfQuizCount" value="10">
+<p class="text-xs text-blue-600 dark:text-blue-300 font-semibold" id="pdfQuizCountDisplay">Selected: 10 questions</p>
+</div>
+<div class="space-y-2"><label class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Difficulty Level</label>
+<div class="space-y-1.5">
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizDifficulty" value="mixed" checked class="accent-blue-600"><span class="font-semibold">Mixed Difficulty</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizDifficulty" value="easy" class="accent-blue-600"><span class="font-semibold">Easy</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizDifficulty" value="medium" class="accent-blue-600"><span class="font-semibold">Medium</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizDifficulty" value="hard" class="accent-blue-600"><span class="font-semibold">Hard</span></label>
+</div>
+</div>
+<div class="space-y-2"><label class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Question Types</label>
+<div class="space-y-1.5">
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizType" value="mixed" checked class="accent-blue-600"><span class="font-semibold">Mixed Types</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizType" value="mcq" class="accent-blue-600"><span class="font-semibold">Multiple Choice</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizType" value="tf" class="accent-blue-600"><span class="font-semibold">True/False</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizType" value="case" class="accent-blue-600"><span class="font-semibold">Case-Based</span></label>
+</div>
+</div>
+<div class="space-y-2"><label class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Content Scope</label>
+<div class="space-y-1.5">
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizScope" value="all" checked class="accent-blue-600"><span class="font-semibold">Entire Document</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizScope" value="page" class="accent-blue-600"><span class="font-semibold">Current Page Only</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizScope" value="context" class="accent-blue-600"><span class="font-semibold">Related Pages (Context)</span></label>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 cursor-pointer text-xs"><input type="checkbox" id="pdfQuizExplanations" checked class="accent-blue-600"><span class="font-semibold">Show explanations after each question</span></label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 cursor-pointer text-xs"><input type="checkbox" id="pdfQuizShuffleQuestions" class="accent-blue-600"><span class="font-semibold">Shuffle questions</span></label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 cursor-pointer text-xs"><input type="checkbox" id="pdfQuizShuffleOptions" class="accent-blue-600"><span class="font-semibold">Shuffle answer options</span></label>
+<label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 cursor-pointer text-xs"><input type="checkbox" id="pdfQuizExamMode" class="accent-blue-600"><span class="font-semibold">Exam mode (hide answers)</span></label>
+</div>
+<button type="button" id="pdfQuizGenerateBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white font-extrabold text-sm cursor-pointer disabled:opacity-60">Generate Quiz (uses AI quota)</button>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center">Each quiz generation costs 1 AI quota point. Free: 4/day, Paid: 100/day</p>
+</div>
+</div>
 <div id="pdfWorkspace" class="hidden surface rounded-3xl p-4 sm:p-5 space-y-4">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <div class="min-w-0"><span class="font-mono text-xs font-bold text-[#0284C7] dark:text-[#00D2FF]">DOCUMENT WORKSPACE</span><h3 id="pdfWsName" class="font-extrabold text-base truncate"></h3></div>
@@ -1243,6 +1298,7 @@ Generate Study Pack (+30 XP)
 <button type="button" id="pdfGenerate5QBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FF4D6D] text-white font-bold cursor-pointer">Generate 5 Qs</button>
 <button type="button" id="pdfExtractConceptsBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#0284C7] text-white font-bold cursor-pointer">Extract concepts</button>
 <button type="button" id="pdfGenerateFlashcardsBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#EC4899] to-[#F59E0B] text-white font-bold cursor-pointer">Make flashcards</button>
+<button type="button" id="pdfGenerateQuizBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white font-bold cursor-pointer">Generate Quiz</button>
 </div>
 <form id="pdfWsForm" class="space-y-2">
 <textarea id="pdfWsQuestion" rows="3" maxlength="1000" required placeholder="Ask about the selected page…" class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm"></textarea>
@@ -6051,6 +6107,40 @@ pdfExtractConcepts(pdfWs.pageIndex);
 document.getElementById('pdfGenerateFlashcardsBtn').addEventListener('click', function () {
 pdfGenerateFlashcards(pdfWs.pageIndex);
 });
+document.getElementById('pdfQuizGenerateBtn').addEventListener('click', function () {
+pdfQuizConfig.count = parseInt(document.getElementById('pdfQuizCount').value, 10) || 10;
+pdfQuizConfig.difficulty = document.querySelector('input[name="pdfQuizDifficulty"]:checked').value;
+pdfQuizConfig.type = document.querySelector('input[name="pdfQuizType"]:checked').value;
+pdfQuizConfig.scope = document.querySelector('input[name="pdfQuizScope"]:checked').value;
+pdfQuizConfig.explanations = document.getElementById('pdfQuizExplanations').checked;
+pdfQuizConfig.shuffleQ = document.getElementById('pdfQuizShuffleQuestions').checked;
+pdfQuizConfig.shuffleOpt = document.getElementById('pdfQuizShuffleOptions').checked;
+pdfQuizConfig.examMode = document.getElementById('pdfQuizExamMode').checked;
+pdfGenerateQuiz();
+});
+document.getElementById('pdfQuizConfigClose').addEventListener('click', pdfCloseQuizConfig);
+document.querySelectorAll('.quiz-count-btn').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var count = this.getAttribute('data-quiz-count');
+document.getElementById('pdfQuizCount').value = count;
+document.getElementById('pdfQuizCountDisplay').textContent = 'Selected: ' + count + ' questions';
+document.querySelectorAll('.quiz-count-btn').forEach(function (b) { b.classList.remove('bg-purple-500/20', 'text-purple-700', 'dark:text-purple-300'); b.classList.add('bg-blue-500/10'); });
+this.classList.remove('bg-blue-500/10');
+this.classList.add('bg-purple-500/20', 'text-purple-700', 'dark:text-purple-300');
+});
+});
+document.getElementById('pdfQuizCustomBtn').addEventListener('click', function () {
+var val = parseInt(document.getElementById('pdfQuizCustomCount').value, 10);
+if (!isNaN(val) && val > 0 && val <= 200) {
+document.getElementById('pdfQuizCount').value = val;
+document.getElementById('pdfQuizCountDisplay').textContent = 'Selected: ' + val + ' questions';
+document.querySelectorAll('.quiz-count-btn').forEach(function (b) { b.classList.remove('bg-purple-500/20', 'text-purple-700', 'dark:text-purple-300'); b.classList.add('bg-blue-500/10'); });
+document.getElementById('pdfQuizCustomCount').value = '';
+showToast('Custom count set: ' + val);
+} else { showToast('Enter a number between 1 and 200'); }
+});
+document.getElementById('pdfGenerateQuizBtn').addEventListener('click', pdfOpenQuizConfig);
+document.getElementById('pdfQuizConfigModal').addEventListener('keydown', function (e) { if (e.key === 'Escape') pdfCloseQuizConfig(); });
 document.getElementById('pdfWsAnswer').addEventListener('click', pdfWsHandleCitationClick);
 document.getElementById('pdfWsSearchResults').addEventListener('click', pdfWsHandleCitationClick);
 document.getElementById('pdfWsSearchForm').addEventListener('submit', function (event) {
@@ -6231,6 +6321,80 @@ status.textContent = 'Could not parse generated flashcards. Try again.';
 }).catch(function (error) {
 if (token !== pdfWs.askToken) return;
 status.textContent = 'Flashcard generation failed: ' + ((error && error.message) || 'please try again.');
+}).finally(function () { button.disabled = false; });
+}
+// Phase 7: Customizable PDF-to-Quiz Generator
+var pdfQuizConfig = { count: 10, difficulty: 'mixed', type: 'mixed', scope: 'all', explanations: true, shuffleQ: false, shuffleOpt: false, examMode: false };
+function pdfOpenQuizConfig() {
+if (!pdfWs.pdf) { showToast('Please upload and open a PDF first'); return; }
+document.getElementById('pdfQuizConfigModal').classList.remove('hidden');
+}
+function pdfCloseQuizConfig() {
+document.getElementById('pdfQuizConfigModal').classList.add('hidden');
+}
+function pdfGenerateQuiz() {
+var index = pdfWs.index;
+if (!index) { showToast('No document loaded'); return; }
+var config = pdfQuizConfig;
+var status = document.getElementById('pdfWsStatus');
+var button = document.getElementById('pdfQuizGenerateBtn');
+var scope = config.scope;
+var context = [];
+if (scope === 'page') {
+var page = index.pages[pdfWs.pageIndex];
+if (page && page.indexed) context = [{number: page.number, text: page.text}];
+} else if (scope === 'context') {
+context = pdfBuildContext(index, 'quiz', pdfWs.pageIndex);
+} else {
+var allText = index.pages.slice(0, Math.min(50, index.pages.length)).map(function (p) { return '[Page ' + p.number + ']\n' + p.text; }).join('\n\n');
+context = [{number: 0, text: allText.slice(0, 10000)}];
+}
+if (context.length === 0 || !context.some(function (c) { return c.text && c.text.length > 20; })) {
+status.textContent = 'Insufficient content in selected scope for quiz generation.';
+return;
+}
+var contextText = context.map(function (c) { return '[Page ' + c.number + ']\n' + c.text; }).join('\n\n').slice(0, 11000);
+var diffStr = config.difficulty === 'mixed' ? 'Mix the difficulty: distribute approximately ' + Math.ceil(config.count / 3) + ' Easy, ' + Math.floor(config.count / 3) + ' Medium, ' + Math.floor(config.count / 3) + ' Hard.' : 'All ' + config.difficulty + ' difficulty.';
+var typeStr = config.type === 'mixed' ? 'Mix question types: Multiple Choice (50%), True/False (25%), Case-Based (25%).' : 'All ' + (config.type === 'mcq' ? 'Multiple Choice' : config.type === 'tf' ? 'True/False' : 'Case-Based') + ' questions.';
+var quizPrompt = 'Generate exactly ' + config.count + ' quiz questions from the provided document excerpt. ' +
+'Each question must be answerable using ONLY the content provided. ' +
+'Difficulty: ' + diffStr + ' Question types: ' + typeStr + '\n' +
+'For each question, provide: stem (the question), options (array of choices), correct (correct option letter), explanation (brief explanation of answer).\n' +
+'Return JSON only: {"quiz":[{"stem":"question text","options":["A) option A","B) option B","C) option C","D) option D","E) option E"],"correct":"C","explanation":"explanation","difficulty":"Medium","type":"MCQ","pages":[page_numbers]}]}.\n' +
+'Never invent facts or page numbers. If fewer than ' + config.count + ' questions can be generated, generate fewer. Distribute questions across the document, not concentrated in one section.\n\n' +
+'DOCUMENT EXCERPT:\n' + contextText;
+var token = ++pdfWs.askToken;
+button.disabled = true;
+status.textContent = 'Generating ' + config.count + ' quiz questions...';
+queryOnlineMedicalAI({ mode: 'pdf_quiz_gen', prompt: quizPrompt, message: quizPrompt, lang: state.lang }).then(function (reply) {
+if (token !== pdfWs.askToken) return;
+pdfCloseQuizConfig();
+try {
+var result = JSON.parse(reply);
+var questions = Array.isArray(result.quiz) ? result.quiz : [];
+if (questions.length === 0) { status.textContent = 'Could not generate quiz questions.'; return; }
+var quizHtml = '<div class="space-y-4 py-3"><p class="text-sm font-bold text-[#8B5CF6] dark:text-[#A78BFA]">' + questions.length + ' Quiz Question' + (questions.length !== 1 ? 's' : '') + ' Generated</p>';
+questions.forEach(function (q, idx) {
+quizHtml += '<div class="rounded-xl bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-[#2D1B4E] dark:to-[#1B2D4E] border border-purple-200/60 dark:border-purple-400/30 p-4 space-y-3">' +
+'<div class="flex items-start justify-between gap-2"><p class="text-sm font-bold">' + (idx + 1) + '. ' + escapeHtml(q.stem || 'Question') + '</p>' +
+'<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/15 text-purple-700 dark:text-purple-300">' + escapeHtml(q.difficulty || 'Medium') + '</span></div>' +
+'<div class="space-y-1.5 text-xs"><p class="font-semibold text-slate-600 dark:text-slate-400">Select your answer:</p>' + (q.options || []).map(function (opt, i) {
+return '<label class="flex items-center gap-2 p-2 rounded-lg hover:bg-white/50 dark:hover:bg-black/20 cursor-pointer"><input type="radio" name="q' + idx + '" value="' + String.fromCharCode(65 + i) + '" class="accent-purple-600"><span class="text-xs">' + escapeHtml(opt || '') + '</span></label>';
+}).join('') + '</div>' +
+'<details class="pt-2 border-t border-purple-200/40 dark:border-white/5"><summary class="text-xs font-bold text-purple-700 dark:text-purple-300 cursor-pointer">View Answer & Explanation</summary>' +
+'<div class="mt-2 text-xs space-y-1 text-slate-600 dark:text-slate-300"><p><strong>Correct:</strong> ' + escapeHtml(q.correct || '?') + '</p><p>' + escapeHtml(q.explanation || '') + '</p>' +
+(q.pages && q.pages.length ? '<p><strong>Source:</strong> Page' + (q.pages.length === 1 ? ' ' : 's ') + q.pages.map(function (p) { return '<button class="font-bold text-purple-600 dark:text-purple-400" data-ws-page="' + p + '">' + p + '</button>'; }).join(', ') + '</p>' : '') +
+'</div></details></div>';
+});
+quizHtml += '</div>';
+document.getElementById('pdfWsAnswer').innerHTML = quizHtml;
+status.textContent = '';
+} catch (e) {
+status.textContent = 'Could not parse quiz questions. Try again.';
+}
+}).catch(function (error) {
+if (token !== pdfWs.askToken) return;
+status.textContent = 'Quiz generation failed: ' + ((error && error.message) || 'please try again.');
 }).finally(function () { button.disabled = false; });
 }
 // PDF Engine Form (Supports Real Binary .PDF via PDF.js + .TXT/.MD)
