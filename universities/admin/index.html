@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1530">
+  <meta name="robots" content="noindex,nofollow">
+  <title>University Network Administration | CardioraMed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/universities.css">
+  <script>
+    try { if (localStorage.getItem('cm_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (error) {}
+  </script>
+  <script type="module">
+    import('./admin.mjs').catch((error) => {
+      console.error('University administrator authentication could not be loaded.', error);
+      const status = document.getElementById('adminStatus');
+      if (status) {
+        status.className = 'notice notice-error';
+        status.textContent = 'Administrator authentication could not be loaded. Management operations remain disabled.';
+      }
+    });
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/universities/"><span class="brand-mark">C</span><span>Cardiora<span class="brand-accent">Med</span><small>UNIVERSITY NETWORK ADMIN</small></span></a>
+    <nav aria-label="Administration navigation"><a class="quiet-link" href="/universities/">Student directory</a><a class="header-link" href="/">General Medical Education</a></nav>
+  </header>
+  <main class="page-shell admin-shell">
+    <section class="admin-heading"><p class="eyebrow">RESTRICTED ADMINISTRATION</p><h1>Global University Network</h1><p>Manage directory metadata, academic structure, and content-rights records. No source files are uploaded or processed here.</p></section>
+    <div id="adminStatus" class="notice notice-info" role="status" aria-live="polite">Checking administrator access…</div>
+    <section id="adminDenied" class="empty-panel" hidden>
+      <p class="eyebrow">AUTHORIZED ADMINISTRATORS ONLY</p><h2>Management access is restricted</h2>
+      <p>This account does not have the trusted <code>universityAdmin</code> Firebase custom claim. Admin rights cannot be granted from this page.</p>
+      <a class="button button-outline" href="/">Return to CardioraMed</a>
+    </section>
+    <div id="adminWorkspace" hidden>
+      <section class="admin-panel">
+        <div class="section-heading"><div><p class="eyebrow">DIRECTORY</p><h2>Countries</h2></div></div>
+        <form id="countryForm" class="admin-form">
+          <label>Country ID (ISO alpha-2)<input name="id" required maxlength="2" pattern="[A-Za-z]{2}" placeholder="EG"></label>
+          <label>Country name<input name="name" required maxlength="100" placeholder="Egypt"></label>
+          <label>Region<input name="region" required maxlength="60" placeholder="Africa"></label>
+          <label>Flag emoji<input name="flag" maxlength="8" placeholder="🇪🇬"></label>
+          <label>Display order<input name="displayOrder" type="number" min="0" max="99999" value="1" required></label>
+          <label class="admin-check"><input name="supported" type="checkbox"> Configured launch country</label>
+          <button class="button button-primary" type="submit">Save country</button>
+        </form>
+        <div class="admin-table-wrap"><table><thead><tr><th>Country</th><th>Status</th><th>Region</th><th></th></tr></thead><tbody id="countryRows"><tr><td colspan="4">Loading country records…</td></tr></tbody></table></div>
+        <div class="admin-pagination"><button id="countryPrev" class="button button-outline" type="button" disabled>Previous</button><span id="countryPageLabel">Page 1</span><button id="countryNext" class="button button-outline" type="button" disabled>Next</button></div>
+      </section>
+      <section class="admin-panel">
+        <div class="section-heading"><div><p class="eyebrow">DIRECTORY</p><h2>Universities</h2></div></div>
+        <form id="universityForm" class="admin-form">
+          <label>University ID<input name="id" required maxlength="100" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="ain-shams"></label>
+          <label>Country<select name="countryId" required><option value="">Choose a country</option></select></label>
+          <label>Official university name<input name="officialName" required maxlength="180"></label>
+          <label>Availability<select name="status" required><option value="coming-soon">Coming Soon</option><option value="under-development" selected>Under Development</option><option value="available">Available</option><option value="temporarily-unavailable">Temporarily Unavailable</option></select></label>
+          <label class="admin-wide">Description<textarea name="description" rows="3" maxlength="1200"></textarea></label>
+          <label>Academic system information<input name="academicSystemInfo" maxlength="300"></label>
+          <label>Faculty / program availability<input name="facultyProgramAvailability" maxlength="180" value="Not configured"></label>
+          <label>Available academic years (comma-separated)<input name="availableAcademicYears" maxlength="300" placeholder="Leave empty until verified"></label>
+          <label>Activation course ID<input name="activationCourseId" maxlength="100" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="Required before marking available"></label>
+          <label>Display order<input name="displayOrder" type="number" min="0" max="99999" value="1" required></label>
+          <button class="button button-primary" type="submit">Save university profile</button>
+        </form>
+        <div class="admin-table-wrap"><table><thead><tr><th>University</th><th>Country</th><th>Availability</th><th></th></tr></thead><tbody id="universityRows"><tr><td colspan="4">Loading university records…</td></tr></tbody></table></div>
+        <div class="admin-pagination"><button id="universityPrev" class="button button-outline" type="button" disabled>Previous</button><span id="universityPageLabel">Page 1</span><button id="universityNext" class="button button-outline" type="button" disabled>Next</button></div>
+      </section>
+      <section class="admin-panel">
+        <div class="section-heading"><div><p class="eyebrow">ACADEMIC STRUCTURE</p><h2>Add or update an academic record</h2></div></div>
+        <p class="admin-help">Each record is scoped to one university and has one typed parent. Use draft status until the record and its permissions are verified. No book, lecture, or source file is accepted by this form.</p>
+        <form id="academicForm" class="admin-form">
+          <label>University<select name="universityId" required><option value="">Choose a university</option></select></label>
+          <label>Academic entity<select name="entityType" required><option value="faculty">Faculty</option><option value="academic_program">Academic Program</option><option value="academic_year">Academic Year</option><option value="semester">Semester</option><option value="course">Course</option><option value="module">Module</option><option value="topic">Topic</option><option value="learning_objective">Learning Objective</option></select></label>
+          <label>Record ID<input name="id" required maxlength="100" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="record-id"></label>
+          <label>Parent record ID<input name="parentId" required maxlength="100" placeholder="For a faculty, use the university ID"></label>
+          <label class="admin-wide">Name / title<input name="title" required maxlength="240"></label>
+          <label>Record status<select name="status"><option value="draft" selected>Draft</option><option value="available">Available to eligible students</option></select></label>
+          <label>Display order<input name="displayOrder" type="number" min="0" max="99999" value="1" required></label>
+          <label>Rights status<select name="rightsStatus" required><option value="pending-verification" selected>Pending Verification</option><option value="approved">Approved</option><option value="restricted">Restricted</option><option value="rejected">Rejected</option><option value="expired">Expired</option></select></label>
+          <label>Approved rights record ID<input name="contentSourceId" required placeholder="One rights record covering all included content"></label>
+          <label class="admin-check"><input name="readPermitted" type="checkbox"> Permission to read verified source</label>
+          <label class="admin-check"><input name="aiProcessingPermitted" type="checkbox"> Permission for internal AI processing</label>
+          <label class="admin-check"><input name="redistributionPermitted" type="checkbox"> Permission to distribute this record to students</label>
+          <label class="admin-wide">Attribution requirements<input name="attributionRequirements" maxlength="500"></label>
+          <button class="button button-primary" type="submit">Save academic record</button>
+        </form>
+      </section>
+      <section class="admin-panel">
+        <div class="section-heading"><div><p class="eyebrow">CONTENT RIGHTS</p><h2>Register a source permission record</h2></div></div>
+        <p class="admin-help">This stores rights metadata only. It does not upload, index, ingest, or process source material.</p>
+        <form id="sourceForm" class="admin-form">
+          <label>University<select name="universityId" required><option value="">Choose a university</option></select></label>
+          <label>Source record ID<input name="id" required maxlength="100" pattern="[a-z0-9]+(?:-[a-z0-9]+)*"></label>
+          <label>Source name<input name="sourceName" required maxlength="240"></label>
+          <label>Source type<input name="sourceType" required maxlength="100" placeholder="Open curriculum / original content"></label>
+          <label>Source owner<input name="sourceOwner" required maxlength="180"></label>
+          <label>License type<input name="licenseType" required maxlength="160"></label>
+          <label>Permission status<select name="permissionStatus" required><option value="pending-verification">Pending Verification</option><option value="approved">Approved</option><option value="restricted">Restricted</option><option value="rejected">Rejected</option><option value="expired">Expired</option></select></label>
+          <label>Permission expiration<input name="expirationDate" type="date"></label>
+          <label class="admin-wide">Permitted usage<input name="permittedUsage" maxlength="700" placeholder="Document the specific allowed uses"></label>
+          <label class="admin-wide">Attribution requirements<input name="attributionRequirements" maxlength="500"></label>
+          <label class="admin-check"><input name="readPermitted" type="checkbox"> Permission to read</label>
+          <label class="admin-check"><input name="aiProcessingPermitted" type="checkbox"> Permission for internal AI processing</label>
+          <label class="admin-check"><input name="redistributionPermitted" type="checkbox"> Permission to redistribute</label>
+          <button class="button button-primary" type="submit">Save rights record</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><a href="/universities/">← Return to University Network</a><span>All writes are protected by Firestore rules and the trusted universityAdmin claim.</span></footer>
+</body>
+</html>
