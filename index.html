@@ -1242,6 +1242,7 @@ Generate Study Pack (+30 XP)
 <button type="button" id="pdfGenerate1QBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FF4D6D] text-white font-bold cursor-pointer">Generate 1 Q</button>
 <button type="button" id="pdfGenerate5QBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FF4D6D] text-white font-bold cursor-pointer">Generate 5 Qs</button>
 <button type="button" id="pdfExtractConceptsBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#0284C7] text-white font-bold cursor-pointer">Extract concepts</button>
+<button type="button" id="pdfGenerateFlashcardsBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#EC4899] to-[#F59E0B] text-white font-bold cursor-pointer">Make flashcards</button>
 </div>
 <form id="pdfWsForm" class="space-y-2">
 <textarea id="pdfWsQuestion" rows="3" maxlength="1000" required placeholder="Ask about the selected page…" class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm"></textarea>
@@ -6047,6 +6048,9 @@ pdfGenerateQuestions(pdfWs.pageIndex, 5);
 document.getElementById('pdfExtractConceptsBtn').addEventListener('click', function () {
 pdfExtractConcepts(pdfWs.pageIndex);
 });
+document.getElementById('pdfGenerateFlashcardsBtn').addEventListener('click', function () {
+pdfGenerateFlashcards(pdfWs.pageIndex);
+});
 document.getElementById('pdfWsAnswer').addEventListener('click', pdfWsHandleCitationClick);
 document.getElementById('pdfWsSearchResults').addEventListener('click', pdfWsHandleCitationClick);
 document.getElementById('pdfWsSearchForm').addEventListener('submit', function (event) {
@@ -6177,6 +6181,56 @@ status.textContent = 'Could not parse extracted concepts. Try again.';
 }).catch(function (error) {
 if (token !== pdfWs.askToken) return;
 status.textContent = 'Concept extraction failed: ' + ((error && error.message) || 'please try again.');
+}).finally(function () { button.disabled = false; });
+}
+// Phase 6: Automatic Flashcard Generation
+function pdfGenerateFlashcards(pageIndex) {
+var index = pdfWs.index;
+if (!index || pageIndex < 0 || pageIndex >= index.pages.length) return;
+var page = index.pages[pageIndex];
+if (!page.text || page.text.trim().length < 20) {
+showToast('This page has insufficient content for flashcard generation.');
+return;
+}
+var status = document.getElementById('pdfWsStatus');
+var button = document.getElementById('pdfWsAskBtn');
+var context = pdfBuildContext(index, 'Create flashcards', pageIndex);
+var pageText = context.map(function (item) { return '[Page ' + item.number + ']\n' + item.text; }).join('\n\n');
+var cardPrompt = 'Create 3-5 medical flashcards (questions on front, answers on back) from this page. Each card should test a single key concept and be answerable in 1–2 sentences. ' +
+'Include only content that is explicitly stated in the page. Return JSON only: {"flashcards":[{"front":"1-sentence question","back":"concise answer (1-2 sentences max)","concept":"medical concept name","source":page_number}]}. ' +
+'Never fabricate facts or page numbers. If the page cannot support 3+ cards, generate fewer.\n\n' +
+'DOCUMENT EXCERPTS:\n' + pageText;
+var token = ++pdfWs.askToken;
+button.disabled = true;
+status.textContent = 'Generating flashcards from this page…';
+queryOnlineMedicalAI({ mode: 'pdf_flashcard_gen', prompt: cardPrompt, message: cardPrompt, lang: state.lang }).then(function (reply) {
+if (token !== pdfWs.askToken) return;
+try {
+var result = JSON.parse(reply);
+var cards = Array.isArray(result.flashcards) ? result.flashcards : [];
+if (cards.length === 0) {
+status.textContent = 'Could not generate flashcards from this page.';
+return;
+}
+var html = '<div class="space-y-3 py-3"><p class="text-sm font-bold text-[#0284C7] dark:text-[#00D2FF]">Generated ' + cards.length + ' Flashcard' + (cards.length !== 1 ? 's' : '') + ' from Page ' + (pageIndex + 1) + ':</p>';
+cards.forEach(function (card, idx) {
+html += '<div class="rounded-xl border-2 border-blue-400/60 dark:border-cyan-400/40 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-[#102249] dark:to-[#1B1745] p-4 space-y-2 cursor-pointer hover:border-blue-500 transition-all" data-card-idx="' + idx + '">' +
+'<div class="font-mono text-xs font-bold text-blue-700 dark:text-cyan-300">CARD ' + (idx + 1) + (card.concept ? ' • ' + card.concept : '') + '</div>' +
+'<div class="text-sm font-bold text-blue-900 dark:text-blue-100 min-h-[2.5rem] flex items-center">❓ ' + escapeHtml(card.front || 'Question') + '</div>' +
+'<details class="pt-2 border-t border-blue-300/40 dark:border-white/10"><summary class="text-xs font-bold text-blue-700 dark:text-cyan-300 cursor-pointer">View answer</summary>' +
+'<div class="mt-2 text-xs sm:text-sm text-blue-900 dark:text-blue-100">✓ ' + escapeHtml(card.back || '') + '</div>' +
+(card.source ? '<p class="mt-1 text-[11px] text-blue-700 dark:text-blue-300"><button class="font-bold" data-ws-page="' + card.source + '">Source: Page ' + card.source + '</button></p>' : '') +
+'</details></div>';
+});
+html += '</div>';
+document.getElementById('pdfWsAnswer').innerHTML = html;
+status.textContent = '';
+} catch (e) {
+status.textContent = 'Could not parse generated flashcards. Try again.';
+}
+}).catch(function (error) {
+if (token !== pdfWs.askToken) return;
+status.textContent = 'Flashcard generation failed: ' + ((error && error.message) || 'please try again.');
 }).finally(function () { button.disabled = false; });
 }
 // PDF Engine Form (Supports Real Binary .PDF via PDF.js + .TXT/.MD)
