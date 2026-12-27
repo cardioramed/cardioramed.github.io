@@ -74,7 +74,11 @@
         <div class="section-heading"><div><p class="eyebrow">ACADEMIC STRUCTURE</p><h2>Add or update an academic record</h2></div></div>
         <p class="admin-help">Each record is scoped to one university and has one typed parent. Use draft status until the record and its permissions are verified. No book, lecture, or source file is accepted by this form.</p>
         <form id="academicForm" class="admin-form">
-          <label>University<select name="universityId" required><option value="">Choose a university</option></select></label>
+          <div class="university-lookup">
+            <label for="academicUniversityId">University (search name or enter ID)</label>
+            <input id="academicUniversityId" name="universityId" data-university-search required autocomplete="off" placeholder="Search a university">
+            <div class="university-suggestions" data-university-suggestions role="listbox" hidden></div>
+          </div>
           <label>Academic entity<select name="entityType" required><option value="faculty">Faculty</option><option value="academic_program">Academic Program</option><option value="academic_year">Academic Year</option><option value="semester">Semester</option><option value="course">Course</option><option value="module">Module</option><option value="topic">Topic</option><option value="learning_objective">Learning Objective</option></select></label>
           <label>Record ID<input name="id" required maxlength="100" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="record-id"></label>
           <label>Parent record ID<input name="parentId" required maxlength="100" placeholder="For a faculty, use the university ID"></label>
@@ -94,7 +98,11 @@
         <div class="section-heading"><div><p class="eyebrow">CONTENT RIGHTS</p><h2>Register a source permission record</h2></div></div>
         <p class="admin-help">This stores rights metadata only. It does not upload, index, ingest, or process source material.</p>
         <form id="sourceForm" class="admin-form">
-          <label>University<select name="universityId" required><option value="">Choose a university</option></select></label>
+          <div class="university-lookup">
+            <label for="sourceUniversityId">University (search name or enter ID)</label>
+            <input id="sourceUniversityId" name="universityId" data-university-search required autocomplete="off" placeholder="Search a university">
+            <div class="university-suggestions" data-university-suggestions role="listbox" hidden></div>
+          </div>
           <label>Source record ID<input name="id" required maxlength="100" pattern="[a-z0-9]+(?:-[a-z0-9]+)*"></label>
           <label>Source name<input name="sourceName" required maxlength="240"></label>
           <label>Source type<input name="sourceType" required maxlength="100" placeholder="Open curriculum / original content"></label>

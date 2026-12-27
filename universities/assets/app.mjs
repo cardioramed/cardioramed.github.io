@@ -5,6 +5,7 @@ import {
   filterCountries,
   filterUniversities,
   mergeDirectoryRecords,
+  mergePilotFallback,
   paginate,
   parseUniversityRoute
 } from './directory.mjs';
@@ -216,8 +217,12 @@ function render() {
 }
 
 async function loadUniversityPage(countryId, page) {
-  if (!state.firebase) return;
   const pageState = universityPageState(countryId);
+  if (!state.firebase) {
+    pageState.page = page;
+    render();
+    return;
+  }
   if (pageState.loading) return;
   if (pageState.pages[page]) {
     pageState.page = page;
@@ -236,17 +241,46 @@ async function loadUniversityPage(countryId, page) {
       UNIVERSITY_PAGE_SIZE,
       state.universityAvailability === 'all' ? null : state.universityAvailability
     );
-    const items = page === 1
-      ? mergeDirectoryRecords(seedUniversities.filter((university) => university.countryId === countryId), result.items)
+    const pilotSeed = seedUniversities.find((university) => university.countryId === countryId);
+    let livePilot = null;
+    let pilotLookupFailed = false;
+    if (page === 1 && pilotSeed) {
+      try {
+        livePilot = await state.firebase.getUniversityRecord(pilotSeed.id);
+      } catch (error) {
+        pilotLookupFailed = true;
+        console.error('The configured pilot profile could not be verified.', error);
+      }
+    }
+    const items = page === 1 && !pilotLookupFailed
+      ? mergePilotFallback(result.items, pilotSeed, livePilot, state.universityAvailability, UNIVERSITY_PAGE_SIZE)
       : result.items;
     pageState.pages[page] = { items, hasMore: result.hasMore };
     if (result.cursor) pageState.cursors[page + 1] = result.cursor;
     state.universities = mergeDirectoryRecords(state.universities, result.items);
+    if (livePilot) state.universities = mergeDirectoryRecords(state.universities, [livePilot]);
   } catch (error) {
     console.error('The country university page could not be loaded.', error);
     state.liveDirectoryWarning = 'Live university listings could not be loaded. Showing configured pilot entries only.';
+    const pilotSeed = seedUniversities.find((university) => university.countryId === countryId);
+    let pilot = null;
+    if (pilotSeed) {
+      try {
+        pilot = await state.firebase.getUniversityRecord(pilotSeed.id);
+      } catch (lookupError) {
+        console.error('The configured pilot profile could not be verified.', lookupError);
+      }
+      if (!pilot && state.universityAvailability === 'all') pilot = pilotSeed;
+    }
+    if (pilot && pilot.countryId === countryId
+      && (state.universityAvailability === 'all' || pilot.status === state.universityAvailability)) {
+      state.universities = mergeDirectoryRecords(state.universities, [pilot]);
+    }
     pageState.pages[page] = {
-      items: page === 1 ? seedUniversities.filter((university) => university.countryId === countryId) : [],
+      items: page === 1 && pilot && pilot.countryId === countryId
+        && (state.universityAvailability === 'all' || pilot.status === state.universityAvailability)
+        ? [pilot]
+        : [],
       hasMore: false
     };
   } finally {

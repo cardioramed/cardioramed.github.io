@@ -12,6 +12,8 @@ import {
   serverTimestamp,
   setDoc,
   startAfter,
+  startAt,
+  endAt,
   Timestamp,
   runTransaction,
   where
@@ -38,11 +40,6 @@ export function countryCollection() {
 
 export function universityCollection() {
   return collection(db, 'universities');
-}
-
-export async function loadUniversityDirectory() {
-  const result = await getDocs(query(universityCollection(), orderBy('displayOrder'), limit(300)));
-  return result.docs.map((snapshot) => ({ id: snapshot.id, ...snapshot.data() }));
 }
 
 export function academicCollection(universityId) {
@@ -88,6 +85,20 @@ export async function loadUniversityDirectoryPage(cursor = null, pageSize = 25) 
   };
 }
 
+export async function searchUniversityOptions(searchText, cursor = null, pageSize = 12) {
+  const search = String(searchText || '').trim().toLocaleLowerCase('en');
+  if (search.length < 2) return { items: [], hasMore: false, cursor: null };
+  const constraints = [orderBy('searchName')];
+  constraints.push(cursor ? startAfter(cursor) : startAt(search));
+  constraints.push(endAt(`${search}\uf8ff`), limit(pageSize + 1));
+  const result = await getDocs(query(universityCollection(), ...constraints));
+  return {
+    items: result.docs.slice(0, pageSize).map((snapshot) => ({ id: snapshot.id, ...snapshot.data() })),
+    hasMore: result.docs.length > pageSize,
+    cursor: result.docs[Math.min(result.docs.length, pageSize) - 1] || null
+  };
+}
+
 export async function loadCountryAdminPage(cursor = null, pageSize = 25) {
   const constraints = [orderBy('displayOrder'), limit(pageSize + 1)];
   if (cursor) constraints.splice(1, 0, startAfter(cursor));
@@ -99,12 +110,20 @@ export async function loadCountryAdminPage(cursor = null, pageSize = 25) {
   };
 }
 
-export async function saveDirectoryRecord(collectionRef, id, fields) {
-  await setDoc(doc(collectionRef, id), {
-    ...fields,
-    id,
-    updatedAt: serverTimestamp()
-  }, { merge: true });
+export async function saveCountryRecord(id, fields) {
+  const countryRef = doc(countryCollection(), id);
+  await runTransaction(db, async (transaction) => {
+    const snapshot = await transaction.get(countryRef);
+    const availableUniversityCount = snapshot.exists()
+      ? Number(snapshot.data().availableUniversityCount) || 0
+      : 0;
+    transaction.set(countryRef, {
+      ...fields,
+      id,
+      availableUniversityCount,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+  });
 }
 
 export async function saveUniversityProfile(id, countryId, fields) {
@@ -132,7 +151,12 @@ export async function saveUniversityProfile(id, countryId, fields) {
       ? Number(isAvailable) - Number(wasAvailable)
       : Number(isAvailable);
 
-    transaction.set(universityRef, { ...fields, id, updatedAt: serverTimestamp() }, { merge: true });
+    transaction.set(universityRef, {
+      ...fields,
+      id,
+      searchName: String(fields.officialName || '').trim().toLocaleLowerCase('en'),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
     transaction.update(targetCountryRef, { availableUniversityCount: Math.max(0, targetCount + targetDelta) });
     if (previousCountryRef.path !== targetCountryRef.path && wasAvailable) {
       transaction.update(previousCountryRef, { availableUniversityCount: Math.max(0, previousCount - 1) });
@@ -163,8 +187,20 @@ export async function hasRightsApprovedCourse(universityId, courseId) {
 }
 
 export async function loadAcademicRecords(universityId, type, parentId, pageSize = 25) {
-  const constraints = [where('entityType', '==', type), orderBy('displayOrder'), limit(pageSize)];
-  if (parentId) constraints.splice(1, 0, where('parentId', '==', parentId));
+  if (typeof parentId !== 'string' || !parentId) {
+    throw new Error('A parent record ID is required to load academic records.');
+  }
+  const constraints = [
+    where('entityType', '==', type),
+    where('parentId', '==', parentId),
+    where('status', '==', 'available'),
+    where('rightsStatus', '==', 'approved'),
+    where('permissions.read', '==', true),
+    where('permissions.redistribution', '==', true),
+    where('distributionPermitted', '==', true),
+    orderBy('displayOrder'),
+    limit(pageSize)
+  ];
   const result = await getDocs(query(academicCollection(universityId), ...constraints));
   return result.docs.map((snapshot) => ({ id: snapshot.id, ...snapshot.data() }));
 }

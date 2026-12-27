@@ -255,7 +255,10 @@ service cloud.firestore {
             && resource.data.permissions.redistribution == true
             && resource.data.distributionPermitted == true
             && sourceAllowsDistribution(universityId, resource.data.contentSourceId));
-        allow create, update: if isUniversityAdmin() && validAcademicRecord(universityId, recordId);
+        allow create: if isUniversityAdmin() && validAcademicRecord(universityId, recordId);
+        allow update: if isUniversityAdmin()
+          && validAcademicRecord(universityId, recordId)
+          && request.resource.data.entityType == resource.data.entityType;
         allow delete: if false;
       }
 

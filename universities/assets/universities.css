@@ -161,6 +161,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .admin-form input:not([type="checkbox"]), .admin-form select, .admin-form textarea {
   width: 100%; min-height: 40px; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); color: var(--ink); font-size: .75rem;
 }
+.university-lookup { position: relative; display: grid; gap: .35rem; color: var(--muted); font-size: .67rem; font-weight: 700; }
+.admin-form .university-lookup input { width: 100%; min-height: 40px; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); color: var(--ink); font-size: .75rem; }
+.university-suggestions { position: absolute; z-index: 5; top: calc(100% + .15rem); left: 0; right: 0; max-height: 16rem; overflow-y: auto; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); box-shadow: var(--shadow); }
+.university-suggestion, .university-suggestion-more { display: grid; width: 100%; padding: .6rem .75rem; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.university-suggestion:hover, .university-suggestion-more:hover { background: var(--surface-muted); }
+.university-suggestion small, .university-suggestion-empty { color: var(--muted); font-size: .65rem; }
+.university-suggestion-empty { display: block; padding: .7rem .75rem; }
 .admin-form textarea { resize: vertical; }
 .admin-form .admin-wide { grid-column: 1 / -1; }
 .admin-form .admin-check { display: flex; align-items: center; gap: .5rem; min-height: 40px; }

@@ -37,6 +37,13 @@ export function mergeDirectoryRecords(seedRecords, remoteRecords) {
     || String(a.name || a.officialName || '').localeCompare(String(b.name || b.officialName || '')));
 }
 
+export function mergePilotFallback(remoteItems, pilotSeed, livePilot, availability, pageSize) {
+  if (!pilotSeed || livePilot || remoteItems.some((university) => university.id === pilotSeed.id)) return remoteItems;
+  if (availability !== 'all' && pilotSeed.status !== availability) return remoteItems;
+  if (remoteItems.length >= pageSize) return remoteItems;
+  return mergeDirectoryRecords([pilotSeed], remoteItems);
+}
+
 export function parseUniversityRoute(hash) {
   let route;
   try {

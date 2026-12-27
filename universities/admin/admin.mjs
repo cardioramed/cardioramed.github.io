@@ -2,23 +2,22 @@ import { universityStatuses } from '../data/catalog.mjs';
 import {
   academicCollection,
   auth,
-  countryCollection,
   doc,
   getAcademicRecord,
   getDoc,
+  getUniversityRecord,
   hasRightsApprovedCourse,
   loadCountryAdminPage,
   loadCountryDirectory,
-  loadUniversityDirectory,
   loadUniversityDirectoryPage,
   onAuthStateChanged,
-  saveDirectoryRecord,
+  saveCountryRecord,
   saveUniversityProfile,
+  searchUniversityOptions,
   serverTimestamp,
   setDoc,
   sourceCollection,
-  Timestamp,
-  universityCollection
+  Timestamp
 } from './admin-firebase.mjs';
 import { escapeHtml } from './escape-html.mjs';
 import { getIdTokenResult } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -35,7 +34,6 @@ const state = {
   countries: [],
   universities: [],
   countryDirectory: [],
-  universityDirectory: [],
   countryPage: 1,
   universityPage: 1,
   countryCursors: { 1: null },
@@ -63,12 +61,65 @@ function selectedChecks(form) {
 
 function loadSelectOptions() {
   const countryOptions = state.countryDirectory.map((country) => `<option value="${escapeHtml(country.id)}">${escapeHtml(country.name)} (${escapeHtml(country.id)})</option>`).join('');
-  const universityOptions = state.universityDirectory.map((university) => `<option value="${escapeHtml(university.id)}">${escapeHtml(university.officialName)} (${escapeHtml(university.id)})</option>`).join('');
   universityForm.elements.countryId.innerHTML = '<option value="">Choose a country</option>' + countryOptions;
-  document.querySelectorAll('select[name="universityId"]').forEach((select) => {
-    select.innerHTML = '<option value="">Choose a university</option>' + universityOptions;
-  });
 }
+
+const universitySearchStates = new WeakMap();
+
+async function loadUniversitySuggestions(input, append = false) {
+  const search = input.value.trim();
+  const suggestions = input.parentElement.querySelector('[data-university-suggestions]');
+  if (!suggestions || search.length < 2 || safeId(search)) {
+    if (suggestions) suggestions.hidden = true;
+    return;
+  }
+
+  const previous = universitySearchStates.get(input);
+  const cursor = append && previous?.search === search ? previous.cursor : null;
+  if (append && !cursor) return;
+  try {
+    const result = await searchUniversityOptions(search, cursor, 12);
+    const items = append && previous?.search === search
+      ? [...previous.items, ...result.items]
+      : result.items;
+    universitySearchStates.set(input, {
+      search,
+      items,
+      cursor: result.cursor,
+      hasMore: result.hasMore
+    });
+    suggestions.innerHTML = items.map((university) => `<button class="university-suggestion" type="button" role="option" data-university-option="${escapeHtml(university.id)}"><strong>${escapeHtml(university.officialName)}</strong><small>${escapeHtml(university.id)}</small></button>`).join('')
+      + (result.hasMore ? '<button class="university-suggestion-more" type="button" data-university-more>Show more matches</button>' : '')
+      || '<span class="university-suggestion-empty">No university matches. Enter its configured ID to continue.</span>';
+    suggestions.hidden = false;
+  } catch (error) {
+    console.error('University search could not be loaded.', error);
+    suggestions.innerHTML = '<span class="university-suggestion-empty">University search is unavailable. You can enter a configured university ID.</span>';
+    suggestions.hidden = false;
+  }
+}
+
+document.querySelectorAll('[data-university-search]').forEach((input) => {
+  let searchTimer;
+  input.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    const suggestions = input.parentElement.querySelector('[data-university-suggestions]');
+    if (suggestions) suggestions.hidden = true;
+    universitySearchStates.delete(input);
+    searchTimer = setTimeout(() => loadUniversitySuggestions(input), 250);
+  });
+  input.addEventListener('focus', () => loadUniversitySuggestions(input));
+  input.parentElement.querySelector('[data-university-suggestions]')?.addEventListener('click', (event) => {
+    const option = event.target.closest('[data-university-option]');
+    if (option) {
+      input.value = option.dataset.universityOption;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      input.parentElement.querySelector('[data-university-suggestions]').hidden = true;
+      return;
+    }
+    if (event.target.closest('[data-university-more]')) loadUniversitySuggestions(input, true);
+  });
+});
 
 function setFormValues(form, values) {
   for (const [key, value] of Object.entries(values)) {
@@ -103,31 +154,28 @@ function renderUniversityRows() {
 }
 
 async function loadAdminDirectories() {
-  const [countryPage, universityPage, allCountries, allUniversities] = await Promise.all([
+  const [countryPage, universityPage, allCountries] = await Promise.all([
     loadCountryAdminPage(state.countryCursors[state.countryPage]),
     loadUniversityDirectoryPage(state.universityCursors[state.universityPage]),
-    loadCountryDirectory(),
-    loadUniversityDirectory()
+    loadCountryDirectory()
   ]);
   state.countries = countryPage.items;
   state.universities = universityPage.items;
   state.countryDirectory = allCountries;
-  state.universityDirectory = allUniversities;
   state.countryHasNext = countryPage.hasMore;
   state.universityHasNext = universityPage.hasMore;
   if (!state.countryDirectory.length) {
     state.countryDirectory = [{ id: 'EG', name: 'Egypt', isoCode: 'EG', flag: '🇪🇬', region: 'Africa', supported: true, displayOrder: 1 }];
   }
-  if (!state.universityDirectory.length) {
-    state.universityDirectory = [{
+  if (state.countryPage === 1 && !state.countries.length) state.countries = state.countryDirectory;
+  if (state.universityPage === 1 && !state.universities.length) {
+    state.universities = [{
       id: 'ain-shams', countryId: 'EG', officialName: 'Ain Shams University',
       status: 'under-development', description: 'Initial pilot; curriculum not yet available.',
       academicSystemInfo: 'Not configured', facultyProgramAvailability: 'Not configured',
       availableAcademicYears: [], displayOrder: 1
     }];
   }
-  if (state.countryPage === 1 && !state.countries.length) state.countries = state.countryDirectory;
-  if (state.universityPage === 1 && !state.universities.length) state.universities = state.universityDirectory;
   if (countryPage.cursor) state.countryCursors[state.countryPage + 1] = countryPage.cursor;
   if (universityPage.cursor) state.universityCursors[state.universityPage + 1] = universityPage.cursor;
   loadSelectOptions();
@@ -159,12 +207,10 @@ countryForm.addEventListener('submit', async (event) => {
     flag: String(values.get('flag') || '').trim() || countryFlag(id),
     region,
     supported: countryForm.elements.supported.checked,
-    availableUniversityCount: Number(state.countryDirectory.find((country) => country.id === id)?.availableUniversityCount) || 0,
-    displayOrder: Number(values.get('displayOrder')),
-    updatedAt: serverTimestamp()
+    displayOrder: Number(values.get('displayOrder'))
   };
   try {
-    await saveDirectoryRecord(countryCollection(), id, fields);
+    await saveCountryRecord(id, fields);
     showStatus(`Country ${name} saved.`, 'success');
     state.countryPage = 1;
     state.countryCursors = { 1: null };
@@ -232,16 +278,16 @@ academicForm.addEventListener('submit', async (event) => {
   const recordId = String(values.get('id') || '').trim();
   const entityType = String(values.get('entityType') || '');
   const parentId = String(values.get('parentId') || '').trim();
-  const university = state.universityDirectory.find((item) => item.id === universityId);
-  if (!university || !safeId(recordId) || !parentId) return showStatus('Choose a listed university and enter valid record and parent IDs.', 'warning');
+  if (!safeId(universityId) || !safeId(recordId) || !parentId) return showStatus('Choose a listed university and enter valid record and parent IDs.', 'warning');
   if (entityType === 'faculty' ? parentId !== universityId : !safeId(parentId)) {
     return showStatus(entityType === 'faculty' ? 'A faculty record must use its university ID as its parent.' : 'Enter a valid parent record ID.', 'warning');
   }
   try {
+    const university = await getUniversityRecord(universityId);
+    if (!university) return showStatus('That university ID is not configured. Choose a search result or create the university profile first.', 'warning');
     let parentRecord = null;
     if (entityType === 'faculty') {
-      const universitySnapshot = await getDoc(doc(universityCollection(), universityId));
-      parentRecord = universitySnapshot.exists() ? { id: universitySnapshot.id, entityType: 'university' } : null;
+      parentRecord = { id: university.id, entityType: 'university' };
     } else {
       parentRecord = await getAcademicRecord(universityId, parentId);
     }
@@ -307,7 +353,7 @@ sourceForm.addEventListener('submit', async (event) => {
   const values = new FormData(sourceForm);
   const universityId = String(values.get('universityId') || '');
   const id = String(values.get('id') || '').trim();
-  if (!state.universityDirectory.some((item) => item.id === universityId) || !safeId(id)) {
+  if (!safeId(universityId) || !safeId(id)) {
     return showStatus('Choose a listed university and enter a valid source record ID.', 'warning');
   }
   const permissions = selectedChecks(sourceForm);
@@ -316,7 +362,7 @@ sourceForm.addEventListener('submit', async (event) => {
   if (permissionStatus === 'approved' && (!permissions.read || !values.get('licenseType') || !values.get('sourceOwner'))) {
     return showStatus('Approved permission records require read permission, a named owner, and a documented license type.', 'warning');
   }
-  if (expirationDate && new Date(expirationDate + 'T23:59:59Z').getTime() <= Date.now()) {
+  if (permissionStatus !== 'expired' && expirationDate && new Date(expirationDate + 'T23:59:59Z').getTime() <= Date.now()) {
     return showStatus('This expiration date has passed. Use the Expired permission status instead.', 'warning');
   }
   if (permissions.redistribution && !String(values.get('permittedUsage') || '').trim()) {
@@ -340,6 +386,9 @@ sourceForm.addEventListener('submit', async (event) => {
     updatedAt: serverTimestamp()
   };
   try {
+    if (!await getUniversityRecord(universityId)) {
+      return showStatus('That university ID is not configured. Choose a search result or create the university profile first.', 'warning');
+    }
     await setDoc(doc(sourceCollection(universityId), id), record, { merge: true });
     showStatus('Content-rights metadata saved. No source file was uploaded, indexed, or processed.', 'success');
     sourceForm.reset();

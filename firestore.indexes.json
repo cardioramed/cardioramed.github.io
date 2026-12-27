@@ -25,6 +25,20 @@
         { "fieldPath": "parentId", "order": "ASCENDING" },
         { "fieldPath": "displayOrder", "order": "ASCENDING" }
       ]
+    },
+    {
+      "collectionGroup": "academicRecords",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "entityType", "order": "ASCENDING" },
+        { "fieldPath": "parentId", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "rightsStatus", "order": "ASCENDING" },
+        { "fieldPath": "permissions.read", "order": "ASCENDING" },
+        { "fieldPath": "permissions.redistribution", "order": "ASCENDING" },
+        { "fieldPath": "distributionPermitted", "order": "ASCENDING" },
+        { "fieldPath": "displayOrder", "order": "ASCENDING" }
+      ]
     }
   ],
   "fieldOverrides": []
