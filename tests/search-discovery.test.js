@@ -29,7 +29,7 @@ const graph = JSON.parse(structuredData[1])['@graph'];
 assert.ok(graph.some((item) => item['@type'] === 'Organization' && item.url === origin));
 assert.ok(graph.some((item) => item['@type'] === 'WebSite' && item.url === origin));
 
-const overview = html.match(/<section id="view-overview" class="view-panel active[\s\S]*?(?=<!-- HUMANX -->)/);
+const overview = html.match(/<section id="view-overview" class="view-panel active[\s\S]*?(?=<!--\s*HUMANX\s*-->)/i);
 assert.ok(overview, 'the public overview is in the initial HTML');
 assert.match(overview[0], /Learn Smarter\./);
 assert.match(overview[0], /clinical cases, AI tutoring/);

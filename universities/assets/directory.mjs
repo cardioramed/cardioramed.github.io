@@ -38,7 +38,12 @@ export function mergeDirectoryRecords(seedRecords, remoteRecords) {
 }
 
 export function parseUniversityRoute(hash) {
-  const route = String(hash || '').replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  let route;
+  try {
+    route = String(hash || '').replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  } catch {
+    return { page: 'directory' };
+  }
   if (!route.length) return { page: 'directory' };
   if (route[0] !== 'country' || !route[1]) return { page: 'directory' };
   if (!route[2]) return { page: 'country', countryId: route[1] };

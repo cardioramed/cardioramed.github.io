@@ -20,6 +20,7 @@ import {
   Timestamp,
   universityCollection
 } from './admin-firebase.mjs';
+import { escapeHtml } from './escape-html.mjs';
 import { getIdTokenResult } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
 const status = document.getElementById('adminStatus');
@@ -61,8 +62,8 @@ function selectedChecks(form) {
 }
 
 function loadSelectOptions() {
-  const countryOptions = state.countryDirectory.map((country) => `<option value="${country.id}">${country.name} (${country.id})</option>`).join('');
-  const universityOptions = state.universityDirectory.map((university) => `<option value="${university.id}">${university.officialName} (${university.id})</option>`).join('');
+  const countryOptions = state.countryDirectory.map((country) => `<option value="${escapeHtml(country.id)}">${escapeHtml(country.name)} (${escapeHtml(country.id)})</option>`).join('');
+  const universityOptions = state.universityDirectory.map((university) => `<option value="${escapeHtml(university.id)}">${escapeHtml(university.officialName)} (${escapeHtml(university.id)})</option>`).join('');
   universityForm.elements.countryId.innerHTML = '<option value="">Choose a country</option>' + countryOptions;
   document.querySelectorAll('select[name="universityId"]').forEach((select) => {
     select.innerHTML = '<option value="">Choose a university</option>' + universityOptions;
@@ -81,7 +82,7 @@ function setFormValues(form, values) {
 
 function renderCountryRows() {
   const body = document.getElementById('countryRows');
-  body.innerHTML = state.countries.length ? state.countries.map((country) => `<tr><td>${country.flag || '🌐'} ${country.name} <small>${country.id}</small></td><td>${country.supported ? 'Launch country' : 'Expansion planned'}</td><td>${country.region}</td><td><button class="text-link" type="button" data-edit-country="${country.id}">Edit</button></td></tr>`).join('') : '<tr><td colspan="4">No country records on this page.</td></tr>';
+  body.innerHTML = state.countries.length ? state.countries.map((country) => `<tr><td>${escapeHtml(country.flag || '🌐')} ${escapeHtml(country.name)} <small>${escapeHtml(country.id)}</small></td><td>${country.supported ? 'Launch country' : 'Expansion planned'}</td><td>${escapeHtml(country.region)}</td><td><button class="text-link" type="button" data-edit-country="${escapeHtml(country.id)}">Edit</button></td></tr>`).join('') : '<tr><td colspan="4">No country records on this page.</td></tr>';
   body.querySelectorAll('[data-edit-country]').forEach((button) => button.addEventListener('click', () => {
     const country = state.countries.find((item) => item.id === button.dataset.editCountry);
     if (country) setFormValues(countryForm, { ...country, id: country.id });
@@ -92,8 +93,8 @@ function renderUniversityRows() {
   const body = document.getElementById('universityRows');
   body.innerHTML = state.universities.length ? state.universities.map((university) => {
     const country = state.countryDirectory.find((item) => item.id === university.countryId);
-    const label = universityStatuses.find((item) => item.id === university.status)?.label || university.status;
-    return `<tr><td>${university.officialName}<small>${university.id}</small></td><td>${country?.name || university.countryId}</td><td>${label}</td><td><button class="text-link" type="button" data-edit-university="${university.id}">Edit</button></td></tr>`;
+    const label = universityStatuses.find((item) => item.id === university.status)?.label || escapeHtml(university.status);
+    return `<tr><td>${escapeHtml(university.officialName)}<small>${escapeHtml(university.id)}</small></td><td>${escapeHtml(country?.name || university.countryId)}</td><td>${label}</td><td><button class="text-link" type="button" data-edit-university="${escapeHtml(university.id)}">Edit</button></td></tr>`;
   }).join('') : '<tr><td colspan="4">No university records on this page.</td></tr>';
   body.querySelectorAll('[data-edit-university]').forEach((button) => button.addEventListener('click', () => {
     const university = state.universities.find((item) => item.id === button.dataset.editUniversity);
@@ -231,7 +232,7 @@ academicForm.addEventListener('submit', async (event) => {
   const recordId = String(values.get('id') || '').trim();
   const entityType = String(values.get('entityType') || '');
   const parentId = String(values.get('parentId') || '').trim();
-  const university = state.universities.find((item) => item.id === universityId);
+  const university = state.universityDirectory.find((item) => item.id === universityId);
   if (!university || !safeId(recordId) || !parentId) return showStatus('Choose a listed university and enter valid record and parent IDs.', 'warning');
   if (entityType === 'faculty' ? parentId !== universityId : !safeId(parentId)) {
     return showStatus(entityType === 'faculty' ? 'A faculty record must use its university ID as its parent.' : 'Enter a valid parent record ID.', 'warning');
@@ -306,7 +307,7 @@ sourceForm.addEventListener('submit', async (event) => {
   const values = new FormData(sourceForm);
   const universityId = String(values.get('universityId') || '');
   const id = String(values.get('id') || '').trim();
-  if (!state.universities.some((item) => item.id === universityId) || !safeId(id)) {
+  if (!state.universityDirectory.some((item) => item.id === universityId) || !safeId(id)) {
     return showStatus('Choose a listed university and enter a valid source record ID.', 'warning');
   }
   const permissions = selectedChecks(sourceForm);

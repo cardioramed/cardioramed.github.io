@@ -4,6 +4,7 @@ const path = require('node:path');
 
 async function main() {
   const directory = await import('../universities/assets/directory.mjs');
+  const { escapeHtml } = await import('../universities/admin/escape-html.mjs');
   const catalog = await import('../universities/data/catalog.mjs');
   const adminEntry = fs.readFileSync(path.join(__dirname, '../universities/admin/admin.mjs'), 'utf8');
   const firestoreRules = fs.readFileSync(path.join(__dirname, '../firestore.rules'), 'utf8');
@@ -47,6 +48,8 @@ async function main() {
   assert.deepEqual(directory.parseUniversityRoute('#/country/EG/university/ain-shams/workspace'), {
     page: 'workspace', countryId: 'EG', universityId: 'ain-shams'
   });
+  assert.deepEqual(directory.parseUniversityRoute('#/country/%'), { page: 'directory' });
+  assert.equal(escapeHtml(`<script attr="x">&'`), '&lt;script attr=&quot;x&quot;&gt;&amp;&#39;');
 
   const merged = directory.mergeDirectoryRecords(catalog.seedCountries, [
     { id: 'EG', name: 'Arab Republic of Egypt', displayOrder: 1 },
