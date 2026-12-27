@@ -1223,6 +1223,14 @@ Generate Study Pack (+30 XP)
 <button type="button" id="pdfWsZoomIn" class="px-2.5 py-1.5 rounded-xl bg-blue-500/10 font-bold cursor-pointer" aria-label="Zoom in">+</button>
 </div>
 </div>
+<div class="flex flex-wrap items-center gap-2">
+<form id="pdfWsSearchForm" class="flex flex-1 min-w-[220px] items-center gap-2">
+<input id="pdfWsSearchInput" type="search" maxlength="120" placeholder="Search this document…" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm">
+<button type="submit" class="px-3 py-2 rounded-xl bg-blue-500/10 font-bold text-xs cursor-pointer">Search</button>
+</form>
+<span id="pdfWsProgress" class="font-mono text-xs text-slate-500 dark:text-slate-400"></span>
+</div>
+<div id="pdfWsSearchResults" class="space-y-1.5 text-xs max-h-48 overflow-y-auto"></div>
 <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
 <div id="pdfWsViewerWrap" class="max-h-[70vh] overflow-auto rounded-2xl bg-slate-100 dark:bg-[#060D1F] p-2"><canvas id="pdfWsCanvas" class="mx-auto block"></canvas></div>
 <div class="space-y-3">
@@ -5888,27 +5896,71 @@ return '<div class="rounded-xl border border-blue-200/60 dark:border-white/10 p-
 var notice = cited.length ? '' : '<p class="text-xs text-amber-700 dark:text-amber-300">No page citations were returned. Treat this answer as general medical knowledge unless you verify it in the document.</p>';
 return '<div class="whitespace-pre-line text-sm">' + body + '</div>' + notice + (sources ? '<div class="space-y-2">' + sources + '</div>' : '');
 }
-var pdfWs = { name: '', pdf: null, index: null, pageIndex: 0, zoom: 1, renderToken: 0, askToken: 0, task: null };
+function pdfSearchPages(index, query) {
+var needle = String(query || '').trim().toLowerCase();
+if (needle.length < 2) return [];
+var results = [];
+index.pages.forEach(function (page) {
+var at = page.text.toLowerCase().indexOf(needle);
+if (at === -1) return;
+var start = Math.max(0, at - 70);
+results.push({ number: page.number, snippet: (start > 0 ? '…' : '') + page.text.slice(start, at + needle.length + 90) + '…' });
+});
+return results.slice(0, 50);
+}
+function pdfProgressFingerprint(name, size, numPages) {
+return [name, size, numPages].join('|').slice(0, 300);
+}
+var pdfWs = { name: '', pdf: null, index: null, pageIndex: 0, zoom: 1, renderToken: 0, askToken: 0, task: null, fingerprint: null, maxPage: 0 };
 function pdfWorkspaceClear() {
 if (pdfWs.task) { try { pdfWs.task.cancel(); } catch (e) {} pdfWs.task = null; }
 if (pdfWs.pdf) { try { pdfWs.pdf.destroy(); } catch (e) {} }
 pdfWs.pdf = null;
 pdfWs.index = null;
+pdfWs.fingerprint = null;
+pdfWs.maxPage = 0;
 pdfWs.askToken++;
 document.getElementById('pdfWorkspace').classList.add('hidden');
+document.getElementById('pdfWsSearchResults').innerHTML = '';
+document.getElementById('pdfWsProgress').textContent = '';
 }
-function pdfWorkspaceLoad(name, pdf, pagesText) {
+var PDF_PROGRESS_KEY = 'cm_pdf_progress_v1';
+function pdfReadProgress() {
+try { return JSON.parse(localStorage.getItem(PDF_PROGRESS_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+function pdfWriteProgress(fingerprint, record) {
+var all = pdfReadProgress();
+all[fingerprint] = record;
+var kept = {};
+Object.keys(all).sort(function (a, b) { return (all[b].updatedAt || 0) - (all[a].updatedAt || 0); }).slice(0, 50).forEach(function (key) { kept[key] = all[key]; });
+try { localStorage.setItem(PDF_PROGRESS_KEY, JSON.stringify(kept)); } catch (e) {}
+}
+function pdfWorkspaceLoad(name, pdf, pagesText, size) {
 pdfWorkspaceClear();
+var fingerprint = pdfProgressFingerprint(name, size, pdf.numPages);
+var saved = pdfReadProgress()[fingerprint] || null;
+var resumePage = saved && saved.page >= 1 && saved.page <= pdf.numPages ? saved.page : 1;
 pdfWs.name = name;
 pdfWs.pdf = pdf;
 pdfWs.index = pdfBuildIndex(pagesText, pdf.numPages);
-pdfWs.pageIndex = 0;
+pdfWs.pageIndex = resumePage - 1;
 pdfWs.zoom = 1;
+pdfWs.fingerprint = fingerprint;
+pdfWs.maxPage = saved && saved.maxPage ? Math.max(saved.maxPage, resumePage) : resumePage;
 document.getElementById('pdfWorkspace').classList.remove('hidden');
 document.getElementById('pdfWsName').textContent = name;
 document.getElementById('pdfWsAnswer').innerHTML = '';
-document.getElementById('pdfWsStatus').textContent = pdf.numPages > PDF_INDEX_MAX_PAGES ? 'Only the first ' + PDF_INDEX_MAX_PAGES + ' of ' + pdf.numPages + ' pages are indexed for Ask This Page.' : '';
+var notes = [];
+if (saved && resumePage > 1) notes.push('Resumed at page ' + resumePage + '.');
+if (pdf.numPages > PDF_INDEX_MAX_PAGES) notes.push('Only the first ' + PDF_INDEX_MAX_PAGES + ' of ' + pdf.numPages + ' pages are indexed for Ask This Page.');
+document.getElementById('pdfWsStatus').textContent = notes.join(' ');
 pdfWsRender();
+}
+function pdfWsGoto(number) {
+if (!pdfWs.pdf || !(number >= 1 && number <= pdfWs.pdf.numPages)) return;
+pdfWs.pageIndex = number - 1;
+pdfWsRender();
+document.getElementById('pdfWsViewerWrap').scrollTop = 0;
 }
 function pdfWsRender() {
 if (!pdfWs.pdf || !pdfWs.index) return;
@@ -5918,6 +5970,11 @@ var page = pdfWs.index.pages[pdfWs.pageIndex];
 document.getElementById('pdfWsPageLabel').textContent = 'Page ' + number + ' / ' + pdfWs.pdf.numPages;
 document.getElementById('pdfWsAskPage').textContent = number;
 document.getElementById('pdfWsPageNote').textContent = !page.indexed ? 'This page is beyond the first ' + PDF_INDEX_MAX_PAGES + ' indexed pages.' : (page.text ? '' : 'This page has no extractable text. OCR for scanned pages is coming in a later phase.');
+if (pdfWs.fingerprint) {
+pdfWs.maxPage = Math.max(pdfWs.maxPage, number);
+pdfWriteProgress(pdfWs.fingerprint, { page: number, maxPage: pdfWs.maxPage, total: pdfWs.pdf.numPages, updatedAt: Date.now() });
+document.getElementById('pdfWsProgress').textContent = 'Reading progress ' + Math.round(pdfWs.maxPage / pdfWs.pdf.numPages * 100) + '%';
+}
 pdfWs.pdf.getPage(number).then(function (pdfPage) {
 if (token !== pdfWs.renderToken) return;
 var wrap = document.getElementById('pdfWsViewerWrap');
@@ -5978,15 +6035,23 @@ event.preventDefault();
 var question = document.getElementById('pdfWsQuestion').value.trim();
 if (question) pdfAskThisPage(question);
 });
-document.getElementById('pdfWsAnswer').addEventListener('click', function (event) {
-var button = event.target.closest('[data-ws-page]');
-if (!button || !pdfWs.pdf) return;
-var number = Number(button.getAttribute('data-ws-page'));
-if (!(number >= 1 && number <= pdfWs.pdf.numPages)) return;
-pdfWs.pageIndex = number - 1;
-pdfWsRender();
-document.getElementById('pdfWsViewerWrap').scrollTop = 0;
+document.getElementById('pdfWsAnswer').addEventListener('click', pdfWsHandleCitationClick);
+document.getElementById('pdfWsSearchResults').addEventListener('click', pdfWsHandleCitationClick);
+document.getElementById('pdfWsSearchForm').addEventListener('submit', function (event) {
+event.preventDefault();
+var box = document.getElementById('pdfWsSearchResults');
+if (!pdfWs.index) return;
+var query = document.getElementById('pdfWsSearchInput').value;
+if (query.trim().length < 2) { box.innerHTML = '<p class="text-slate-500 dark:text-slate-400">Enter at least two characters.</p>'; return; }
+var found = pdfSearchPages(pdfWs.index, query);
+box.innerHTML = found.length ? found.map(function (result) {
+return '<button type="button" data-ws-page="' + result.number + '" class="w-full text-left p-2.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 cursor-pointer"><span class="font-bold text-[#0284C7] dark:text-[#00D2FF]">Page ' + result.number + '</span><span class="block text-slate-600 dark:text-slate-300">' + escapeHtml(result.snippet) + '</span></button>';
+}).join('') : '<p class="text-slate-500 dark:text-slate-400">No matches in the indexed pages.</p>';
 });
+function pdfWsHandleCitationClick(event) {
+var button = event.target.closest('[data-ws-page]');
+if (button) pdfWsGoto(Number(button.getAttribute('data-ws-page')));
+}
 // PDF Engine Form (Supports Real Binary .PDF via PDF.js + .TXT/.MD)
 document.getElementById('pdfFileInput').addEventListener('change', function (e) {
 var file = e.target.files && e.target.files[0];
@@ -6013,7 +6078,7 @@ return tc.items.map(function (it) { return it.str; }).join(' ');
 }
 return Promise.all(pagePromises);
 }).then(function (pagesText) {
-pdfWorkspaceLoad(file.name, loadedPdf, pagesText);
+pdfWorkspaceLoad(file.name, loadedPdf, pagesText, file.size);
 var extracted = pagesText.slice(0, 15).join('\n\n').trim().slice(0, 6000);
 document.getElementById('pdfFileLabel').textContent = file.name;
 document.getElementById('pdfNotesInput').value = extracted || ('Uploaded PDF: ' + file.name);

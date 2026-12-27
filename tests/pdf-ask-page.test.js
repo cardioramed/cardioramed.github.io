@@ -19,7 +19,7 @@ assert.ok(start >= 0 && end > start, 'Missing PDF workspace helpers');
 const sandbox = {};
 vm.runInNewContext(
   `${sliceFunction('escapeHtml')}\n${source.slice(start, end)}\n` +
-    'globalThis.api = { pdfBuildIndex, pdfBuildContext, pdfBuildAskPrompt, pdfFormatAnswer, PDF_ASK_PROMPT_LIMIT };',
+    'globalThis.api = { pdfBuildIndex, pdfBuildContext, pdfBuildAskPrompt, pdfFormatAnswer, pdfSearchPages, pdfProgressFingerprint, PDF_ASK_PROMPT_LIMIT };',
   sandbox,
 );
 const api = sandbox.api;
@@ -51,5 +51,12 @@ assert.match(answer, /data-ws-page="2"/, 'supplied page citations become navigat
 assert.doesNotMatch(answer, /data-ws-page="9"|\[p\. 9\]/, 'citations to pages not supplied are removed');
 assert.doesNotMatch(answer, /<img/, 'model output is escaped');
 assert.match(api.pdfFormatAnswer('General answer.', [], 'q', 'x'), /No page citations/, 'uncited answers are labelled as unverified');
+
+const matches = api.pdfSearchPages(index, 'HYPERKALEMIA');
+assert.deepEqual(Array.from(matches, (item) => item.number), [3], 'search is case-insensitive and returns the matching page');
+assert.match(matches[0].snippet, /hyperkalemia/i, 'search results include the matching text');
+assert.deepEqual(Array.from(api.pdfSearchPages(index, 'a')), [], 'single-character searches are ignored');
+
+assert.equal(api.pdfProgressFingerprint('Lecture.pdf', 1234, 12), 'Lecture.pdf|1234|12', 'progress is keyed by file name, size and page count');
 
 console.log('PDF Ask This Page retrieval and citation checks passed.');
