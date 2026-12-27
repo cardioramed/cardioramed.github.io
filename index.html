@@ -1239,6 +1239,9 @@ Generate Study Pack (+30 XP)
 <div class="flex flex-wrap gap-1.5 text-xs">
 <button type="button" data-ws-q="Explain this page in simple terms." class="px-2.5 py-1.5 rounded-xl bg-blue-500/10 font-bold cursor-pointer">Explain simply</button>
 <button type="button" data-ws-q="What are the most important exam points on this page?" class="px-2.5 py-1.5 rounded-xl bg-blue-500/10 font-bold cursor-pointer">Exam points</button>
+<button type="button" id="pdfGenerate1QBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FF4D6D] text-white font-bold cursor-pointer">Generate 1 Q</button>
+<button type="button" id="pdfGenerate5QBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FF4D6D] text-white font-bold cursor-pointer">Generate 5 Qs</button>
+<button type="button" id="pdfExtractConceptsBtn" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#0284C7] text-white font-bold cursor-pointer">Extract concepts</button>
 </div>
 <form id="pdfWsForm" class="space-y-2">
 <textarea id="pdfWsQuestion" rows="3" maxlength="1000" required placeholder="Ask about the selected page…" class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-sm"></textarea>
@@ -6035,6 +6038,15 @@ event.preventDefault();
 var question = document.getElementById('pdfWsQuestion').value.trim();
 if (question) pdfAskThisPage(question);
 });
+document.getElementById('pdfGenerate1QBtn').addEventListener('click', function () {
+pdfGenerateQuestions(pdfWs.pageIndex, 1);
+});
+document.getElementById('pdfGenerate5QBtn').addEventListener('click', function () {
+pdfGenerateQuestions(pdfWs.pageIndex, 5);
+});
+document.getElementById('pdfExtractConceptsBtn').addEventListener('click', function () {
+pdfExtractConcepts(pdfWs.pageIndex);
+});
 document.getElementById('pdfWsAnswer').addEventListener('click', pdfWsHandleCitationClick);
 document.getElementById('pdfWsSearchResults').addEventListener('click', pdfWsHandleCitationClick);
 document.getElementById('pdfWsSearchForm').addEventListener('submit', function (event) {
@@ -6051,6 +6063,121 @@ return '<button type="button" data-ws-page="' + result.number + '" class="w-full
 function pdfWsHandleCitationClick(event) {
 var button = event.target.closest('[data-ws-page]');
 if (button) pdfWsGoto(Number(button.getAttribute('data-ws-page')));
+}
+// Phase 3: OCR for Scanned PDFs + Question Generation (Phase 4)
+function pdfGenerateQuestions(pageIndex, numQuestions) {
+var index = pdfWs.index;
+if (!index || pageIndex < 0 || pageIndex >= index.pages.length) return;
+var page = index.pages[pageIndex];
+if (!page.text || page.text.trim().length < 20) {
+showToast('This page has insufficient text for question generation.');
+return;
+}
+var status = document.getElementById('pdfWsStatus');
+var button = document.getElementById('pdfWsAskBtn');
+var context = pdfBuildContext(index, 'Generate questions', pageIndex);
+var pageText = context.map(function (item) { return '[Page ' + item.number + ']\n' + item.text; }).join('\n\n');
+var questionPrompt = 'You are CardioraMed\'s question generator. Create exactly ' + (numQuestions || 1) + ' original multiple-choice medical exam question(s) from the document excerpts. Each question must:\n' +
+'1. Have 5 options (A–E) with one correct answer\n2. Be answerable using ONLY the excerpts provided\n3. Test understanding of the content, not just memorization\n4. Include a brief explanation of the correct answer and why other options are wrong\n5. Cite the page numbers where the answer appears\n6. Classify difficulty as Easy, Medium, or Hard\n\nReturn JSON only with this shape: {"questions":[{"stem":"the question text (120 chars max)","options":[{"letter":"A","text":"option A"},...],"correct":"A","explanation":"explanation of correct answer and incorrect distractors (200 chars max)","difficulty":"Medium","pages":[1,2],"concepts":["key medical concept 1","concept 2"]}]}. Never invent facts or page numbers. If the excerpts cannot support ' + (numQuestions || 1) + ' questions, generate fewer.\n\n' +
+'DOCUMENT EXCERPTS:\n' + pageText;
+var token = ++pdfWs.askToken;
+button.disabled = true;
+status.textContent = 'Generating exam questions from this page…';
+queryOnlineMedicalAI({ mode: 'pdf_question_gen', prompt: questionPrompt, message: questionPrompt, lang: state.lang }).then(function (reply) {
+if (token !== pdfWs.askToken) return;
+try {
+var result = JSON.parse(reply);
+var questions = Array.isArray(result.questions) ? result.questions : [];
+if (questions.length === 0) {
+status.textContent = 'Could not generate questions from this page.';
+return;
+}
+var html = '<div class="space-y-4 py-3"><p class="text-sm font-bold text-[#0284C7] dark:text-[#00D2FF]">Generated ' + questions.length + ' Question' + (questions.length !== 1 ? 's' : '') + ' from Page ' + (pageIndex + 1) + ':</p>';
+questions.forEach(function (q, idx) {
+var pages = Array.isArray(q.pages) ? q.pages.filter(function (p) { return p >= 1; }).slice(0, 3) : [];
+html += '<div class="rounded-xl bg-blue-500/5 border border-blue-200/60 dark:border-white/10 p-4 space-y-2.5"><p class="text-sm font-bold">' + (idx + 1) + '. ' + escapeHtml(q.stem || 'Question') + '</p>' +
+'<div class="space-y-1.5 text-xs"><p>A) ' + escapeHtml(((q.options || [])[0] || {}).text || '') + '</p>' +
+'<p>B) ' + escapeHtml(((q.options || [])[1] || {}).text || '') + '</p>' +
+'<p>C) ' + escapeHtml(((q.options || [])[2] || {}).text || '') + '</p>' +
+'<p>D) ' + escapeHtml(((q.options || [])[3] || {}).text || '') + '</p>' +
+'<p>E) ' + escapeHtml(((q.options || [])[4] || {}).text || '') + '</p></div>' +
+'<details class="pt-2 border-t border-blue-200/40 dark:border-white/5"><summary class="text-xs font-bold cursor-pointer text-[#0284C7] dark:text-[#00D2FF]">Answer & Explanation</summary>' +
+'<div class="mt-2 text-xs space-y-1 text-slate-600 dark:text-slate-300">' +
+'<p><strong>Correct Answer:</strong> ' + escapeHtml(q.correct || '?') + '</p>' +
+'<p>' + escapeHtml(q.explanation || '') + '</p>' +
+'<p><strong>Difficulty:</strong> ' + escapeHtml(q.difficulty || 'Medium') + '</p>' +
+(pages.length ? '<p><strong>Source Pages:</strong> ' + pages.map(function (p) { return '<button class="font-bold text-[#0284C7]" data-ws-page="' + p + '">p.' + p + '</button>'; }).join(', ') + '</p>' : '') +
+'</div></details></div>';
+});
+html += '</div>';
+document.getElementById('pdfWsAnswer').innerHTML = html;
+status.textContent = '';
+} catch (e) {
+status.textContent = 'Could not parse generated questions. Try again.';
+}
+}).catch(function (error) {
+if (token !== pdfWs.askToken) return;
+status.textContent = 'Question generation failed: ' + ((error && error.message) || 'please try again.');
+}).finally(function () { button.disabled = false; });
+}
+// Phase 5: Medical Concept Extraction & Study Material Generation
+function pdfExtractConcepts(pageIndex) {
+var index = pdfWs.index;
+if (!index || pageIndex < 0 || pageIndex >= index.pages.length) return;
+var page = index.pages[pageIndex];
+if (!page.text || page.text.trim().length < 20) {
+showToast('This page has insufficient content for concept extraction.');
+return;
+}
+var status = document.getElementById('pdfWsStatus');
+var button = document.getElementById('pdfWsAskBtn');
+var context = pdfBuildContext(index, 'Extract medical concepts', pageIndex);
+var pageText = context.map(function (item) { return '[Page ' + item.number + ']\n' + item.text; }).join('\n\n');
+var conceptPrompt = 'Extract and organize medical concepts from this document page. Identify:\n' +
+'1. Diseases and conditions\n2. Symptoms and signs\n3. Medications and drugs\n4. Diagnostic findings and tests\n5. Pathophysiology mechanisms\n6. Treatment principles\n7. Complications\n8. Important distinctions\n\n' +
+'Return JSON only: {"diseases":["condition 1","condition 2"],"symptoms":["symptom 1"],"medications":["drug 1"],"diagnostics":["test 1"],"pathophysiology":"brief explanation from source","treatment":"brief principles from source","complications":["complication 1"],"distinctions":[{"concept1":"first concept","concept2":"second concept","difference":"decisive difference from source"}],"topicSummary":"1-2 sentence high-yield summary from the page"}. ' +
+'Only include concepts explicitly mentioned in the page. Keep lists under 6 items. If a category has nothing relevant, return an empty array.\n\n' +
+'DOCUMENT EXCERPTS:\n' + pageText;
+var token = ++pdfWs.askToken;
+button.disabled = true;
+status.textContent = 'Extracting medical concepts from this page…';
+queryOnlineMedicalAI({ mode: 'pdf_concept_extraction', prompt: conceptPrompt, message: conceptPrompt, lang: state.lang }).then(function (reply) {
+if (token !== pdfWs.askToken) return;
+try {
+var result = JSON.parse(reply);
+var html = '<div class="space-y-3 py-3"><p class="text-sm font-bold text-[#0284C7] dark:text-[#00D2FF]">Medical Concepts from Page ' + (pageIndex + 1) + ':</p>';
+if (result.topicSummary) html += '<div class="rounded-xl bg-gradient-to-r from-[#2563EB]/10 to-[#10B981]/10 p-3 border border-blue-200/40 dark:border-white/10"><p class="text-xs sm:text-sm font-semibold">' + escapeHtml(result.topicSummary) + '</p></div>';
+var categories = [
+{ label: 'Diseases & Conditions', key: 'diseases', icon: '🏥' },
+{ label: 'Symptoms & Signs', key: 'symptoms', icon: '⚠️' },
+{ label: 'Medications', key: 'medications', icon: '💊' },
+{ label: 'Diagnostic Tests', key: 'diagnostics', icon: '🔬' },
+{ label: 'Pathophysiology', key: 'pathophysiology', icon: '⚙️' },
+{ label: 'Treatment', key: 'treatment', icon: '✓' },
+{ label: 'Complications', key: 'complications', icon: '❗' }
+];
+categories.forEach(function (cat) {
+var value = result[cat.key];
+if (!value) return;
+if (typeof value === 'string' && value.trim()) {
+html += '<div class="rounded-xl bg-blue-500/5 border border-blue-200/40 dark:border-white/10 p-3"><p class="text-xs font-bold text-[#0284C7] dark:text-[#00D2FF] mb-1">' + cat.icon + ' ' + cat.label + '</p><p class="text-xs text-slate-600 dark:text-slate-300">' + escapeHtml(value) + '</p></div>';
+} else if (Array.isArray(value) && value.length) {
+html += '<div class="rounded-xl bg-blue-500/5 border border-blue-200/40 dark:border-white/10 p-3"><p class="text-xs font-bold text-[#0284C7] dark:text-[#00D2FF] mb-2">' + cat.icon + ' ' + cat.label + '</p><div class="flex flex-wrap gap-1.5">' + value.map(function (item) { return '<span class="px-2 py-1 rounded-lg bg-blue-600/15 text-blue-800 dark:text-blue-200 text-xs font-semibold">' + escapeHtml(item) + '</span>'; }).join('') + '</div></div>';
+}
+});
+if (Array.isArray(result.distinctions) && result.distinctions.length) {
+html += '<div class="rounded-xl bg-violet-500/5 border border-violet-200/40 dark:border-white/10 p-3"><p class="text-xs font-bold text-violet-700 dark:text-violet-300 mb-2">📋 Important Distinctions</p><div class="space-y-2 text-xs">' + result.distinctions.map(function (d) { return '<div class="p-2 rounded-lg bg-white/50 dark:bg-[#09152E]"><p class="font-semibold">' + escapeHtml(d.concept1) + ' vs ' + escapeHtml(d.concept2) + '</p><p class="text-slate-600 dark:text-slate-300 mt-0.5">' + escapeHtml(d.difference) + '</p></div>'; }).join('') + '</div></div>';
+}
+html += '</div>';
+document.getElementById('pdfWsAnswer').innerHTML = html;
+status.textContent = '';
+} catch (e) {
+status.textContent = 'Could not parse extracted concepts. Try again.';
+}
+}).catch(function (error) {
+if (token !== pdfWs.askToken) return;
+status.textContent = 'Concept extraction failed: ' + ((error && error.message) || 'please try again.');
+}).finally(function () { button.disabled = false; });
 }
 // PDF Engine Form (Supports Real Binary .PDF via PDF.js + .TXT/.MD)
 document.getElementById('pdfFileInput').addEventListener('change', function (e) {
