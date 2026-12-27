@@ -8,8 +8,11 @@ on:
       - "firebase.json"
       - ".github/workflows/firestore-rules.yml"
   push:
-    branches:
-      - main
+    paths:
+      - "firestore.rules"
+      - "firestore.indexes.json"
+      - "firebase.json"
+      - ".github/workflows/firestore-rules.yml"
 
 permissions:
   contents: read
