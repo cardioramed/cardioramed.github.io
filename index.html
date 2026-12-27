@@ -71,6 +71,7 @@ if (theme === 'dark') document.documentElement.classList.add('dark');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/universities/assets/homepage.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -887,6 +888,33 @@ E Book
 </div>
 </div>
 </div>
+<section class="university-spotlight" aria-labelledby="globalUniversitiesTitle">
+  <div class="university-spotlight-copy">
+    <span class="university-eyebrow">GLOBAL UNIVERSITIES</span>
+    <h2 id="globalUniversitiesTitle">Your Country. Your University. Your Medical Journey.</h2>
+    <p>Explore a personalized medical education experience built around your country’s academic system and university curriculum.</p>
+    <a class="university-spotlight-cta" href="/universities/">EXPLORE UNIVERSITIES <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="university-spotlight-art" aria-hidden="true">
+    <svg viewBox="0 0 360 230" role="img">
+      <defs>
+        <linearGradient id="university-globe-fill" x1="30" y1="25" x2="312" y2="206" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#00D2FF" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#2563EB" stop-opacity=".04"/>
+        </linearGradient>
+      </defs>
+      <circle cx="181" cy="115" r="87" fill="url(#university-globe-fill)" stroke="#00D2FF" stroke-opacity=".42"/>
+      <ellipse cx="181" cy="115" rx="38" ry="87" stroke="#38BDF8" stroke-opacity=".42"/>
+      <ellipse cx="181" cy="115" rx="75" ry="34" stroke="#38BDF8" stroke-opacity=".32"/>
+      <path d="M96 115h170M111 73h140M111 157h140" stroke="#38BDF8" stroke-opacity=".28"/>
+      <path d="m122 79 25 8-7 19 14 12-9 24-19 8-9-24-14-14 4-23 15-10Zm78-27 21 9 10 18-13 12 6 13-13 8-18-14-11-18 18-28Zm20 83 21 4 12 17-11 20-20-6-8-17 6-18Z" fill="#0F766E" fill-opacity=".26" stroke="#5EEAD4" stroke-opacity=".42" stroke-width="1.2"/>
+      <path d="M65 156 128 111l60 20 57-46 48 32" fill="none" stroke="#00D2FF" stroke-opacity=".72" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <circle cx="65" cy="156" r="4" fill="#00D2FF"/><circle cx="128" cy="111" r="4" fill="#5EEAD4"/><circle cx="188" cy="131" r="4" fill="#00D2FF"/><circle cx="245" cy="85" r="4" fill="#5EEAD4"/><circle cx="293" cy="117" r="4" fill="#00D2FF"/>
+      <circle cx="65" cy="156" r="9" stroke="#00D2FF" stroke-opacity=".35"/><circle cx="245" cy="85" r="9" stroke="#5EEAD4" stroke-opacity=".35"/>
+    </svg>
+    <span class="university-art-caption">ONE CONNECTED MEDICAL COMMUNITY</span>
+  </div>
+</section>
 <!-- HumanX flagship spotlight remains on the Overview and opens the same anatomy view. -->
 <section class="relative overflow-hidden rounded-3xl border border-teal-500/20 bg-white dark:bg-[#0B1530] p-5 sm:p-7 shadow-sm" aria-labelledby="humanxSpotlightTitle">
   <div class="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-teal-500/10 to-transparent pointer-events-none" aria-hidden="true"></div>

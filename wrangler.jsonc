@@ -1,0 +1,12 @@
+{
+  "name": "cardioramed-github-io",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "."
+  },
+  "previews": {
+    "ai": {
+      "binding": "Cardioramed "
+    }
+  }
+}

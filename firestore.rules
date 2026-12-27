@@ -2,6 +2,161 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isUniversityAdmin() {
+      return request.auth != null && request.auth.token.universityAdmin == true;
+    }
+
+    function membershipPath(userId, universityId) {
+      return /databases/$(database)/documents/users/$(userId)/universityMemberships/$(universityId);
+    }
+
+    function universityPath(universityId) {
+      return /databases/$(database)/documents/universities/$(universityId);
+    }
+
+    function isActiveUniversityMember(userId, universityId) {
+      return exists(membershipPath(userId, universityId))
+        && get(membershipPath(userId, universityId)).data.status == 'active'
+        && get(membershipPath(userId, universityId)).data.universityId == universityId;
+    }
+
+    function universityIntegrationIsAvailable(universityId) {
+      return exists(universityPath(universityId))
+        && get(universityPath(universityId)).data.integrationStatus == 'available';
+    }
+
+    function sourcePath(universityId, sourceId) {
+      return /databases/$(database)/documents/universities/$(universityId)/contentSources/$(sourceId);
+    }
+
+    function sourceAllowsDistribution(universityId, sourceId) {
+      return sourceId is string
+        && exists(sourcePath(universityId, sourceId))
+        && get(sourcePath(universityId, sourceId)).data.permissionStatus == 'approved'
+        && get(sourcePath(universityId, sourceId)).data.permissions.read == true
+        && get(sourcePath(universityId, sourceId)).data.permissions.redistribution == true
+        && (get(sourcePath(universityId, sourceId)).data.expiresAt == null
+          || request.time < get(sourcePath(universityId, sourceId)).data.expiresAt);
+    }
+
+    function sourceAllowsAiProcessing(universityId, sourceId) {
+      return sourceId is string
+        && exists(sourcePath(universityId, sourceId))
+        && get(sourcePath(universityId, sourceId)).data.permissionStatus == 'approved'
+        && get(sourcePath(universityId, sourceId)).data.permissions.aiProcessing == true
+        && (get(sourcePath(universityId, sourceId)).data.expiresAt == null
+          || request.time < get(sourcePath(universityId, sourceId)).data.expiresAt);
+    }
+
+    function universityHasPublishableCourse(universityId, courseId) {
+      let coursePath = /databases/$(database)/documents/universities/$(universityId)/academicRecords/$(courseId);
+      return courseId is string
+        && exists(coursePath)
+        && get(coursePath).data.entityType == 'course'
+        && get(coursePath).data.status == 'available'
+        && get(coursePath).data.rightsStatus == 'approved'
+        && get(coursePath).data.permissions.read == true
+        && get(coursePath).data.permissions.redistribution == true
+        && get(coursePath).data.distributionPermitted == true
+        && sourceAllowsDistribution(universityId, get(coursePath).data.contentSourceId)
+        && (get(coursePath).data.permissions.aiProcessing != true
+          || sourceAllowsAiProcessing(universityId, get(coursePath).data.contentSourceId));
+    }
+
+    function validAcademicParent(universityId) {
+      let entityType = request.resource.data.entityType;
+      let parentId = request.resource.data.parentId;
+      let parentType = request.resource.data.parentType;
+      let parentPath = /databases/$(database)/documents/universities/$(universityId)/academicRecords/$(parentId);
+      return (entityType == 'faculty' && parentType == 'university' && parentId == universityId)
+        || (entityType == 'academic_program' && parentType == 'faculty' && exists(parentPath) && get(parentPath).data.entityType == 'faculty')
+        || (entityType == 'academic_year' && parentType == 'academic_program' && exists(parentPath) && get(parentPath).data.entityType == 'academic_program')
+        || (entityType == 'semester' && parentType == 'academic_year' && exists(parentPath) && get(parentPath).data.entityType == 'academic_year')
+        || (entityType == 'course' && parentType == 'semester' && exists(parentPath) && get(parentPath).data.entityType == 'semester')
+        || (entityType == 'module' && parentType == 'course' && exists(parentPath) && get(parentPath).data.entityType == 'course')
+        || (entityType == 'topic' && parentType == 'module' && exists(parentPath) && get(parentPath).data.entityType == 'module')
+        || (entityType == 'learning_objective' && parentType == 'topic' && exists(parentPath) && get(parentPath).data.entityType == 'topic');
+    }
+
+    function validCountry(countryId) {
+      return request.resource.data.id == countryId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.isoCode is string
+        && request.resource.data.isoCode.matches('^[A-Z]{2}$')
+        && request.resource.data.region is string
+        && request.resource.data.supported is bool
+        && request.resource.data.displayOrder is int
+        && request.resource.data.availableUniversityCount is int
+        && request.resource.data.availableUniversityCount >= 0;
+    }
+
+    function validUniversity(universityId) {
+      return request.resource.data.id == universityId
+        && request.resource.data.countryId is string
+        && exists(/databases/$(database)/documents/countries/$(request.resource.data.countryId))
+        && request.resource.data.officialName is string
+        && request.resource.data.officialName.size() > 0
+        && request.resource.data.status in ['coming-soon', 'under-development', 'available', 'temporarily-unavailable']
+        && request.resource.data.integrationStatus == request.resource.data.status
+        && request.resource.data.displayOrder is int
+        && (request.resource.data.status != 'available'
+          || (request.resource.data.availableAcademicYears is list
+            && request.resource.data.availableAcademicYears.size() > 0
+            && universityHasPublishableCourse(universityId, request.resource.data.activationCourseId)));
+    }
+
+    function validContentSource(sourceId) {
+      return request.resource.data.id == sourceId
+        && request.resource.data.sourceName is string
+        && request.resource.data.sourceName.size() > 0
+        && request.resource.data.sourceType is string
+        && request.resource.data.sourceType.size() > 0
+        && request.resource.data.sourceOwner is string
+        && request.resource.data.licenseType is string
+        && request.resource.data.permissionStatus in ['pending-verification', 'approved', 'restricted', 'rejected', 'expired']
+        && request.resource.data.permissions.read is bool
+        && request.resource.data.permissions.aiProcessing is bool
+        && request.resource.data.permissions.redistribution is bool
+        && request.resource.data.permittedUsage is string
+        && request.resource.data.attributionRequirements is string
+        && (request.resource.data.expiresAt == null || request.resource.data.expiresAt is timestamp)
+        && (request.resource.data.permissionStatus != 'approved'
+          || (request.resource.data.sourceOwner.size() > 0
+            && request.resource.data.licenseType.size() > 0
+            && request.resource.data.permissions.read == true))
+        && (request.resource.data.permissions.redistribution != true
+          || request.resource.data.permittedUsage.size() > 0);
+    }
+
+    function validAcademicRecord(universityId, recordId) {
+      return request.resource.data.id == recordId
+        && request.resource.data.universityId == universityId
+        && request.resource.data.countryId is string
+        && get(universityPath(universityId)).data.countryId == request.resource.data.countryId
+        && request.resource.data.entityType in ['faculty', 'academic_program', 'academic_year', 'semester', 'course', 'module', 'topic', 'learning_objective']
+        && request.resource.data.parentId is string
+        && request.resource.data.parentType is string
+        && validAcademicParent(universityId)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.displayOrder is int
+        && request.resource.data.status in ['draft', 'available']
+        && request.resource.data.rightsStatus in ['pending-verification', 'approved', 'restricted', 'rejected', 'expired']
+        && request.resource.data.permissions.read is bool
+        && request.resource.data.permissions.aiProcessing is bool
+        && request.resource.data.permissions.redistribution is bool
+        && request.resource.data.distributionPermitted == request.resource.data.permissions.redistribution
+        && (request.resource.data.status != 'available'
+          || (request.resource.data.rightsStatus == 'approved'
+            && request.resource.data.permissions.read == true
+            && request.resource.data.permissions.redistribution == true
+            && request.resource.data.contentSourceId is string
+            && sourceAllowsDistribution(universityId, request.resource.data.contentSourceId)
+            && (request.resource.data.permissions.aiProcessing != true
+              || sourceAllowsAiProcessing(universityId, request.resource.data.contentSourceId))));
+    }
+
     match /users/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
 
@@ -50,6 +205,73 @@ service cloud.firestore {
 
       match /questionBlocks/{blockId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /universityMemberships/{universityId} {
+        allow read: if (request.auth != null && request.auth.uid == userId) || isUniversityAdmin();
+        allow create, update: if isUniversityAdmin()
+          && request.resource.data.universityId == universityId
+          && request.resource.data.status in ['active', 'suspended', 'ended'];
+        allow delete: if isUniversityAdmin();
+      }
+
+      match /universityProgress/{universityId} {
+        allow read: if request.auth != null
+          && request.auth.uid == userId
+          && isActiveUniversityMember(userId, universityId)
+          && resource.data.universityId == universityId;
+        allow create, update: if request.auth != null
+          && request.auth.uid == userId
+          && isActiveUniversityMember(userId, universityId)
+          && request.resource.data.universityId == universityId;
+        allow delete: if request.auth != null
+          && request.auth.uid == userId
+          && isActiveUniversityMember(userId, universityId);
+      }
+    }
+
+    // These records contain public directory metadata only. Private settings,
+    // source permissions, academic records, memberships, and progress are below.
+    match /countries/{countryId} {
+      allow read: if true;
+      allow create, update: if isUniversityAdmin() && validCountry(countryId);
+      allow delete: if false;
+    }
+
+    match /universities/{universityId} {
+      allow read: if true;
+      allow create, update: if isUniversityAdmin() && validUniversity(universityId);
+      allow delete: if false;
+
+      match /academicRecords/{recordId} {
+        allow read: if isUniversityAdmin()
+          || (request.auth != null
+            && isActiveUniversityMember(request.auth.uid, universityId)
+            && universityIntegrationIsAvailable(universityId)
+            && resource.data.universityId == universityId
+            && resource.data.status == 'available'
+            && resource.data.rightsStatus == 'approved'
+            && resource.data.permissions.read == true
+            && resource.data.permissions.redistribution == true
+            && resource.data.distributionPermitted == true
+            && sourceAllowsDistribution(universityId, resource.data.contentSourceId));
+        allow create: if isUniversityAdmin() && validAcademicRecord(universityId, recordId);
+        allow update: if isUniversityAdmin()
+          && validAcademicRecord(universityId, recordId)
+          && request.resource.data.entityType == resource.data.entityType;
+        allow delete: if false;
+      }
+
+      match /contentSources/{sourceId} {
+        allow read: if isUniversityAdmin();
+        allow create, update: if isUniversityAdmin()
+          && exists(universityPath(universityId))
+          && validContentSource(sourceId);
+        allow delete: if false;
+      }
+
+      match /universitySettings/{settingId} {
+        allow read, write: if isUniversityAdmin();
       }
     }
   }
