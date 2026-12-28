@@ -59,8 +59,8 @@ assert(indexSource.includes('Text Only'), 'Phase 7: Text-only mode option');
 assert(indexSource.includes('value="text_only"'), 'Phase 7: Text-only mode value');
 assert(indexSource.includes('Images Only'), 'Phase 7: Images-only mode option');
 assert(indexSource.includes('value="images_only"'), 'Phase 7: Images-only mode value');
-assert(indexSource.includes('No medical images'), 'Phase 7: Text-only description');
-assert(indexSource.includes('With medical images'), 'Phase 7: Images-only description');
+assert(indexSource.includes('Pure clinical reasoning'), 'Phase 7: Text-only description');
+assert(indexSource.includes('Visual diagnosis'), 'Phase 7: Images-only description');
 console.log('✓ Phase 7: Image mode options verified');
 
 // Image Mode Prompt Integration (NEW)

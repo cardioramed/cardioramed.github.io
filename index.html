@@ -1256,11 +1256,20 @@ Generate Study Pack (+30 XP)
 <label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizScope" value="context" class="accent-blue-600"><span class="font-semibold">Related Pages (Context)</span></label>
 </div>
 </div>
-<div class="space-y-2"><label class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Image Mode</label>
-<div class="space-y-1.5">
-<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizImageMode" value="both" checked class="accent-blue-600"><span class="font-semibold">Mixed (Recommended)</span><span class="text-slate-500">— Text & images</span></label>
-<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizImageMode" value="text_only" class="accent-blue-600"><span class="font-semibold">Text Only</span><span class="text-slate-500">— No medical images</span></label>
-<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizImageMode" value="images_only" class="accent-blue-600"><span class="font-semibold">Images Only</span><span class="text-slate-500">— With medical images</span></label>
+<div class="rounded-2xl bg-gradient-to-r from-orange-50/80 to-purple-50/80 dark:from-[#2D2515] dark:to-[#2D1B4E] border-2 border-orange-300/50 dark:border-purple-400/50 p-5 space-y-3">
+<div class="flex items-start gap-3">
+<div class="text-2xl">🖼️</div>
+<div class="space-y-2 flex-1">
+<label class="text-xs font-bold text-orange-700 dark:text-orange-300 uppercase tracking-wide">Include Medical Images?</label>
+<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Select how medical images appear in your questions. Images include ECG, X-rays, CT/MRI scans, histopathology, and clinical photos.</p>
+<div class="space-y-2 mt-3">
+<label class="flex items-start gap-3 p-3 rounded-lg bg-white/60 dark:bg-black/20 hover:bg-white/80 dark:hover:bg-black/30 cursor-pointer border border-orange-200/30 dark:border-purple-400/30 transition">
+<input type="radio" name="pdfQuizImageMode" value="both" checked class="accent-orange-600 mt-1 flex-shrink-0"><span class="flex-1"><span class="text-xs font-bold text-slate-700 dark:text-slate-200">Mixed (Recommended)</span><span class="text-[10px] text-slate-500 dark:text-slate-400 block mt-0.5">Questions alternate between text and images for complete learning</span></span></label>
+<label class="flex items-start gap-3 p-3 rounded-lg bg-white/60 dark:bg-black/20 hover:bg-white/80 dark:hover:bg-black/30 cursor-pointer border border-blue-200/30 dark:border-blue-400/30 transition">
+<input type="radio" name="pdfQuizImageMode" value="text_only" class="accent-blue-600 mt-1 flex-shrink-0"><span class="flex-1"><span class="text-xs font-bold text-slate-700 dark:text-slate-200">Text Only</span><span class="text-[10px] text-slate-500 dark:text-slate-400 block mt-0.5">Pure clinical reasoning — investigations presented as text/numbers</span></span></label>
+<label class="flex items-start gap-3 p-3 rounded-lg bg-white/60 dark:bg-black/20 hover:bg-white/80 dark:hover:bg-black/30 cursor-pointer border border-cyan-200/30 dark:border-cyan-400/30 transition">
+<input type="radio" name="pdfQuizImageMode" value="images_only" class="accent-cyan-600 mt-1 flex-shrink-0"><span class="flex-1"><span class="text-xs font-bold text-slate-700 dark:text-slate-200">Images Only</span><span class="text-[10px] text-slate-500 dark:text-slate-400 block mt-0.5">Visual diagnosis — includes medical images like ECG, X-ray, CT, MRI, histopathology</span></span></label>
+</div>
 </div>
 </div>
 </div>
