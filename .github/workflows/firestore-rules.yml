@@ -1,9 +1,10 @@
-name: Validate Firestore rules
+name: Validate Firebase rules
 
 on:
   pull_request:
     paths:
       - "firestore.rules"
+      - "storage.rules"
       - "firestore.indexes.json"
       - "firebase.json"
       - ".github/workflows/firestore-rules.yml"
@@ -25,5 +26,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Compile rules in the Firestore emulator
-        run: npx --yes firebase-tools@13.35.1 emulators:exec --only firestore --project demo-cardioramed "echo Firestore rules compiled successfully"
+      - name: Compile Firestore and Storage rules in the emulators
+        run: npx --yes firebase-tools@13.35.1 emulators:exec --only firestore,storage --project demo-cardioramed "echo Firebase rules compiled successfully"

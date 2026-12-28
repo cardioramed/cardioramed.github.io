@@ -992,6 +992,24 @@ Upgrade to Student Pro ($9.99/mo)
 <div class="grid grid-cols-2 gap-2"><label class="flex items-center gap-2 p-3 rounded-xl border border-blue-200 dark:border-cyan-400/25 bg-blue-500/5 cursor-pointer"><input type="radio" name="qbBankMode" value="online" checked class="accent-blue-600"><span><span class="block text-xs font-extrabold">Online Bank</span><span class="block text-[10px] text-slate-500">AI-generated when connected</span></span></label><label class="flex items-center gap-2 p-3 rounded-xl border border-blue-200 dark:border-cyan-400/25 bg-blue-500/5 cursor-pointer"><input type="radio" name="qbBankMode" value="cardiora" class="accent-blue-600"><span><span class="block text-xs font-extrabold">Cardiora Bank</span><span class="block text-[10px] text-slate-500">Offline • fixed question packs</span></span></label></div>
 <p id="qbBankModeNote" class="text-[10px] leading-relaxed text-slate-500" role="status">AI Bank: Online Question Bank: AI-generated content may contain errors. For educational purposes only. Always verify with trusted medical references.</p>
 </div>
+<fieldset id="qbImageModeOptions" class="rounded-2xl border border-cyan-300/50 dark:border-cyan-400/25 bg-gradient-to-r from-blue-500/5 to-cyan-500/10 p-3 space-y-2">
+<legend class="px-1 text-xs font-bold uppercase text-slate-600 dark:text-slate-300">Clinical case image mode</legend>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<label class="flex items-start gap-2 p-3 rounded-xl border border-blue-200 dark:border-cyan-400/25 bg-white/60 dark:bg-[#060D1F]/70 cursor-pointer">
+<input type="radio" name="qbImageMode" value="text_only" checked class="accent-blue-600 mt-0.5">
+<span><span class="block text-xs font-extrabold">Without Images</span><span class="block text-[10px] text-slate-500 mt-0.5">Complete text-based clinical cases</span></span>
+</label>
+<label class="flex items-start gap-2 p-3 rounded-xl border border-cyan-200 dark:border-cyan-400/25 bg-white/60 dark:bg-[#060D1F]/70 cursor-pointer">
+<input type="radio" name="qbImageMode" value="with_images" class="accent-cyan-600 mt-0.5">
+<span><span class="block text-xs font-extrabold">With Images</span><span class="block text-[10px] text-slate-500 mt-0.5">Use verified images when available</span></span>
+</label>
+<label class="flex items-start gap-2 p-3 rounded-xl border border-purple-200 dark:border-purple-400/25 bg-white/60 dark:bg-[#060D1F]/70 cursor-pointer">
+<input type="radio" name="qbImageMode" value="both" class="accent-purple-600 mt-0.5">
+<span><span class="block text-xs font-extrabold">Both</span><span class="block text-[10px] text-slate-500 mt-0.5">Mix image and text cases when possible</span></span>
+</label>
+</div>
+<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-amber-700 dark:text-amber-300" role="status" aria-live="polite">Verified medical-image retrieval is not connected yet. With Images and Both will safely fall back to text cases; no synthetic or unverified images are attached.</p>
+</fieldset>
 <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
 <div class="md:col-span-2">
 <label for="qbSpecialty" class="block text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">Specialty (14)</label>
@@ -1212,6 +1230,14 @@ Generate Study Pack (+30 XP)
 <div id="engTabCards" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 </div>
 </div>
+<section id="pdfHistoryPanel" class="surface rounded-3xl p-5 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div><h3 class="font-extrabold text-base">PDF History</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Uploaded PDFs are saved to your private account storage so you can reopen them on another device. Maximum file size: 25 MB.</p></div>
+<button type="button" id="pdfHistoryRefreshBtn" class="px-3 py-2 rounded-xl bg-blue-500/10 text-xs font-bold cursor-pointer">Refresh</button>
+</div>
+<p id="pdfHistoryStatus" class="text-xs text-slate-500 dark:text-slate-400" role="status" aria-live="polite">Sign in to save and access your private PDF History.</p>
+<div id="pdfHistoryList" class="space-y-2 text-xs"></div>
+</section>
 <!-- Quiz Generator Configuration Modal -->
 <div id="pdfQuizConfigModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
 <div class="surface rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto space-y-5 p-5 sm:p-6">
@@ -3864,7 +3890,7 @@ var score = state.questions.reduce(function (sum, question, index) { return sum 
 var now = new Date().toISOString();
 block.status = status;
 block.historySaved = true;
-var record = { id: block.id, name: block.name || '', specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', sessionMode: block.sessionMode || 'tutor', durationMinutes: block.durationMinutes || null, remainingSeconds: block.remainingSeconds == null ? null : block.remainingSeconds, timerEndsAt: block.timerEndsAt || null, total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), submitted: Object.assign({}, state.submitted || {}), flaggedQuestions: qbankFlaggedIndexes(block, state.questions.length), currentQuestionIndex: Number(state.qIdx) || 0 };
+var record = { id: block.id, name: block.name || '', specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', imageMode: block.imageMode || 'text_only', sessionMode: block.sessionMode || 'tutor', durationMinutes: block.durationMinutes || null, remainingSeconds: block.remainingSeconds == null ? null : block.remainingSeconds, timerEndsAt: block.timerEndsAt || null, total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), submitted: Object.assign({}, state.submitted || {}), flaggedQuestions: qbankFlaggedIndexes(block, state.questions.length), currentQuestionIndex: Number(state.qIdx) || 0 };
 if (!Array.isArray(state.blockHistory)) state.blockHistory = [];
 var existing = state.blockHistory.findIndex(function (item) { return item.id === record.id; });
 if (existing >= 0) state.blockHistory[existing] = record;
@@ -4006,6 +4032,13 @@ var isCardiora = mode === 'cardiora';
 document.getElementById('qbDifficultyControls').classList.toggle('hidden', isCardiora);
 document.getElementById('qbAllDifficulties').classList.toggle('hidden', !isCardiora);
 document.querySelectorAll('.diff-btn').forEach(function (button) { button.disabled = isCardiora; });
+document.querySelectorAll('input[name="qbImageMode"]').forEach(function (input) { input.disabled = isCardiora; });
+var imageModeOptions = document.getElementById('qbImageModeOptions');
+if (imageModeOptions) imageModeOptions.classList.toggle('opacity-50', isCardiora);
+var imageModeNote = document.getElementById('qbImageModeNote');
+if (imageModeNote) imageModeNote.textContent = isCardiora
+? 'Cardiora Bank uses fixed offline questions; image mode applies only to Online Bank generation.'
+: 'Verified medical-image retrieval is not connected yet. With Images and Both will safely fall back to text cases; no synthetic or unverified images are attached.';
 var style = document.getElementById('qbExamStyle').value;
 var note = document.getElementById('qbBankModeNote');
 var availability = document.getElementById('qbBankAvailability');
@@ -4066,10 +4099,13 @@ if (!questions.length) throw new Error('No Cardiora Bank questions match those f
 return questions.slice(0, count);
 });
 }
-function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode, exactTopic) {
+function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode, exactTopic, requestedImageMode) {
 if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) { showToast('Resume or End & Save your current block before starting another.'); return; }
 var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
 bankMode = bankMode || 'online';
+var selectedImageMode = requestedImageMode || ((document.querySelector('input[name="qbImageMode"]:checked') || {}).value) || 'text_only';
+if (['text_only', 'with_images', 'both'].indexOf(selectedImageMode) === -1) selectedImageMode = 'text_only';
+if (bankMode === 'cardiora') selectedImageMode = 'text_only';
 if (bankMode === 'cardiora') diff = null;
 if (!isPro() && bankMode !== 'cardiora') {
 var rem = Math.max(0, 5 - state.qDailyUsed);
@@ -4101,7 +4137,7 @@ var durationMinutes = durationSelect && durationSelect.value === 'custom'
 ? customDuration
 : Math.max(1, parseInt(durationSelect ? durationSelect.value : 20, 10) || 20);
 if (sessionMode === 'timed' && durationSelect && durationSelect.value === 'custom' && (!Number.isFinite(durationMinutes) || durationMinutes < 1 || durationMinutes > 1440)) { showToast('Enter a valid custom time between 1 and 1,440 minutes.'); return; }
-state.activeBlock = { id: 'block-' + Date.now(), topic: topicLabel, specialty: specVal || 'All', diff: diff, examStyle: examStyle, bankMode: bankMode === 'cardiora' ? 'Cardiora Bank' : 'Online Bank', sessionMode: sessionMode, durationMinutes: sessionMode === 'timed' ? durationMinutes : null, remainingSeconds: sessionMode === 'timed' ? durationMinutes * 60 : null, timerEndsAt: null, requestedCount: n, startedAt: new Date().toISOString(), completed: false, ended: false, paused: false };
+state.activeBlock = { id: 'block-' + Date.now(), topic: topicLabel, specialty: specVal || 'All', diff: diff, examStyle: examStyle, bankMode: bankMode === 'cardiora' ? 'Cardiora Bank' : 'Online Bank', imageMode: selectedImageMode, sessionMode: sessionMode, durationMinutes: sessionMode === 'timed' ? durationMinutes : null, remainingSeconds: sessionMode === 'timed' ? durationMinutes * 60 : null, timerEndsAt: null, requestedCount: n, startedAt: new Date().toISOString(), completed: false, ended: false, paused: false };
 state.questions = [];
 state.qbankGenerating = true;
 state.score = 0; state.attempted = 0;
@@ -4129,9 +4165,14 @@ scheduleCloudSync();
 return;
 }
 showToast('Connecting to Online Medical AI...');
-var prompt = 'Create exactly ' + n + ' ORIGINAL medical exam questions. These must be newly written and must not reproduce, quote, or closely paraphrase any copyrighted or proprietary exam-bank question. Use only the educational approach, not copied question text. Every one of the five options MUST have a substantive, case-specific explanation in why: for the correct choice explain why it is best using the decisive evidence; for every incorrect choice explain why it is wrong in this case and, where relevant, when it could be appropriate. Do not use generic filler explanations. Include a concise reasoning pearl. Give a suggested authoritative reference only if confident it exists; never invent a citation, guideline title, organization, year, DOI or URL; otherwise write "No specific reference confidently identified — verify with current authoritative guidance". Exam style: ' + examStyle + ' (' + (EXAM_STYLE_GUIDANCE[examStyle] || EXAM_STYLE_GUIDANCE['College/MBBS']) + '). Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Student-selected high-yield topics: ' + (selectedTopics.concat(topicVal ? [topicVal] : []).join('; ') || 'mixed high-yield topics').replace(/\n/g, ' ') + (studentLearningContext() ? '. Learner context: ' + studentLearningContext() : '') + '. Keep content educational and aligned with established current guidance; do not infer patient care advice.';
+var imageModeInstructions = selectedImageMode === 'text_only'
+? 'IMAGE MODE: WITHOUT IMAGES. Create complete text-based clinical cases only. Do not include image URLs, image placeholders, or claims that an image is present.'
+: selectedImageMode === 'with_images'
+? 'IMAGE MODE: WITH IMAGES. Create complete clinical cases. Include an image-interpretation question only when a verified, properly licensed medical-image asset is supplied by the approved image library to this request. Never invent or describe an image as if it were actually attached. If no approved asset is supplied, use a complete text-based case instead.'
+: 'IMAGE MODE: BOTH. Mix complete text-based and image-based clinical cases only when a verified, properly licensed asset is supplied by the approved image library to this request. Never invent or describe an image as if it were actually attached. If no approved asset is supplied, use text-based cases.';
+var prompt = 'Create exactly ' + n + ' ORIGINAL medical exam questions as coherent clinical cases. These must be newly written and must not reproduce, quote, or closely paraphrase any copyrighted or proprietary exam-bank question. Use the educational approach, not copied question text. Each case should connect relevant presentation, history, examination, investigation, diagnosis, and management; keep the case appropriate to the topic and question. ' + imageModeInstructions + ' Every one of the five options MUST have a substantive, case-specific explanation in why: for the correct choice explain why it is best using the decisive evidence; for every incorrect choice explain why it is wrong in this case and, where relevant, when it could be appropriate. Do not use generic filler explanations. Include a concise reasoning pearl. Give a suggested authoritative reference only if confident it exists; never invent a citation, guideline title, organization, year, DOI or URL; otherwise write "No specific reference confidently identified — verify with current authoritative guidance". Exam style: ' + examStyle + ' (' + (EXAM_STYLE_GUIDANCE[examStyle] || EXAM_STYLE_GUIDANCE['College/MBBS']) + '). Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Student-selected high-yield topics: ' + (selectedTopics.concat(topicVal ? [topicVal] : []).join('; ') || 'mixed high-yield topics').replace(/\n/g, ' ') + (studentLearningContext() ? '. Learner context: ' + studentLearningContext() : '') + '. Keep content educational and aligned with established current guidance; do not infer patient care advice.';
 if (requestedTopics.length) prompt += ' MANDATORY TOPIC LOCK: Every question must be specifically about ' + requestedTopics.join('; ') + '. Do not substitute any unrelated specialty or subject. The topic label, clinical stem, and correct answer must all match the requested topic; explicitly include the requested topic name or its standard abbreviation in every clinical stem.';
-queryOnlineMedicalAI({ mode: 'qbank', questionCount: n, prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
+queryOnlineMedicalAI({ mode: 'qbank', questionCount: n, imageMode: selectedImageMode, prompt: prompt, message: prompt, lang: state.lang }).then(function (reply) {
 state.qbankGenerating = false;
 var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
 if (specVal && specVal !== 'All') online = online.map(function (q) { q.specialty = specVal; return q; });
@@ -4142,7 +4183,7 @@ saveCurrentBlockToHistory('In progress');
 startQbankTimer();
 if (!isPro()) { state.qDailyUsed += state.questions.length; persistGuestQuota(); }
 recordAiQuestionUsage(state.questions.length);
-syncQuotas(); scheduleCloudSync(); showToast('Online AI generated ' + state.questions.length + ' topic-matched questions');
+syncQuotas(); scheduleCloudSync(); showToast(selectedImageMode === 'text_only' ? 'Online AI generated ' + state.questions.length + ' topic-matched questions' : 'No verified image assets were available; generated ' + state.questions.length + ' safe text-based cases');
 } else { throw new Error(requestedTopics.length ? 'AI returned no questions matching "' + requestedTopics.join(', ') + '". No off-topic questions were loaded; please retry.' : 'AI returned 0 valid questions — please retry'); }
 }).catch(function (err) {
 state.qbankGenerating = false;
@@ -6418,13 +6459,107 @@ if (token !== pdfWs.askToken) return;
 status.textContent = 'Quiz generation failed: ' + ((error && error.message) || 'please try again.');
 }).finally(function () { button.disabled = false; });
 }
+function pdfHistorySetStatus(message, isError) {
+var status = document.getElementById('pdfHistoryStatus');
+if (!status) return;
+status.textContent = message;
+status.classList.toggle('text-red-600', Boolean(isError));
+status.classList.toggle('dark:text-red-400', Boolean(isError));
+}
+function pdfRefreshHistory() {
+var list = document.getElementById('pdfHistoryList');
+var user = window.currentCardioraUser;
+if (!user) {
+if (list) list.innerHTML = '';
+pdfHistorySetStatus('Sign in to save and access your private PDF History.', false);
+return Promise.resolve();
+}
+if (typeof window.listPdfHistory !== 'function') {
+pdfHistorySetStatus('PDF History storage is not ready. Your upload remains available in this session.', true);
+return Promise.resolve();
+}
+pdfHistorySetStatus('Loading your saved PDFs…', false);
+return window.listPdfHistory().then(function (entries) {
+if (!list) return;
+if (!entries.length) {
+list.innerHTML = '<p class="text-slate-500">No PDFs saved yet. Upload a PDF and it will be added automatically.</p>';
+pdfHistorySetStatus('PDFs you upload while signed in are saved automatically.', false);
+return;
+}
+list.innerHTML = entries.map(function (entry) {
+var uploadedAt = entry.uploadedAt;
+var date = uploadedAt && typeof uploadedAt.toDate === 'function' ? uploadedAt.toDate() : new Date(uploadedAt || 0);
+var dateLabel = Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleDateString();
+var sizeLabel = (Number(entry.size) / (1024 * 1024)).toFixed(2) + ' MB';
+return '<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200/60 dark:border-white/10 p-3">' +
+'<div class="min-w-0"><p class="font-bold truncate">' + escapeHtml(entry.fileName || 'Saved PDF') + '</p><p class="text-[10px] text-slate-500 mt-0.5">' + escapeHtml(dateLabel) + ' • ' + escapeHtml(sizeLabel) + '</p></div>' +
+'<div class="flex gap-2"><button type="button" data-pdf-history-open="' + escapeHtml(entry.id) + '" class="px-3 py-1.5 rounded-lg bg-blue-500/10 font-bold">Open</button><button type="button" data-pdf-history-delete="' + escapeHtml(entry.id) + '" class="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-600 dark:text-red-300 font-bold">Delete</button></div></div>';
+}).join('');
+pdfHistorySetStatus(entries.length + (entries.length === 1 ? ' PDF saved in your private history.' : ' PDFs saved in your private history.'), false);
+}).catch(function (error) {
+console.error('PDF History could not be loaded:', error);
+pdfHistorySetStatus('Could not load PDF History: ' + ((error && error.message) || 'check your connection and storage access.'), true);
+});
+}
+window.pdfRefreshHistory = pdfRefreshHistory;
+document.getElementById('pdfHistoryRefreshBtn').addEventListener('click', pdfRefreshHistory);
+document.getElementById('pdfHistoryList').addEventListener('click', function (event) {
+var openButton = event.target.closest('[data-pdf-history-open]');
+var deleteButton = event.target.closest('[data-pdf-history-delete]');
+if (openButton) {
+var pdfId = openButton.getAttribute('data-pdf-history-open');
+if (typeof window.downloadPdfHistoryFile !== 'function') {
+pdfHistorySetStatus('PDF History storage is not ready. Try again shortly.', true);
+return;
+}
+openButton.disabled = true;
+pdfHistorySetStatus('Downloading saved PDF…', false);
+window.downloadPdfHistoryFile(pdfId).then(function (saved) {
+var file = new File([saved.blob], saved.metadata.fileName || 'saved-document.pdf', { type: 'application/pdf', lastModified: Date.now() });
+pdfProcessFile(file, { fromHistory: true });
+pdfHistorySetStatus('Opened ' + file.name + ' from PDF History.', false);
+}).catch(function (error) {
+console.error('Saved PDF could not be opened:', error);
+pdfHistorySetStatus('Could not open this saved PDF: ' + ((error && error.message) || 'check your connection and try again.'), true);
+}).finally(function () { openButton.disabled = false; });
+return;
+}
+if (deleteButton) {
+var deleteId = deleteButton.getAttribute('data-pdf-history-delete');
+if (!window.confirm('Delete this PDF and its saved history entry?')) return;
+if (typeof window.deletePdfHistoryFile !== 'function') {
+pdfHistorySetStatus('PDF History storage is not ready. Try again shortly.', true);
+return;
+}
+deleteButton.disabled = true;
+pdfHistorySetStatus('Deleting saved PDF…', false);
+window.deletePdfHistoryFile(deleteId).then(pdfRefreshHistory).catch(function (error) {
+console.error('Saved PDF could not be deleted:', error);
+pdfHistorySetStatus('Could not delete this PDF: ' + ((error && error.message) || 'try again.'), true);
+}).finally(function () { deleteButton.disabled = false; });
+}
+});
 // PDF Engine Form (Supports Real Binary .PDF via PDF.js + .TXT/.MD)
-document.getElementById('pdfFileInput').addEventListener('change', function (e) {
-var file = e.target.files && e.target.files[0];
+function pdfProcessFile(file, options) {
+options = options || {};
 if (!file) return;
 pdfWorkspaceClear();
 document.getElementById('pdfFileLabel').textContent = file.name + ' (Reading...)';
 var isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+if (isPdf && !options.fromHistory) {
+if (typeof window.savePdfToHistory !== 'function') {
+pdfHistorySetStatus('PDF History storage is not ready. The PDF is open, but was not saved.', true);
+} else {
+pdfHistorySetStatus('Saving PDF to your private history…', false);
+window.savePdfToHistory(file).then(function (result) {
+pdfHistorySetStatus(result.duplicate ? 'This PDF is already in your history; no duplicate was added.' : 'PDF saved to your private history.', false);
+return pdfRefreshHistory();
+}).catch(function (error) {
+console.error('PDF upload could not be saved to history:', error);
+pdfHistorySetStatus('Could not save this PDF to History: ' + ((error && error.message) || 'check your sign-in, connection, and file size.'), true);
+});
+}
+}
 if (isPdf && window.pdfjsLib) {
 window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 var abReader = new FileReader();
@@ -6467,6 +6602,11 @@ buildEnginePack(file.name, txt || file.name);
 addXP(25, 'Converted File to Study Pack');
 };
 reader.readAsText(file);
+}
+document.getElementById('pdfFileInput').addEventListener('change', function (event) {
+var file = event.target.files && event.target.files[0];
+pdfProcessFile(file);
+event.target.value = '';
 });
 document.getElementById('runPdfEngineBtn').addEventListener('click', function () {
 var txt = document.getElementById('pdfNotesInput').value.trim() || 'Acute Decompensated Heart Failure';
@@ -6733,7 +6873,7 @@ body: '<p><strong>Educational purpose:</strong> CardioraMed provides study tools
 },
 privacy: {
 title: 'Privacy Policy',
-body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, and study progress (XP, Q-Bank history, and flashcards) securely in Firebase.</p><p><strong>2. How We Use Data:</strong> Your account data is used to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>3. Third-Party Services:</strong> We use Google Firebase for authentication/database storage and Ko-fi for payment processing. We never sell your personal information.</p><p><strong>4. Privacy-friendly analytics:</strong> We use Cloudflare Web Analytics to measure aggregate website usage and performance, such as page visits, device/browser categories, approximate location, and referral information. It is used for site improvement and is not intended to identify anonymous visitors by name or email. Subscription and account information is handled separately through Firebase, Ko-fi, and the CardioraMed payment-verification service.</p>'
+body: '<p><strong>1. Data We Collect:</strong> When you create an account, we store your email address, subscription status, and study progress (XP, Q-Bank history, and flashcards) securely in Firebase.</p><p><strong>2. PDF History:</strong> PDFs uploaded while signed in are automatically stored in Firebase Storage under your account and can be reopened across your devices. You can permanently delete a saved PDF from PDF History. Uploads made while signed out are not added to cloud history.</p><p><strong>3. How We Use Data:</strong> Your account data is used to authenticate your account, sync your study progress, and verify active subscriptions.</p><p><strong>4. Third-Party Services:</strong> We use Google Firebase for authentication/database and file storage and Ko-fi for payment processing. We never sell your personal information.</p><p><strong>5. Privacy-friendly analytics:</strong> We use Cloudflare Web Analytics to measure aggregate website usage and performance, such as page visits, device/browser categories, approximate location, and referral information. It is used for site improvement and is not intended to identify anonymous visitors by name or email. Subscription and account information is handled separately through Firebase, Ko-fi, and the CardioraMed payment-verification service.</p>'
 },
 disclaimer: {
 title: 'Medical Disclaimer',
@@ -7385,6 +7525,14 @@ deleteDoc,
 onSnapshot,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+getStorage,
+ref as storageRef,
+uploadBytes,
+getMetadata,
+getBytes,
+deleteObject
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 const firebaseConfig = {
 apiKey: "AIzaSyCGQ4nixcgscibTFfwHoQMHS6jmZic68D8",
 authDomain: "cardioramed.firebaseapp.com",
@@ -7397,8 +7545,106 @@ measurementId: "G-BT2BN06YSS"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const storage = getStorage(app);
 const googleProvider = new GoogleAuthProvider();
 window.firebaseDb = db;
+const PDF_HISTORY_MAX_BYTES = 25 * 1024 * 1024;
+function pdfHistoryCollection(user) {
+return collection(db, "users", user.uid, "pdfHistory");
+}
+function pdfHistoryFileRef(user, pdfId) {
+if (!/^[a-f0-9]{64}$/.test(String(pdfId || ""))) throw new Error("Invalid saved PDF identifier.");
+return storageRef(storage, "users/" + user.uid + "/pdfHistory/" + pdfId);
+}
+async function hashPdfFile(file) {
+if (!window.crypto || !window.crypto.subtle) throw new Error("Secure PDF fingerprinting is unavailable in this browser.");
+const digest = await window.crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+window.savePdfToHistory = async function (file) {
+const user = auth.currentUser;
+if (!user) throw new Error("Sign in to save PDFs to your private cross-device history.");
+if (!file || file.size < 1 || file.size > PDF_HISTORY_MAX_BYTES) throw new Error("PDF must be between 1 byte and 25 MB.");
+if (file.type !== "application/pdf" && !String(file.name || "").toLowerCase().endsWith(".pdf")) throw new Error("Only PDF files can be saved to PDF History.");
+const signature = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+if (String.fromCharCode.apply(null, Array.from(signature)) !== "%PDF-") throw new Error("The selected file does not have a valid PDF signature.");
+const pdfId = await hashPdfFile(file);
+const fileRef = pdfHistoryFileRef(user, pdfId);
+const metadataRef = doc(pdfHistoryCollection(user), pdfId);
+const existingSnapshot = await getDoc(metadataRef);
+let objectExists = false;
+try {
+const existingObject = await getMetadata(fileRef);
+if (!existingObject.customMetadata || existingObject.customMetadata.sha256 !== pdfId) throw new Error("The stored file fingerprint did not match; upload was stopped.");
+objectExists = true;
+} catch (error) {
+if (error && error.code === "storage/object-not-found") {
+objectExists = false;
+} else {
+throw error;
+}
+}
+if (!objectExists) {
+await uploadBytes(fileRef, file, {
+contentType: "application/pdf",
+customMetadata: { sha256: pdfId }
+});
+}
+try {
+const previous = existingSnapshot.exists() ? existingSnapshot.data() : {};
+await setDoc(metadataRef, {
+ownerUid: user.uid,
+sha256: pdfId,
+fileName: previous.fileName || String(file.name || "document.pdf").slice(0, 200),
+size: file.size,
+contentType: "application/pdf",
+uploadedAt: previous.uploadedAt || serverTimestamp(),
+updatedAt: serverTimestamp()
+}, { merge: true });
+} catch (error) {
+if (!objectExists) {
+try {
+await deleteObject(fileRef);
+} catch (cleanupError) {
+console.error("Orphaned PDF upload cleanup failed:", cleanupError);
+}
+}
+throw error;
+}
+return { id: pdfId, duplicate: existingSnapshot.exists() && objectExists };
+};
+window.listPdfHistory = async function () {
+const user = auth.currentUser;
+if (!user) return [];
+const snapshot = await getDocs(pdfHistoryCollection(user));
+return snapshot.docs.map(item => Object.assign({ id: item.id }, item.data()))
+.sort((a, b) => {
+const time = value => value && typeof value.toDate === "function" ? value.toDate().getTime() : Date.parse(value || "") || 0;
+return time(b.uploadedAt) - time(a.uploadedAt);
+});
+};
+window.downloadPdfHistoryFile = async function (pdfId) {
+const user = auth.currentUser;
+if (!user) throw new Error("Sign in to open PDFs from your private history.");
+const metadataSnapshot = await getDoc(doc(pdfHistoryCollection(user), pdfId));
+if (!metadataSnapshot.exists()) throw new Error("This PDF is no longer in your history.");
+const metadata = metadataSnapshot.data();
+const bytes = await getBytes(pdfHistoryFileRef(user, pdfId), PDF_HISTORY_MAX_BYTES);
+const blob = new Blob([bytes], { type: "application/pdf" });
+if (await hashPdfFile(blob) !== pdfId) throw new Error("The saved PDF failed its integrity check and was not opened.");
+return { blob: blob, metadata: metadata };
+};
+window.deletePdfHistoryFile = async function (pdfId) {
+const user = auth.currentUser;
+if (!user) throw new Error("Sign in to delete PDFs from your private history.");
+const fileRef = pdfHistoryFileRef(user, pdfId);
+try {
+await deleteObject(fileRef);
+} catch (error) {
+if (!error || error.code !== "storage/object-not-found") throw error;
+}
+await deleteDoc(doc(pdfHistoryCollection(user), pdfId));
+};
 
 // Question blocks are stored separately from the general progress snapshot so they
 // survive refreshes, device migrations, and progress-size pruning. They remain until
@@ -7932,6 +8178,7 @@ unsubscribeSubscriptionDoc();
 unsubscribeSubscriptionDoc = null;
 }
 window.currentCardioraUser = user || null;
+if (!user && typeof window.pdfRefreshHistory === "function") window.pdfRefreshHistory();
 const isGoogle = user && user.providerData && user.providerData.some((p) => p.providerId === "google.com");
 if (user && (user.emailVerified || isGoogle)) {
 let account;
@@ -7963,6 +8210,7 @@ if (account.progress && typeof window.hydrateCardioraProgressSnapshot === "funct
 window.hydrateCardioraProgressSnapshot(account.progress);
 }
 cloudSyncReady = true;
+if (typeof window.pdfRefreshHistory === "function") window.pdfRefreshHistory();
 watchSubscriptionDocument(user);
 if (typeof window.openCardioraStudyProfile === "function") window.openCardioraStudyProfile(false);
 try {

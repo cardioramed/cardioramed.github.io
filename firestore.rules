@@ -207,6 +207,22 @@ service cloud.firestore {
         allow read, write: if request.auth != null && request.auth.uid == userId;
       }
 
+      match /pdfHistory/{pdfId} {
+        allow read, delete: if request.auth != null && request.auth.uid == userId;
+        allow create, update: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.ownerUid == userId
+          && request.resource.data.sha256 == pdfId
+          && request.resource.data.fileName is string
+          && request.resource.data.fileName.size() > 0
+          && request.resource.data.fileName.size() <= 200
+          && request.resource.data.size is int
+          && request.resource.data.size > 0
+          && request.resource.data.size <= 25 * 1024 * 1024
+          && request.resource.data.contentType == 'application/pdf'
+          && request.resource.data.uploadedAt is timestamp;
+      }
+
       match /universityMemberships/{universityId} {
         allow read: if (request.auth != null && request.auth.uid == userId) || isUniversityAdmin();
         allow create, update: if isUniversityAdmin()
