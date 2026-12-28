@@ -545,9 +545,113 @@ Step 7: Medical review
 Step 8: Publish approved case
 ```
 
-## 8. Firestore Database Schema
+## 8. Medical Image Mode Selection
 
-### 8.1 Collections
+### 8.1 Pre-Generation Configuration
+
+**New Feature:** Students select their preferred learning mode before case generation:
+
+**Three Image Mode Options:**
+
+1. **Text-Based Only**
+   - Complete clinical cases WITHOUT medical images
+   - Investigation results presented as text/numbers
+   - Focus on pure clinical reasoning
+   - Assessment: Diagnostic thinking without visual cues
+   - Use case: Developing diagnostic logic, testing knowledge
+
+2. **Image-Based Cases**
+   - Complete clinical cases WITH integrated medical images
+   - Includes ECG, X-ray, CT/MRI, histopathology, clinical photos
+   - Students interpret images as part of progression
+   - Assessment: Image interpretation + clinical reasoning
+   - Use case: Radiology skills, ECG patterns, visual recognition
+
+3. **Both Modes (Mixed)** ← DEFAULT
+   - Randomly varies between text-based and image-based
+   - Provides comprehensive learning experience
+   - Balances clinical reasoning and image interpretation
+   - Recommended for complete skill development
+
+### 8.2 Configuration State
+
+```javascript
+{
+  "caseConfig": {
+    // Existing settings
+    "specialty": "Cardiology",
+    "difficulty": "Medium",
+    "questionCount": 6,
+    
+    // NEW: Image mode selection
+    "imageMode": "both",  // "text_only" | "images_only" | "both"
+    "imageTypes": [],     // Auto-populated based on case
+    "imageDensity": "balanced"  // For image-based cases
+  }
+}
+```
+
+### 8.3 Case Generation Adaptation
+
+When generating cases, AI respects image mode:
+
+**For "text_only" mode:**
+```
+Investigation Results (TEXT ONLY):
+• ECG: "ST elevation in leads II, III, aVF with reciprocal 
+  changes in I, aVL consistent with inferior wall MI"
+• Troponin: "2.4 ng/mL (normal <0.04)"
+• CXR: "No acute cardiopulmonary process"
+```
+
+**For "images_only" mode:**
+```
+Investigation Results (WITH IMAGES):
+• [ECG Image] - Zoomable, full-screen viewer available
+• Lab Values: Troponin 2.4 ng/mL (shown with image)
+• [CXR Image] - Interactive viewer
+```
+
+**For "both" mode:**
+```
+Case 1 (Generated): Text-Based presentation
+Case 2 (Generated): Image-Based presentation
+Case 3 (Generated): Text-Based presentation
+...alternates for variety
+```
+
+### 8.4 Database Schema Update
+
+```json
+{
+  "clinicalCases": {
+    "case_cardio_001": {
+      "id": "case_cardio_001_acute_mi_elderly",
+      "imageMode": "both",  // Case supports all modes
+      "textOnlyVersion": {...},  // Case data without images
+      "imageBasedVersion": {...},  // Case data with images
+      "metadata": {
+        "hasImages": true,
+        "imageTypes": ["ECG", "CXR"],
+        "minImageResolution": "1024x768"
+      }
+    }
+  },
+  
+  "caseSessions": {
+    "user_12345_case_cardio_001": {
+      "caseId": "case_cardio_001",
+      "studentId": "user_12345",
+      "imageMode": "images_only",  // Student's selected mode
+      "questionsAnswered": [...]
+    }
+  }
+}
+```
+
+## 9. Firestore Database Schema
+
+### 9.1 Collections
 
 ```
 /clinicalCases

@@ -414,9 +414,182 @@ Educational Review:
     weakTopics: ["rhythm_interpretation"]
 ```
 
-## 6. UI Components to Build
+## 6. Image Mode Selection
 
-### 6.1 Case Display Screen
+### 6.1 Pre-Generation Configuration
+
+**New Feature:** Before generating clinical cases, students select their preferred learning mode:
+
+```
+┌─────────────────────────────────────────────────────┐
+│ GENERATE CLINICAL CASE                             │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│ [Existing Settings]                                 │
+│ Specialty: [Cardiology▼]                           │
+│ Difficulty: [Medium▼]                              │
+│ Question Count: [6-8 ○]                            │
+│                                                      │
+│ ─────────────────────────────────────────────────  │
+│ IMAGE MODE SELECTION                               │
+│ ─────────────────────────────────────────────────  │
+│                                                      │
+│ ○ Text-Based Only                                  │
+│   Complete clinical cases without images           │
+│   Focus on clinical reasoning from findings        │
+│   Assessment of diagnostic thinking                │
+│                                                      │
+│ ○ Image-Based Cases                                │
+│   Cases with integrated medical images             │
+│   ECG, X-ray, CT, MRI, histopathology, etc.       │
+│   Image interpretation assessment                  │
+│                                                      │
+│ ● Both Modes (Mixed)  [DEFAULT]                    │
+│   Mixture of text-based and image-based cases     │
+│   Comprehensive learning experience                │
+│                                                      │
+│ ─────────────────────────────────────────────────  │
+│                                                      │
+│ [Generate Clinical Case]  (uses 1 AI quota point) │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+```
+
+### 6.2 Image Mode Specifications
+
+**Text-Based Only**
+- Complete clinical case with all sections
+- NO medical images (ECG, X-ray, CT, MRI, etc.)
+- Investigation results as text/numbers
+- Assessment focuses purely on clinical reasoning
+- Useful for: Developing diagnostic logic, testing knowledge without visual cues
+- Example: "Lab: Troponin 2.4 ng/mL (normal <0.04)" vs. showing ECG
+
+**Image-Based Cases**
+- Complete clinical case WITH integrated medical images
+- Includes ECG, X-rays, CT/MRI, histopathology, clinical photos
+- Students interpret images as part of case progression
+- Assessment includes image interpretation skills
+- Useful for: Radiology skills, ECG interpretation, visual pattern recognition
+- Example: Actual ECG image showing ST elevation vs. text description
+
+**Both Modes (Mixed)**
+- DEFAULT selection
+- Cases randomly vary between text-based and image-based
+- Provides comprehensive learning experience
+- Balances clinical reasoning and image interpretation
+- Recommended for complete skill development
+
+### 6.3 Configuration State
+
+```javascript
+{
+  "caseConfig": {
+    // Existing settings
+    "specialty": "Cardiology",
+    "difficulty": "Medium",
+    "questionCount": 6,
+    
+    // NEW: Image mode selection
+    "imageMode": "both",  // "text_only", "images_only", "both"
+    "imageTypes": ["ECG", "CXR", "CT", "MRI"],  // Specific to case
+    "imageResolution": "high"  // For image-based cases
+  }
+}
+```
+
+### 6.4 UI Components to Build
+
+#### Case Generation Modal (Updated)
+
+```
+┌─────────────────────────────────────────────────────┐
+│ GENERATE CLINICAL CASE                             │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│ [Specialty Selection]                              │
+│ [Difficulty Selection]                             │
+│ [Question Count Selection]                         │
+│                                                      │
+│ ───────────────────────────────────────────────    │
+│ IMAGE MODE                                         │
+│ ───────────────────────────────────────────────    │
+│ ○ Text-Based Only                                  │
+│ ○ Image-Based Cases                                │
+│ ○ Both Modes (Mixed)  ◉ DEFAULT                   │
+│                                                      │
+│ [Generate]                                         │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+```
+
+#### Case Display (Text-Based)
+
+```
+┌─────────────────────────────────────────────────────┐
+│ CLINICAL CASE: Acute MI - Inferior Wall           │
+│ [TEXT-BASED MODE]                                 │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│ Patient Profile: 72M, retired, chest pain         │
+│                                                      │
+│ Physical Exam:                                      │
+│ • BP: 142/88 mmHg                                 │
+│ • HR: 98 bpm, regular                             │
+│ • RR: 18, O2 sat: 97%                            │
+│ • Lungs: Clear                                     │
+│ • Heart: Regular, no murmurs                      │
+│                                                      │
+│ Investigation Results:                             │
+│ • ECG: ST elevation in II, III, aVF              │
+│ • Troponin: 2.4 ng/mL (N: <0.04)                 │
+│ • CXR: No pulmonary edema                         │
+│                                                      │
+│ Question: Most likely diagnosis?                   │
+│ [Options...]                                       │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+```
+
+#### Case Display (Image-Based)
+
+```
+┌─────────────────────────────────────────────────────┐
+│ CLINICAL CASE: Acute MI - Inferior Wall           │
+│ [IMAGE-BASED MODE]                                │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│ Patient Profile: 72M, retired, chest pain         │
+│                                                      │
+│ Physical Exam: [Same as text]                     │
+│                                                      │
+│ Investigation Results:                             │
+│                                                      │
+│ [12-Lead ECG]  [+] [-] [⬜]                       │
+│ ┌─────────────────────────────────────────────┐   │
+│ │                                               │   │
+│ │      [ECG IMAGE - Zoomable, Full-Screen]    │   │
+│ │      Findings: ST elevation II, III, aVF    │   │
+│ │                                               │   │
+│ └─────────────────────────────────────────────┘   │
+│                                                      │
+│ Lab: Troponin 2.4 ng/mL, CXR normal               │
+│                                                      │
+│ Question: Interpret the ECG findings?              │
+│ [Options...]                                       │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+```
+
+#### Case Display (Mixed)
+
+```
+Similar to above, but alternates between text-based
+and image-based cases on successive generation.
+Students experience both learning modes.
+```
+
+## 6.5 Case Display Screen
 
 ```
 ┌─────────────────────────────────────────────────────┐
