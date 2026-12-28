@@ -1256,6 +1256,13 @@ Generate Study Pack (+30 XP)
 <label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizScope" value="context" class="accent-blue-600"><span class="font-semibold">Related Pages (Context)</span></label>
 </div>
 </div>
+<div class="space-y-2"><label class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Image Mode</label>
+<div class="space-y-1.5">
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizImageMode" value="both" checked class="accent-blue-600"><span class="font-semibold">Mixed (Recommended)</span><span class="text-slate-500">— Text & images</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizImageMode" value="text_only" class="accent-blue-600"><span class="font-semibold">Text Only</span><span class="text-slate-500">— No medical images</span></label>
+<label class="flex items-center gap-2 p-2 rounded-lg bg-blue-500/5 cursor-pointer text-xs"><input type="radio" name="pdfQuizImageMode" value="images_only" class="accent-blue-600"><span class="font-semibold">Images Only</span><span class="text-slate-500">— With medical images</span></label>
+</div>
+</div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
 <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 cursor-pointer text-xs"><input type="checkbox" id="pdfQuizExplanations" checked class="accent-blue-600"><span class="font-semibold">Show explanations after each question</span></label>
@@ -6112,6 +6119,7 @@ pdfQuizConfig.count = parseInt(document.getElementById('pdfQuizCount').value, 10
 pdfQuizConfig.difficulty = document.querySelector('input[name="pdfQuizDifficulty"]:checked').value;
 pdfQuizConfig.type = document.querySelector('input[name="pdfQuizType"]:checked').value;
 pdfQuizConfig.scope = document.querySelector('input[name="pdfQuizScope"]:checked').value;
+pdfQuizConfig.imageMode = document.querySelector('input[name="pdfQuizImageMode"]:checked').value || 'both';
 pdfQuizConfig.explanations = document.getElementById('pdfQuizExplanations').checked;
 pdfQuizConfig.shuffleQ = document.getElementById('pdfQuizShuffleQuestions').checked;
 pdfQuizConfig.shuffleOpt = document.getElementById('pdfQuizShuffleOptions').checked;
@@ -6324,7 +6332,7 @@ status.textContent = 'Flashcard generation failed: ' + ((error && error.message)
 }).finally(function () { button.disabled = false; });
 }
 // Phase 7: Customizable PDF-to-Quiz Generator
-var pdfQuizConfig = { count: 10, difficulty: 'mixed', type: 'mixed', scope: 'all', explanations: true, shuffleQ: false, shuffleOpt: false, examMode: false };
+var pdfQuizConfig = { count: 10, difficulty: 'mixed', type: 'mixed', scope: 'all', imageMode: 'both', explanations: true, shuffleQ: false, shuffleOpt: false, examMode: false };
 function pdfOpenQuizConfig() {
 if (!pdfWs.pdf) { showToast('Please upload and open a PDF first'); return; }
 document.getElementById('pdfQuizConfigModal').classList.remove('hidden');
@@ -6356,9 +6364,13 @@ return;
 var contextText = context.map(function (c) { return '[Page ' + c.number + ']\n' + c.text; }).join('\n\n').slice(0, 11000);
 var diffStr = config.difficulty === 'mixed' ? 'Mix the difficulty: distribute approximately ' + Math.ceil(config.count / 3) + ' Easy, ' + Math.floor(config.count / 3) + ' Medium, ' + Math.floor(config.count / 3) + ' Hard.' : 'All ' + config.difficulty + ' difficulty.';
 var typeStr = config.type === 'mixed' ? 'Mix question types: Multiple Choice (50%), True/False (25%), Case-Based (25%).' : 'All ' + (config.type === 'mcq' ? 'Multiple Choice' : config.type === 'tf' ? 'True/False' : 'Case-Based') + ' questions.';
+var imageModeStr = config.imageMode === 'text_only' ? 'Generate ONLY text-based questions. Present investigation results as text/numbers, NO medical images.' : 
+                   config.imageMode === 'images_only' ? 'Generate ONLY image-based questions. Include references to medical images (ECG, X-ray, CT/MRI, histopathology, clinical photos) where clinically relevant. Describe what images would show.' :
+                   'Mix text-based and image-based questions randomly. Some questions present investigations as text, others reference medical images.';
 var quizPrompt = 'Generate exactly ' + config.count + ' quiz questions from the provided document excerpt. ' +
 'Each question must be answerable using ONLY the content provided. ' +
 'Difficulty: ' + diffStr + ' Question types: ' + typeStr + '\n' +
+'Image Mode: ' + imageModeStr + '\n' +
 'For each question, provide: stem (the question), options (array of choices), correct (correct option letter), explanation (brief explanation of answer).\n' +
 'Return JSON only: {"quiz":[{"stem":"question text","options":["A) option A","B) option B","C) option C","D) option D","E) option E"],"correct":"C","explanation":"explanation","difficulty":"Medium","type":"MCQ","pages":[page_numbers]}]}.\n' +
 'Never invent facts or page numbers. If fewer than ' + config.count + ' questions can be generated, generate fewer. Distribute questions across the document, not concentrated in one section.\n\n' +

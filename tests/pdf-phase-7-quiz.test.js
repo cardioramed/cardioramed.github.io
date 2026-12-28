@@ -51,6 +51,25 @@ assert(indexSource.includes('Current Page Only'), 'Phase 7: Current page scope')
 assert(indexSource.includes('Related Pages (Context)'), 'Phase 7: Context scope');
 console.log('✓ Phase 7: Content scope options verified');
 
+// Image Mode Configuration (NEW)
+assert(indexSource.includes('pdfQuizImageMode'), 'Phase 7: Image mode radio group');
+assert(indexSource.includes('Mixed (Recommended)'), 'Phase 7: Mixed image mode option');
+assert(indexSource.includes('value="both"'), 'Phase 7: Both image mode value');
+assert(indexSource.includes('Text Only'), 'Phase 7: Text-only mode option');
+assert(indexSource.includes('value="text_only"'), 'Phase 7: Text-only mode value');
+assert(indexSource.includes('Images Only'), 'Phase 7: Images-only mode option');
+assert(indexSource.includes('value="images_only"'), 'Phase 7: Images-only mode value');
+assert(indexSource.includes('No medical images'), 'Phase 7: Text-only description');
+assert(indexSource.includes('With medical images'), 'Phase 7: Images-only description');
+console.log('✓ Phase 7: Image mode options verified');
+
+// Image Mode Prompt Integration (NEW)
+assert(indexSource.includes('Image Mode: '), 'Phase 7: Image mode in prompt');
+assert(indexSource.includes("config.imageMode === 'text_only'"), 'Phase 7: Text-only prompt logic');
+assert(indexSource.includes("config.imageMode === 'images_only'"), 'Phase 7: Images-only prompt logic');
+assert(indexSource.includes('Mix text-based and image-based'), 'Phase 7: Mixed mode prompt logic');
+console.log('✓ Phase 7: Image mode prompt integration verified');
+
 // Quiz Settings
 assert(indexSource.includes('pdfQuizExplanations'), 'Phase 7: Explanations toggle');
 assert(indexSource.includes('pdfQuizShuffleQuestions'), 'Phase 7: Question shuffle toggle');
@@ -74,6 +93,7 @@ assert(indexSource.includes('count:'), 'Phase 7: Config count property');
 assert(indexSource.includes('difficulty:'), 'Phase 7: Config difficulty property');
 assert(indexSource.includes('type:'), 'Phase 7: Config type property');
 assert(indexSource.includes('scope:'), 'Phase 7: Config scope property');
+assert(indexSource.includes('imageMode:'), 'Phase 7: Config image mode property (NEW)');
 assert(indexSource.includes('explanations:'), 'Phase 7: Config explanations property');
 assert(indexSource.includes('shuffleQ:'), 'Phase 7: Config shuffle Q property');
 assert(indexSource.includes('shuffleOpt:'), 'Phase 7: Config shuffle options property');
@@ -116,6 +136,7 @@ assert(indexSource.includes('pdfGenerateFlashcards'), 'Phase 6 intact');
 console.log('✓ All previous phases remain intact');
 
 console.log('\n✅ Phase 7: Customizable PDF-to-Quiz Generator - ALL TESTS PASSED');
-console.log('   Features: Configuration modal, difficulty/type/scope selection,');
+console.log('   Features: Configuration modal, difficulty/type/scope/image-mode selection,');
 console.log('   question count options (5-50 or custom), quiz settings, results display.');
+console.log('   NEW: Image mode selection (text-only, images-only, mixed).');
 
