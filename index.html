@@ -3774,11 +3774,10 @@ var list = Array.isArray(questions) ? questions : [];
 if (mode === 'text_only' || !list.length) return list;
 var target = mode === 'with_images' ? list.length : Math.min(list.length, Math.max(1, Number(minimumImages) || Math.ceil(list.length / 2)));
 var selected = [];
-if (mode === 'with_images') selected = list.map(function (_, index) { return index; });
-else list.forEach(function (item, index) { if (item && (item.imageBased === true || item.image_based === true)) selected.push(index); });
-for (var j = 0; selected.length < target && j < list.length; j++) if (selected.indexOf(j) === -1) selected.push(j);
+list.forEach(function (item, index) {
+if (item && (item.imageBased === true || item.image_based === true) && String(item.imageQuery || item.image_query || '').trim()) selected.push(index);
+});
 var attempted = selected.slice();
-if (mode === 'both') for (var extra = 0; extra < list.length; extra++) if (attempted.indexOf(extra) === -1) attempted.push(extra);
 var successful = 0;
 for (var p = 0; p < attempted.length && successful < target; p++) {
 var item = list[attempted[p]];
