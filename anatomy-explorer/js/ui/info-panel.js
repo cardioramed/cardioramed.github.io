@@ -68,6 +68,13 @@ class InfoPanel {
           </section>
           ` : ''}
 
+          ${structure.clinicalCase ? `
+          <section class="panel-section">
+            <h3 class="section-title">Clinical Case & Application</h3>
+            <p>${this._escape(structure.clinicalCase)}</p>
+          </section>
+          ` : ''}
+
           <!-- Vascular Supply -->
           ${structure.bloodSupply || structure.venousDrainage ? `
           <section class="panel-section">
