@@ -681,6 +681,186 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ]
+    },
+    "gastrocnemius": {
+      "definition": "The gastrocnemius is a superficial two-headed calf muscle crossing both the knee and ankle joints.",
+      "histology": "Skeletal muscle fibres are arranged in fascicles with endomysium, perimysium and epimysium; the muscle contains predominantly fast and mixed fibre populations suited to powerful plantarflexion.",
+      "embryology": "Limb skeletal muscles arise from somitic myogenic precursor cells that migrate into the developing limb buds.",
+      "bloodSupply": "The sural branches of the popliteal artery and contributions from posterior tibial and fibular arterial systems supply the calf.",
+      "nerveSup": "Tibial nerve (S1–S2).",
+      "functions": "Originates from the medial and lateral femoral condyles and inserts with soleus into the calcaneus via the calcaneal tendon. Plantarflexes the ankle and assists knee flexion.",
+      "clinical": "Gastrocnemius strain ('tennis leg') can cause acute posterior calf pain. Calf pain also requires consideration of vascular and compartment causes.",
+      "clinicalAnatomy": "The muscle forms the superficial bulk of the calf and joins the soleus tendon to form the calcaneal tendon. The popliteal fossa lies superiorly.",
+      "radiology": "Ultrasound or MRI can assess muscle tears and haematoma; venous duplex ultrasound is used when deep venous thrombosis is a concern.",
+      "clinicalCase": "A patient develops sudden posterior calf pain while sprinting. Ultrasound or MRI may distinguish medial gastrocnemius injury from other causes of calf pain.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "soleus": {
+      "definition": "The soleus is a broad deep calf muscle lying beneath gastrocnemius and contributing to the calf muscle pump.",
+      "histology": "Skeletal muscle with a high proportion of slow oxidative fibres, supporting sustained postural activity and endurance.",
+      "embryology": "Derived from myogenic precursor cells migrating from the somites into the lower-limb bud.",
+      "bloodSupply": "Supplied mainly by branches of the posterior tibial and fibular arteries.",
+      "nerveSup": "Tibial nerve (S1–S2).",
+      "functions": "Arises from the posterior tibia and fibula and inserts into the calcaneus through the calcaneal tendon. It is a powerful postural plantarflexor.",
+      "clinical": "Soleus injury can cause deep calf pain. Weakness impairs push-off and the calf muscle pump.",
+      "clinicalAnatomy": "The soleus forms the deep component of the calf and joins gastrocnemius in the calcaneal tendon. The tendinous soleal arch is a landmark near the popliteal vessels and tibial nerve.",
+      "radiology": "Ultrasound and MRI evaluate muscle injury; venous duplex is used when thrombosis is suspected.",
+      "clinicalCase": "A patient has deep calf pain after prolonged running. Examination with imaging when needed assesses soleus injury and excludes vascular causes.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "rectusFemoris": {
+      "definition": "Rectus femoris is the central quadriceps muscle crossing both the hip and knee joints.",
+      "histology": "Skeletal muscle organised in fascicles with connective-tissue sheaths and a central tendon/aponeurotic architecture.",
+      "embryology": "Limb skeletal muscle develops from somitic myogenic cells that migrate into the limb bud and differentiate.",
+      "bloodSupply": "Branches of the profunda femoris and lateral circumflex femoral arteries contribute to supply.",
+      "nerveSup": "Femoral nerve (L2–L4).",
+      "functions": "Arises from the anterior inferior iliac spine and superior acetabular rim and inserts into the patella and tibial tuberosity through the quadriceps tendon and patellar ligament. Extends the knee and flexes the hip.",
+      "clinical": "Rectus femoris strains and avulsion injuries occur in sprinting and kicking sports, especially near the proximal tendon.",
+      "clinicalAnatomy": "It is the only quadriceps muscle crossing the hip joint. The femoral nerve and vessels lie deep to the proximal anterior thigh region.",
+      "radiology": "Ultrasound and MRI assess muscle strain, tendon injury and haematoma; radiographs may identify an apophyseal avulsion in adolescents.",
+      "clinicalCase": "A young athlete develops anterior thigh pain during a forceful kick. Assessment considers rectus femoris strain or proximal tendon avulsion.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "sartorius": {
+      "definition": "Sartorius is a long superficial strap muscle crossing the hip and knee, running obliquely from the lateral hip to the medial proximal tibia.",
+      "histology": "Skeletal muscle with fascicles arranged along a long, narrow muscle belly and connective-tissue coverings.",
+      "embryology": "Develops from somitic myogenic precursors migrating into the lower-limb bud.",
+      "bloodSupply": "Receives segmental muscular branches from the femoral artery.",
+      "nerveSup": "Femoral nerve (L2–L3).",
+      "functions": "Arises from the anterior superior iliac spine and inserts at the pes anserinus. Flexes, abducts and laterally rotates the hip and flexes the knee.",
+      "clinical": "The sartorius forms the lateral border of the femoral triangle and is used as a landmark in groin anatomy and surgical approaches.",
+      "clinicalAnatomy": "It crosses the thigh superficially and forms part of the roof of the adductor canal; its tendon joins gracilis and semitendinosus at the pes anserinus.",
+      "radiology": "MRI can assess muscle injury and pes anserine region pathology; ultrasound can evaluate superficial tendon and bursal abnormalities.",
+      "clinicalCase": "A patient has medial proximal tibial pain with activity. Examination considers pes anserine tendinobursitis and distinguishes it from intra-articular knee pathology.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "deltoid": {
+      "definition": "The deltoid is the large shoulder muscle covering the glenohumeral joint, with clavicular, acromial and spinal parts.",
+      "histology": "Skeletal muscle arranged in multipennate fascicles, allowing substantial force generation across the shoulder.",
+      "embryology": "Limb muscles arise from somitic myogenic precursors that migrate into the developing upper-limb bud.",
+      "bloodSupply": "Primarily supplied by the posterior circumflex humeral and deltoid branch of the thoracoacromial artery.",
+      "nerveSup": "Axillary nerve (C5–C6).",
+      "functions": "Originates from the lateral clavicle, acromion and spine of scapula and inserts at the deltoid tuberosity. The middle fibres abduct the arm; anterior fibres flex and medially rotate; posterior fibres extend and laterally rotate.",
+      "clinical": "Axillary nerve injury can weaken shoulder abduction and cause sensory loss over the lateral shoulder ('regimental badge' area).",
+      "clinicalAnatomy": "The axillary nerve and posterior circumflex humeral artery pass through the quadrangular space around the surgical neck of the humerus.",
+      "radiology": "Shoulder ultrasound and MRI assess deltoid and rotator cuff injuries; radiographs evaluate associated fractures and dislocation.",
+      "clinicalCase": "After anterior shoulder dislocation, a patient has weak abduction and reduced sensation over the lateral deltoid. Axillary nerve function is assessed.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "bicepsBrachii": {
+      "definition": "Biceps brachii is an anterior arm muscle with long and short heads that crosses the shoulder and elbow joints.",
+      "histology": "Skeletal muscle fibres are arranged in fascicles and converge into a distal tendon; connective tissue transmits force to the radius.",
+      "embryology": "Upper-limb skeletal muscle develops from somitic myogenic precursors migrating into the limb bud.",
+      "bloodSupply": "Muscular branches of the brachial artery supply the muscle.",
+      "nerveSup": "Musculocutaneous nerve (C5–C6).",
+      "functions": "The long head arises from the supraglenoid tubercle and the short head from the coracoid process; the distal tendon inserts on the radial tuberosity and bicipital aponeurosis. It supinates the forearm and flexes the elbow.",
+      "clinical": "Long-head tendon pathology can cause anterior shoulder pain; distal biceps rupture causes weakness of supination and elbow flexion.",
+      "clinicalAnatomy": "The long-head tendon travels in the intertubercular groove. The distal tendon inserts on the radial tuberosity; the brachial artery and median nerve lie medial in the cubital fossa.",
+      "radiology": "Ultrasound and MRI assess proximal or distal tendon tears and muscle injury; radiographs evaluate associated bony injury.",
+      "clinicalCase": "A patient feels a pop while lifting a heavy object and develops bruising in the antecubital region with supination weakness. Distal biceps tendon rupture is considered.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "tricepsBrachii": {
+      "definition": "Triceps brachii is the principal extensor of the elbow and has long, lateral and medial heads.",
+      "histology": "Skeletal muscle fascicles converge into a common distal tendon inserting on the olecranon.",
+      "embryology": "Upper-limb skeletal muscle develops from somitic myogenic precursors migrating into the limb bud.",
+      "bloodSupply": "Profunda brachii and collateral branches of the brachial artery contribute to supply.",
+      "nerveSup": "Radial nerve (C6–C8, predominantly C7).",
+      "functions": "The long head arises from the infraglenoid tubercle; lateral and medial heads arise from the posterior humerus. All insert on the olecranon and extend the elbow; the long head also assists shoulder extension and adduction.",
+      "clinical": "Radial nerve injury can impair elbow extension depending on lesion level. Triceps tendon rupture is uncommon but can cause loss of active extension.",
+      "clinicalAnatomy": "The radial nerve and profunda brachii artery course in the radial groove between the lateral and medial heads.",
+      "radiology": "Ultrasound or MRI assesses tendon rupture and muscle injury; radiographs evaluate olecranon avulsion or associated fractures.",
+      "clinicalCase": "A patient falls onto the elbow and cannot actively extend it against resistance. Examination and imaging assess triceps tendon integrity and olecranon injury.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "pectoralisMajor": {
+      "definition": "Pectoralis major is a broad fan-shaped anterior chest muscle with clavicular and sternocostal portions.",
+      "histology": "Skeletal muscle fascicles converge toward a broad tendon inserting on the lateral lip of the intertubercular sulcus.",
+      "embryology": "The pectoral musculature develops from myogenic precursor cells in the upper-limb region.",
+      "bloodSupply": "Thoracoacromial pectoral branch and lateral thoracic artery are major contributors.",
+      "nerveSup": "Lateral and medial pectoral nerves (C5–T1 contributions vary by branch).",
+      "functions": "Arises from the medial clavicle, sternum and upper costal cartilages and inserts on the humerus. Adducts and medially rotates the arm; the clavicular head assists flexion.",
+      "clinical": "Pectoralis major tendon rupture can occur during heavy resistance exercise and causes bruising, deformity and weakness in adduction.",
+      "clinicalAnatomy": "The muscle forms the anterior axillary fold. The pectoralis minor lies deep to it; the axillary vessels and brachial plexus lie deeper still.",
+      "radiology": "MRI is useful for defining pectoralis major tendon tears and retraction; ultrasound can assess selected superficial tears.",
+      "clinicalCase": "A weightlifter experiences a tearing sensation during bench press with chest bruising and loss of anterior axillary contour. Pectoralis major rupture is considered.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "gluteusMaximus": {
+      "definition": "Gluteus maximus is the large superficial buttock muscle and a powerful extensor and external rotator of the hip.",
+      "histology": "Skeletal muscle with large fascicles and connective-tissue septa, adapted for forceful hip extension and postural control.",
+      "embryology": "Develops from myogenic cells migrating from the sacral-region somites into the lower limb.",
+      "bloodSupply": "Superior and inferior gluteal arteries supply the muscle.",
+      "nerveSup": "Inferior gluteal nerve (L5–S2).",
+      "functions": "Arises from posterior ilium, sacrum and coccyx and inserts into the iliotibial tract and gluteal tuberosity. Extends and laterally rotates the hip, especially during rising, climbing and running.",
+      "clinical": "Inferior gluteal nerve injury causes difficulty rising from a seated position or climbing stairs. Intramuscular injection site selection must avoid the sciatic nerve and major vessels.",
+      "clinicalAnatomy": "The sciatic nerve usually emerges inferior to piriformis and passes deep to gluteus maximus. The superior and inferior gluteal neurovascular bundles have distinct routes.",
+      "radiology": "MRI evaluates gluteal muscle tears, atrophy and deep soft-tissue masses; ultrasound may assess superficial tendon or bursal pathology.",
+      "clinicalCase": "A patient has difficulty rising from a chair and climbing stairs after pelvic surgery. Gluteus maximus strength and inferior gluteal nerve function are assessed.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "sternocleidomastoid": {
+      "definition": "The sternocleidomastoid is a paired superficial neck muscle with sternal and clavicular heads.",
+      "histology": "Skeletal muscle fascicles are arranged obliquely between the sternum, clavicle and mastoid process.",
+      "embryology": "Develops from cervical myogenic precursor cells; its motor innervation reflects its branchial-arch-associated developmental pattern.",
+      "bloodSupply": "Receives branches from the occipital, superior thyroid and suprascapular arterial systems, with variation.",
+      "nerveSup": "Motor supply is by the spinal accessory nerve (CN XI); proprioceptive fibres travel through cervical spinal nerves (C2–C3).",
+      "functions": "Unilateral contraction laterally flexes the neck and rotates the head to the opposite side; bilateral contraction flexes the neck and can assist inspiration.",
+      "clinical": "Torticollis may involve sternocleidomastoid shortening or spasm. The muscle is a landmark for cervical triangles and central venous access.",
+      "clinicalAnatomy": "The muscle divides the neck into anterior and posterior triangles. The external jugular vein crosses its superficial surface; the carotid sheath lies deep to it.",
+      "radiology": "Ultrasound can assess muscle thickness and selected masses; CT or MRI evaluates deep neck pathology and traumatic injury.",
+      "clinicalCase": "An infant has persistent head tilt with restricted rotation. Assessment considers congenital muscular torticollis and evaluates for other causes.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "tibialisAnterior": {
+      "definition": "Tibialis anterior is the principal anterior-compartment muscle producing ankle dorsiflexion and contributing to inversion.",
+      "histology": "Skeletal muscle fascicles are arranged longitudinally and converge into a tendon passing across the anterior ankle.",
+      "embryology": "Derived from somitic myogenic cells migrating into the lower-limb bud.",
+      "bloodSupply": "Anterior tibial artery and its branches supply the anterior compartment.",
+      "nerveSup": "Deep fibular (peroneal) nerve (L4–L5).",
+      "functions": "Arises from the lateral tibia and interosseous membrane and inserts on the medial cuneiform and base of the first metatarsal. Dorsiflexes and inverts the foot.",
+      "clinical": "Deep fibular nerve injury or anterior compartment syndrome can cause weakness of dorsiflexion and foot drop.",
+      "clinicalAnatomy": "Its tendon crosses anterior to the ankle and is medial to the extensor hallucis longus tendon. It helps support the medial longitudinal arch.",
+      "radiology": "Ultrasound and MRI evaluate tendon injury, muscle tears and compartment pathology; electrodiagnostic testing may help localise neuropathy.",
+      "clinicalCase": "A patient develops foot drop after a fibular neck injury. Tibialis anterior strength and deep fibular nerve function are assessed.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "subscapularis": {
+      "definition": "Subscapularis is the large rotator cuff muscle covering the anterior surface of the scapula and inserting on the lesser tubercle of the humerus.",
+      "histology": "Skeletal muscle with tendon fibres blending into the joint capsule and lesser tubercle insertion.",
+      "embryology": "Develops from myogenic precursor cells migrating into the upper-limb bud.",
+      "bloodSupply": "Subscapular and suprascapular arterial branches contribute to supply.",
+      "nerveSup": "Upper and lower subscapular nerves (C5–C7).",
+      "functions": "Medially rotates and adducts the humerus and helps stabilise the glenohumeral joint.",
+      "clinical": "Subscapularis tears can cause weakness of internal rotation and a positive lift-off or belly-press test.",
+      "clinicalAnatomy": "The tendon passes anterior to the glenohumeral joint and blends with the joint capsule; the axillary nerve and posterior circumflex humeral vessels are posteriorly related.",
+      "radiology": "Shoulder MRI and ultrasound assess rotator cuff integrity; MR arthrography may be used for selected intra-articular pathology.",
+      "clinicalCase": "A patient has anterior shoulder pain and weakness on belly-press testing. Subscapularis tendon injury is considered.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
     }
   },
   "structureMap": {
@@ -911,6 +1091,46 @@
     "FJ3152": "pelvis",
     "FJ3288": "pelvis",
     "FJ3237": "clavicle",
-    "FJ3362": "clavicle"
+    "FJ3362": "clavicle",
+    "FJ1394": "gastrocnemius",
+    "FJ1394M": "gastrocnemius",
+    "FJ1397": "gastrocnemius",
+    "FJ1397M": "gastrocnemius",
+    "FJ1437": "soleus",
+    "FJ1437M": "soleus",
+    "FJ1433": "rectusFemoris",
+    "FJ1433M": "rectusFemoris",
+    "FJ1434": "sartorius",
+    "FJ1434M": "sartorius",
+    "FJ1467": "deltoid",
+    "FJ1467M": "deltoid",
+    "FJ1468": "deltoid",
+    "FJ1468M": "deltoid",
+    "FJ1513": "deltoid",
+    "FJ1513M": "deltoid",
+    "FJ1478": "bicepsBrachii",
+    "FJ1478M": "bicepsBrachii",
+    "FJ1512": "bicepsBrachii",
+    "FJ1512M": "bicepsBrachii",
+    "FJ1477": "tricepsBrachii",
+    "FJ1477M": "tricepsBrachii",
+    "FJ1479": "tricepsBrachii",
+    "FJ1479M": "tricepsBrachii",
+    "FJ1480": "tricepsBrachii",
+    "FJ1480M": "tricepsBrachii",
+    "FJ1446": "pectoralisMajor",
+    "FJ1446M": "pectoralisMajor",
+    "FJ1447": "pectoralisMajor",
+    "FJ1447M": "pectoralisMajor",
+    "FJ1464": "pectoralisMajor",
+    "FJ1464M": "pectoralisMajor",
+    "FJ1418": "gluteusMaximus",
+    "FJ1418M": "gluteusMaximus",
+    "FJ1573": "sternocleidomastoid",
+    "FJ1595": "sternocleidomastoid",
+    "FJ1439": "tibialisAnterior",
+    "FJ1439M": "tibialisAnterior",
+    "FJ1504": "subscapularis",
+    "FJ1504M": "subscapularis"
   }
 }
