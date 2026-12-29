@@ -33,6 +33,9 @@ class InfoPanel {
         </div>
 
         <div class="panel-content">
+          <section class="panel-section clinical-reference-note" role="note">
+            <p><strong>Reference anatomy:</strong> This 3D model shows selected normal anatomical structures. It does not depict an individual patient, diagnose disease, or show pathological changes unless explicitly stated. Coverage and anatomical variants are limited; use the cited references and current clinical guidance.</p>
+          </section>
           <!-- Anatomical Information -->
           <section class="panel-section">
             <h3 class="section-title">Anatomical Information</h3>
