@@ -192,33 +192,27 @@ class SceneManager {
     if (!this.scene) return;
     this.invalidate();
 
-    if (this.isDarkMode) {
-      // Dark mode theme
-      this.scene.background = new THREE.Color(0x0f172a);
-      this.scene.fog = new THREE.Fog(0x0f172a, 50, 100);
-    } else {
-      // Light mode theme
-      this.scene.background = new THREE.Color(0xf8fafc);
-      this.scene.fog = new THREE.Fog(0xf8fafc, 50, 100);
-    }
+    const dark = this.isDarkMode;
+    const background = dark ? 0x0f172a : 0xf8fafc;
+    this.scene.background = new THREE.Color(background);
+    this.scene.fog = new THREE.Fog(background, 50, 100);
 
-    // Update lights if they exist
-    if (this.lights.ambient) {
-      this.lights.ambient.intensity = this.isDarkMode ? 0.6 : 0.5;
-      this.lights.ambient.color.setHex(this.isDarkMode ? 0xffffff : 0xffffff);
+    if (this.lights.ambient) this.lights.ambient.intensity = dark ? 0.48 : 0.62;
+    if (this.lights.hemisphere) {
+      this.lights.hemisphere.intensity = dark ? 0.72 : 0.88;
+      this.lights.hemisphere.color.setHex(dark ? 0xc9ddff : 0xe8f2ff);
+      this.lights.hemisphere.groundColor.setHex(dark ? 0x263449 : 0x8a776d);
     }
-
-    if (this.lights.directional) {
-      this.lights.directional.intensity = this.isDarkMode ? 0.8 : 0.7;
-      this.lights.directional.color.setHex(this.isDarkMode ? 0xffffff : 0xffffff);
+    if (this.lights.directional) this.lights.directional.intensity = dark ? 1.05 : 1.22;
+    if (this.lights.fill) {
+      this.lights.fill.intensity = dark ? 0.42 : 0.5;
+      this.lights.fill.color.setHex(dark ? 0x8acfff : 0xb8d9ff);
     }
-
     if (this.lights.point) {
-      this.lights.point.intensity = this.isDarkMode ? 0.3 : 0.2;
-      this.lights.point.color.setHex(this.isDarkMode ? 0x00d2ff : 0x0084d2);
+      this.lights.point.intensity = dark ? 0.22 : 0.16;
+      this.lights.point.color.setHex(dark ? 0x00bfe8 : 0x268bd2);
     }
   }
-
   _setupLights() {
     // A soft studio-style rig improves anatomical form without changing source geometry.
     this.scene.children.filter(child => child.isLight).forEach(light => {
