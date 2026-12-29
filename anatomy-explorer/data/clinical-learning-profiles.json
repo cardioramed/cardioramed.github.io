@@ -15,7 +15,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NCBI Bookshelf. Aortic Dissection. https://www.ncbi.nlm.nih.gov/books/NBK441963/"
-      ]
+      ],
+      "clinicalCase": "A patient with abrupt severe chest pain radiating to the back undergoes urgent CT angiography. The study is assessed for an intimal flap, true and false lumina, aortic root involvement and branch-vessel compromise."
     },
     "pancreas": {
       "definition": "A retroperitoneal gland with exocrine acinar tissue and endocrine islets. The head lies within the duodenal curve; the body crosses the posterior abdominal wall and the tail approaches the splenic hilum.",
@@ -31,7 +32,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NIDDK. Pancreatitis. https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis"
-      ]
+      ],
+      "clinicalCase": "A patient develops persistent epigastric pain radiating to the back with elevated pancreatic enzymes. Cross-sectional imaging is used when indicated to assess inflammation and complications; the biliary tree is also considered when gallstones may be causal."
     },
     "esophagus": {
       "definition": "A muscular conduit extending from the pharynx to the stomach. It passes through the neck and thorax and enters the abdomen through the oesophageal hiatus.",
@@ -47,7 +49,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NIDDK. Acid Reflux (GER & GERD) in Adults. https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults"
-      ]
+      ],
+      "clinicalCase": "A patient with progressive dysphagia undergoes endoscopy and biopsy. A barium study or CT may help define the level and extent of narrowing, while tissue sampling establishes the cause."
     },
     "stomach": {
       "definition": "An expandable foregut organ between the oesophagus and duodenum. Its regions include the cardia, fundus, body, antrum and pylorus.",
@@ -63,7 +66,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NIDDK. Peptic Ulcers (Stomach Ulcers). https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers"
-      ]
+      ],
+      "clinicalCase": "A patient with epigastric discomfort and iron-deficiency anaemia is evaluated for upper gastrointestinal pathology. Endoscopy allows direct mucosal inspection and biopsy of suspicious lesions."
     },
     "liver": {
       "definition": "The liver is the largest internal gland and a major metabolic organ. The selected mesh is the caudate lobe, which has distinct posterior relations and venous drainage.",
@@ -78,7 +82,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NIDDK. Cirrhosis. https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis"
-      ]
+      ],
+      "clinicalCase": "A focal lesion is seen in the caudate lobe on ultrasound. Multiphase contrast MRI or CT helps characterise enhancement and its relation to the IVC and hepatic veins."
     },
     "gallbladder": {
       "definition": "A pear-shaped reservoir on the visceral surface of the liver that stores and concentrates bile and releases it into the duodenum through the biliary tree.",
@@ -93,7 +98,8 @@
       "references": [
         "NIDDK. Gallstones. https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "clinicalCase": "A patient with right upper quadrant pain and fever has gallstones and sonographic inflammatory features. Ultrasound is correlated with examination and laboratory findings to assess acute cholecystitis."
     },
     "trachea": {
       "definition": "A flexible airway extending from the larynx to the carina, where it divides into the main bronchi.",
@@ -108,7 +114,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NCBI Bookshelf. Anatomy, Thorax, Tracheobronchial Tree. https://www.ncbi.nlm.nih.gov/books/"
-      ]
+      ],
+      "clinicalCase": "After blunt neck trauma, a patient develops stridor and subcutaneous emphysema. Airway stabilisation takes priority; CT and bronchoscopy may be used to define suspected tracheal injury."
     },
     "bronchus": {
       "definition": "A main bronchus conducts air from the trachea into a lung and branches into lobar and segmental bronchi.",
@@ -123,7 +130,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "WHO. Asthma. https://www.who.int/news-room/fact-sheets/detail/asthma"
-      ]
+      ],
+      "clinicalCase": "A patient with recurrent pneumonia in the same lobe is assessed for focal bronchial obstruction. CT can identify a lesion or stenosis, and bronchoscopy may permit direct visualisation and sampling."
     },
     "spleen": {
       "definition": "A highly vascular lymphoid organ in the left upper quadrant that filters blood, removes aged erythrocytes and supports immune responses to blood-borne antigens.",
@@ -138,7 +146,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "CDC. Adult Immunization Schedule Notes. https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html"
-      ]
+      ],
+      "clinicalCase": "Following blunt abdominal trauma, a stable patient has left upper quadrant tenderness. Contrast CT is used to assess splenic injury and active bleeding."
     },
     "skin": {
       "definition": "The skin is the body's largest organ and forms a protective interface with the environment. The mesh represents the external surface and does not show all microscopic layers or appendages.",
@@ -153,7 +162,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "National Cancer Institute. Skin Cancer. https://www.cancer.gov/types/skin"
-      ]
+      ],
+      "clinicalCase": "A changing pigmented lesion is assessed by clinical examination and dermoscopy. Suspicious lesions require biopsy; imaging is reserved for selected staging questions rather than routine primary diagnosis."
     },
     "kidney": {
       "definition": "A paired retroperitoneal organ that filters plasma and regulates fluid, electrolytes, acid-base balance and blood pressure. A selected kidney mesh or cortex mesh may not represent the full nephron.",
@@ -169,7 +179,8 @@
       "references": [
         "KDIGO. 2024 CKD Guideline. https://kdigo.org/guidelines/ckd-evaluation-and-management/",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "clinicalCase": "A patient with flank pain and haematuria undergoes non-contrast CT for suspected urinary calculus. The report considers stone location, obstruction and hydronephrosis."
     },
     "bladder": {
       "definition": "A distensible hollow muscular organ that stores urine and empties through the urethra.",
@@ -185,7 +196,8 @@
       "references": [
         "NIDDK. Bladder Infection (Urinary Tract Infection—UTI) in Adults. https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "clinicalCase": "A patient with painless visible haematuria requires evaluation of the urinary tract. Cystoscopy assesses the bladder mucosa, while upper-tract imaging is selected according to the clinical pathway."
     },
     "diaphragm": {
       "definition": "A dome-shaped musculotendinous partition between thoracic and abdominal cavities and the principal muscle of inspiration.",
@@ -200,7 +212,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NCBI Bookshelf. Anatomy, Thorax, Diaphragm. https://www.ncbi.nlm.nih.gov/books/"
-      ]
+      ],
+      "clinicalCase": "A patient with unexplained elevation of one hemidiaphragm has ultrasound assessment of excursion and thickening. The findings are interpreted alongside chest imaging and possible phrenic nerve dysfunction."
     },
     "cornea": {
       "definition": "The transparent, avascular anterior surface of the eye that provides most of the eye's refractive power.",
@@ -215,7 +228,8 @@
       "references": [
         "Sridhar MS. Anatomy of cornea and ocular surface. Indian J Ophthalmol. 2018;66:190–194. https://doi.org/10.4103/ijo.IJO_646_17",
         "MedlinePlus. Corneal Disorders. https://medlineplus.gov/cornealdisorders.html"
-      ]
+      ],
+      "clinicalCase": "A contact-lens wearer develops a painful red eye with photophobia and reduced vision. Urgent slit-lamp examination with fluorescein helps identify an epithelial defect or ulcer; this is not safely assumed to be simple conjunctivitis."
     },
     "retina": {
       "definition": "The light-sensitive neural layer lining the posterior eye. The selected mesh represents the retinal tissue, not a complete depiction of its microscopic layers or vascular details.",
@@ -231,7 +245,8 @@
       "references": [
         "National Eye Institute. Retinal Detachment. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinal-detachment",
         "National Eye Institute. Diabetic Retinopathy. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/diabetic-retinopathy"
-      ]
+      ],
+      "clinicalCase": "A patient reports sudden flashes, floaters and a curtain-like visual defect. Urgent dilated retinal examination is required; ocular ultrasound may help when the fundus view is obscured."
     },
     "femur": {
       "definition": "The femur is the longest and strongest bone, transmitting load between the hip and knee and providing attachment for major thigh muscles.",
@@ -246,7 +261,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Hip fracture: management. https://www.nice.org.uk/guidance/cg124"
-      ]
+      ],
+      "clinicalCase": "An older adult falls and cannot bear weight. Hip radiographs are obtained; if clinical suspicion remains despite normal films, MRI or CT may identify an occult fracture."
     },
     "humerus": {
       "definition": "The humerus is the long bone of the arm, articulating proximally with the glenoid and distally with the radius and ulna.",
@@ -261,7 +277,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Fractures (complex): assessment and management. https://www.nice.org.uk/guidance/ng37"
-      ]
+      ],
+      "clinicalCase": "A patient sustains a midshaft humeral fracture. The examination documents radial nerve function, including wrist and finger extension, before and after immobilisation."
     },
     "ovary": {
       "definition": "A paired gonad that produces oocytes and sex steroids. This profile applies to the selected ovary mesh and not to every supporting pelvic structure.",
@@ -277,7 +294,8 @@
       "references": [
         "NCBI Bookshelf. Anatomy, Abdomen and Pelvis: Ovary. https://www.ncbi.nlm.nih.gov/books/NBK545187/",
         "NICE. Ovarian cancer: recognition and initial management. https://www.nice.org.uk/guidance/cg122"
-      ]
+      ],
+      "clinicalCase": "A patient presents with sudden unilateral pelvic pain and vomiting. Ovarian torsion is considered; urgent clinical and ultrasound assessment is required because preserved Doppler flow does not always exclude torsion."
     },
     "uterus": {
       "definition": "A hollow muscular pelvic organ in which implantation and gestation occur. The wall includes endometrium, myometrium and perimetrium.",
@@ -293,7 +311,8 @@
       "references": [
         "NCBI Bookshelf. Anatomy, Abdomen and Pelvis: Uterus. https://www.ncbi.nlm.nih.gov/books/NBK470297/",
         "NICE. Heavy menstrual bleeding: assessment and management. https://www.nice.org.uk/guidance/ng88"
-      ]
+      ],
+      "clinicalCase": "A patient with heavy menstrual bleeding undergoes pelvic ultrasound to assess endometrial and myometrial causes. Imaging is interpreted with age, cycle timing and clinical history."
     },
     "spinalCord": {
       "definition": "The spinal cord is the central nervous system pathway within the vertebral canal. These female reference meshes represent individual cord segments; they do not show the entire cord in one mesh.",
@@ -308,7 +327,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Spinal injury: assessment and initial management. https://www.nice.org.uk/guidance/ng41"
-      ]
+      ],
+      "clinicalCase": "A patient develops progressive limb weakness, sensory change and gait difficulty. MRI is used to assess cord compression and intrinsic cord pathology; neurological level and sphincter symptoms guide urgency."
     },
     "prostate": {
       "definition": "A fibromuscular gland surrounding the proximal prostatic urethra in males; it contributes secretions to seminal fluid.",
@@ -323,7 +343,8 @@
       "references": [
         "NCI. Prostate Cancer. https://www.cancer.gov/types/prostate",
         "NIDDK. Enlarged Prostate (Benign Prostatic Hyperplasia). https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/enlarged-prostate-benign-prostatic-hyperplasia"
-      ]
+      ],
+      "clinicalCase": "A patient has lower urinary tract symptoms and an elevated PSA. Clinical assessment, risk stratification and appropriate imaging or biopsy are considered; symptoms alone do not establish prostate cancer."
     },
     "testis": {
       "definition": "A paired male gonad that produces spermatozoa and testosterone. The testis is suspended in the scrotum and connected to the epididymis.",
@@ -338,7 +359,8 @@
       "references": [
         "NCI. Testicular Cancer. https://www.cancer.gov/types/testicular",
         "MedlinePlus. Testicular Disorders. https://medlineplus.gov/testiculardisorders.html"
-      ]
+      ],
+      "clinicalCase": "A young patient presents with sudden severe unilateral scrotal pain and nausea. Testicular torsion is a time-critical differential; urgent surgical assessment must not be delayed when suspicion is high."
     },
     "colon": {
       "definition": "The colon is the large-intestinal segment extending from the caecum to the rectum. It absorbs water and electrolytes and compacts intestinal contents into stool.",
@@ -354,7 +376,8 @@
       "references": [
         "NIDDK. Diverticular Disease. https://www.niddk.nih.gov/health-information/digestive-diseases/diverticulosis-diverticulitis",
         "NCI. Colorectal Cancer. https://www.cancer.gov/types/colorectal"
-      ]
+      ],
+      "clinicalCase": "A patient with altered bowel habits and iron-deficiency anaemia is evaluated for colorectal pathology. Colonoscopy allows direct inspection and biopsy; CT is used for selected complications and staging."
     },
     "cerebellum": {
       "definition": "The cerebellum is a hindbrain structure that coordinates movement, balance, posture and motor learning. The selected mesh may represent only part of a hemisphere or cerebellar region.",
@@ -369,7 +392,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NINDS. Cerebellar Disorders. https://www.ninds.nih.gov/health-information/disorders"
-      ]
+      ],
+      "clinicalCase": "A patient develops acute vertigo, dysmetria and inability to walk unaided. Posterior circulation stroke is considered urgently; early CT can miss posterior fossa ischaemia, so MRI may be required."
     },
     "midbrain": {
       "definition": "The midbrain is the rostral part of the brainstem, connecting the pons and diencephalon and containing important motor, sensory and arousal pathways.",
@@ -384,7 +408,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NINDS. Brain Basics: Know Your Brain. https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
-      ]
+      ],
+      "clinicalCase": "A patient develops ptosis, a dilated pupil and contralateral weakness. The combination suggests a lesion involving midbrain ocular motor pathways and adjacent descending motor fibres; urgent neuroimaging is indicated."
     },
     "smallIntestine": {
       "definition": "The small intestine extends from the pylorus to the ileocaecal junction and includes the duodenum, jejunum and ileum. It is the principal site of digestion and nutrient absorption.",
@@ -416,7 +441,8 @@
       "references": [
         "NIDDK. Appendicitis. https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "clinicalCase": "A patient develops pain that begins near the umbilicus and later localises to the right lower quadrant. Appendicitis is considered; imaging choice depends on age, pregnancy status and local pathway."
     },
     "rectum": {
       "definition": "The rectum is the terminal pelvic segment of the large intestine, extending from the sigmoid colon to the anal canal.",
@@ -432,7 +458,8 @@
       "references": [
         "NCI. Rectal Cancer. https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "clinicalCase": "A patient with rectal bleeding and altered bowel habits undergoes endoscopic assessment and biopsy. Pelvic MRI may be used to define local extent if rectal cancer is diagnosed."
     },
     "pituitary": {
       "definition": "The pituitary gland is an endocrine organ in the sella turcica, connected to the hypothalamus by the infundibulum. It has anterior and posterior lobes with distinct embryological origins and functions.",
@@ -447,7 +474,8 @@
       "references": [
         "NIDDK. Acromegaly. https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "clinicalCase": "A patient reports progressive headaches and loss of peripheral vision. Visual field testing and dedicated pituitary MRI assess for a sellar mass compressing the optic chiasm."
     },
     "adrenal": {
       "definition": "The adrenal glands are paired retroperitoneal endocrine organs superior to the kidneys. The cortex and medulla have distinct embryological origins and secretory functions.",
@@ -463,7 +491,8 @@
       "references": [
         "NIDDK. Adrenal Insufficiency & Addison's Disease. https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease",
         "Endocrine Society. Pheochromocytoma and Paraganglioma. https://www.endocrine.org/clinical-practice-guidelines/pheochromocytoma-and-paraganglioma"
-      ]
+      ],
+      "clinicalCase": "A patient has episodic headache, palpitations and sweating with an adrenal mass. Biochemical testing is essential before procedural planning; imaging alone cannot diagnose hormone secretion."
     },
     "ureter": {
       "definition": "The ureter is a muscular tube that transports urine from the renal pelvis to the urinary bladder by coordinated peristalsis.",
@@ -479,7 +508,8 @@
       "references": [
         "NIDDK. Kidney Stones in Adults. https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "clinicalCase": "A patient has colicky flank pain radiating toward the groin. Imaging assesses for a ureteric calculus and upstream obstruction; the likely level is considered in relation to common anatomical narrowings."
     },
     "epididymis": {
       "definition": "The epididymis is a highly coiled duct on the posterior testis where sperm mature, are stored and are transported toward the ductus deferens.",
@@ -495,7 +525,8 @@
       "references": [
         "MedlinePlus. Epididymitis. https://medlineplus.gov/epididymitis.html",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "clinicalCase": "A patient has gradual-onset scrotal pain, tenderness and urinary symptoms. Epididymitis is considered, but torsion must be assessed promptly when the presentation is acute or uncertain."
     }
   },
   "structureMap": {
