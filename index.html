@@ -3777,7 +3777,7 @@ console.warn('CardioraMed Cloudflare image lookup unavailable:', error && error.
 }
 }
 }
-return await searchOpenIMedicalImage(variants);
+return null; // All external image-source lookups are handled by the authenticated Cloudflare Worker.
 }
 async function attachMedicalImages(questions, mode, minimumImages) {
 var list = Array.isArray(questions) ? questions : [];
