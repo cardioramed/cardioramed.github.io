@@ -117,6 +117,9 @@ class InfoPanel {
           </section>
           ` : ''}
 
+          <!-- Organ-level clinical encyclopedia -->
+          ${this._buildOrganEncyclopedia(structure)}
+
           <!-- Linked Diseases -->
           ${structure.linkedDiseases && structure.linkedDiseases.length > 0 ? this._buildDiseaseList(structure.linkedDiseases) : ''}
           ${structure.atlasOnly ? '<section class="panel-section"><p>Anatomical and disease coverage is incomplete. An absent condition does not mean it is unrelated.</p></section>' : ''}
@@ -307,6 +310,61 @@ class InfoPanel {
     this.panel.innerHTML = html;
     this.panel.style.display = 'block';
     this.panel.classList.add('active');
+  }
+
+  /**
+   * Render the structured organ encyclopedia for the selected anatomical structure.
+   * The same renderer can support additional organs by adding data profiles only.
+   */
+  _buildOrganEncyclopedia(structure) {
+    const profile = window.anatomyData.getOrganProfile
+      ? window.anatomyData.getOrganProfile(structure) : null;
+    if (!profile) return '';
+
+    const listSection = (title, items) => {
+      if (!Array.isArray(items) || !items.length) return '';
+      return `<section class="panel-section"><h3 class="section-title">${this._escape(title)}</h3><ul class="organ-encyclopedia-list">${items.map(item => `<li>${this._escape(item)}</li>`).join('')}</ul></section>`;
+    };
+    const textSection = (title, value) => value
+      ? `<section class="panel-section"><h3 class="section-title">${this._escape(title)}</h3><p>${this._escape(value)}</p></section>` : '';
+
+    const conditions = Array.isArray(profile.conditions) ? profile.conditions : [];
+    const conditionHtml = conditions.map(condition => {
+      const sublist = (title, values) => Array.isArray(values) && values.length
+        ? `<div class="organ-condition-subsection"><h5>${this._escape(title)}</h5><ol>${values.map(value => `<li>${this._escape(value)}</li>`).join('')}</ol></div>` : '';
+      return `<details class="organ-condition-card">
+        <summary><span class="organ-condition-name">${this._escape(condition.name)}</span><span class="organ-condition-category">${this._escape(condition.category || 'Clinical condition')}</span></summary>
+        <div class="organ-condition-content">
+          ${textSection('Overview', condition.summary)}
+          ${listSection('Causes & associations', condition.causes)}
+          ${sublist('Pathogenesis — step by step', condition.pathogenesis)}
+          ${listSection('Clinical presentation', condition.presentation)}
+          ${listSection('Investigations', condition.investigations)}
+          ${listSection('Management principles', condition.managementPrinciples)}
+          ${listSection('Complications', condition.complications)}
+          ${Array.isArray(condition.references) && condition.references.length ? `<div class="organ-condition-subsection"><h5>References</h5><ul>${condition.references.map(ref => `<li>${this._formatReference(ref)}</li>`).join('')}</ul></div>` : ''}
+        </div>
+      </details>`;
+    }).join('');
+
+    return `<section class="panel-section organ-encyclopedia" aria-label="Organ clinical encyclopedia">
+      <h3 class="section-title">Organ Clinical Encyclopedia</h3>
+      <p class="organ-encyclopedia-intro">${this._escape(profile.overview || '')}</p>
+      <p class="organ-encyclopedia-note">Educational reference only. Content is curated and may be incomplete; it is not a diagnostic or treatment tool.</p>
+      ${listSection('Anatomy & relationships', profile.anatomy)}
+      ${listSection('Histology & cellular structure', profile.histology)}
+      ${listSection('Physiology', profile.physiology)}
+      ${listSection('Pathophysiology', profile.pathophysiology)}
+      ${textSection('Blood supply', profile.bloodSupply)}
+      ${textSection('Innervation', profile.innervation)}
+      ${listSection('Clinical assessment & imaging', profile.clinicalAssessment)}
+      ${listSection('Learning objectives', profile.learningObjectives)}
+      <section class="panel-section organ-condition-index"><h4 class="section-title">Diseases & clinical conditions (${conditions.length})</h4>
+        <p>Expand a condition to explore its causes, step-by-step pathogenesis, presentation, investigations, management principles and complications.</p>
+        ${conditionHtml}
+      </section>
+      ${Array.isArray(profile.references) && profile.references.length ? `<section class="panel-section"><h4 class="section-title">Core references</h4><ul class="reference-list">${profile.references.map(ref => `<li>${this._formatReference(ref)}</li>`).join('')}</ul></section>` : ''}
+    </section>`;
   }
 
   /**
