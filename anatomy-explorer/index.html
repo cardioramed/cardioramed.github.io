@@ -144,7 +144,7 @@
   <script src="./js/core/anatomy-data.js?v=body-atlas-3"></script>
   <script src="./js/core/search-engine.js?v=humanx-search-1"></script>
   <script src="./js/core/atlas-reading.js?v=body-atlas-6"></script>
-  <script src="./js/3d/scene-manager.js?v=humanx-studio-1"></script>
+  <script src="./js/3d/scene-manager.js?v=humanx-studio-3"></script>
   <script src="./js/3d/body-atlas.js?v=body-atlas-7"></script>
   <script src="./js/ui/info-panel.js?v=humanx-studio-2"></script>
 
@@ -519,11 +519,11 @@
 
     // Initialize when DOM is ready
     document.getElementById('retryButton').addEventListener('click', () => window.location.reload());
-    document.addEventListener('DOMContentLoaded', initializeApp);
-    
-    // Also try to initialize if already loaded
+
+    // Initialize exactly once. Registering two DOMContentLoaded handlers can
+    // race two WebGL scenes against each other and leave the viewer unable to load.
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initializeApp);
+      document.addEventListener('DOMContentLoaded', initializeApp, { once: true });
     } else {
       initializeApp();
     }
