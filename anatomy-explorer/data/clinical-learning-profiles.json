@@ -11,7 +11,7 @@
       "clinical": "Aneurysm, dissection and atherosclerotic disease are important aortic conditions. Acute aortic syndrome may present with abrupt severe chest or back pain and requires emergency assessment.",
       "clinicalAnatomy": "The aortic root is adjacent to the aortic valve and coronary ostia. The arch gives rise to the brachiocephalic trunk, left common carotid and left subclavian arteries. The descending thoracic aorta lies left of the vertebral bodies; the abdominal aorta bifurcates near L4.",
       "radiology": "CT angiography is commonly used to assess aortic calibre, aneurysm extent, dissection flap and branch-vessel involvement. MRI/MR angiography can assess the aorta without ionising radiation in selected settings; echocardiography evaluates the root and proximal ascending aorta.",
-      "lymphatic": "Lymphatic vessels in the aortic wall and surrounding tissues drain to regional mediastinal or para-aortic nodes; the aorta itself is not a lymphatic conduit.",
+      "lymphatic": "Lymphatics in the aortic wall and adjacent tissues drain to regional mediastinal or para-aortic nodes; the aorta itself is not a lymphatic conduit.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NCBI Bookshelf. Aortic Dissection. https://www.ncbi.nlm.nih.gov/books/NBK441963/"
@@ -33,7 +33,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NIDDK. Pancreatitis. https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis"
       ],
-      "clinicalCase": "A patient develops persistent epigastric pain radiating to the back with elevated pancreatic enzymes. Cross-sectional imaging is used when indicated to assess inflammation and complications; the biliary tree is also considered when gallstones may be causal."
+      "clinicalCase": "A patient develops persistent epigastric pain radiating to the back with elevated pancreatic enzymes. Cross-sectional imaging is used when indicated to assess inflammation and complications; the biliary tree is also considered when gallstones may be causal.",
+      "lymphatic": "Pancreatic lymph follows vessels to pancreaticosplenic, pancreaticoduodenal, pyloric and superior mesenteric nodes, then to celiac nodes."
     },
     "esophagus": {
       "definition": "A muscular conduit extending from the pharynx to the stomach. It passes through the neck and thorax and enters the abdomen through the oesophageal hiatus.",
@@ -50,7 +51,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NIDDK. Acid Reflux (GER & GERD) in Adults. https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults"
       ],
-      "clinicalCase": "A patient with progressive dysphagia undergoes endoscopy and biopsy. A barium study or CT may help define the level and extent of narrowing, while tissue sampling establishes the cause."
+      "clinicalCase": "A patient with progressive dysphagia undergoes endoscopy and biopsy. A barium study or CT may help define the level and extent of narrowing, while tissue sampling establishes the cause.",
+      "lymphatic": "Lymph drains longitudinally: upper segments toward deep cervical nodes, thoracic segments toward mediastinal and tracheobronchial nodes, and lower segments toward left gastric and celiac nodes."
     },
     "stomach": {
       "definition": "An expandable foregut organ between the oesophagus and duodenum. Its regions include the cardia, fundus, body, antrum and pylorus.",
@@ -67,7 +69,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NIDDK. Peptic Ulcers (Stomach Ulcers). https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers"
       ],
-      "clinicalCase": "A patient with epigastric discomfort and iron-deficiency anaemia is evaluated for upper gastrointestinal pathology. Endoscopy allows direct mucosal inspection and biopsy of suspicious lesions."
+      "clinicalCase": "A patient with epigastric discomfort and iron-deficiency anaemia is evaluated for upper gastrointestinal pathology. Endoscopy allows direct mucosal inspection and biopsy of suspicious lesions.",
+      "lymphatic": "Lymph follows gastric, gastro-omental and short gastric vessels to regional gastric and pancreaticosplenic nodes, then to celiac nodes."
     },
     "liver": {
       "definition": "The liver is the largest internal gland and a major metabolic organ. The selected mesh is the caudate lobe, which has distinct posterior relations and venous drainage.",
@@ -84,7 +87,8 @@
         "NIDDK. Cirrhosis. https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis"
       ],
       "clinicalCase": "A focal lesion is seen in the caudate lobe on ultrasound. Multiphase contrast MRI or CT helps characterise enhancement and its relation to the IVC and hepatic veins.",
-      "nerveSup": "Autonomic fibres reach the liver through the hepatic plexus, carrying sympathetic fibres from the celiac plexus and parasympathetic fibres from the vagal trunks."
+      "nerveSup": "Autonomic fibres reach the liver through the hepatic plexus, carrying sympathetic fibres from the celiac plexus and parasympathetic fibres from the vagal trunks.",
+      "lymphatic": "Most hepatic lymph drains along portal triads to hepatic nodes at the porta hepatis and then celiac nodes; some diaphragmatic-surface lymph reaches phrenic and mediastinal nodes."
     },
     "gallbladder": {
       "definition": "A pear-shaped reservoir on the visceral surface of the liver that stores and concentrates bile and releases it into the duodenum through the biliary tree.",
@@ -101,7 +105,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
       "clinicalCase": "A patient with right upper quadrant pain and fever has gallstones and sonographic inflammatory features. Ultrasound is correlated with examination and laboratory findings to assess acute cholecystitis.",
-      "nerveSup": "Sympathetic fibres reach the gallbladder through the celiac plexus and parasympathetic fibres through the vagus; visceral afferents contribute to biliary pain pathways."
+      "nerveSup": "Sympathetic fibres reach the gallbladder through the celiac plexus and parasympathetic fibres through the vagus; visceral afferents contribute to biliary pain pathways.",
+      "lymphatic": "Lymph drains first to cystic and hepatic nodes near the porta hepatis, then to celiac nodes."
     },
     "trachea": {
       "definition": "A flexible airway extending from the larynx to the carina, where it divides into the main bronchi.",
@@ -117,7 +122,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NCBI Bookshelf. Anatomy, Thorax, Tracheobronchial Tree. https://www.ncbi.nlm.nih.gov/books/"
       ],
-      "clinicalCase": "After blunt neck trauma, a patient develops stridor and subcutaneous emphysema. Airway stabilisation takes priority; CT and bronchoscopy may be used to define suspected tracheal injury."
+      "clinicalCase": "After blunt neck trauma, a patient develops stridor and subcutaneous emphysema. Airway stabilisation takes priority; CT and bronchoscopy may be used to define suspected tracheal injury.",
+      "lymphatic": "Cervical tracheal lymph drains to pretracheal and paratracheal nodes; thoracic drainage reaches tracheobronchial and mediastinal nodes."
     },
     "bronchus": {
       "definition": "A main bronchus conducts air from the trachea into a lung and branches into lobar and segmental bronchi.",
@@ -133,7 +139,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "WHO. Asthma. https://www.who.int/news-room/fact-sheets/detail/asthma"
       ],
-      "clinicalCase": "A patient with recurrent pneumonia in the same lobe is assessed for focal bronchial obstruction. CT can identify a lesion or stenosis, and bronchoscopy may permit direct visualisation and sampling."
+      "clinicalCase": "A patient with recurrent pneumonia in the same lobe is assessed for focal bronchial obstruction. CT can identify a lesion or stenosis, and bronchoscopy may permit direct visualisation and sampling.",
+      "lymphatic": "Bronchial lymph drains through pulmonary and bronchopulmonary (hilar) nodes to tracheobronchial and paratracheal nodes."
     },
     "spleen": {
       "definition": "A highly vascular lymphoid organ in the left upper quadrant that filters blood, removes aged erythrocytes and supports immune responses to blood-borne antigens.",
@@ -150,7 +157,8 @@
         "CDC. Adult Immunization Schedule Notes. https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html"
       ],
       "clinicalCase": "Following blunt abdominal trauma, a stable patient has left upper quadrant tenderness. Contrast CT is used to assess splenic injury and active bleeding.",
-      "nerveSup": "Sympathetic vasomotor fibres reach the spleen through the splenic plexus; parasympathetic supply is not considered a major functional pathway."
+      "nerveSup": "Sympathetic vasomotor fibres reach the spleen through the splenic plexus; parasympathetic supply is not considered a major functional pathway.",
+      "lymphatic": "Splenic lymphatics accompany splenic vessels from the hilum to pancreaticosplenic nodes and then celiac nodes."
     },
     "skin": {
       "definition": "The skin is the body's largest organ and forms a protective interface with the environment. The mesh represents the external surface and does not show all microscopic layers or appendages.",
@@ -166,7 +174,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "National Cancer Institute. Skin Cancer. https://www.cancer.gov/types/skin"
       ],
-      "clinicalCase": "A changing pigmented lesion is assessed by clinical examination and dermoscopy. Suspicious lesions require biopsy; imaging is reserved for selected staging questions rather than routine primary diagnosis."
+      "clinicalCase": "A changing pigmented lesion is assessed by clinical examination and dermoscopy. Suspicious lesions require biopsy; imaging is reserved for selected staging questions rather than routine primary diagnosis.",
+      "lymphatic": "Cutaneous lymphatics drain to regional superficial and deep lymph-node basins; the specific basin depends on the body region."
     },
     "kidney": {
       "definition": "A paired retroperitoneal organ that filters plasma and regulates fluid, electrolytes, acid-base balance and blood pressure. A selected kidney mesh or cortex mesh may not represent the full nephron.",
@@ -183,7 +192,8 @@
         "KDIGO. 2024 CKD Guideline. https://kdigo.org/guidelines/ckd-evaluation-and-management/",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
-      "clinicalCase": "A patient with flank pain and haematuria undergoes non-contrast CT for suspected urinary calculus. The report considers stone location, obstruction and hydronephrosis."
+      "clinicalCase": "A patient with flank pain and haematuria undergoes non-contrast CT for suspected urinary calculus. The report considers stone location, obstruction and hydronephrosis.",
+      "lymphatic": "Renal lymphatics follow renal vessels to lateral aortic (lumbar/para-aortic) lymph nodes."
     },
     "bladder": {
       "definition": "A distensible hollow muscular organ that stores urine and empties through the urethra.",
@@ -200,7 +210,8 @@
         "NIDDK. Bladder Infection (Urinary Tract Infection—UTI) in Adults. https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
-      "clinicalCase": "A patient with painless visible haematuria requires evaluation of the urinary tract. Cystoscopy assesses the bladder mucosa, while upper-tract imaging is selected according to the clinical pathway."
+      "clinicalCase": "A patient with painless visible haematuria requires evaluation of the urinary tract. Cystoscopy assesses the bladder mucosa, while upper-tract imaging is selected according to the clinical pathway.",
+      "lymphatic": "Bladder lymph drains mainly to external iliac, internal iliac and sacral nodes; regional pathways vary by bladder surface."
     },
     "diaphragm": {
       "definition": "A dome-shaped musculotendinous partition between thoracic and abdominal cavities and the principal muscle of inspiration.",
@@ -216,7 +227,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NCBI Bookshelf. Anatomy, Thorax, Diaphragm. https://www.ncbi.nlm.nih.gov/books/"
       ],
-      "clinicalCase": "A patient with unexplained elevation of one hemidiaphragm has ultrasound assessment of excursion and thickening. The findings are interpreted alongside chest imaging and possible phrenic nerve dysfunction."
+      "clinicalCase": "A patient with unexplained elevation of one hemidiaphragm has ultrasound assessment of excursion and thickening. The findings are interpreted alongside chest imaging and possible phrenic nerve dysfunction.",
+      "lymphatic": "Diaphragmatic lymph drains to anterior phrenic/parasternal, posterior mediastinal and upper lumbar nodes, depending on the region."
     },
     "cornea": {
       "definition": "The transparent, avascular anterior surface of the eye that provides most of the eye's refractive power.",
@@ -232,7 +244,8 @@
         "Sridhar MS. Anatomy of cornea and ocular surface. Indian J Ophthalmol. 2018;66:190–194. https://doi.org/10.4103/ijo.IJO_646_17",
         "MedlinePlus. Corneal Disorders. https://medlineplus.gov/cornealdisorders.html"
       ],
-      "clinicalCase": "A contact-lens wearer develops a painful red eye with photophobia and reduced vision. Urgent slit-lamp examination with fluorescein helps identify an epithelial defect or ulcer; this is not safely assumed to be simple conjunctivitis."
+      "clinicalCase": "A contact-lens wearer develops a painful red eye with photophobia and reduced vision. Urgent slit-lamp examination with fluorescein helps identify an epithelial defect or ulcer; this is not safely assumed to be simple conjunctivitis.",
+      "lymphatic": "The normal central cornea is avascular and lacks conventional lymphatic vessels. Lymphatic channels are present around the limbus and ocular surface and drain toward preauricular and submandibular nodes."
     },
     "retina": {
       "definition": "The light-sensitive neural layer lining the posterior eye. The selected mesh represents the retinal tissue, not a complete depiction of its microscopic layers or vascular details.",
@@ -249,7 +262,8 @@
         "National Eye Institute. Retinal Detachment. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinal-detachment",
         "National Eye Institute. Diabetic Retinopathy. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/diabetic-retinopathy"
       ],
-      "clinicalCase": "A patient reports sudden flashes, floaters and a curtain-like visual defect. Urgent dilated retinal examination is required; ocular ultrasound may help when the fundus view is obscured."
+      "clinicalCase": "A patient reports sudden flashes, floaters and a curtain-like visual defect. Urgent dilated retinal examination is required; ocular ultrasound may help when the fundus view is obscured.",
+      "lymphatic": "The neural retina has no conventional intraparenchymal lymphatic vessels. Ocular fluid and antigen drainage involves specialised pathways around the optic nerve, uvea and meningeal lymphatic connections."
     },
     "femur": {
       "definition": "The femur is the longest and strongest bone, transmitting load between the hip and knee and providing attachment for major thigh muscles.",
@@ -265,7 +279,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Hip fracture: management. https://www.nice.org.uk/guidance/cg124"
       ],
-      "clinicalCase": "An older adult falls and cannot bear weight. Hip radiographs are obtained; if clinical suspicion remains despite normal films, MRI or CT may identify an occult fracture."
+      "clinicalCase": "An older adult falls and cannot bear weight. Hip radiographs are obtained; if clinical suspicion remains despite normal films, MRI or CT may identify an occult fracture.",
+      "lymphatic": "Lymph from bone marrow and periosteal tissues enters regional deep lymphatic pathways and drains toward popliteal or inguinal nodal basins according to the limb region; detailed pathways are less clinically mapped than vascular supply."
     },
     "humerus": {
       "definition": "The humerus is the long bone of the arm, articulating proximally with the glenoid and distally with the radius and ulna.",
@@ -281,7 +296,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Fractures (complex): assessment and management. https://www.nice.org.uk/guidance/ng37"
       ],
-      "clinicalCase": "A patient sustains a midshaft humeral fracture. The examination documents radial nerve function, including wrist and finger extension, before and after immobilisation."
+      "clinicalCase": "A patient sustains a midshaft humeral fracture. The examination documents radial nerve function, including wrist and finger extension, before and after immobilisation.",
+      "lymphatic": "Deep lymphatic vessels from the arm accompany neurovascular bundles and drain through cubital and axillary nodes; periosteal and marrow drainage joins regional pathways."
     },
     "ovary": {
       "definition": "A paired gonad that produces oocytes and sex steroids. This profile applies to the selected ovary mesh and not to every supporting pelvic structure.",
@@ -298,7 +314,8 @@
         "NCBI Bookshelf. Anatomy, Abdomen and Pelvis: Ovary. https://www.ncbi.nlm.nih.gov/books/NBK545187/",
         "NICE. Ovarian cancer: recognition and initial management. https://www.nice.org.uk/guidance/cg122"
       ],
-      "clinicalCase": "A patient presents with sudden unilateral pelvic pain and vomiting. Ovarian torsion is considered; urgent clinical and ultrasound assessment is required because preserved Doppler flow does not always exclude torsion."
+      "clinicalCase": "A patient presents with sudden unilateral pelvic pain and vomiting. Ovarian torsion is considered; urgent clinical and ultrasound assessment is required because preserved Doppler flow does not always exclude torsion.",
+      "lymphatic": "Ovarian lymphatics follow ovarian vessels to para-aortic (lumbar) nodes, with variable connections to pelvic nodes."
     },
     "uterus": {
       "definition": "A hollow muscular pelvic organ in which implantation and gestation occur. The wall includes endometrium, myometrium and perimetrium.",
@@ -315,7 +332,8 @@
         "NCBI Bookshelf. Anatomy, Abdomen and Pelvis: Uterus. https://www.ncbi.nlm.nih.gov/books/NBK470297/",
         "NICE. Heavy menstrual bleeding: assessment and management. https://www.nice.org.uk/guidance/ng88"
       ],
-      "clinicalCase": "A patient with heavy menstrual bleeding undergoes pelvic ultrasound to assess endometrial and myometrial causes. Imaging is interpreted with age, cycle timing and clinical history."
+      "clinicalCase": "A patient with heavy menstrual bleeding undergoes pelvic ultrasound to assess endometrial and myometrial causes. Imaging is interpreted with age, cycle timing and clinical history.",
+      "lymphatic": "Fundal lymph may follow ovarian vessels to para-aortic nodes or the round ligament to superficial inguinal nodes; the body drains mainly to external iliac nodes and the cervix to internal iliac and sacral nodes."
     },
     "spinalCord": {
       "definition": "The spinal cord is the central nervous system pathway within the vertebral canal. These female reference meshes represent individual cord segments; they do not show the entire cord in one mesh.",
@@ -331,7 +349,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Spinal injury: assessment and initial management. https://www.nice.org.uk/guidance/ng41"
       ],
-      "clinicalCase": "A patient develops progressive limb weakness, sensory change and gait difficulty. MRI is used to assess cord compression and intrinsic cord pathology; neurological level and sphincter symptoms guide urgency."
+      "clinicalCase": "A patient develops progressive limb weakness, sensory change and gait difficulty. MRI is used to assess cord compression and intrinsic cord pathology; neurological level and sphincter symptoms guide urgency.",
+      "lymphatic": "The spinal cord parenchyma does not have conventional lymphatic vessels. CNS fluid and immune drainage use meningeal lymphatics and perineural pathways, with important connections to deep cervical nodes."
     },
     "prostate": {
       "definition": "A fibromuscular gland surrounding the proximal prostatic urethra in males; it contributes secretions to seminal fluid.",
@@ -347,7 +366,8 @@
         "NCI. Prostate Cancer. https://www.cancer.gov/types/prostate",
         "NIDDK. Enlarged Prostate (Benign Prostatic Hyperplasia). https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/enlarged-prostate-benign-prostatic-hyperplasia"
       ],
-      "clinicalCase": "A patient has lower urinary tract symptoms and an elevated PSA. Clinical assessment, risk stratification and appropriate imaging or biopsy are considered; symptoms alone do not establish prostate cancer."
+      "clinicalCase": "A patient has lower urinary tract symptoms and an elevated PSA. Clinical assessment, risk stratification and appropriate imaging or biopsy are considered; symptoms alone do not establish prostate cancer.",
+      "lymphatic": "Prostatic lymph drains chiefly to obturator and internal iliac nodes, with additional sacral and external iliac pathways."
     },
     "testis": {
       "definition": "A paired male gonad that produces spermatozoa and testosterone. The testis is suspended in the scrotum and connected to the epididymis.",
@@ -363,7 +383,8 @@
         "NCI. Testicular Cancer. https://www.cancer.gov/types/testicular",
         "MedlinePlus. Testicular Disorders. https://medlineplus.gov/testiculardisorders.html"
       ],
-      "clinicalCase": "A young patient presents with sudden severe unilateral scrotal pain and nausea. Testicular torsion is a time-critical differential; urgent surgical assessment must not be delayed when suspicion is high."
+      "clinicalCase": "A young patient presents with sudden severe unilateral scrotal pain and nausea. Testicular torsion is a time-critical differential; urgent surgical assessment must not be delayed when suspicion is high.",
+      "lymphatic": "Testicular lymph follows the gonadal vessels to para-aortic (lumbar) nodes. This differs from scrotal skin, which drains to superficial inguinal nodes."
     },
     "colon": {
       "definition": "The colon is the large-intestinal segment extending from the caecum to the rectum. It absorbs water and electrolytes and compacts intestinal contents into stool.",
@@ -380,7 +401,8 @@
         "NIDDK. Diverticular Disease. https://www.niddk.nih.gov/health-information/digestive-diseases/diverticulosis-diverticulitis",
         "NCI. Colorectal Cancer. https://www.cancer.gov/types/colorectal"
       ],
-      "clinicalCase": "A patient with altered bowel habits and iron-deficiency anaemia is evaluated for colorectal pathology. Colonoscopy allows direct inspection and biopsy; CT is used for selected complications and staging."
+      "clinicalCase": "A patient with altered bowel habits and iron-deficiency anaemia is evaluated for colorectal pathology. Colonoscopy allows direct inspection and biopsy; CT is used for selected complications and staging.",
+      "lymphatic": "Lymph drains through epicolic and paracolic nodes, then intermediate nodes along the colic vessels to superior or inferior mesenteric nodal groups."
     },
     "cerebellum": {
       "definition": "The cerebellum is a hindbrain structure that coordinates movement, balance, posture and motor learning. The selected mesh may represent only part of a hemisphere or cerebellar region.",
@@ -396,7 +418,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NINDS. Cerebellar Disorders. https://www.ninds.nih.gov/health-information/disorders"
       ],
-      "clinicalCase": "A patient develops acute vertigo, dysmetria and inability to walk unaided. Posterior circulation stroke is considered urgently; early CT can miss posterior fossa ischaemia, so MRI may be required."
+      "clinicalCase": "A patient develops acute vertigo, dysmetria and inability to walk unaided. Posterior circulation stroke is considered urgently; early CT can miss posterior fossa ischaemia, so MRI may be required.",
+      "lymphatic": "The cerebellar parenchyma lacks conventional lymphatic vessels; meningeal lymphatic and CSF drainage pathways connect toward deep cervical lymph nodes."
     },
     "midbrain": {
       "definition": "The midbrain is the rostral part of the brainstem, connecting the pons and diencephalon and containing important motor, sensory and arousal pathways.",
@@ -412,7 +435,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NINDS. Brain Basics: Know Your Brain. https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
       ],
-      "clinicalCase": "A patient develops ptosis, a dilated pupil and contralateral weakness. The combination suggests a lesion involving midbrain ocular motor pathways and adjacent descending motor fibres; urgent neuroimaging is indicated."
+      "clinicalCase": "A patient develops ptosis, a dilated pupil and contralateral weakness. The combination suggests a lesion involving midbrain ocular motor pathways and adjacent descending motor fibres; urgent neuroimaging is indicated.",
+      "lymphatic": "The midbrain parenchyma lacks conventional lymphatic vessels; CNS fluid drainage occurs through meningeal lymphatics and perineural pathways toward deep cervical nodes."
     },
     "smallIntestine": {
       "definition": "The small intestine extends from the pylorus to the ileocaecal junction and includes the duodenum, jejunum and ileum. It is the principal site of digestion and nutrient absorption.",
@@ -428,7 +452,8 @@
       "references": [
         "NIDDK. Crohn's Disease. https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Intestinal lacteals transport absorbed chylomicrons to mesenteric lymphatics. Lymph passes through mesenteric nodes toward superior mesenteric and intestinal lymph trunks."
     },
     "appendix": {
       "definition": "The vermiform appendix is a narrow blind-ended diverticulum arising from the posteromedial caecum near the ileocaecal junction.",
@@ -445,7 +470,8 @@
         "NIDDK. Appendicitis. https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
-      "clinicalCase": "A patient develops pain that begins near the umbilicus and later localises to the right lower quadrant. Appendicitis is considered; imaging choice depends on age, pregnancy status and local pathway."
+      "clinicalCase": "A patient develops pain that begins near the umbilicus and later localises to the right lower quadrant. Appendicitis is considered; imaging choice depends on age, pregnancy status and local pathway.",
+      "lymphatic": "Lymph drains through appendicular and ileocolic nodes toward superior mesenteric nodes; abundant mucosal lymphoid tissue is part of gut-associated lymphoid tissue."
     },
     "rectum": {
       "definition": "The rectum is the terminal pelvic segment of the large intestine, extending from the sigmoid colon to the anal canal.",
@@ -462,7 +488,8 @@
         "NCI. Rectal Cancer. https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
-      "clinicalCase": "A patient with rectal bleeding and altered bowel habits undergoes endoscopic assessment and biopsy. Pelvic MRI may be used to define local extent if rectal cancer is diagnosed."
+      "clinicalCase": "A patient with rectal bleeding and altered bowel habits undergoes endoscopic assessment and biopsy. Pelvic MRI may be used to define local extent if rectal cancer is diagnosed.",
+      "lymphatic": "Upper rectal lymph drains with superior rectal vessels to inferior mesenteric nodes; middle and lower rectal regions drain to internal iliac and sacral nodes. Anal canal below the pectinate line drains to superficial inguinal nodes."
     },
     "pituitary": {
       "definition": "The pituitary gland is an endocrine organ in the sella turcica, connected to the hypothalamus by the infundibulum. It has anterior and posterior lobes with distinct embryological origins and functions.",
@@ -478,7 +505,8 @@
         "NIDDK. Acromegaly. https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
-      "clinicalCase": "A patient reports progressive headaches and loss of peripheral vision. Visual field testing and dedicated pituitary MRI assess for a sellar mass compressing the optic chiasm."
+      "clinicalCase": "A patient reports progressive headaches and loss of peripheral vision. Visual field testing and dedicated pituitary MRI assess for a sellar mass compressing the optic chiasm.",
+      "lymphatic": "The gland has no prominent conventional intraparenchymal lymphatic network; sellar and meningeal fluid drainage connects with regional meningeal and deep cervical lymphatic pathways."
     },
     "adrenal": {
       "definition": "The adrenal glands are paired retroperitoneal endocrine organs superior to the kidneys. The cortex and medulla have distinct embryological origins and secretory functions.",
@@ -495,7 +523,8 @@
         "NIDDK. Adrenal Insufficiency & Addison's Disease. https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease",
         "Endocrine Society. Pheochromocytoma and Paraganglioma. https://www.endocrine.org/clinical-practice-guidelines/pheochromocytoma-and-paraganglioma"
       ],
-      "clinicalCase": "A patient has episodic headache, palpitations and sweating with an adrenal mass. Biochemical testing is essential before procedural planning; imaging alone cannot diagnose hormone secretion."
+      "clinicalCase": "A patient has episodic headache, palpitations and sweating with an adrenal mass. Biochemical testing is essential before procedural planning; imaging alone cannot diagnose hormone secretion.",
+      "lymphatic": "Adrenal lymphatics accompany suprarenal vessels to lumbar (para-aortic) nodes; right and left drainage patterns reflect their vascular anatomy."
     },
     "ureter": {
       "definition": "The ureter is a muscular tube that transports urine from the renal pelvis to the urinary bladder by coordinated peristalsis.",
@@ -512,7 +541,8 @@
         "NIDDK. Kidney Stones in Adults. https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
-      "clinicalCase": "A patient has colicky flank pain radiating toward the groin. Imaging assesses for a ureteric calculus and upstream obstruction; the likely level is considered in relation to common anatomical narrowings."
+      "clinicalCase": "A patient has colicky flank pain radiating toward the groin. Imaging assesses for a ureteric calculus and upstream obstruction; the likely level is considered in relation to common anatomical narrowings.",
+      "lymphatic": "Ureteric lymph follows regional vessels: upper ureter to lumbar nodes, middle ureter to common iliac nodes, and lower ureter to internal and external iliac nodes."
     },
     "epididymis": {
       "definition": "The epididymis is a highly coiled duct on the posterior testis where sperm mature, are stored and are transported toward the ductus deferens.",
@@ -529,7 +559,8 @@
         "MedlinePlus. Epididymitis. https://medlineplus.gov/epididymitis.html",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
-      "clinicalCase": "A patient has gradual-onset scrotal pain, tenderness and urinary symptoms. Epididymitis is considered, but torsion must be assessed promptly when the presentation is acute or uncertain."
+      "clinicalCase": "A patient has gradual-onset scrotal pain, tenderness and urinary symptoms. Epididymitis is considered, but torsion must be assessed promptly when the presentation is acute or uncertain.",
+      "lymphatic": "Lymph from the epididymis generally follows testicular lymphatics along gonadal vessels to para-aortic (lumbar) nodes."
     },
     "tibia": {
       "definition": "The tibia is the major weight-bearing bone of the leg, forming the knee joint proximally and the ankle mortise distally.",
@@ -545,7 +576,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Fractures (complex): assessment and management. https://www.nice.org.uk/guidance/ng37"
-      ]
+      ],
+      "lymphatic": "Deep lymphatic vessels from the leg accompany neurovascular bundles to popliteal and then deep inguinal nodes; superficial pathways follow the great and small saphenous territories."
     },
     "fibula": {
       "definition": "The fibula is the slender lateral bone of the leg. It contributes to ankle stability and provides muscle attachments but transmits relatively little body weight.",
@@ -560,7 +592,8 @@
       "clinicalCase": "A patient with a fibular neck fracture develops weakness of ankle dorsiflexion and eversion. The common fibular nerve is examined for injury.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Lymph from the lateral leg and fibular region follows deep and superficial lower-limb lymphatics toward popliteal and inguinal nodes."
     },
     "radius": {
       "definition": "The radius is the lateral forearm bone in anatomical position and rotates around the ulna during pronation and supination.",
@@ -576,7 +609,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Fractures (non-complex): assessment and management. https://www.nice.org.uk/guidance/ng38"
-      ]
+      ],
+      "lymphatic": "Deep lymphatic vessels of the forearm accompany neurovascular bundles toward cubital and axillary nodes; superficial pathways follow upper-limb veins."
     },
     "ulna": {
       "definition": "The ulna is the medial forearm bone in anatomical position and forms the principal hinge articulation with the humerus at the elbow.",
@@ -591,7 +625,8 @@
       "clinicalCase": "A patient with an ulnar shaft fracture is assessed for radial head alignment because a Monteggia injury can be missed if the elbow is not examined.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Deep lymphatic vessels of the forearm accompany neurovascular bundles toward cubital and axillary nodes; superficial pathways follow upper-limb veins."
     },
     "scapula": {
       "definition": "The scapula is a flat triangular bone on the posterolateral thoracic wall that connects the upper limb to the axial skeleton through the clavicle.",
@@ -606,7 +641,8 @@
       "clinicalCase": "A patient has medial scapular winging when pushing against a wall. The long thoracic nerve and serratus anterior function are assessed.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Lymph from the scapular and posterior shoulder region drains mainly to axillary nodes, with connections to posterior cervical and supraclavicular groups."
     },
     "vertebra": {
       "definition": "A typical vertebra consists of a vertebral body and posterior vertebral arch enclosing the vertebral foramen; regional vertebrae have specialised features.",
@@ -622,7 +658,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Spinal injury: assessment and initial management. https://www.nice.org.uk/guidance/ng41"
-      ]
+      ],
+      "lymphatic": "Lymph from vertebral periosteal and paravertebral tissues drains to regional deep nodes, including posterior mediastinal, intercostal, lumbar or pelvic nodes according to spinal level."
     },
     "rib": {
       "definition": "Ribs are curved flat bones forming the thoracic cage with the sternum and thoracic vertebrae. Typical ribs have a head, neck, tubercle, angle and shaft.",
@@ -637,7 +674,8 @@
       "clinicalCase": "A patient with blunt chest trauma has focal rib tenderness and respiratory splinting. Assessment includes oxygenation and evaluation for pneumothorax or haemothorax, not just the fracture itself.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Intercostal lymphatics drain toward intercostal and posterior mediastinal nodes; anterior thoracic-wall pathways may reach parasternal nodes."
     },
     "sternum": {
       "definition": "The sternum is a flat midline bone of the anterior thoracic wall, composed of the manubrium, body and xiphoid process.",
@@ -652,7 +690,8 @@
       "clinicalCase": "Following a high-energy collision, a patient has anterior chest pain. CT evaluates a suspected sternal fracture and associated mediastinal or pulmonary injury.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Sternal and adjacent anterior thoracic-wall lymphatics drain mainly to parasternal nodes, with connections to anterior mediastinal and bronchomediastinal trunks."
     },
     "pelvis": {
       "definition": "The hip bone is formed by the ilium, ischium and pubis, which fuse around the acetabulum to form part of the pelvic ring.",
@@ -668,7 +707,8 @@
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NICE. Fractures (complex): assessment and management. https://www.nice.org.uk/guidance/ng37"
-      ]
+      ],
+      "lymphatic": "Pelvic bone and periosteal lymphatics drain to regional internal and external iliac, obturator and sacral nodes."
     },
     "clavicle": {
       "definition": "The clavicle is an S-shaped long bone that connects the sternum to the scapula and holds the upper limb away from the thorax.",
@@ -683,7 +723,8 @@
       "clinicalCase": "A patient falls onto the shoulder and sustains a displaced midshaft clavicle fracture. Examination includes skin integrity, distal pulses and brachial plexus function.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Lymph from the clavicular and shoulder region drains to apical axillary, infraclavicular and supraclavicular/deep cervical nodal groups."
     },
     "gastrocnemius": {
       "definition": "The gastrocnemius is a superficial two-headed calf muscle crossing both the knee and ankle joints.",
@@ -698,7 +739,8 @@
       "clinicalCase": "A patient develops sudden posterior calf pain while sprinting. Ultrasound or MRI may distinguish medial gastrocnemius injury from other causes of calf pain.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Deep lymphatics of the posterior calf accompany the deep vessels toward popliteal nodes and then deep inguinal nodes."
     },
     "soleus": {
       "definition": "The soleus is a broad deep calf muscle lying beneath gastrocnemius and contributing to the calf muscle pump.",
@@ -713,7 +755,8 @@
       "clinicalCase": "A patient has deep calf pain after prolonged running. Examination with imaging when needed assesses soleus injury and excludes vascular causes.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Deep lymphatics of the posterior calf accompany the deep vessels toward popliteal nodes and then deep inguinal nodes."
     },
     "rectusFemoris": {
       "definition": "Rectus femoris is the central quadriceps muscle crossing both the hip and knee joints.",
@@ -728,7 +771,8 @@
       "clinicalCase": "A young athlete develops anterior thigh pain during a forceful kick. Assessment considers rectus femoris strain or proximal tendon avulsion.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Deep lymphatics of the anterior thigh follow femoral vessels toward deep inguinal nodes; superficial thigh lymph drains to superficial inguinal nodes."
     },
     "sartorius": {
       "definition": "Sartorius is a long superficial strap muscle crossing the hip and knee, running obliquely from the lateral hip to the medial proximal tibia.",
@@ -743,7 +787,8 @@
       "clinicalCase": "A patient has medial proximal tibial pain with activity. Examination considers pes anserine tendinobursitis and distinguishes it from intra-articular knee pathology.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Lymphatics of the anterior and medial thigh drain through superficial and deep inguinal nodes, following regional superficial and deep vessels."
     },
     "deltoid": {
       "definition": "The deltoid is the large shoulder muscle covering the glenohumeral joint, with clavicular, acromial and spinal parts.",
@@ -758,7 +803,8 @@
       "clinicalCase": "After anterior shoulder dislocation, a patient has weak abduction and reduced sensation over the lateral deltoid. Axillary nerve function is assessed.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Lymph from the shoulder and upper arm drains through deltopectoral and axillary nodal pathways, with connections to supraclavicular nodes."
     },
     "bicepsBrachii": {
       "definition": "Biceps brachii is an anterior arm muscle with long and short heads that crosses the shoulder and elbow joints.",
@@ -773,7 +819,8 @@
       "clinicalCase": "A patient feels a pop while lifting a heavy object and develops bruising in the antecubital region with supination weakness. Distal biceps tendon rupture is considered.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Deep lymphatics of the arm accompany brachial vessels toward cubital and axillary nodes; superficial pathways follow the cephalic and basilic venous territories."
     },
     "tricepsBrachii": {
       "definition": "Triceps brachii is the principal extensor of the elbow and has long, lateral and medial heads.",
@@ -788,7 +835,8 @@
       "clinicalCase": "A patient falls onto the elbow and cannot actively extend it against resistance. Examination and imaging assess triceps tendon integrity and olecranon injury.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Deep lymphatics of the posterior arm accompany deep brachial vessels toward axillary nodes; superficial pathways connect with regional upper-limb nodes."
     },
     "pectoralisMajor": {
       "definition": "Pectoralis major is a broad fan-shaped anterior chest muscle with clavicular and sternocostal portions.",
@@ -803,7 +851,8 @@
       "clinicalCase": "A weightlifter experiences a tearing sensation during bench press with chest bruising and loss of anterior axillary contour. Pectoralis major rupture is considered.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Lymph from the anterior chest wall and pectoral region drains mainly to pectoral (anterior) axillary nodes, with parasternal and supraclavicular connections."
     },
     "gluteusMaximus": {
       "definition": "Gluteus maximus is the large superficial buttock muscle and a powerful extensor and external rotator of the hip.",
@@ -818,7 +867,8 @@
       "clinicalCase": "A patient has difficulty rising from a chair and climbing stairs after pelvic surgery. Gluteus maximus strength and inferior gluteal nerve function are assessed.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Deep lymphatics of the gluteal region drain toward internal iliac and superior gluteal nodal pathways; superficial skin drainage may reach superficial inguinal nodes."
     },
     "sternocleidomastoid": {
       "definition": "The sternocleidomastoid is a paired superficial neck muscle with sternal and clavicular heads.",
@@ -833,7 +883,8 @@
       "clinicalCase": "An infant has persistent head tilt with restricted rotation. Assessment considers congenital muscular torticollis and evaluates for other causes.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Lymph from the muscle and adjacent superficial/deep neck tissues drains to deep cervical nodes along the internal jugular chain."
     },
     "tibialisAnterior": {
       "definition": "Tibialis anterior is the principal anterior-compartment muscle producing ankle dorsiflexion and contributing to inversion.",
@@ -848,7 +899,8 @@
       "clinicalCase": "A patient develops foot drop after a fibular neck injury. Tibialis anterior strength and deep fibular nerve function are assessed.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Deep lymphatics of the anterior leg accompany the anterior tibial vessels toward popliteal and deep inguinal nodes."
     },
     "subscapularis": {
       "definition": "Subscapularis is the large rotator cuff muscle covering the anterior surface of the scapula and inserting on the lesser tubercle of the humerus.",
@@ -863,7 +915,8 @@
       "clinicalCase": "A patient has anterior shoulder pain and weakness on belly-press testing. Subscapularis tendon injury is considered.",
       "references": [
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
-      ]
+      ],
+      "lymphatic": "Lymph from the posterior shoulder and scapular region drains mainly to posterior (subscapular) axillary nodes and then central/apical axillary nodes."
     }
   },
   "structureMap": {
