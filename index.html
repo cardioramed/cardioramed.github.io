@@ -3779,8 +3779,8 @@ console.warn('CardioraMed Cloudflare image lookup unavailable:', error && error.
 }
 // AI is a fallback for educational illustrations only, never fabricated diagnostic imagery.
 if (currentUser && typeof currentUser.getIdToken === 'function') {
-var diagnosticPattern = /\\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|ct scan|computed tomography|mri|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide)\\b/i;
-if (!diagnosticPattern.test(rawTerms)) {
+var diagnosticPattern = /\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|ct scan|computed tomography|mri|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide)\b/i;
+if (!diagnosticPattern.test(rawTerms + ' ' + String(q.topic || '') + ' ' + String(q.stem || ''))) {
 try {
 var generationToken = await currentUser.getIdToken();
 var generationResponse = await fetch(WORKER_ENDPOINT, {
@@ -3792,7 +3792,7 @@ if (generationResponse.ok) {
 var generatedPayload = await generationResponse.json(), generatedData = {};
 try { generatedData = JSON.parse(generatedPayload.reply || '{}'); } catch (_) {}
 var generatedUrl = String(generatedData.url || '');
-if (generatedData.generated === true && /^https:\\/\\/cardioramed-ai-api\\.abulawiahmad2\\.workers\\.dev\\/medical-images\\/[0-9a-f-]{36}$/i.test(generatedUrl) && await verifyMedicalImageLoads(generatedUrl)) {
+if (generatedData.generated === true && /^https:\/\/cardioramed-ai-api\.abulawiahmad2\.workers\.dev\/medical-images\/[0-9a-f-]{36}$/i.test(generatedUrl) && await verifyMedicalImageLoads(generatedUrl)) {
 return {title:'AI-generated educational illustration',url:generatedUrl,source:'https://www.cardioramed.com/',sourceName:'CardioraMed AI',license:'Original AI-generated educational illustration',licenseUrl:'',creator:'CardioraMed AI',credit:'AI-generated illustration — not a real clinical image',generated:true};
 }
 } else {
