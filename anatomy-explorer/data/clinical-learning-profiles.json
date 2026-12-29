@@ -385,6 +385,117 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NINDS. Brain Basics: Know Your Brain. https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
       ]
+    },
+    "smallIntestine": {
+      "definition": "The small intestine extends from the pylorus to the ileocaecal junction and includes the duodenum, jejunum and ileum. It is the principal site of digestion and nutrient absorption.",
+      "histology": "The mucosa has circular folds, villi and crypts. Enterocytes with brush-border microvilli absorb nutrients; goblet cells secrete mucus; Paneth cells support innate defence. Peyer patches are prominent in the ileum.",
+      "embryology": "The duodenum is derived from both foregut and midgut; jejunum and ileum derive from midgut. Physiological herniation and rotation establish the adult arrangement.",
+      "bloodSupply": "The proximal duodenum receives branches from the celiac and superior mesenteric systems through pancreaticoduodenal arcades. Jejunum and ileum are supplied by jejunal and ileal branches of the superior mesenteric artery.",
+      "venousDrainage": "Veins accompany the arteries and drain to the superior mesenteric vein and portal venous system.",
+      "nerveSup": "Parasympathetic supply is primarily via the vagus nerve; sympathetic fibres reach the bowel through celiac and superior mesenteric plexuses. Enteric plexuses coordinate motility and secretion.",
+      "functions": "Completes chemical digestion and absorbs carbohydrates, proteins, lipids, vitamins, minerals and water.",
+      "clinical": "Coeliac disease, Crohn disease, obstruction, malabsorption, intussusception and mesenteric ischaemia are important disorders.",
+      "clinicalAnatomy": "The duodenum is mostly retroperitoneal except its proximal first part. The ligament of Treitz marks the duodenojejunal flexure. The ileum terminates at the ileocaecal valve; Meckel diverticulum is a remnant of the vitelline duct.",
+      "radiology": "CT abdomen and pelvis evaluates obstruction, inflammation, perforation and masses. MR enterography is useful for selected small-bowel inflammatory disease; capsule endoscopy evaluates mucosa in selected cases after assessing obstruction risk.",
+      "references": [
+        "NIDDK. Crohn's Disease. https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "appendix": {
+      "definition": "The vermiform appendix is a narrow blind-ended diverticulum arising from the posteromedial caecum near the ileocaecal junction.",
+      "histology": "The wall resembles the colon but contains abundant lymphoid tissue in the lamina propria and submucosa. The mucosa has crypts and no villi.",
+      "embryology": "The appendix develops from the caecal bud of the midgut during intestinal rotation and fixation.",
+      "bloodSupply": "The appendicular artery usually arises from the ileocolic artery, a branch of the superior mesenteric artery, and is functionally an end artery.",
+      "venousDrainage": "The appendicular vein drains to the ileocolic vein and then the superior mesenteric and portal venous systems.",
+      "nerveSup": "Visceral afferents from the appendix initially refer pain to the periumbilical region; later parietal peritoneal irritation localises pain to the right lower quadrant.",
+      "functions": "Contains gut-associated lymphoid tissue and may contribute to immune function and the intestinal microbiome; it is not essential for digestion.",
+      "clinical": "Acute appendicitis is a common surgical emergency. Perforation can cause local abscess or generalised peritonitis.",
+      "clinicalAnatomy": "The base is near the convergence of the three taeniae coli. The tip position is variable (retrocaecal, pelvic and other positions), which can alter clinical presentation.",
+      "radiology": "Graded-compression ultrasound is often used in children and pregnancy; CT is highly accurate in many non-pregnant adults. MRI may be used during pregnancy when ultrasound is inconclusive.",
+      "references": [
+        "NIDDK. Appendicitis. https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "rectum": {
+      "definition": "The rectum is the terminal pelvic segment of the large intestine, extending from the sigmoid colon to the anal canal.",
+      "histology": "The mucosa is lined by simple columnar epithelium with numerous goblet cells and straight crypts. The rectum lacks the taeniae coli and haustra typical of the colon.",
+      "embryology": "The rectum develops from the hindgut. The cloaca is partitioned by the urorectal septum into anorectal and urogenital compartments.",
+      "bloodSupply": "The superior rectal artery is the terminal branch of the inferior mesenteric artery; middle rectal branches may arise from internal iliac arteries and inferior rectal branches from internal pudendal arteries.",
+      "venousDrainage": "The superior rectal vein drains to the portal system via the inferior mesenteric vein; middle and inferior rectal veins drain to systemic internal iliac pathways, forming a portosystemic connection.",
+      "nerveSup": "Sympathetic fibres reach the rectum via hypogastric plexuses; parasympathetic fibres arise from pelvic splanchnic nerves (S2–S4). Visceral sensation differs above and below the pelvic pain line.",
+      "functions": "Temporarily stores faeces and coordinates defecation with the anal canal and pelvic floor.",
+      "clinical": "Rectal cancer, prolapse, inflammatory disease and anorectal disorders are important clinical conditions.",
+      "clinicalAnatomy": "The rectum follows the sacral curve and has lateral and anteroposterior relations that differ by sex. The rectovesical pouch is anterior in males; the rectouterine pouch and posterior vaginal wall are relevant in females.",
+      "radiology": "Pelvic MRI is central to local staging of rectal cancer and assessment of mesorectal fascia. Endorectal ultrasound can stage selected early lesions; CT assesses distant disease.",
+      "references": [
+        "NCI. Rectal Cancer. https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "pituitary": {
+      "definition": "The pituitary gland is an endocrine organ in the sella turcica, connected to the hypothalamus by the infundibulum. It has anterior and posterior lobes with distinct embryological origins and functions.",
+      "histology": "The anterior pituitary contains acidophils, basophils and chromophobes, including hormone-producing somatotrophs, lactotrophs, corticotrophs, thyrotrophs and gonadotrophs. The posterior lobe contains axon terminals and pituicytes.",
+      "embryology": "The anterior pituitary develops from Rathke pouch (oral ectoderm); the posterior pituitary develops from neuroectoderm of the diencephalon.",
+      "bloodSupply": "The superior and inferior hypophyseal arteries, branches of the internal carotid circulation, supply the gland. The hypothalamic-hypophyseal portal system carries releasing hormones to the anterior pituitary.",
+      "nerveSup": "The posterior lobe receives hypothalamic axons from supraoptic and paraventricular nuclei; the anterior lobe is regulated mainly through portal blood.",
+      "functions": "The anterior pituitary secretes trophic hormones regulating thyroid, adrenal, gonadal, growth and lactation functions. The posterior pituitary releases hypothalamic oxytocin and vasopressin.",
+      "clinical": "Pituitary adenomas may cause hormone excess, hypopituitarism or mass effects including visual field defects. Pituitary apoplexy is an acute emergency.",
+      "clinicalAnatomy": "The optic chiasm lies superior to the pituitary; cavernous sinuses lie laterally and contain the internal carotid artery and cranial nerves III, IV, V1, V2 and VI.",
+      "radiology": "Dedicated contrast-enhanced pituitary MRI is the preferred imaging study for most sellar lesions. CT can help assess calcification or bone anatomy when indicated.",
+      "references": [
+        "NIDDK. Acromegaly. https://www.niddk.nih.gov/health-information/endocrine-diseases/acromegaly",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "adrenal": {
+      "definition": "The adrenal glands are paired retroperitoneal endocrine organs superior to the kidneys. The cortex and medulla have distinct embryological origins and secretory functions.",
+      "histology": "The cortex has zona glomerulosa (mineralocorticoids), zona fasciculata (glucocorticoids) and zona reticularis (androgens). The medulla contains chromaffin cells that secrete catecholamines.",
+      "embryology": "The adrenal cortex develops from mesoderm; the medulla develops from neural crest-derived chromaffin cells.",
+      "bloodSupply": "Multiple superior, middle and inferior suprarenal arteries arise from the inferior phrenic, aorta and renal arteries respectively.",
+      "venousDrainage": "Each gland usually has a single central vein: the right drains directly to the IVC; the left usually drains to the left renal vein.",
+      "nerveSup": "Preganglionic sympathetic fibres directly stimulate adrenal medullary chromaffin cells; cortical secretion is primarily regulated hormonally.",
+      "functions": "The cortex regulates salt balance, stress responses and androgen production; the medulla supports acute sympathetic responses through catecholamine release.",
+      "clinical": "Primary adrenal insufficiency, Cushing syndrome, primary aldosteronism and pheochromocytoma are important disorders.",
+      "clinicalAnatomy": "The right adrenal gland is typically pyramidal and adjacent to the IVC and liver; the left is semilunar and related to the aorta, pancreas and spleen.",
+      "radiology": "Adrenal-protocol CT or MRI characterises adrenal masses using size, attenuation, washout or chemical-shift features. Biochemical assessment is essential and imaging alone does not establish hormone function.",
+      "references": [
+        "NIDDK. Adrenal Insufficiency & Addison's Disease. https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease",
+        "Endocrine Society. Pheochromocytoma and Paraganglioma. https://www.endocrine.org/clinical-practice-guidelines/pheochromocytoma-and-paraganglioma"
+      ]
+    },
+    "ureter": {
+      "definition": "The ureter is a muscular tube that transports urine from the renal pelvis to the urinary bladder by coordinated peristalsis.",
+      "histology": "The lumen is lined by urothelium; the wall contains smooth muscle and an outer adventitia. Muscle arrangement changes along its length and supports peristaltic propulsion.",
+      "embryology": "The ureter develops from the ureteric bud, an outgrowth of the mesonephric duct. The bud also forms the renal pelvis, calyces and collecting ducts.",
+      "bloodSupply": "Segmental branches arise from nearby renal, gonadal, aortic, common or internal iliac, and vesical arteries; the supply is longitudinally interconnected but vulnerable during surgery.",
+      "venousDrainage": "Venous drainage follows adjacent arterial territories to renal, gonadal, iliac and vesical veins.",
+      "nerveSup": "Autonomic fibres from renal, aortic and hypogastric plexuses influence ureteric activity; visceral pain afferents commonly accompany sympathetic pathways.",
+      "functions": "Moves urine from the kidney to the bladder through peristaltic contractions and a one-way ureterovesical junction.",
+      "clinical": "Ureteric calculi, obstruction, injury and congenital duplication or ectopia are important clinical conditions.",
+      "clinicalAnatomy": "Three common narrowing sites are the ureteropelvic junction, crossing of the iliac vessels at the pelvic brim and ureterovesical junction. In females, the ureter passes beneath the uterine artery near the cervix.",
+      "radiology": "Non-contrast CT is highly useful for suspected ureteric stones in many adults. Ultrasound assesses hydronephrosis; CT urography and MR urography evaluate selected structural or obstructive problems.",
+      "references": [
+        "NIDDK. Kidney Stones in Adults. https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "epididymis": {
+      "definition": "The epididymis is a highly coiled duct on the posterior testis where sperm mature, are stored and are transported toward the ductus deferens.",
+      "histology": "The duct is lined by pseudostratified columnar epithelium with stereocilia and surrounded by smooth muscle. The epithelium contributes to sperm maturation and luminal fluid modification.",
+      "embryology": "The epididymal duct develops mainly from the mesonephric (Wolffian) duct under androgen influence.",
+      "bloodSupply": "Arterial branches accompany the testicular and deferential vessels; contributions vary along the epididymis.",
+      "venousDrainage": "Venous blood drains through the pampiniform plexus and associated testicular venous pathways.",
+      "nerveSup": "Autonomic fibres accompany the testicular and deferential vessels; sensory pathways contribute to scrotal and referred pain.",
+      "functions": "Supports sperm maturation, concentration, storage and transport.",
+      "clinical": "Epididymitis causes scrotal pain and swelling; torsion of an appendage and testicular torsion are important differentials in acute scrotal pain.",
+      "clinicalAnatomy": "The head lies at the superior pole of the testis, the body runs posterolaterally and the tail continues as the ductus deferens.",
+      "radiology": "Scrotal ultrasound with colour Doppler helps distinguish epididymal inflammation from vascular emergencies, interpreted alongside clinical examination.",
+      "references": [
+        "MedlinePlus. Epididymitis. https://medlineplus.gov/epididymitis.html",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
     }
   },
   "structureMap": {
@@ -490,6 +601,70 @@
     "HRAF0518": "colon",
     "HRAF0519": "colon",
     "HRAF0521": "colon",
-    "HRAF0525": "colon"
+    "HRAF0525": "colon",
+    "FJ2565": "appendix",
+    "FJ2571": "rectum",
+    "FJ2573": "smallIntestine",
+    "FJ2574": "smallIntestine",
+    "FJ2575": "smallIntestine",
+    "FJ2576": "smallIntestine",
+    "FJ2577": "smallIntestine",
+    "FJ2578": "smallIntestine",
+    "FJ2579": "smallIntestine",
+    "FJ2580": "smallIntestine",
+    "FJ2581": "smallIntestine",
+    "FJ2582": "smallIntestine",
+    "FJ2583": "smallIntestine",
+    "FJ2584": "smallIntestine",
+    "FJ2585": "smallIntestine",
+    "FJ2586": "smallIntestine",
+    "FJ2587": "smallIntestine",
+    "FJ2588": "smallIntestine",
+    "FJ2589": "smallIntestine",
+    "FJ2590": "smallIntestine",
+    "FJ2591": "smallIntestine",
+    "FJ2592": "smallIntestine",
+    "FJ2593": "smallIntestine",
+    "FJ2594": "smallIntestine",
+    "FJ2595": "smallIntestine",
+    "FJ2596": "smallIntestine",
+    "FJ2597": "smallIntestine",
+    "FJ2598": "smallIntestine",
+    "FJ2600": "smallIntestine",
+    "FJ2601": "smallIntestine",
+    "FJ2602": "smallIntestine",
+    "FJ2603": "smallIntestine",
+    "FJ2604": "smallIntestine",
+    "FJ2605": "smallIntestine",
+    "FJ2606": "smallIntestine",
+    "FJ2607": "smallIntestine",
+    "FJ2608": "smallIntestine",
+    "FJ2609": "smallIntestine",
+    "FJ2610": "smallIntestine",
+    "FJ2611": "smallIntestine",
+    "FJ2612": "smallIntestine",
+    "FJ2613": "smallIntestine",
+    "FJ2614": "smallIntestine",
+    "FJ2615": "smallIntestine",
+    "FJ2616": "smallIntestine",
+    "FJ2617": "smallIntestine",
+    "FJ2618": "smallIntestine",
+    "FJ2619": "smallIntestine",
+    "FJ2620": "smallIntestine",
+    "FJ2621": "smallIntestine",
+    "FJ2622": "smallIntestine",
+    "FJ2623": "smallIntestine",
+    "FJ2624": "smallIntestine",
+    "FJ2625": "smallIntestine",
+    "FJ2626": "smallIntestine",
+    "FJ2627": "smallIntestine",
+    "FJ2628": "smallIntestine",
+    "FJ1796": "pituitary",
+    "FJ3129": "adrenal",
+    "FJ3130": "adrenal",
+    "FJ3144": "ureter",
+    "FJ3146": "ureter",
+    "FJ3136": "epididymis",
+    "FJ3141": "epididymis"
   }
 }
