@@ -2,7 +2,10 @@
   {
     "id": "disease_atherosclerosis",
     "name": "Atherosclerosis",
-    "aliases": ["atherosclerotic disease", "arterial atherosclerosis"],
+    "aliases": [
+      "atherosclerotic disease",
+      "arterial atherosclerosis"
+    ],
     "category": "cardiovascular_pathology",
     "overview": "Atherosclerosis is a chronic inflammatory disease characterized by progressive buildup of lipid-rich plaques in the walls of arteries. This process narrows the arterial lumen, impairs blood flow, and can lead to acute thrombotic events.",
     "definition": "Atherosclerosis is the pathological process involving accumulation of lipids, inflammatory cells, and fibrous tissue in arterial walls, resulting in progressive stenosis.",
@@ -19,12 +22,21 @@
     "prevention": "Statins, aspirin for primary prevention (selected patients), blood pressure control, diabetes management, weight management, regular exercise, Mediterranean diet.",
     "complications": "Myocardial infarction, sudden cardiac death, heart failure, stroke, peripheral arterial disease, amputation.",
     "pearls": "LDL cholesterol is the primary modifiable risk factor. Plaque rupture, not stenosis severity, causes acute coronary syndromes. Post-MI, dual antiplatelet therapy reduces recurrent events. ACE inhibitors and beta-blockers improve post-MI outcomes.",
-    "references": ["Libby P. Inflammation in Atherosclerosis. Arterioscler Thromb Vasc Biol. 2012", "ESC Guidelines on Cardiovascular Disease Prevention", "ACC/AHA Guidelines on Acute Coronary Syndromes"]
+    "references": [
+      "Libby P. Inflammation in Atherosclerosis. Arterioscler Thromb Vasc Biol. 2012",
+      "ESC Guidelines on Cardiovascular Disease Prevention",
+      "ACC/AHA Guidelines on Acute Coronary Syndromes"
+    ],
+    "prognosis": "The course is variable and depends on plaque burden, affected vascular beds, risk-factor control, and whether plaque disruption or thrombosis occurs. Risk can be reduced through evidence-based lipid, blood-pressure, diabetes, and lifestyle management."
   },
   {
     "id": "disease_cad",
     "name": "Coronary Artery Disease (CAD)",
-    "aliases": ["coronary heart disease", "CHD", "ischemic heart disease"],
+    "aliases": [
+      "coronary heart disease",
+      "CHD",
+      "ischemic heart disease"
+    ],
     "category": "cardiovascular_pathology",
     "overview": "Coronary artery disease is the leading cause of death globally, characterized by stenotic lesions in coronary arteries that reduce myocardial blood flow and oxygen supply. It manifests as stable angina, unstable angina, or acute myocardial infarction.",
     "definition": "Disease of coronary arteries due to atherosclerotic narrowing resulting in inadequate myocardial perfusion.",
@@ -40,12 +52,21 @@
     "management": "Medical: aspirin, beta-blockers, ACE inhibitors, statins, nitrates. Revascularization: PCI with stenting or CABG based on anatomy and clinical scenario. SYNTAX score used to guide PCI vs CABG decision.",
     "complications": "Myocardial infarction, heart failure, cardiogenic shock, sudden cardiac death, arrhythmias.",
     "pearls": "In chronic coronary disease, the choice and potential survival benefit of revascularization depend on coronary anatomy, ventricular function, clinical circumstances and current guidelines.",
-    "references": ["ESC Guidelines on Stable Coronary Artery Disease", "ACC/AHA Guidelines on Chest Pain and Acute Coronary Syndromes", "Framingham Heart Study"]
+    "references": [
+      "ESC Guidelines on Stable Coronary Artery Disease",
+      "ACC/AHA Guidelines on Chest Pain and Acute Coronary Syndromes",
+      "Framingham Heart Study"
+    ],
+    "prevention": "Prevention and risk reduction include smoking cessation, regular physical activity, a heart-healthy dietary pattern, blood-pressure and diabetes management, and lipid-lowering therapy when indicated. Antiplatelet therapy is used according to established cardiovascular disease status and individual bleeding risk, not automatically for every person."
   },
   {
     "id": "disease_mi_lad",
     "name": "Acute Myocardial Infarction - LAD Occlusion (Anterior STEMI)",
-    "aliases": ["anterior myocardial infarction", "anterior STEMI", "LAD MI"],
+    "aliases": [
+      "anterior myocardial infarction",
+      "anterior STEMI",
+      "LAD MI"
+    ],
     "category": "acute_coronary_syndrome",
     "overview": "Anterior myocardial infarction often results from acute occlusion of the LAD coronary artery. Its extent and prognosis depend on the site of occlusion, coronary anatomy and timely treatment.",
     "definition": "Acute transmural myocardial infarction of the anterior left ventricular wall, anterior interventricular septum, and anterolateral regions due to LAD coronary occlusion.",
@@ -60,12 +81,24 @@
     "complications": "Cardiogenic shock (5-15% of STEMI, associated with >50% mortality), acute mitral regurgitation (papillary muscle rupture or dysfunction), ventricular septal defect (VSD), free wall rupture, left ventricular aneurysm, arrhythmias (ventricular fibrillation, bradycardia from AV block), heart failure, pericarditis/Dressler syndrome.",
     "prognosis": "In-hospital mortality 5-10% with modern reperfusion therapy. 30-day mortality approximately 5-8%. Long-term prognosis depends on infarct size, left ventricular function, and presence of complications.",
     "pearls": "Time is muscle - reperfusion within 12 hours improves outcomes, with benefit greatest within 3 hours. Primary PCI superior to fibrinolytics. AV block may occur with proximal LAD occlusion. Right-sided ECG (V4R) can help diagnose concomitant RV infarction (RCA occlusion).",
-    "references": ["ESC Guidelines on Acute Coronary Syndromes", "ACC/AHA Guidelines on Acute Coronary Syndromes", "PRIMARY-PCI Trial"]
+    "references": [
+      "ESC Guidelines on Acute Coronary Syndromes",
+      "ACC/AHA Guidelines on Acute Coronary Syndromes",
+      "PRIMARY-PCI Trial"
+    ],
+    "etiology": "Usually caused by acute thrombotic occlusion after disruption or erosion of an atherosclerotic plaque in the LAD. Less common mechanisms include coronary embolism, spontaneous coronary artery dissection, or severe supply–demand mismatch.",
+    "riskFactors": "Important risk factors include dyslipidaemia, hypertension, diabetes, tobacco exposure, chronic kidney disease, older age, family history of premature atherosclerotic disease, and other established cardiovascular risk factors.",
+    "prevention": "After myocardial infarction, secondary prevention is individualised and commonly includes cardiac rehabilitation, smoking cessation, lifestyle and risk-factor management, and guideline-directed medicines such as lipid-lowering and antithrombotic therapy when appropriate."
   },
   {
     "id": "disease_mi_lcx",
     "name": "Acute Myocardial Infarction - LCX Occlusion (Lateral STEMI)",
-    "aliases": ["lateral myocardial infarction", "lateral STEMI", "LCX MI", "left circumflex MI"],
+    "aliases": [
+      "lateral myocardial infarction",
+      "lateral STEMI",
+      "LCX MI",
+      "left circumflex MI"
+    ],
     "category": "acute_coronary_syndrome",
     "overview": "Lateral myocardial infarction results from acute occlusion of the left circumflex coronary artery. LCX supplies the lateral wall of the left ventricle and left atrium. Lateral STEMI typically results in smaller infarcts than anterior STEMI and generally has better prognosis.",
     "definition": "Acute transmural myocardial infarction of the lateral left ventricular wall and posterolateral regions due to LCX coronary occlusion.",
@@ -79,12 +112,22 @@
     "complications": "Less likely than anterior STEMI due to smaller infarct size. Can include heart failure, arrhythmias, mechanical complications (less common).",
     "prognosis": "Generally better than anterior STEMI. In-hospital mortality approximately 4-6%.",
     "pearls": "Isolated lateral STEMI has better prognosis than anterior or inferior STEMI. Must differentiate from benign early repolarization (which doesn't have reciprocal changes).",
-    "references": ["ESC Guidelines on Acute Coronary Syndromes"]
+    "references": [
+      "ESC Guidelines on Acute Coronary Syndromes"
+    ],
+    "etiology": "Usually results from acute thrombotic occlusion following disruption or erosion of an atherosclerotic plaque in the left circumflex coronary artery. Other mechanisms are possible and require clinical assessment.",
+    "riskFactors": "Risk factors include dyslipidaemia, hypertension, diabetes, tobacco exposure, chronic kidney disease, older age, family history of premature atherosclerotic disease, and other cardiovascular risk factors.",
+    "symptoms": "Possible symptoms include chest pressure or discomfort, dyspnoea, diaphoresis, nausea, or atypical symptoms. ECG changes may be subtle or posterior when the circumflex territory is involved; a normal initial ECG does not exclude acute coronary syndrome.",
+    "prevention": "Secondary prevention after infarction is tailored to the patient and may include cardiac rehabilitation, smoking cessation, risk-factor optimisation, lipid-lowering therapy, and antithrombotic medicines according to current clinical guidance."
   },
   {
     "id": "disease_mi_rca",
     "name": "Acute Myocardial Infarction - RCA Occlusion (Inferior STEMI)",
-    "aliases": ["inferior myocardial infarction", "inferior STEMI", "RCA MI"],
+    "aliases": [
+      "inferior myocardial infarction",
+      "inferior STEMI",
+      "RCA MI"
+    ],
     "category": "acute_coronary_syndrome",
     "overview": "Inferior myocardial infarction results from acute occlusion of the right coronary artery (or left circumflex in left-dominant systems). The inferior wall is supplied by the RCA in most individuals. Inferior STEMI is the second most common type, with specific complications related to right ventricular involvement and AV nodal ischemia.",
     "definition": "Acute transmural myocardial infarction of the inferior left ventricular wall due to RCA coronary occlusion.",
@@ -99,12 +142,24 @@
     "complications": "AV block (up to 10% of inferior STEMIs), bradycardia (may require temporary pacing), right ventricular infarction (can cause cardiogenic shock), mechanical complications (VSD, papillary muscle rupture, though less common than anterior STEMI), arrhythmias.",
     "prognosis": "In-hospital mortality approximately 3-5%. Better than anterior STEMI in uncomplicated cases. Worse if RV involvement or cardiogenic shock.",
     "pearls": "Inferior STEMI with hemodynamic instability suggests RV involvement - check right-sided ECG. RV infarction is preload-dependent; avoid volume depletion and nitrates. AV block typically is transient (compare to anterior STEMI where permanent pacing may be needed). Avoid beta-blockers in bradycardic hypotensive patients.",
-    "references": ["ESC Guidelines on Acute Coronary Syndromes", "RV MI management"]
+    "references": [
+      "ESC Guidelines on Acute Coronary Syndromes",
+      "RV MI management"
+    ],
+    "etiology": "Usually caused by acute thrombotic occlusion after disruption or erosion of an atherosclerotic plaque in the right coronary artery. The affected territory depends partly on coronary dominance.",
+    "riskFactors": "Risk factors include dyslipidaemia, hypertension, diabetes, tobacco exposure, chronic kidney disease, older age, family history of premature atherosclerotic disease, and other cardiovascular risk factors.",
+    "prevention": "Secondary prevention after infarction is individualised and may include cardiac rehabilitation, smoking cessation, control of blood pressure, lipids and diabetes, and guideline-directed antithrombotic and other cardiovascular medicines."
   },
   {
     "id": "disease_heart_failure",
     "name": "Heart Failure",
-    "aliases": ["HF", "congestive heart failure", "CHF", "systolic heart failure", "diastolic heart failure"],
+    "aliases": [
+      "HF",
+      "congestive heart failure",
+      "CHF",
+      "systolic heart failure",
+      "diastolic heart failure"
+    ],
     "category": "cardiovascular_pathology",
     "overview": "Heart failure is a complex clinical syndrome characterized by the inability of the heart to provide adequate cardiac output to meet metabolic demands. It is a leading cause of hospitalization in patients over 65 years old. Can be systolic, diastolic, or combined.",
     "definition": "Clinical syndrome resulting from structural or functional impairment of ventricular filling or ejection of blood.",
@@ -121,6 +176,11 @@
     "complications": "Sudden cardiac death, cardiogenic shock, arrhythmias, worsening renal function, hyponatremia.",
     "prognosis": "Variable depending on etiology, EF, comorbidities. Systolic HF 5-year mortality approximately 50%. Preserved EF has better prognosis.",
     "pearls": "ACE inhibitors/ARBs/ARNIs improve outcomes in systolic HF (mortality reduction 20-30%). Beta-blocers reduce mortality (25-35% reduction). Aldosterone antagonists add additional benefit (30% mortality reduction). EF improvement can occur with optimal medical therapy. Revascularization in HF with CAD may improve symptoms and function.",
-    "references": ["ESC Guidelines on Heart Failure", "ACC/AHA Guidelines on Heart Failure", "PARADIGM-HF Trial (ARNI benefit)"]
+    "references": [
+      "ESC Guidelines on Heart Failure",
+      "ACC/AHA Guidelines on Heart Failure",
+      "PARADIGM-HF Trial (ARNI benefit)"
+    ],
+    "prevention": "Risk reduction includes controlling hypertension and diabetes, treating coronary and valvular disease when indicated, avoiding tobacco, maintaining physical activity, and using evidence-based therapies in people with asymptomatic ventricular dysfunction or established heart failure as clinically appropriate."
   }
 ]
