@@ -3826,7 +3826,7 @@ if (position >= selected.length) return;
 var index = selected[position], item = list[index];
 try {
 var image = await findVerifiedMedicalImage(item);
-if (image && image.url && image.source && image.license && image.licenseUrl) {
+if (image && image.url && image.source && image.license && (image.generated === true || image.licenseUrl)) {
 item.medicalImage = image; item.imageBased = true; successful++;
 } else if (item) { item.medicalImage = null; item.imageBased = false; }
 } catch (error) {
