@@ -7229,6 +7229,15 @@ state.qIdx = 0;
 state.pickedOpt = null;
 state.submitted = {};
 }
+/* Recover orphaned sessions: a generation-start snapshot can sync before its questions arrive.
+   On a fresh page load, do not leave the account trapped in an empty, non-resumable block. */
+if (state.activeBlock && !state.questions.length && !state.qbankGenerating &&
+    !state.activeBlock.completed && !state.activeBlock.ended) {
+state.activeBlock = null;
+state.submitted = {};
+state.pickedOpt = null;
+state.qIdx = 0;
+}
 state.score = typeof saved.score === 'number' ? saved.score : 0;
 state.attempted = typeof saved.attempted === 'number' ? saved.attempted : 0;
 state.qHistory = Array.isArray(saved.qHistory) ? saved.qHistory : [];
