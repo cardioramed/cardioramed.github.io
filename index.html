@@ -3694,20 +3694,31 @@ async function attachMedicalImages(questions, mode, minimumImages) {
 var list = Array.isArray(questions) ? questions : [];
 if (mode === 'text_only' || !list.length) return list;
 var target = mode === 'with_images' ? list.length : Math.min(list.length, Math.max(1, Number(minimumImages) || Math.ceil(list.length / 2)));
-var attempted = 0;
-for (var i = 0; i < list.length && attempted < target; i++) {
-var item = list[i];
-if (mode === 'both' && item.imageBased !== true && item.image_based !== true) continue;
-attempted++;
+var selected = [];
+if (mode === 'with_images') {
+selected = list.map(function (_, index) { return index; });
+} else {
+list.forEach(function (item, index) {
+if (item && (item.imageBased === true || item.image_based === true)) selected.push(index);
+});
+}
+// Some model responses omit imageBased even when asked for image-based cases.
+// Fill the requested image quota from remaining questions instead of silently skipping them.
+for (var j = 0; selected.length < target && j < list.length; j++) {
+if (selected.indexOf(j) === -1) selected.push(j);
+}
+selected = selected.slice(0, target);
+for (var k = 0; k < selected.length; k++) {
+var index = selected[k];
+var item = list[index];
 try {
 var image = await findVerifiedMedicalImage(item);
 if (image) { item.medicalImage = image; item.imageBased = true; }
 } catch (error) {
-console.warn('CardioraMed image retrieval skipped for question ' + (i + 1), error);
+console.warn('CardioraMed image retrieval skipped for question ' + (index + 1), error);
 }
 }
-// Image retrieval is best-effort: never discard valid AI-generated questions
-// just because Wikimedia has no suitable licensed match or is temporarily unavailable.
+// Keep valid questions even if no suitable licensed image is available.
 return list;
 }
 function normalizeOnlineQuestions(payload, diff, reviewStatus) {
@@ -4111,7 +4122,7 @@ if (imageModeOptions) imageModeOptions.classList.toggle('opacity-50', isCardiora
 var imageModeNote = document.getElementById('qbImageModeNote');
 if (imageModeNote) imageModeNote.textContent = isCardiora
 ? 'Cardiora Bank uses fixed offline questions; image mode applies only to Online Bank generation.'
-: 'Images are retrieved from Wikimedia Commons when a relevant image with license information is available. With Images requires an image for every question; Both includes a mix of image-based and text-based questions.';
+: 'Online Bank will attempt to attach relevant, licensed medical images. If no suitable image is found, the question remains available without an image.';
 var style = document.getElementById('qbExamStyle').value;
 var note = document.getElementById('qbBankModeNote');
 var availability = document.getElementById('qbBankAvailability');
