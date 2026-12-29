@@ -3738,34 +3738,44 @@ var findingWords = words.filter(function (word) { return !modalityWords.includes
 if (findingWords.length) variants.push([modality[0]].concat(findingWords).join(' '));
 }
 variants = variants.filter(function (value, index, array) { return value.length >= 4 && array.indexOf(value) === index; }).slice(0, 4);
-var candidates = [];
+var currentUser = window.currentCardioraUser;
+if (currentUser && typeof currentUser.getIdToken === 'function') {
 for (var v = 0; v < variants.length; v++) {
 try {
-var endpoint = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent('filetype:bitmap ' + variants[v]) + '&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1000&format=json&origin=*';
-var response = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
-if (!response.ok) continue;
-var data = await response.json(), pages = data && data.query && data.query.pages ? Object.keys(data.query.pages).map(function (key) { return data.query.pages[key]; }) : [];
-var tokens = variants[v].toLowerCase().split(/\s+/).filter(function (word) { return word.length > 2; });
-pages.forEach(function (page) {
-var info = page.imageinfo && page.imageinfo[0], meta = info && info.extmetadata || {};
-var title = String(page.title || '').replace(/^File:/, '');
-var searchable = (title + ' ' + cleanMedicalImageMeta(meta.ImageDescription && meta.ImageDescription.value)).toLowerCase();
-var score = tokens.reduce(function (sum, token) { return sum + (searchable.indexOf(token) >= 0 ? 1 : 0); }, 0);
-var minimumScore = tokens.length >= 3 ? 2 : 1;
-var mime = String(info && info.mime || '').toLowerCase();
-var license = cleanMedicalImageMeta((meta.LicenseShortName && meta.LicenseShortName.value) || (meta.License && meta.License.value) || '');
-var url = info && (info.thumburl || info.url), licenseUrl = String((meta.LicenseUrl && meta.LicenseUrl.value) || '').trim();
-var creator = cleanMedicalImageMeta((meta.Artist && meta.Artist.value) || (meta.Credit && meta.Credit.value) || '');
-var credit = cleanMedicalImageMeta((meta.Credit && meta.Credit.value) || creator);
-if (url && /^https:\/\//i.test(url) && /^image\//.test(mime) && hasReusableMedicalImageLicense(license, licenseUrl) && score >= minimumScore && /^https:\/\//i.test(info.descriptionurl || '')) {
-candidates.push({ title: title, url: url, source: info.descriptionurl, sourceName: 'Wikimedia Commons', license: license, licenseUrl: licenseUrl, creator: creator, credit: credit, mime: mime, score: score, variant: v, generated: false });
-}
+var idToken = await currentUser.getIdToken();
+var response = await fetch(WORKER_ENDPOINT, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
+body: JSON.stringify({ mode: 'medical_image_search', query: variants[v] })
 });
-} catch (error) { console.warn('CardioraMed Wikimedia lookup unavailable:', error && error.message ? error.message : error); }
+if (!response.ok) {
+var failureText = await response.text().catch(function () { return ''; });
+console.warn('CardioraMed verified image search failed:', response.status, failureText.slice(0, 180));
+continue;
 }
-candidates.sort(function (a, b) { return b.score - a.score || a.variant - b.variant; });
-for (var candidateIndex = 0; candidateIndex < candidates.length; candidateIndex++) {
-if (await verifyMedicalImageLoads(candidates[candidateIndex].url)) return candidates[candidateIndex];
+var result = await response.json(), images = Array.isArray(result && result.images) ? result.images : [];
+for (var i = 0; i < images.length; i++) {
+var item = images[i] || {};
+var candidate = {
+title: item.title || 'Medical image',
+url: item.url,
+source: item.sourceUrl,
+sourceName: item.source || 'Wikimedia Commons',
+license: item.license,
+licenseUrl: item.licenseUrl,
+creator: item.creator || 'Creator not listed',
+credit: item.attribution || item.creator || '',
+mime: 'image/*',
+generated: false
+};
+if (candidate.url && candidate.source && candidate.license && candidate.licenseUrl &&
+hasReusableMedicalImageLicense(candidate.license, candidate.licenseUrl) &&
+await verifyMedicalImageLoads(candidate.url)) return candidate;
+}
+} catch (error) {
+console.warn('CardioraMed Cloudflare image lookup unavailable:', error && error.message ? error.message : error);
+}
+}
 }
 return await searchOpenIMedicalImage(variants);
 }
