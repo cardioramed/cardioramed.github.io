@@ -3787,6 +3787,7 @@ if (image && image.url && image.source && image.license && image.licenseUrl) { i
 else if (item) { item.medicalImage = null; item.imageBased = false; }
 } catch (error) { console.warn('CardioraMed image lookup failed for question ' + (attempted[p] + 1), error); if (item) { item.medicalImage = null; item.imageBased = false; } }
 }
+list.forEach(function (item) { if (item) item.imageBased = Boolean(item.medicalImage && item.medicalImage.url); });
 if (mode === 'with_images') return list.filter(function (item) { return Boolean(item && item.medicalImage && item.medicalImage.url); });
 return list;
 }
