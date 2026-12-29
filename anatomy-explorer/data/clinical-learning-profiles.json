@@ -83,7 +83,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "NIDDK. Cirrhosis. https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis"
       ],
-      "clinicalCase": "A focal lesion is seen in the caudate lobe on ultrasound. Multiphase contrast MRI or CT helps characterise enhancement and its relation to the IVC and hepatic veins."
+      "clinicalCase": "A focal lesion is seen in the caudate lobe on ultrasound. Multiphase contrast MRI or CT helps characterise enhancement and its relation to the IVC and hepatic veins.",
+      "nerveSup": "Autonomic fibres reach the liver through the hepatic plexus, carrying sympathetic fibres from the celiac plexus and parasympathetic fibres from the vagal trunks."
     },
     "gallbladder": {
       "definition": "A pear-shaped reservoir on the visceral surface of the liver that stores and concentrates bile and releases it into the duodenum through the biliary tree.",
@@ -99,7 +100,8 @@
         "NIDDK. Gallstones. https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones",
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
-      "clinicalCase": "A patient with right upper quadrant pain and fever has gallstones and sonographic inflammatory features. Ultrasound is correlated with examination and laboratory findings to assess acute cholecystitis."
+      "clinicalCase": "A patient with right upper quadrant pain and fever has gallstones and sonographic inflammatory features. Ultrasound is correlated with examination and laboratory findings to assess acute cholecystitis.",
+      "nerveSup": "Sympathetic fibres reach the gallbladder through the celiac plexus and parasympathetic fibres through the vagus; visceral afferents contribute to biliary pain pathways."
     },
     "trachea": {
       "definition": "A flexible airway extending from the larynx to the carina, where it divides into the main bronchi.",
@@ -147,7 +149,8 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
         "CDC. Adult Immunization Schedule Notes. https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html"
       ],
-      "clinicalCase": "Following blunt abdominal trauma, a stable patient has left upper quadrant tenderness. Contrast CT is used to assess splenic injury and active bleeding."
+      "clinicalCase": "Following blunt abdominal trauma, a stable patient has left upper quadrant tenderness. Contrast CT is used to assess splenic injury and active bleeding.",
+      "nerveSup": "Sympathetic vasomotor fibres reach the spleen through the splenic plexus; parasympathetic supply is not considered a major functional pathway."
     },
     "skin": {
       "definition": "The skin is the body's largest organ and forms a protective interface with the environment. The mesh represents the external surface and does not show all microscopic layers or appendages.",
