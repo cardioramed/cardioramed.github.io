@@ -29,7 +29,7 @@ class InfoPanel {
       <div class="info-panel-structure">
         <div class="panel-header">
           <h2 class="panel-title">${this._escape(structure.name)}</h2>
-          <button class="btn-close" onclick="infoPanel.close()">✕</button>
+          <button class="btn-close" type="button" aria-label="Close anatomy information" title="Close" onclick="infoPanel.close()">✕</button>
         </div>
 
         <div class="panel-content">
@@ -105,7 +105,7 @@ class InfoPanel {
           <section class="panel-section">
             <h3 class="section-title">References</h3>
             <ul class="reference-list">
-              ${structure.references.map(ref => `<li>${this._escape(ref)}</li>`).join('')}
+              ${structure.references.map(ref => `<li>${this._formatReference(ref)}</li>`).join('')}
             </ul>
           </section>
           ` : ''}
@@ -156,7 +156,7 @@ class InfoPanel {
             ${this.currentStructure ? `<button class="btn-breadcrumb" onclick="infoPanel.displayStructure('${this.currentStructure.id}')">← Back to ${this._escape(this.currentStructure.name)}</button>` : ''}
           </div>
           <h2 class="panel-title">${this._escape(disease.name)}</h2>
-          <button class="btn-close" onclick="infoPanel.close()">✕</button>
+          <button class="btn-close" type="button" aria-label="Close disease information" title="Close" onclick="infoPanel.close()">✕</button>
         </div>
 
         <div class="panel-content">
@@ -274,7 +274,7 @@ class InfoPanel {
           <section class="panel-section">
             <h3 class="section-title">References</h3>
             <ul class="reference-list">
-              ${disease.references.map(ref => `<li>${this._escape(ref)}</li>`).join('')}
+              ${disease.references.map(ref => `<li>${this._formatReference(ref)}</li>`).join('')}
             </ul>
           </section>
           ` : ''}
@@ -320,6 +320,27 @@ class InfoPanel {
     this.viewVersion = (this.viewVersion || 0) + 1;
     this.panel.style.display = 'none';
     this.panel.classList.remove('active');
+  }
+
+  /**
+   * Render reference text with safe, clickable HTTP(S) links.
+   * Reference labels remain escaped; only explicit web URLs become anchors.
+   */
+  _formatReference(reference) {
+    const value = String(reference || '');
+    const urlPattern = /https?:\\/\\/[^\\s<>"']+/g;
+    let html = '';
+    let lastIndex = 0;
+    for (const match of value.matchAll(urlPattern)) {
+      const url = match[0].replace(/[),.;]+$/, '');
+      const end = match.index + url.length;
+      html += this._escape(value.slice(lastIndex, match.index));
+      const safeUrl = this._escape(url);
+      html += `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>`;
+      html += this._escape(value.slice(end, match.index + match[0].length));
+      lastIndex = match.index + match[0].length;
+    }
+    return html + this._escape(value.slice(lastIndex));
   }
 
   /**
