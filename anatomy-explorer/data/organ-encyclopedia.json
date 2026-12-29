@@ -9,7 +9,9 @@
       "aliases": [
         "LV",
         "left ventricular chamber",
-        "left ventricular myocardium"
+        "left ventricular myocardium",
+        "cavity of left ventricle",
+        "left ventricular cavity"
       ],
       "linkedStructureIds": [
         "structure_left_ventricle"
@@ -376,7 +378,8 @@
         "https://www.ncbi.nlm.nih.gov/books/NBK541098/",
         "https://www.ncbi.nlm.nih.gov/books/NBK557534/",
         "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250"
-      ]
+      ],
+      "scopeNote": "The selected mesh may represent the ventricular cavity rather than the full myocardial wall. This encyclopedia describes the left ventricle as an organ-level unit and its associated myocardium; it does not imply that the selected mesh depicts every tissue layer or disease change."
     }
   }
 }
