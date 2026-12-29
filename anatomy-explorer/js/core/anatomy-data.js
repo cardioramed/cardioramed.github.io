@@ -17,7 +17,7 @@ class AnatomyData {
     
     try {
       // Load anatomical structures
-      const structuresResponse = await fetch('./data/structures.json');
+      const structuresResponse = await fetch('./data/structures.json?v=humanx-structures-2');
       if (!structuresResponse.ok) throw new Error(`Anatomy structures: HTTP ${structuresResponse.status}`);
       const structuresData = await structuresResponse.json();
       this._registerStructures(structuresData);

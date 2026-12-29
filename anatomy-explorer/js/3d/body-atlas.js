@@ -28,6 +28,22 @@ class BodyAtlas {
     const response = await fetch(`${this.basePath}/manifest.json`);
     if (!response.ok) throw new Error(`Anatomy manifest: HTTP ${response.status}`);
     this.manifest = await response.json();
+
+    // Optional educational profiles must never prevent the 3D atlas from loading.
+    this.learningProfiles = { profiles: {}, structureMap: {} };
+    try {
+      const profilesResponse = await fetch('./data/clinical-learning-profiles.json?v=1');
+      if (!profilesResponse.ok) throw new Error('HTTP ' + profilesResponse.status);
+      const profiles = await profilesResponse.json();
+      if (profiles && profiles.schemaVersion === 1 && profiles.profiles && profiles.structureMap) {
+        this.learningProfiles = profiles;
+      } else {
+        throw new Error('Unsupported clinical learning profile schema');
+      }
+    } catch (error) {
+      console.warn('Optional HumanX learning profiles unavailable; continuing with base anatomy.', error);
+    }
+
     this.configureReference();
     const surface = await this.loadGroup(this.surfaceSystem);
     surface.updateMatrixWorld(true);
@@ -248,6 +264,16 @@ class BodyAtlas {
       ...(window.atlasReading[part.id] || [])])];
     if (system === 'borrowed') structure.provenance = 'Fitted male-derived bone supplement; not this reference individual.';
     if (system === 'donor_muscle') structure.provenance = 'Fitted leg muscle from another donor; not this reference individual.';
+
+    // Attach only explicitly curated profiles mapped to this exact source mesh ID.
+    const profileKey = this.learningProfiles && this.learningProfiles.structureMap
+      ? this.learningProfiles.structureMap[part.id] : null;
+    const learningProfile = profileKey && this.learningProfiles.profiles
+      ? this.learningProfiles.profiles[profileKey] : null;
+    if (learningProfile) {
+      Object.assign(structure, learningProfile, { learningProfile: true });
+    }
+
     window.anatomyData.structures.set(part.id, structure);
   }
 

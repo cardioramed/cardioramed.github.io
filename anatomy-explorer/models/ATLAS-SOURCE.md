@@ -79,3 +79,23 @@ CDC. The cornea's anatomy text cites an anatomical review and NCBI Bookshelf.
 The asthma and chronic kidney disease profiles additionally cite WHO, NHLBI,
 CDC, and KDIGO sources as listed in their profiles.
 These entries are not a substitute for clinical review or current local guidance.
+
+## Curated clinical learning profiles
+
+The optional `data/clinical-learning-profiles.json` file adds curated, structure-specific
+learning material to selected source mesh IDs. It currently maps 268 male and female
+reference meshes to 54 organ or structure profiles. Profiles may include histology,
+embryology, arterial and venous supply, innervation, lymphatic drainage, clinical anatomy, imaging
+approaches, clinical significance, short educational cases and references.
+
+The information panel renders the added sections only when a curated profile is
+available. The 3D model and base anatomy remain usable if the optional profile file
+cannot be loaded. Unmapped meshes remain selectable and retain their existing
+source-based information; no generic clinical facts are automatically assigned to
+unmapped structures. Some profiles describe an organ or region broader than the
+selected mesh, and the text identifies that limitation where relevant.
+
+Radiology entries describe common modalities and their educational uses; they are
+not patient images, image interpretation, or diagnostic output. These educational
+summaries are not independently peer-reviewed clinical guidance. Verify clinical
+decisions against current specialist references and local protocols.
