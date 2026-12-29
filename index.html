@@ -3724,20 +3724,25 @@ if (probe.complete && probe.naturalWidth > 0) finish(true);
 });
 }
 async function findVerifiedMedicalImage(question) {
-var q = question || {}, rawTerms = String(q.imageQuery || q.image_query || '').trim();
-if (!rawTerms) rawTerms = String(q.topic || q.specialty || '') + ' ' + String(q.stem || '').slice(0, 180);
-rawTerms = rawTerms.replace(/[\r\n]+/g, ' ').replace(/[^\w\s-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
-if (rawTerms.length < 4) return null;
-var variants = [rawTerms], words = rawTerms.split(/\s+/).filter(function (word) { return word.length > 2; });
-if (words.length > 4) variants.push(words.slice(0, 6).join(' '));
-if (words.length > 3) variants.push(words.slice(0, 4).join(' '));
-var modality = /\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|computed tomography|mri|magnetic resonance|ultrasound|histopathology|microscopy|clinical photograph|dermoscopy)\b/i.exec(rawTerms);
-if (modality) {
-var modalityWords = words.filter(function (word) { return /^(ecg|ekg|electrocardiogram|xray|radiograph|ct|computed|tomography|mri|magnetic|resonance|ultrasound|histopathology|microscopy|clinical|photograph|dermoscopy)$/i.test(word); });
-var findingWords = words.filter(function (word) { return !modalityWords.includes(word); }).slice(0, 5);
-if (findingWords.length) variants.push([modality[0]].concat(findingWords).join(' '));
-}
-variants = variants.filter(function (value, index, array) { return value.length >= 4 && array.indexOf(value) === index; }).slice(0, 2);
+var q = question || {};
+var explicitQuery = String(q.imageQuery || q.image_query || '').trim();
+var topic = String(q.topic || '').trim();
+var specialty = String(q.specialty || '').trim();
+var stem = String(q.stem || '').replace(/[\\r\\n]+/g, ' ').replace(/\\s+/g, ' ').trim();
+var stopWords = /^(the|and|with|from|that|this|which|what|when|where|while|after|before|patient|presents|presented|history|years?|year|old|male|female|man|woman|child|patient|shows|shown|most|likely|diagnosis|treatment|management|next|best|step|initial|following|because|there|their|his|her|has|have|had|for|are|was|were|into|over|under|than|then|upon|without|including|normal|abnormal|examination|reveals|demonstrates|laboratory|findings|question)$/i;
+var stemTerms = stem.toLowerCase().match(/[a-z][a-z0-9-]{2,}/g) || [];
+stemTerms = stemTerms.filter(function (word, index) { return !stopWords.test(word) && stemTerms.indexOf(word) === index && !/^\\d+$/.test(word); }).slice(0, 7);
+var modalityMatch = /\\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|computed tomography|mri|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology|microscopy|clinical photograph|dermoscopy|fundoscopy|angiogram|mammogram)\\b/i.exec(stem);
+var topicIsGeneric = /^(clinical medicine|online case|general medicine|all specialties|all 14 specialties|medicine)$/i.test(topic);
+var specialtyIsGeneric = /^(clinical medicine|general|all specialties|all 14 specialties)$/i.test(specialty);
+var variants = [];
+if (explicitQuery) variants.push(explicitQuery);
+if (topic && !topicIsGeneric) variants.push(topic + (modalityMatch ? ' ' + modalityMatch[0] : ''));
+if (stemTerms.length) variants.push(stemTerms.slice(0, 5).join(' '));
+if (modalityMatch && stemTerms.length) variants.push(modalityMatch[0] + ' ' + stemTerms.slice(0, 4).join(' '));
+if (!variants.length && specialty && !specialtyIsGeneric) variants.push(specialty);
+variants = variants.map(function (value) { return value.replace(/[\\r\\n]+/g, ' ').replace(/[^\\w\\s-]/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 100); })
+.filter(function (value, index, array) { return value.length >= 4 && array.indexOf(value) === index; }).slice(0, 4);
 var currentUser = window.currentCardioraUser;
 if (currentUser && typeof currentUser.getIdToken === 'function') {
 for (var v = 0; v < variants.length; v++) {
