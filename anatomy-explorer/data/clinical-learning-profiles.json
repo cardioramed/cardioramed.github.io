@@ -339,6 +339,52 @@
         "NCI. Testicular Cancer. https://www.cancer.gov/types/testicular",
         "MedlinePlus. Testicular Disorders. https://medlineplus.gov/testiculardisorders.html"
       ]
+    },
+    "colon": {
+      "definition": "The colon is the large-intestinal segment extending from the caecum to the rectum. It absorbs water and electrolytes and compacts intestinal contents into stool.",
+      "histology": "The mucosa has simple columnar epithelium with abundant goblet cells and straight crypts of Lieberkühn. Unlike the small intestine, it has no villi. The muscularis externa forms three longitudinal taeniae coli in most of the colon.",
+      "embryology": "The proximal colon derives from midgut endoderm and the distal colon from hindgut endoderm. Their arterial territories meet near the splenic flexure.",
+      "bloodSupply": "The superior mesenteric artery supplies the midgut-derived proximal colon; the inferior mesenteric artery supplies the distal colon. The marginal artery provides an important collateral channel, with variable anatomy.",
+      "venousDrainage": "Venous drainage generally follows the arteries to the superior and inferior mesenteric veins and then the portal venous system.",
+      "nerveSup": "Parasympathetic supply is via the vagus nerve to the proximal colon and pelvic splanchnic nerves (S2–S4) to the distal colon; sympathetic fibres follow mesenteric plexuses.",
+      "functions": "Absorbs water and electrolytes, supports microbial fermentation and stores/propels faecal material.",
+      "clinical": "Diverticular disease, inflammatory bowel disease, colorectal cancer, ischaemic colitis and volvulus are important clinical conditions.",
+      "clinicalAnatomy": "The splenic flexure is a watershed region between superior and inferior mesenteric arterial territories. The transverse and sigmoid mesocolon make selected segments mobile; ascending and descending colon are usually secondarily retroperitoneal.",
+      "radiology": "CT abdomen and pelvis evaluates obstruction, inflammation, diverticulitis and masses. CT colonography and colonoscopy are used in selected colorectal cancer screening and diagnostic pathways; colonoscopy permits biopsy.",
+      "references": [
+        "NIDDK. Diverticular Disease. https://www.niddk.nih.gov/health-information/digestive-diseases/diverticulosis-diverticulitis",
+        "NCI. Colorectal Cancer. https://www.cancer.gov/types/colorectal"
+      ]
+    },
+    "cerebellum": {
+      "definition": "The cerebellum is a hindbrain structure that coordinates movement, balance, posture and motor learning. The selected mesh may represent only part of a hemisphere or cerebellar region.",
+      "histology": "The cerebellar cortex has three layers: molecular layer, Purkinje cell layer and granular layer. Purkinje cells are the principal output neurons of the cortex; deep cerebellar nuclei relay output to other motor systems.",
+      "embryology": "The cerebellum develops mainly from the alar plates of the metencephalon, with rhombic-lip progenitors contributing to major neuronal populations.",
+      "bloodSupply": "The superior cerebellar artery, anterior inferior cerebellar artery and posterior inferior cerebellar artery supply cerebellar territories; distributions overlap and vary.",
+      "nerveSup": "Cerebellar inputs and outputs travel through the superior, middle and inferior cerebellar peduncles. The cerebellum does not directly initiate lower motor neuron activity.",
+      "functions": "Compares intended and actual movement, refines timing and coordination, supports equilibrium and contributes to motor learning.",
+      "clinical": "Cerebellar lesions can cause ipsilateral limb ataxia, dysmetria, intention tremor, nystagmus and gait instability. Acute posterior circulation stroke is an important emergency differential.",
+      "clinicalAnatomy": "The cerebellum lies in the posterior cranial fossa, inferior to the tentorium and posterior to the brainstem. The fourth ventricle lies anterior to it.",
+      "radiology": "MRI is preferred for detailed assessment of posterior fossa structures and many cerebellar lesions. Non-contrast CT is commonly used initially in acute stroke assessment but can be insensitive to early posterior fossa ischaemia.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NINDS. Cerebellar Disorders. https://www.ninds.nih.gov/health-information/disorders"
+      ]
+    },
+    "midbrain": {
+      "definition": "The midbrain is the rostral part of the brainstem, connecting the pons and diencephalon and containing important motor, sensory and arousal pathways.",
+      "histology": "The tectum contains the superior and inferior colliculi; the tegmentum contains nuclei and ascending pathways; the cerebral peduncles contain descending corticospinal, corticobulbar and corticopontine fibres. The substantia nigra and red nucleus are key nuclei.",
+      "embryology": "The midbrain develops from the mesencephalon, one of the three primary brain vesicles. Its central canal region becomes the cerebral aqueduct.",
+      "bloodSupply": "Branches of the posterior cerebral, superior cerebellar and basilar arterial systems supply the midbrain, with variable perforator territories.",
+      "nerveSup": "Cranial nerve III nuclei and the Edinger–Westphal nucleus are in the midbrain at the level of the superior colliculus; the trochlear nucleus is at the inferior colliculus level.",
+      "functions": "Contributes to eye movements, visual and auditory reflexes, motor control, alertness and passage of ascending and descending tracts.",
+      "clinical": "Midbrain lesions may cause ocular motor palsies, pupillary abnormalities, contralateral weakness or sensory deficits, tremor and altered consciousness depending on the structures involved.",
+      "clinicalAnatomy": "The cerebral aqueduct traverses the midbrain and connects the third and fourth ventricles. The oculomotor nerve emerges ventrally from the interpeduncular fossa; the trochlear nerve emerges dorsally.",
+      "radiology": "MRI with diffusion-weighted and susceptibility-sensitive sequences helps assess acute infarction, haemorrhage and intrinsic midbrain lesions. CT may be used initially in acute neurological presentations.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NINDS. Brain Basics: Know Your Brain. https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
+      ]
     }
   },
   "structureMap": {
@@ -432,6 +478,18 @@
     "HRAF0378": "spinalCord",
     "HRAF0379": "spinalCord",
     "HRAF0380": "spinalCord",
-    "HRAF0381": "spinalCord"
+    "HRAF0381": "spinalCord",
+    "FJ1770": "midbrain",
+    "FJ1817": "midbrain",
+    "FJ1781": "cerebellum",
+    "FJ1830": "cerebellum",
+    "FJ2566": "colon",
+    "FJ2567": "colon",
+    "FJ2572": "colon",
+    "HRAF0517": "colon",
+    "HRAF0518": "colon",
+    "HRAF0519": "colon",
+    "HRAF0521": "colon",
+    "HRAF0525": "colon"
   }
 }
