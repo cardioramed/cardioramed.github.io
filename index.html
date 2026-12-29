@@ -4329,9 +4329,9 @@ if (requestedTopics.length) prompt += ' MANDATORY TOPIC LOCK: Every question mus
 queryOnlineMedicalAI({ mode: 'qbank', questionCount: n, imageMode: selectedImageMode, prompt: prompt, message: prompt, lang: state.lang }).then(async function (reply) {
 state.qbankGenerating = false;
 var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
-if (selectedImageMode !== 'text_only') online = await attachMedicalImages(online, selectedImageMode, selectedImageMode === 'both' ? Math.ceil(n / 2) : n);
 if (specVal && specVal !== 'All') online = online.map(function (q) { q.specialty = specVal; return q; });
-var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); });
+var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); }).slice(0, n);
+if (selectedImageMode !== 'text_only') relevant = await attachMedicalImages(relevant, selectedImageMode, selectedImageMode === 'both' ? Math.ceil(n / 2) : n);
 if (selectedImageMode === 'with_images' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < n) throw new Error('Image requirement not met: a reusable image could not be verified for every question from Wikimedia Commons or NLM Open-i. No text-only questions were loaded. Please retry or reduce the question count.');
 if (selectedImageMode === 'both' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(n / 2)) throw new Error('Image requirement not met: the required image-based questions could not be verified from Wikimedia Commons or NLM Open-i. No incomplete image session was loaded. Please retry.');
 if (relevant.length > 0) {
