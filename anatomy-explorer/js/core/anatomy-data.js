@@ -38,7 +38,7 @@ class AnatomyData {
       // Optional organ-level encyclopedia: failures must not block the anatomy atlas.
       this.organEncyclopedia = { schemaVersion: 1, profiles: {} };
       try {
-        const encyclopediaResponse = await fetch('./data/organ-encyclopedia.json?v=1');
+        const encyclopediaResponse = await fetch('./data/organ-encyclopedia.json?v=2');
         if (!encyclopediaResponse.ok) throw new Error('HTTP ' + encyclopediaResponse.status);
         const encyclopedia = await encyclopediaResponse.json();
         if (encyclopedia && encyclopedia.schemaVersion === 1 && encyclopedia.profiles) {
