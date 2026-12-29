@@ -3646,14 +3646,14 @@ async function findVerifiedMedicalImage(question) {
 var q = question || {};
 var rawTerms = String(q.imageQuery || q.image_query || '').trim();
 if (!rawTerms) rawTerms = String(q.topic || q.specialty || '') + ' ' + String(q.stem || '').slice(0, 180);
-rawTerms = rawTerms.replace(/[\\r\\n]+/g, ' ').replace(/[^\\w\\s-]/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 140);
+rawTerms = rawTerms.replace(/[\r\n]+/g, ' ').replace(/[^\w\s-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
 if (rawTerms.length < 4) return null;
 // Try several focused variants: exact AI query first, then modality/anatomy/finding terms.
 var variants = [rawTerms];
-var words = rawTerms.split(/\\s+/).filter(function (word) { return word.length > 2; });
+var words = rawTerms.split(/\s+/).filter(function (word) { return word.length > 2; });
 if (words.length > 4) variants.push(words.slice(0, 6).join(' '));
 if (words.length > 3) variants.push(words.slice(0, 4).join(' '));
-var modality = /\\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|computed tomography|mri|magnetic resonance|ultrasound|histopathology|microscopy|clinical photograph|dermoscopy)\\b/i.exec(rawTerms);
+var modality = /\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|computed tomography|mri|magnetic resonance|ultrasound|histopathology|microscopy|clinical photograph|dermoscopy)\b/i.exec(rawTerms);
 if (modality) {
 var modalityWords = words.filter(function (word) { return /^(ecg|ekg|electrocardiogram|xray|radiograph|ct|computed|tomography|mri|magnetic|resonance|ultrasound|histopathology|microscopy|clinical|photograph|dermoscopy)$/i.test(word); });
 var findingWords = words.filter(function (word) { return !modalityWords.includes(word); }).slice(0, 5);
@@ -3668,7 +3668,7 @@ var response = await fetch(endpoint, { headers: { 'Accept': 'application/json' }
 if (!response.ok) continue;
 var data = await response.json();
 var pages = data && data.query && data.query.pages ? Object.keys(data.query.pages).map(function (key) { return data.query.pages[key]; }) : [];
-var tokens = terms.toLowerCase().split(/\\s+/).filter(function (word) { return word.length > 2; });
+var tokens = terms.toLowerCase().split(/\s+/).filter(function (word) { return word.length > 2; });
 pages.forEach(function (page) {
 var info = page.imageinfo && page.imageinfo[0];
 var meta = info && info.extmetadata || {};
@@ -3678,7 +3678,7 @@ var score = tokens.reduce(function (sum, token) { return sum + (lower.indexOf(to
 var mime = String(info && info.mime || '').toLowerCase();
 var license = String((meta.LicenseShortName && meta.LicenseShortName.value) || (meta.License && meta.License.value) || '').replace(/<[^>]*>/g, '').trim();
 var url = info && (info.thumburl || info.url);
-if (url && /^https?:\\/\\//i.test(url) && /^image\\//.test(mime) && license) {
+if (url && /^https?:\/\//i.test(url) && /^image\//.test(mime) && license) {
 var candidate = { title: title, url: url, pageUrl: info.descriptionurl, license: license, score: score, mime: mime, variant: v };
 if (!allCandidates.some(function (existing) { return existing.url === candidate.url; })) allCandidates.push(candidate);
 }
