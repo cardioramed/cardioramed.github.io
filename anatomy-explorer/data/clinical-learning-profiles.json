@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "description": "Curated, optional learning profiles for selected source meshes. Unmapped meshes remain available with their source names; no generic clinical facts are inferred.",
+  "profiles": {
+    "aorta": {
+      "definition": "The aorta is the main elastic artery carrying oxygenated blood from the left ventricle to the systemic circulation. This profile applies to the selected aortic segment, not every branch.",
+      "histology": "An elastic artery with a thick tunica media containing multiple elastic lamellae and smooth-muscle cells. The intima is lined by endothelium; the adventitia contains connective tissue, nerves and vasa vasorum in larger segments.",
+      "embryology": "The ascending aorta and arch are formed through remodeling of the aortic sac, pharyngeal arch arteries and aortic roots; the descending aorta derives predominantly from the dorsal aorta. Abnormal remodeling can produce arch variants and vascular rings.",
+      "bloodSupply": "The aortic wall is supplied by vasa vasorum, particularly in the thoracic and abdominal aorta; the proximal aorta also gives rise to the coronary arteries.",
+      "nerveSup": "Autonomic vasomotor fibers reach the aortic wall; aortic arch baroreceptors and aortic body chemoreceptors send afferent signals mainly through the vagus nerve.",
+      "clinical": "Aneurysm, dissection and atherosclerotic disease are important aortic conditions. Acute aortic syndrome may present with abrupt severe chest or back pain and requires emergency assessment.",
+      "clinicalAnatomy": "The aortic root is adjacent to the aortic valve and coronary ostia. The arch gives rise to the brachiocephalic trunk, left common carotid and left subclavian arteries. The descending thoracic aorta lies left of the vertebral bodies; the abdominal aorta bifurcates near L4.",
+      "radiology": "CT angiography is commonly used to assess aortic calibre, aneurysm extent, dissection flap and branch-vessel involvement. MRI/MR angiography can assess the aorta without ionising radiation in selected settings; echocardiography evaluates the root and proximal ascending aorta.",
+      "lymphatic": "Lymphatic vessels in the aortic wall and surrounding tissues drain to regional mediastinal or para-aortic nodes; the aorta itself is not a lymphatic conduit.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NCBI Bookshelf. Aortic Dissection. https://www.ncbi.nlm.nih.gov/books/NBK441963/"
+      ]
+    },
+    "pancreas": {
+      "definition": "A retroperitoneal gland with exocrine acinar tissue and endocrine islets. The head lies within the duodenal curve; the body crosses the posterior abdominal wall and the tail approaches the splenic hilum.",
+      "histology": "Exocrine serous acini produce digestive enzymes and drain into a branching duct system. Pale-staining islets of Langerhans contain endocrine cells, including insulin-producing beta cells and glucagon-producing alpha cells.",
+      "embryology": "The pancreas develops from dorsal and ventral foregut endodermal buds. Rotation of the duodenum brings the buds together; their ducts and parenchyma fuse. Abnormal fusion can cause pancreas divisum or an annular pancreas.",
+      "bloodSupply": "The head is supplied by superior and inferior pancreaticoduodenal arcades; the body and tail receive branches mainly from the splenic artery.",
+      "venousDrainage": "Pancreatic veins drain predominantly to the splenic and superior mesenteric veins and then to the portal venous system.",
+      "nerveSup": "Autonomic innervation is via the celiac and superior mesenteric plexuses; parasympathetic vagal input influences secretion.",
+      "functions": "Exocrine secretion delivers enzymes and bicarbonate to the duodenum. Endocrine hormones regulate glucose and nutrient metabolism.",
+      "clinical": "Pancreatitis, pancreatic adenocarcinoma, cystic lesions and diabetes mellitus are clinically important. The uncinate process and pancreatic head are closely related to major mesenteric vessels and the bile duct.",
+      "clinicalAnatomy": "The common bile duct may pass behind or through the pancreatic head before entering the duodenum. The splenic vein runs posterior to the gland; the superior mesenteric vessels relate to the neck and uncinate process.",
+      "radiology": "Contrast-enhanced pancreatic-protocol CT is commonly used to assess acute complications and suspected pancreatic masses. MRI/MRCP helps evaluate cystic lesions and pancreatic or biliary ducts; ultrasound is often used initially for gallstones.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NIDDK. Pancreatitis. https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis"
+      ]
+    },
+    "esophagus": {
+      "definition": "A muscular conduit extending from the pharynx to the stomach. It passes through the neck and thorax and enters the abdomen through the oesophageal hiatus.",
+      "histology": "The mucosa is lined by non-keratinised stratified squamous epithelium. Submucosal glands provide lubrication. The muscularis externa transitions from skeletal muscle superiorly to smooth muscle inferiorly.",
+      "embryology": "The oesophagus develops from the foregut. The tracheoesophageal septum separates the respiratory diverticulum from the foregut; abnormal partitioning can cause tracheoesophageal fistula or oesophageal atresia.",
+      "bloodSupply": "Cervical branches arise mainly from the inferior thyroid arteries; thoracic branches arise from the thoracic aorta; abdominal branches arise from the left gastric and inferior phrenic arteries.",
+      "venousDrainage": "Venous drainage is regionally divided: inferior thyroid veins, azygos-system veins and the left gastric vein. The lower oesophagus is a portosystemic anastomotic site.",
+      "nerveSup": "Vagal parasympathetic fibres and sympathetic fibres form the oesophageal plexus; enteric plexuses coordinate peristalsis.",
+      "functions": "Peristaltic contractions and sphincter coordination transport swallowed material to the stomach while limiting reflux and aspiration.",
+      "clinical": "Gastro-oesophageal reflux, oesophagitis, varices, achalasia and malignancy are important disorders. Dilated lower oesophageal veins may bleed severely in portal hypertension.",
+      "clinicalAnatomy": "Physiological narrowings occur near the upper sphincter, where crossed by the aortic arch and left main bronchus, and at the diaphragm. The left atrium lies anterior to the thoracic oesophagus.",
+      "radiology": "Barium swallow evaluates luminal contour, strictures, diverticula and motility. CT assesses wall thickening and adjacent spread; endoscopy with biopsy is required for tissue diagnosis of suspected malignancy.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NIDDK. Acid Reflux (GER & GERD) in Adults. https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults"
+      ]
+    },
+    "stomach": {
+      "definition": "An expandable foregut organ between the oesophagus and duodenum. Its regions include the cardia, fundus, body, antrum and pylorus.",
+      "histology": "The mucosa contains gastric pits and glands. Parietal cells secrete hydrochloric acid and intrinsic factor; chief cells secrete pepsinogen; mucous cells protect the lining. Rugae allow expansion.",
+      "embryology": "The stomach develops as a foregut dilation and rotates around its longitudinal and anteroposterior axes. Rotation helps establish the greater and lesser curvatures and the positions of the vagal trunks.",
+      "bloodSupply": "The lesser curvature is supplied by left and right gastric arteries; the greater curvature by left and right gastro-omental arteries; fundal branches arise from short gastric arteries.",
+      "venousDrainage": "Veins generally parallel the arteries and drain into the portal venous system, including the splenic and superior mesenteric venous pathways.",
+      "nerveSup": "Anterior and posterior vagal trunks provide parasympathetic input; sympathetic fibres reach the stomach through the celiac plexus.",
+      "functions": "Stores food, mixes it with gastric secretions and regulates delivery of chyme to the duodenum. Acid and enzymes begin protein digestion.",
+      "clinical": "Peptic ulcer disease, gastritis, gastric outlet obstruction and gastric carcinoma are key clinical conditions.",
+      "clinicalAnatomy": "The stomach lies mainly in the epigastrium and left upper quadrant. The lesser sac is posterior to it; the pancreas lies posterior to the stomach. The pylorus is near the transpyloric plane, with positional variation.",
+      "radiology": "Upper GI contrast studies can demonstrate gastric contour and outlet narrowing. CT evaluates wall thickening, masses and complications; endoscopy with biopsy is used for mucosal assessment and tissue diagnosis.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NIDDK. Peptic Ulcers (Stomach Ulcers). https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers"
+      ]
+    },
+    "liver": {
+      "definition": "The liver is the largest internal gland and a major metabolic organ. The selected mesh is the caudate lobe, which has distinct posterior relations and venous drainage.",
+      "histology": "Hepatocytes are arranged in plates around sinusoids. Portal triads contain branches of the portal vein and hepatic artery plus a bile ductule. Blood flows toward central veins while bile flows in the opposite direction through canaliculi.",
+      "embryology": "The liver develops from the hepatic diverticulum, an endodermal outgrowth of the distal foregut that grows into septum transversum mesenchyme. Hepatocytes and biliary epithelium arise from endoderm; connective tissue and vessels have mesenchymal contributions.",
+      "bloodSupply": "Dual inflow comes from the hepatic artery proper and portal vein. The portal vein carries nutrient-rich blood from the gastrointestinal tract; the hepatic artery supplies oxygenated blood.",
+      "venousDrainage": "Hepatic veins drain directly into the inferior vena cava. The caudate lobe may have small direct veins to the IVC.",
+      "functions": "Metabolism, bile production, synthesis of plasma proteins, storage, detoxification and immune clearance are major functions.",
+      "clinical": "Cirrhosis, hepatitis, portal hypertension, hepatic tumours and venous outflow obstruction are important clinical conditions.",
+      "clinicalAnatomy": "The caudate lobe lies posteriorly between the IVC and ligamentum venosum. Its relatively independent venous drainage is relevant in hepatic outflow obstruction and surgical planning.",
+      "radiology": "Ultrasound is commonly used for initial liver assessment. Multiphase contrast CT or MRI characterises focal lesions and vascular anatomy; Doppler ultrasound evaluates portal and hepatic venous flow.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NIDDK. Cirrhosis. https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis"
+      ]
+    },
+    "gallbladder": {
+      "definition": "A pear-shaped reservoir on the visceral surface of the liver that stores and concentrates bile and releases it into the duodenum through the biliary tree.",
+      "histology": "The mucosa has simple columnar epithelium with absorptive microvilli and folds. The wall has an irregular smooth-muscle layer and lacks a distinct submucosa and muscularis mucosae.",
+      "embryology": "The gallbladder and cystic duct arise from the caudal part of the hepatic diverticulum, an endodermal foregut derivative.",
+      "bloodSupply": "The cystic artery usually arises from the right hepatic artery, with anatomical variation that matters during surgery.",
+      "venousDrainage": "Small cystic veins drain to the portal vein or directly into the liver; some blood drains through veins in the gallbladder bed.",
+      "functions": "Stores and concentrates bile between meals; cholecystokinin promotes gallbladder contraction after food, especially fat, enters the duodenum.",
+      "clinical": "Gallstones can cause biliary colic, cholecystitis, choledocholithiasis or pancreatitis. Persistent right upper quadrant pain with fever or jaundice needs prompt assessment.",
+      "clinicalAnatomy": "The fundus, body and neck are described anatomically. The cystic duct joins the common hepatic duct to form the common bile duct. Calot's hepatocystic triangle is important during cholecystectomy.",
+      "radiology": "Right upper quadrant ultrasound is usually the first-line study for suspected gallstones and acute cholecystitis. HIDA scanning can help when ultrasound is equivocal; MRCP evaluates suspected common bile duct stones.",
+      "references": [
+        "NIDDK. Gallstones. https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "trachea": {
+      "definition": "A flexible airway extending from the larynx to the carina, where it divides into the main bronchi.",
+      "histology": "Pseudostratified ciliated columnar epithelium with goblet cells lines the airway. C-shaped hyaline cartilage rings maintain patency; the posterior trachealis smooth muscle bridges the open ends.",
+      "embryology": "The trachea develops from the ventral foregut respiratory diverticulum. Separation from the oesophagus depends on coordinated tracheoesophageal partitioning.",
+      "bloodSupply": "Cervical trachea receives branches mainly from inferior thyroid arteries; thoracic trachea receives bronchial arterial branches.",
+      "nerveSup": "Parasympathetic vagal fibres and sympathetic fibres influence airway smooth muscle, glands and sensory reflexes.",
+      "functions": "Conducts, warms, humidifies and filters inspired air. Mucociliary clearance moves trapped particles toward the pharynx.",
+      "clinical": "Foreign-body aspiration, tracheal stenosis, tracheomalacia and tracheal injury are important clinical issues.",
+      "clinicalAnatomy": "The carina is near the sternal angle (approximately T4–T5 in adults). The right main bronchus is generally wider, shorter and more vertical than the left, influencing aspiration patterns.",
+      "radiology": "Chest radiographs show tracheal position and gross deviation. CT provides detailed assessment of airway calibre, stenosis, masses and surrounding structures; bronchoscopy directly evaluates the lumen.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NCBI Bookshelf. Anatomy, Thorax, Tracheobronchial Tree. https://www.ncbi.nlm.nih.gov/books/"
+      ]
+    },
+    "bronchus": {
+      "definition": "A main bronchus conducts air from the trachea into a lung and branches into lobar and segmental bronchi.",
+      "histology": "Larger bronchi have pseudostratified ciliated epithelium, goblet cells, smooth muscle and irregular cartilage plates. Cartilage becomes less prominent as airways branch distally.",
+      "embryology": "The main bronchi arise as branches of the respiratory diverticulum from foregut endoderm; branching morphogenesis forms the bronchial tree.",
+      "bloodSupply": "Bronchial arteries provide nutritive blood to airway walls; their origins and number vary.",
+      "nerveSup": "Vagal parasympathetic fibres promote bronchoconstriction and secretion; sympathetic effects are mediated largely through circulating catecholamines and local receptors.",
+      "functions": "Conducts and distributes air to lobar and segmental bronchi; mucociliary clearance helps remove inhaled particles.",
+      "clinical": "Asthma affects variable airway calibre and inflammation; bronchitis, bronchiectasis, aspiration and endobronchial tumours also involve the bronchial tree.",
+      "clinicalAnatomy": "The right main bronchus is usually shorter, wider and more vertical than the left. The left main bronchus passes beneath the aortic arch and anterior to the oesophagus.",
+      "radiology": "CT is useful for airway wall thickening, bronchiectasis, obstruction and endobronchial lesions. Bronchoscopy allows direct inspection and sampling; plain radiography may show indirect signs of obstruction.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "WHO. Asthma. https://www.who.int/news-room/fact-sheets/detail/asthma"
+      ]
+    },
+    "spleen": {
+      "definition": "A highly vascular lymphoid organ in the left upper quadrant that filters blood, removes aged erythrocytes and supports immune responses to blood-borne antigens.",
+      "histology": "White pulp contains lymphoid tissue around central arterioles; red pulp contains splenic cords and venous sinusoids involved in blood filtration. A capsule and trabeculae provide support.",
+      "embryology": "The spleen develops from mesenchymal condensations in the dorsal mesogastrium, rather than directly from gut endoderm.",
+      "bloodSupply": "The splenic artery, usually a branch of the celiac trunk, supplies the spleen through segmental branches.",
+      "venousDrainage": "The splenic vein joins the superior mesenteric vein to form the portal vein, with common anatomical variation.",
+      "functions": "Filters blood, removes senescent or damaged red cells, stores platelets and contributes to adaptive and innate immune responses.",
+      "clinical": "Splenomegaly, splenic infarction and traumatic rupture are important. Loss of splenic function increases susceptibility to encapsulated bacteria; vaccination and preventive care are important after splenectomy.",
+      "clinicalAnatomy": "The spleen lies deep to left ribs 9–11, with its long axis roughly parallel to the tenth rib. It is related to the stomach, left kidney, colon and diaphragm.",
+      "radiology": "Ultrasound can assess splenic size and detect free fluid. Contrast-enhanced CT is commonly used in stable trauma patients to assess laceration, haematoma and vascular injury.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "CDC. Adult Immunization Schedule Notes. https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-notes.html"
+      ]
+    },
+    "skin": {
+      "definition": "The skin is the body's largest organ and forms a protective interface with the environment. The mesh represents the external surface and does not show all microscopic layers or appendages.",
+      "histology": "The epidermis is keratinised stratified squamous epithelium with basal, spinous, granular and cornified layers; the lucidum is present in thick skin. The dermis contains connective tissue, vessels, nerves and appendages; hypodermis lies deep to the skin.",
+      "embryology": "The epidermis develops from surface ectoderm. Much of the dermis derives from mesoderm, with neural crest contributions in parts of the head and neck.",
+      "bloodSupply": "The epidermis is avascular and receives nutrients by diffusion from dermal vascular plexuses.",
+      "nerveSup": "Cutaneous sensory receptors and free nerve endings convey touch, pressure, vibration, temperature and pain through peripheral nerves.",
+      "functions": "Barrier protection, thermoregulation, sensation, immune defence and vitamin D synthesis are major functions.",
+      "clinical": "Burns, wounds, infections, inflammatory dermatoses and skin cancers are clinically important. Lesion assessment includes distribution, morphology and evolution.",
+      "clinicalAnatomy": "Skin tension lines, dermatomes and regional vascular supply are relevant to incision planning, wound healing and sensory examination.",
+      "radiology": "High-frequency ultrasound can assess superficial masses and skin thickness; MRI is used for selected deep soft-tissue lesions. Most primary skin lesions are assessed clinically and by biopsy rather than routine imaging.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "National Cancer Institute. Skin Cancer. https://www.cancer.gov/types/skin"
+      ]
+    },
+    "kidney": {
+      "definition": "A paired retroperitoneal organ that filters plasma and regulates fluid, electrolytes, acid-base balance and blood pressure. A selected kidney mesh or cortex mesh may not represent the full nephron.",
+      "histology": "The cortex contains renal corpuscles and convoluted tubules; the medulla contains loops of Henle and collecting ducts arranged in pyramids. The filtration barrier comprises fenestrated endothelium, glomerular basement membrane and podocyte slit diaphragms.",
+      "embryology": "The permanent kidney (metanephros) develops through reciprocal induction between the ureteric bud and metanephric mesenchyme. The ureteric bud forms the collecting system; metanephric mesenchyme forms nephrons.",
+      "bloodSupply": "Renal arteries arise from the abdominal aorta and branch into segmental, interlobar, arcuate and cortical radiate arteries before afferent arterioles.",
+      "venousDrainage": "Renal veins drain to the inferior vena cava. The left renal vein is usually longer and passes anterior to the aorta.",
+      "nerveSup": "Renal sympathetic fibres travel through the renal plexus and influence vascular tone and renin release; visceral afferents accompany autonomic pathways.",
+      "functions": "Glomerular filtration and tubular reabsorption/secretion regulate body water, electrolytes, pH and waste excretion. The kidney also produces renin and erythropoietin and activates vitamin D.",
+      "clinical": "Acute kidney injury, chronic kidney disease, stones, infection, obstruction and renal tumours are important conditions.",
+      "clinicalAnatomy": "The kidneys are retroperitoneal; the right is usually slightly lower than the left. The renal hilum is arranged generally vein, artery, pelvis from anterior to posterior (V-A-P), with variations.",
+      "radiology": "Ultrasound assesses renal size, hydronephrosis and cysts. Non-contrast CT is highly useful for urinary calculi; contrast-enhanced CT or MRI may characterise masses and vascular anatomy when appropriate.",
+      "references": [
+        "KDIGO. 2024 CKD Guideline. https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "bladder": {
+      "definition": "A distensible hollow muscular organ that stores urine and empties through the urethra.",
+      "histology": "The mucosa is lined by urothelium (transitional epithelium), which accommodates stretch. The detrusor wall consists of interlacing smooth-muscle bundles; the trigone is a relatively fixed smooth triangular region.",
+      "embryology": "Most of the bladder develops from the vesical part of the urogenital sinus; the trigone has a contribution from incorporated mesonephric ducts, with endodermal replacement of its lining.",
+      "bloodSupply": "Superior vesical arteries usually arise from the patent umbilical artery; inferior vesical branches commonly supply the male bladder base, with sex-related variation.",
+      "venousDrainage": "Vesical venous plexuses drain to internal iliac veins and communicate with prostatic or uterovaginal plexuses.",
+      "nerveSup": "Parasympathetic pelvic splanchnic nerves (S2–S4) promote detrusor contraction. Sympathetic hypogastric pathways support storage; pudendal somatic fibres control the external urethral sphincter.",
+      "functions": "Stores urine at low pressure and coordinates detrusor contraction with sphincter relaxation during micturition.",
+      "clinical": "Urinary tract infection, stones, outlet obstruction, neurogenic bladder and urothelial carcinoma are important conditions.",
+      "clinicalAnatomy": "The bladder is extraperitoneal when empty and rises into the abdomen as it fills. In males, the bladder neck is related to the prostate; in females, it is anterior to the vagina and inferior to the uterus.",
+      "radiology": "Ultrasound assesses bladder volume, wall and post-void residual. CT urography is used in selected haematuria evaluations; cystoscopy directly inspects the urothelium.",
+      "references": [
+        "NIDDK. Bladder Infection (Urinary Tract Infection—UTI) in Adults. https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults",
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "diaphragm": {
+      "definition": "A dome-shaped musculotendinous partition between thoracic and abdominal cavities and the principal muscle of inspiration.",
+      "histology": "Skeletal muscle fibres converge on a central tendon. Peripheral muscle bundles arise from sternal, costal and lumbar attachments.",
+      "embryology": "The diaphragm forms from the septum transversum, pleuroperitoneal membranes, dorsal mesentery of the oesophagus and muscular ingrowth from the body wall.",
+      "bloodSupply": "Arterial supply includes pericardiacophrenic, musculophrenic, superior phrenic and inferior phrenic arteries.",
+      "nerveSup": "Motor innervation is by the phrenic nerves (C3–C5). Peripheral sensory fibres also receive lower intercostal and subcostal contributions.",
+      "functions": "Contraction increases thoracic volume and lowers intrathoracic pressure, facilitating inspiration; it also contributes to abdominal pressure generation.",
+      "clinical": "Diaphragmatic hernias, paralysis and referred shoulder pain from central diaphragmatic irritation are clinically relevant.",
+      "clinicalAnatomy": "Major openings: caval foramen at T8, oesophageal hiatus at T10 and aortic hiatus at T12 (vertebral levels are approximate). The phrenic nerve supplies each hemidiaphragm.",
+      "radiology": "Chest radiography can show elevation or abnormal contour. Ultrasound evaluates excursion and thickening; CT identifies hernias, masses and traumatic defects.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NCBI Bookshelf. Anatomy, Thorax, Diaphragm. https://www.ncbi.nlm.nih.gov/books/"
+      ]
+    },
+    "cornea": {
+      "definition": "The transparent, avascular anterior surface of the eye that provides most of the eye's refractive power.",
+      "histology": "The traditional five layers are epithelium, Bowman's layer, stroma, Descemet membrane and endothelium. The stroma makes up most of the thickness; endothelial pump function helps maintain transparency.",
+      "embryology": "The corneal epithelium develops from surface ectoderm; stromal keratocytes and corneal endothelium are derived largely from neural crest.",
+      "bloodSupply": "The normal central cornea is avascular. Oxygen is supplied mainly from the tear film and atmosphere, with nutrients from aqueous humour and peripheral vessels.",
+      "nerveSup": "Highly sensitive sensory innervation is carried by long ciliary nerves from the ophthalmic division of the trigeminal nerve (V1).",
+      "functions": "Maintains a protective transparent barrier and refracts incoming light.",
+      "clinical": "Epithelial defects can progress to microbial keratitis or ulceration. Stromal scarring and oedema impair transparency and vision.",
+      "clinicalAnatomy": "The cornea meets the sclera at the limbus. Corneal sensation is the afferent limb of the blink reflex; the facial nerve (VII) provides the efferent limb.",
+      "radiology": "Slit-lamp examination and fluorescein staining are central to assessing corneal surface disease. Anterior-segment OCT and corneal topography help assess selected structural and refractive disorders.",
+      "references": [
+        "Sridhar MS. Anatomy of cornea and ocular surface. Indian J Ophthalmol. 2018;66:190–194. https://pubmed.ncbi.nlm.nih.gov/294802 ex/",
+        "MedlinePlus. Corneal Disorders. https://medlineplus.gov/cornealdisorders.html"
+      ]
+    },
+    "retina": {
+      "definition": "The light-sensitive neural layer lining the posterior eye. The selected mesh represents the retinal tissue, not a complete depiction of its microscopic layers or vascular details.",
+      "histology": "The retina is a layered neural tissue containing photoreceptors, bipolar cells, ganglion cells, interneurons and supporting Müller glia. The retinal pigment epithelium supports photoreceptor function and the outer blood-retinal barrier.",
+      "embryology": "The neural retina and retinal pigment epithelium develop from the neuroectoderm of the optic cup, an outgrowth of the diencephalon.",
+      "bloodSupply": "The inner retina is supplied mainly by the central retinal artery; the outer retina is supplied by the choroidal circulation.",
+      "venousDrainage": "The central retinal vein drains much of the inner retinal circulation.",
+      "nerveSup": "Retinal ganglion cell axons form the optic nerve (cranial nerve II) and transmit visual information to the brain.",
+      "functions": "Phototransduction converts light into neural signals that are processed through retinal circuits and transmitted along the optic nerve.",
+      "clinical": "Retinal detachment, diabetic retinopathy, vascular occlusion and macular degeneration can threaten vision.",
+      "clinicalAnatomy": "The macula supports central vision; the fovea has the highest cone density. The optic disc is the exit point for ganglion-cell axons and lacks photoreceptors, creating the physiological blind spot.",
+      "radiology": "Fundus photography and optical coherence tomography (OCT) assess retinal structure. Fluorescein angiography can evaluate retinal vascular leakage and perfusion; ocular ultrasound is useful when the fundus view is obscured.",
+      "references": [
+        "National Eye Institute. Retinal Detachment. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinal-detachment",
+        "National Eye Institute. Diabetic Retinopathy. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/diabetic-retinopathy"
+      ]
+    },
+    "femur": {
+      "definition": "The femur is the longest and strongest bone, transmitting load between the hip and knee and providing attachment for major thigh muscles.",
+      "histology": "Compact cortical bone surrounds cancellous trabecular bone, especially in the epiphyses. Osteons contain concentric lamellae around central canals; marrow occupies medullary and trabecular spaces.",
+      "embryology": "The femur develops by endochondral ossification from a cartilage model. Primary and secondary ossification centres appear at characteristic developmental stages.",
+      "bloodSupply": "The femoral head is supplied mainly by retinacular branches of the medial circumflex femoral artery; the artery of the ligament of the head contributes variably, especially in childhood.",
+      "nerveSup": "The bone has periosteal sensory innervation from regional nerves; surrounding muscles and joints have their own motor and sensory supply.",
+      "functions": "Supports body weight, acts as a lever for locomotion and protects marrow within its medullary cavity.",
+      "clinical": "Femoral neck fractures can disrupt retinacular blood supply and cause avascular necrosis. Shaft fractures may cause substantial blood loss; osteoporosis increases fragility-fracture risk.",
+      "clinicalAnatomy": "The femoral head articulates with the acetabulum; the distal condyles articulate with the tibia and patella. The femoral neck-shaft angle and version vary with age and individual anatomy.",
+      "radiology": "AP pelvis and dedicated hip radiographs are common first-line studies for suspected fracture. MRI detects occult fracture and marrow injury; CT provides detailed assessment of complex fracture morphology.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NICE. Hip fracture: management. https://www.nice.org.uk/guidance/cg124"
+      ]
+    },
+    "humerus": {
+      "definition": "The humerus is the long bone of the arm, articulating proximally with the glenoid and distally with the radius and ulna.",
+      "histology": "Like other long bones, it contains compact cortical bone, trabecular bone, marrow and a periosteal covering. The epiphyses are largely trabecular; the shaft surrounds a medullary cavity.",
+      "embryology": "The humerus develops through endochondral ossification of a cartilage model, with a primary shaft centre and secondary epiphyseal centres.",
+      "bloodSupply": "Nutrient and periosteal vessels supply the shaft; circumflex humeral arteries contribute to the proximal region. The pattern varies.",
+      "nerveSup": "Periosteal sensory fibres accompany regional neurovascular structures. The radial nerve lies in the radial groove along the posterior shaft.",
+      "functions": "Provides a lever for shoulder and elbow movement and attachment for upper-limb muscles.",
+      "clinical": "Proximal humeral fractures may injure the axillary nerve or posterior circumflex humeral vessels. Midshaft fractures may injure the radial nerve; supracondylar fractures can threaten brachial artery and median nerve structures.",
+      "clinicalAnatomy": "The surgical neck is related to the axillary nerve and posterior circumflex humeral artery. The radial nerve and profunda brachii artery course in the radial groove posteriorly.",
+      "radiology": "AP and lateral radiographs are standard initial studies for suspected fracture. CT helps define complex articular or proximal fractures; MRI evaluates selected occult fractures and soft-tissue injuries.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NICE. Fractures (complex): assessment and management. https://www.nice.org.uk/guidance/ng37"
+      ]
+    },
+    "ovary": {
+      "definition": "A paired gonad that produces oocytes and sex steroids. This profile applies to the selected ovary mesh and not to every supporting pelvic structure.",
+      "histology": "The cortex contains follicles at different stages in a stromal background; the medulla contains vessels, nerves and connective tissue. Follicular granulosa and theca cells contribute to hormone production.",
+      "embryology": "The ovaries develop from the genital ridges, with primordial germ cells migrating from the yolk-sac region. Differentiation is influenced by genetic and hormonal pathways.",
+      "bloodSupply": "Ovarian arteries arise from the abdominal aorta and travel in the suspensory ligaments; ovarian branches anastomose with uterine arteries.",
+      "venousDrainage": "The right ovarian vein usually drains to the IVC; the left ovarian vein usually drains to the left renal vein.",
+      "nerveSup": "Autonomic fibres reach the ovary through the ovarian and aortic plexuses; visceral afferents accompany autonomic pathways.",
+      "functions": "Supports follicular development, ovulation and production of oestrogens, progesterone and other hormones.",
+      "clinical": "Ovarian torsion, cysts, endometriomas and ovarian neoplasms are important clinical conditions.",
+      "clinicalAnatomy": "The ovary is attached to the uterus by the ovarian ligament and to the lateral pelvic wall by the suspensory ligament, which carries ovarian vessels.",
+      "radiology": "Transvaginal ultrasound is commonly used to evaluate ovarian morphology and adnexal masses. MRI can further characterise indeterminate lesions; imaging findings must be interpreted with clinical context.",
+      "references": [
+        "NCBI Bookshelf. Anatomy, Abdomen and Pelvis: Ovary. https://www.ncbi.nlm.nih.gov/books/NBK545187/",
+        "NICE. Ovarian cancer: recognition and initial management. https://www.nice.org.uk/guidance/cg122"
+      ]
+    },
+    "uterus": {
+      "definition": "A hollow muscular pelvic organ in which implantation and gestation occur. The wall includes endometrium, myometrium and perimetrium.",
+      "histology": "The endometrium contains glands and stroma that respond to ovarian hormones; its functional layer is shed during menstruation. The myometrium consists of interlacing smooth-muscle bundles; the outer surface is covered by perimetrium where peritoneal.",
+      "embryology": "The uterus develops from the fused caudal portions of the paramesonephric (Müllerian) ducts. Incomplete fusion or resorption can produce congenital uterine anomalies.",
+      "bloodSupply": "Uterine arteries usually arise from the internal iliac arteries and anastomose with ovarian arteries.",
+      "venousDrainage": "The uterine venous plexus drains to the internal iliac veins and communicates with ovarian and vaginal venous plexuses.",
+      "nerveSup": "Autonomic fibres reach the uterus through the inferior hypogastric and uterovaginal plexuses; visceral afferent pathways vary by region and pain type.",
+      "functions": "Supports implantation, fetal development and labour; the endometrium undergoes cyclic hormonal changes.",
+      "clinical": "Fibroids, adenomyosis, endometriosis, endometrial hyperplasia, malignancy and pregnancy-related conditions are clinically important.",
+      "clinicalAnatomy": "The uterus is normally anteverted and anteflexed but position varies. The cervix projects into the vagina; the uterine artery crosses superior to the ureter near the cervix ('water under the bridge').",
+      "radiology": "Transvaginal ultrasound is commonly used to assess endometrium, fibroids and pelvic anatomy. MRI provides detailed characterisation of selected uterine masses and congenital anomalies.",
+      "references": [
+        "NCBI Bookshelf. Anatomy, Abdomen and Pelvis: Uterus. https://www.ncbi.nlm.nih.gov/books/NBK470297/",
+        "NICE. Heavy menstrual bleeding: assessment and management. https://www.nice.org.uk/guidance/ng88"
+      ]
+    },
+    "spinalCord": {
+      "definition": "The spinal cord is the central nervous system pathway within the vertebral canal. These female reference meshes represent individual cord segments; they do not show the entire cord in one mesh.",
+      "histology": "Grey matter forms central horns containing neuronal cell bodies and synapses; surrounding white matter contains ascending and descending myelinated tracts. The central canal is lined by ependymal cells.",
+      "embryology": "The spinal cord develops from the caudal neural tube. The alar plate contributes mainly sensory regions and the basal plate mainly motor regions.",
+      "bloodSupply": "The anterior spinal artery supplies the anterior two-thirds and paired posterior spinal arteries supply much of the posterior cord, reinforced by segmental medullary arteries.",
+      "nerveSup": "The spinal cord gives rise to segmental spinal nerves through dorsal sensory and ventral motor roots; it is not itself supplied by a single peripheral nerve.",
+      "functions": "Conveys sensory information to the brain, descending motor commands to the body and coordinates spinal reflexes.",
+      "clinical": "Cord compression, trauma, inflammatory myelopathy and vascular injury can cause motor, sensory and autonomic deficits below the lesion.",
+      "clinicalAnatomy": "The adult spinal cord usually ends near L1–L2 as the conus medullaris; lumbar and sacral roots continue as the cauda equina. Segmental cord levels do not correspond exactly to vertebral levels.",
+      "radiology": "MRI is the preferred modality for evaluating spinal cord compression, intrinsic cord lesions and many traumatic or inflammatory conditions. CT is better for associated bony injury.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NICE. Spinal injury: assessment and initial management. https://www.nice.org.uk/guidance/ng41"
+      ]
+    },
+    "prostate": {
+      "definition": "A fibromuscular gland surrounding the proximal prostatic urethra in males; it contributes secretions to seminal fluid.",
+      "histology": "Compound tubuloalveolar glands are embedded in fibromuscular stroma and lined by secretory epithelium. Corpora amylacea may be present in glandular lumina, particularly with age.",
+      "embryology": "Prostatic glands develop as epithelial buds from the prostatic urethra, an endodermal derivative of the urogenital sinus; surrounding stroma has mesenchymal origin.",
+      "bloodSupply": "Arterial branches usually arise from the inferior vesical, internal pudendal and middle rectal arteries.",
+      "venousDrainage": "The prostatic venous plexus drains to internal iliac veins and communicates with the deep dorsal vein of the penis and vertebral venous plexus.",
+      "nerveSup": "Autonomic fibres from the inferior hypogastric plexus contribute to glandular and smooth-muscle function.",
+      "clinical": "Benign prostatic enlargement, prostatitis and prostate cancer are common clinical conditions; urinary symptoms require evaluation rather than diagnosis by symptoms alone.",
+      "clinicalAnatomy": "The prostate lies inferior to the bladder and anterior to the rectum. Its posterior surface is palpable on digital rectal examination; the prostatic urethra traverses the gland.",
+      "radiology": "Multiparametric MRI is used for local assessment and risk stratification of suspected prostate cancer. Ultrasound is used for selected procedural guidance; histopathology establishes diagnosis.",
+      "references": [
+        "NCI. Prostate Cancer. https://www.cancer.gov/types/prostate",
+        "NIDDK. Enlarged Prostate (Benign Prostatic Hyperplasia). https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/enlarged-prostate-benign-prostatic-hyperplasia"
+      ]
+    },
+    "testis": {
+      "definition": "A paired male gonad that produces spermatozoa and testosterone. The testis is suspended in the scrotum and connected to the epididymis.",
+      "histology": "Seminiferous tubules contain Sertoli cells and developing germ cells. Leydig cells in the interstitium produce testosterone in response to LH.",
+      "embryology": "Testes develop from the genital ridge; primordial germ cells populate the developing gonad. Testicular descent is guided by gubernacular and hormonal influences.",
+      "bloodSupply": "Testicular arteries arise from the abdominal aorta and descend through the spermatic cords.",
+      "venousDrainage": "The pampiniform plexus forms testicular veins; the right usually drains to the IVC and the left to the left renal vein.",
+      "nerveSup": "Autonomic fibres travel through the testicular plexus; visceral afferents accompany sympathetic pathways.",
+      "clinical": "Testicular torsion is a time-critical emergency. Other important conditions include epididymo-orchitis, hydrocele, varicocele and testicular tumours.",
+      "clinicalAnatomy": "The testis is covered by tunica vaginalis and tunica albuginea. The epididymis lies posterolaterally; torsion can compromise testicular perfusion.",
+      "radiology": "Scrotal ultrasound with colour Doppler is the usual imaging study for acute scrotal symptoms, but imaging must not delay urgent surgical assessment when torsion is strongly suspected.",
+      "references": [
+        "NCI. Testicular Cancer. https://www.cancer.gov/types/testicular",
+        "MedlinePlus. Testicular Disorders. https://medlineplus.gov/testiculardisorders.html"
+      ]
+    }
+  },
+  "structureMap": {
+    "FJ3411": "aorta",
+    "FJ3413": "aorta",
+    "FJ1931": "aorta",
+    "FJ1932": "aorta",
+    "FJ3427": "aorta",
+    "FJ1895": "pancreas",
+    "FJ2629": "pancreas",
+    "FJ2563": "esophagus",
+    "FJ2564": "stomach",
+    "FJ2816": "liver",
+    "FJ2817": "gallbladder",
+    "FJ2541": "trachea",
+    "FJ2450": "bronchus",
+    "FJ2539": "bronchus",
+    "FJ2561": "spleen",
+    "FJ2810": "skin",
+    "FJ3145": "kidney",
+    "FJ3147": "kidney",
+    "FJ3149": "bladder",
+    "FJ3131": "diaphragm",
+    "FJ1289": "cornea",
+    "FJ1340": "cornea",
+    "FJ1316": "retina",
+    "FJ1367": "retina",
+    "FJ3259": "femur",
+    "FJ3365": "femur",
+    "FJ3262": "humerus",
+    "FJ3368": "humerus",
+    "FJ3139": "prostate",
+    "FJ3138": "testis",
+    "FJ3142": "testis",
+    "HRAF0432": "ovary",
+    "HRAF0433": "ovary",
+    "HRAF0435": "uterus",
+    "HRAF0436": "uterus",
+    "HRAF0439": "uterus",
+    "HRAF0440": "uterus",
+    "HRAF0493": "pancreas",
+    "HRAF0494": "pancreas",
+    "HRAF0496": "pancreas",
+    "HRAF0497": "pancreas",
+    "HRAF0553": "kidney",
+    "HRAF0556": "kidney",
+    "HRAF0609": "bladder",
+    "HRAF0610": "bladder",
+    "HRAF0611": "bladder",
+    "HRAF0612": "bladder",
+    "HRAF0730": "aorta",
+    "HRAF0731": "aorta",
+    "HRAF0732": "aorta",
+    "HRAF0773": "trachea",
+    "HRAF0776": "bronchus",
+    "HRAF0778": "bronchus",
+    "HRAF0809": "spleen",
+    "HRAF0810": "spleen",
+    "HRAF0811": "spleen",
+    "HRAF0812": "spleen",
+    "HRAF0813": "spleen",
+    "HRAF0041": "cornea",
+    "HRAF0050": "cornea",
+    "HRAF0020": "retina",
+    "HRAF0043": "retina",
+    "HRAF0353": "spinalCord",
+    "HRAF0354": "spinalCord",
+    "HRAF0355": "spinalCord",
+    "HRAF0356": "spinalCord",
+    "HRAF0357": "spinalCord",
+    "HRAF0358": "spinalCord",
+    "HRAF0359": "spinalCord",
+    "HRAF0360": "spinalCord",
+    "HRAF0361": "spinalCord",
+    "HRAF0362": "spinalCord",
+    "HRAF0363": "spinalCord",
+    "HRAF0364": "spinalCord",
+    "HRAF0365": "spinalCord",
+    "HRAF0366": "spinalCord",
+    "HRAF0367": "spinalCord",
+    "HRAF0368": "spinalCord",
+    "HRAF0369": "spinalCord",
+    "HRAF0370": "spinalCord",
+    "HRAF0371": "spinalCord",
+    "HRAF0372": "spinalCord",
+    "HRAF0373": "spinalCord",
+    "HRAF0374": "spinalCord",
+    "HRAF0375": "spinalCord",
+    "HRAF0376": "spinalCord",
+    "HRAF0377": "spinalCord",
+    "HRAF0378": "spinalCord",
+    "HRAF0379": "spinalCord",
+    "HRAF0380": "spinalCord",
+    "HRAF0381": "spinalCord"
+  }
+}
