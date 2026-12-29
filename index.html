@@ -1005,10 +1005,10 @@ Upgrade to Student Pro ($9.99/mo)
 </label>
 <label class="flex items-start gap-2 p-3 rounded-xl border border-purple-200 dark:border-purple-400/25 bg-white/60 dark:bg-[#060D1F]/70 cursor-pointer">
 <input type="radio" name="qbImageMode" value="both" class="accent-purple-600 mt-0.5">
-<span><span class="block text-xs font-extrabold">Both</span><span class="block text-[10px] text-slate-500 mt-0.5">Mix image and text cases when possible</span></span>
+<span><span class="block text-xs font-extrabold">Both</span><span class="block text-[10px] text-slate-500 mt-0.5">At least half image-based, with the rest text-based</span></span>
 </label>
 </div>
-<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400" role="status" aria-live="polite">Image retrieval is attempted for image-based questions. If a suitable licensed image is unavailable, question generation will continue and the question will remain available without an image.</p>
+<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400" role="status" aria-live="polite">With Images: every question must have a verified, reusable medical image or the session will not load. Both: at least half of the questions must have verified images. Sources: Wikimedia Commons first, then NLM Open-i. Source, license, and available creator credit are shown below each image.</p>
 </fieldset>
 <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
 <div class="md:col-span-2">
@@ -3646,7 +3646,7 @@ function cleanMedicalImageMeta(value) {
 return String(value || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 500);
 }
 function hasReusableMedicalImageLicense(license, licenseUrl) {
-var value = String(license || '').trim(), url = String(licenseUrl || '').trim();
+var value = String(license || '').trim(), url = String(licenseUrl || '').trim().replace(/^http:\/\/(creativecommons\.org|creativecommons\.com)\//i, 'https://$1/');
 if (!value || !/^https:\/\//i.test(url)) return false;
 if (/\b(?:NC|ND)\b|non.?commercial|no.?derivatives|all rights reserved|copyright(?:ed)?\b/i.test(value)) return false;
 return /public domain|cc0|creative commons attribution|creative commons.*\bby\b|\bcc\s*by(?:-sa)?\b/i.test(value);
@@ -3703,12 +3703,24 @@ if (!hasReusableMedicalImageLicense(license, licenseUrl)) {
 var pageLicense = await extractOpenILicenseFromDetail(detailUrl || sourceUrl);
 if (pageLicense) { license = pageLicense.license; licenseUrl = pageLicense.licenseUrl; }
 }
-if (hasReusableMedicalImageLicense(license, licenseUrl)) return { url: imageUrl, title: title, source: sourceUrl, sourceName: 'Open-i / U.S. National Library of Medicine', license: license, licenseUrl: licenseUrl, creator: creator, credit: creator, caption: caption, generated: false };
+if (hasReusableMedicalImageLicense(license, licenseUrl) && await verifyMedicalImageLoads(imageUrl)) return { url: imageUrl, title: title, source: sourceUrl, sourceName: 'Open-i / U.S. National Library of Medicine', license: license, licenseUrl: licenseUrl, creator: creator, credit: creator, caption: caption, generated: false };
 }
 }
 } catch (error) { console.warn('CardioraMed Open-i lookup unavailable:', error && error.message ? error.message : error); }
 }
 return null;
+}
+function verifyMedicalImageLoads(url) {
+return new Promise(function (resolve) {
+var settled = false, probe = new Image();
+var finish = function (ok) { if (settled) return; settled = true; clearTimeout(timer); probe.onload = null; probe.onerror = null; resolve(Boolean(ok && probe.naturalWidth > 0 && probe.naturalHeight > 0)); };
+var timer = setTimeout(function () { finish(false); }, 10000);
+probe.onload = function () { finish(true); };
+probe.onerror = function () { finish(false); };
+probe.referrerPolicy = 'no-referrer';
+probe.src = url;
+if (probe.complete && probe.naturalWidth > 0) finish(true);
+});
 }
 async function findVerifiedMedicalImage(question) {
 var q = question || {}, rawTerms = String(q.imageQuery || q.image_query || '').trim();
@@ -3738,20 +3750,22 @@ var info = page.imageinfo && page.imageinfo[0], meta = info && info.extmetadata 
 var title = String(page.title || '').replace(/^File:/, '');
 var searchable = (title + ' ' + cleanMedicalImageMeta(meta.ImageDescription && meta.ImageDescription.value)).toLowerCase();
 var score = tokens.reduce(function (sum, token) { return sum + (searchable.indexOf(token) >= 0 ? 1 : 0); }, 0);
+var minimumScore = tokens.length >= 3 ? 2 : 1;
 var mime = String(info && info.mime || '').toLowerCase();
 var license = cleanMedicalImageMeta((meta.LicenseShortName && meta.LicenseShortName.value) || (meta.License && meta.License.value) || '');
 var url = info && (info.thumburl || info.url), licenseUrl = String((meta.LicenseUrl && meta.LicenseUrl.value) || '').trim();
 var creator = cleanMedicalImageMeta((meta.Artist && meta.Artist.value) || (meta.Credit && meta.Credit.value) || '');
 var credit = cleanMedicalImageMeta((meta.Credit && meta.Credit.value) || creator);
-if (url && /^https:\/\//i.test(url) && /^image\//.test(mime) && hasReusableMedicalImageLicense(license, licenseUrl) && score >= 1 && /^https:\/\//i.test(info.descriptionurl || '')) {
+if (url && /^https:\/\//i.test(url) && /^image\//.test(mime) && hasReusableMedicalImageLicense(license, licenseUrl) && score >= minimumScore && /^https:\/\//i.test(info.descriptionurl || '')) {
 candidates.push({ title: title, url: url, source: info.descriptionurl, sourceName: 'Wikimedia Commons', license: license, licenseUrl: licenseUrl, creator: creator, credit: credit, mime: mime, score: score, variant: v, generated: false });
 }
 });
-if (candidates.length) break;
 } catch (error) { console.warn('CardioraMed Wikimedia lookup unavailable:', error && error.message ? error.message : error); }
 }
 candidates.sort(function (a, b) { return b.score - a.score || a.variant - b.variant; });
-if (candidates.length) return candidates[0];
+for (var candidateIndex = 0; candidateIndex < candidates.length; candidateIndex++) {
+if (await verifyMedicalImageLoads(candidates[candidateIndex].url)) return candidates[candidateIndex];
+}
 return await searchOpenIMedicalImage(variants);
 }
 async function attachMedicalImages(questions, mode, minimumImages) {
