@@ -85,7 +85,7 @@ These entries are not a substitute for clinical review or current local guidance
 The optional `data/clinical-learning-profiles.json` file adds curated, structure-specific
 learning material to selected source mesh IDs. It currently maps 268 male and female
 reference meshes to 54 organ or structure profiles. Profiles may include histology,
-embryology, arterial and venous supply, innervation, clinical anatomy, imaging
+embryology, arterial and venous supply, innervation, lymphatic drainage, clinical anatomy, imaging
 approaches, clinical significance, short educational cases and references.
 
 The information panel renders the added sections only when a curated profile is
