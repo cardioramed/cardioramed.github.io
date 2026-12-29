@@ -3645,7 +3645,7 @@ return null;
 function isProtectedDiagnosticImageQuestion(question) {
 var q = question || {};
 var text = [q.imageQuery, q.image_query, q.topic, q.specialty, q.stem, q.question].join(' ');
-return /\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct scan|computed tomography|mri|\\bct\\b|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide|skin lesion|melanoma|nevus|psoriasis|eczema|acne|dermatitis|rash|wound|ulcer)\b/i.test(text);
+return /\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct scan|computed tomography|mri|ct|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide|skin lesion|melanoma|nevus|psoriasis|eczema|acne|dermatitis|rash|wound|ulcer)\b/i.test(text);
 }
 async function generateCardioraMedicalIllustration(question) {
 var q = question || {};
