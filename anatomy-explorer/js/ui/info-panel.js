@@ -350,6 +350,7 @@ class InfoPanel {
     return `<section class="panel-section organ-encyclopedia" aria-label="Organ clinical encyclopedia">
       <h3 class="section-title">Organ Clinical Encyclopedia</h3>
       <p class="organ-encyclopedia-intro">${this._escape(profile.overview || '')}</p>
+      ${profile.scopeNote ? `<p class="organ-encyclopedia-note">${this._escape(profile.scopeNote)}</p>` : ''}
       <p class="organ-encyclopedia-note">Educational reference only. Content is curated and may be incomplete; it is not a diagnostic or treatment tool.</p>
       ${listSection('Anatomy & relationships', profile.anatomy)}
       ${listSection('Histology & cellular structure', profile.histology)}
