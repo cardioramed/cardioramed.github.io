@@ -328,7 +328,7 @@ class InfoPanel {
    */
   _formatReference(reference) {
     const value = String(reference || '');
-    const urlPattern = /https?:\\/\\/[^\\s<>"']+/g;
+    const urlPattern = /https?:\/\/[^\s<>"']+/g;
     let html = '';
     let lastIndex = 0;
     for (const match of value.matchAll(urlPattern)) {

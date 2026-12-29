@@ -13,7 +13,7 @@ assert.match(form, /id="qbImageModeOptions"/, 'Image mode selection appears in Q
 assert.match(form, /name="qbImageMode" value="text_only"/, 'Without Images is selectable');
 assert.match(form, /name="qbImageMode" value="with_images"/, 'With Images is selectable');
 assert.match(form, /name="qbImageMode" value="both"/, 'Both is selectable');
-assert.match(form, /Verified medical-image retrieval is not connected yet/, 'The UI truthfully discloses safe text fallback');
+assert.match(form, /verified, reusable medical image/, 'The UI explains the verified-image requirement');
 
 const generationStart = source.indexOf('function executeQbankGeneration(');
 const generationEnd = source.indexOf('// PDF Engine Presets', generationStart);
@@ -21,7 +21,9 @@ assert.ok(generationStart >= 0 && generationEnd > generationStart, 'Q-Bank gener
 const generation = source.slice(generationStart, generationEnd);
 assert.match(generation, /imageMode: selectedImageMode/, 'The selected mode is retained in the active block');
 assert.match(generation, /imageMode: selectedImageMode, prompt: prompt/, 'The selected mode is sent with the AI request');
-assert.match(generation, /never invent or describe an image as if it were actually attached/i, 'Prompts forbid fabricated image evidence');
-assert.match(generation, /No verified image assets were available; generated .*safe text-based cases/, 'Image requests have a safe text fallback');
+assert.match(generation, /Never generate an image with AI/i, 'Prompts forbid fabricated image evidence');
+assert.match(source, /async function searchWikimediaCommonsImage\(variants\)/, 'Inline image mode has a direct Commons fallback');
+assert.match(source, /hasReusableMedicalImageLicense\(license, licenseUrl\)/, 'Fallback images require reusable licenses');
+assert.match(generation, /Image requirement not met:/, 'Image requests do not load incomplete sessions');
 
 console.log('Q-Bank image mode selection and safe-fallback checks passed.');

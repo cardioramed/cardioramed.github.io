@@ -3711,6 +3711,30 @@ if (hasReusableMedicalImageLicense(license, licenseUrl) && await verifyMedicalIm
 }
 return null;
 }
+async function searchWikimediaCommonsImage(variants) {
+for (var v = 0; v < variants.length; v++) {
+try {
+var api = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(variants[v]) + '&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1200&format=json&origin=*';
+var response = await fetch(api, { headers: { 'Accept': 'application/json' } });
+if (!response.ok) continue;
+var payload = await response.json();
+var pages = payload && payload.query && payload.query.pages ? Object.keys(payload.query.pages).map(function (key) { return payload.query.pages[key]; }) : [];
+for (var i = 0; i < pages.length; i++) {
+var page = pages[i] || {}, info = page.imageinfo && page.imageinfo[0] || {}, meta = info.extmetadata || {};
+var license = cleanMedicalImageMeta(meta.LicenseShortName && meta.LicenseShortName.value || meta.License && meta.License.value);
+var licenseUrl = String(meta.LicenseUrl && meta.LicenseUrl.value || '').trim();
+var imageUrl = String(info.thumburl || info.url || '').trim();
+var sourceUrl = String(page.canonicalurl || page.fullurl || '').trim();
+var title = cleanMedicalImageMeta(page.title || 'Wikimedia Commons medical image');
+var credit = cleanMedicalImageMeta(meta.Artist && meta.Artist.value || meta.Credit && meta.Credit.value || '');
+if (/^https:\/\//i.test(imageUrl) && /^https:\/\//i.test(sourceUrl) && hasReusableMedicalImageLicense(license, licenseUrl) && await verifyMedicalImageLoads(imageUrl)) {
+return { url: imageUrl, title: title, source: sourceUrl, sourceName: 'Wikimedia Commons', license: license, licenseUrl: licenseUrl, creator: credit, credit: credit, generated: false };
+}
+}
+} catch (error) { console.warn('CardioraMed Wikimedia Commons lookup unavailable:', error && error.message ? error.message : error); }
+}
+return null;
+}
 function verifyMedicalImageLoads(url) {
 return new Promise(function (resolve) {
 var settled = false, probe = new Image();
@@ -3780,7 +3804,13 @@ await verifyMedicalImageLoads(candidate.url)) return candidate;
 } catch (error) {
 console.warn('CardioraMed Cloudflare image lookup unavailable:', error && error.message ? error.message : error);
 }
-}
+ }
+ }
+try {
+var commonsImage = await searchWikimediaCommonsImage(variants);
+if (commonsImage) return commonsImage;
+} catch (commonsError) {
+console.warn('CardioraMed Wikimedia Commons fallback unavailable:', commonsError && commonsError.message ? commonsError.message : commonsError);
 }
 // Open-i is a real-image fallback. Resolve the image's own detail-page license before accepting it.
 try {
