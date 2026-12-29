@@ -295,6 +295,7 @@
      * Initialize the HumanX application
      */
     async function initializeApp() {
+      let initializationStage = 'loading required scripts';
       try {
         showLoading('Initializing HumanX...');
         console.log('🫀 Starting HumanX initialization...');
@@ -302,6 +303,7 @@
         // Wait for all required classes to load
         await waitForClasses();
 
+        initializationStage = 'initializing loading manager';
         app.loadingManager = new window.LoadingManager();
 
         // Detect theme
@@ -316,11 +318,13 @@
           document.getElementById('loadingText').textContent = data.task;
         });
 
+        initializationStage = 'loading anatomical database';
         await window.anatomyData.initialize();
         app.loadingManager.updateProgress(30, 'Building search index...');
         console.log('✓ Anatomy data loaded');
 
         // Initialize search
+        initializationStage = 'building anatomy search index';
         const search = new window.AnatomySearch();
         await search.initialize();
         window.anatomySearch = search;
@@ -328,6 +332,7 @@
         console.log('✓ Search engine initialized');
 
         // Initialize 3D scene
+        initializationStage = 'starting the 3D graphics engine';
         const sceneContainer = document.getElementById('humanxViewer');
         const scene = new window.SceneManager(sceneContainer);
         await scene.initialize();
@@ -339,6 +344,7 @@
         console.log('✓ 3D scene initialized');
 
         // Initialize info panel
+        initializationStage = 'initializing anatomy information panel';
         const panel = new window.InfoPanel('#infoPanel');
         app.infoPanel = panel;
         window.infoPanel = panel;
@@ -362,10 +368,12 @@
         });
 
         // Set up UI controls
+        initializationStage = 'setting up viewer controls';
         setupUIControls();
         app.loadingManager.updateProgress(90, 'Loading initial models...');
 
         // Load initial models
+        initializationStage = 'loading 3D anatomy models';
         app.atlas = new window.BodyAtlas(scene, panel);
         await app.atlas.initialize();
         app.loadingManager.updateProgress(100, 'Complete');
@@ -378,8 +386,9 @@
 
       } catch (error) {
         console.error('Failed to initialize HumanX:', error);
-        const reason = error && error.message ? ` ${error.message}.` : '';
-        showError(`HumanX could not initialize.${reason} Check your connection and retry.`, true);
+        const reason = error && error.message ? error.message : String(error || 'Unknown error');
+        const stack = error && error.stack ? error.stack.split('\\n').slice(0, 3).join(' | ') : '';
+        showError(`HumanX failed while ${initializationStage}: ${reason}${stack ? ` (${stack})` : ''}. Check your connection and retry.`, true);
       }
     }
 
