@@ -196,7 +196,8 @@
     "lymphatic": "The inferior vena cava is not a lymphatic drainage channel. Lymph from the lower limbs, pelvis, and abdomen returns to the venous circulation through the thoracic duct, which usually empties at the left venous angle.",
     "clinicalAnatomy": "The IVC is formed by the common iliac veins near L5, ascends to the right of the aorta and passes through the diaphragm at T8. Hepatic veins enter the IVC just below the diaphragm.",
     "radiology": "Doppler ultrasound evaluates IVC calibre and flow in selected settings. Contrast-enhanced CT or MR venography assesses thrombosis, compression, congenital variants and tumour extension.",
-    "clinicalCase": "A patient with lower-limb swelling and suspected proximal venous thrombosis undergoes vascular imaging. The IVC is assessed for thrombus, compression and anatomical variants."
+    "clinicalCase": "A patient with lower-limb swelling and suspected proximal venous thrombosis undergoes vascular imaging. The IVC is assessed for thrombus, compression and anatomical variants.",
+    "histology": "A large vein with a thin tunica media and relatively abundant collagenous adventitia. The wall contains less smooth muscle and elastic tissue than a comparable artery; the intrathoracic segment is partly covered by serous pericardium."
   },
   {
     "id": "structure_aorta",
@@ -287,7 +288,8 @@
     "lymphatic": "Pulmonary veins are not lymphatic vessels. Lymph from the lung parenchyma drains through superficial and deep pulmonary lymphatic plexuses toward hilar and tracheobronchial nodes.",
     "clinicalAnatomy": "Usually four pulmonary veins enter the posterior left atrium, although number and drainage patterns vary. Pulmonary veins carry oxygenated blood and are important landmarks in atrial fibrillation ablation.",
     "radiology": "CT or MRI can map pulmonary venous anatomy and anomalous return. Echocardiography can assess selected flow abnormalities; CT/MRI may evaluate pulmonary vein stenosis after ablation.",
-    "clinicalCase": "Before atrial fibrillation ablation, CT or MRI maps pulmonary vein number, ostia and left atrial relationships to support procedural planning."
+    "clinicalCase": "Before atrial fibrillation ablation, CT or MRI maps pulmonary vein number, ostia and left atrial relationships to support procedural planning.",
+    "histology": "Pulmonary veins have relatively thin walls with endothelial intima, variable smooth-muscle layers and connective-tissue adventitia. Myocardial sleeves can extend from the left atrium onto proximal pulmonary veins and are relevant to atrial arrhythmogenesis."
   },
   {
     "id": "structure_right_atrium",
@@ -516,7 +518,8 @@
     "lymphatic": "The valve is not a lymphatic structure. Lymph from adjacent right atrial and ventricular myocardium drains through the cardiac lymphatic network.",
     "clinicalAnatomy": "The tricuspid valve lies between the right atrium and right ventricle and usually has anterior, posterior and septal leaflets. The septal leaflet is close to the AV conduction system.",
     "radiology": "Echocardiography with Doppler is the main test for tricuspid stenosis or regurgitation and right-sided chamber assessment. CT/MRI can support complex congenital or procedural planning.",
-    "clinicalCase": "A patient with systemic venous congestion has echocardiographic assessment of tricuspid regurgitation, right atrial pressure and right ventricular function."
+    "clinicalCase": "A patient with systemic venous congestion has echocardiographic assessment of tricuspid regurgitation, right atrial pressure and right ventricular function.",
+    "histology": "The leaflets are covered by endothelium and contain a collagen-rich fibrosa, a proteoglycan-rich spongiosa and an atrialis/ventricularis layer with elastic fibres. Chordae tendineae are dense collagenous connective tissue."
   },
   {
     "id": "structure_pulmonary_valve",
@@ -542,6 +545,7 @@
     "lymphatic": "The valve is not a lymphatic structure. Lymph from adjacent right ventricular myocardium drains through cardiac lymphatic channels.",
     "clinicalAnatomy": "The pulmonary valve lies between the right ventricle and pulmonary trunk and usually has three semilunar cusps. It is anterior and superior to the aortic valve.",
     "radiology": "Echocardiography with Doppler assesses pulmonary stenosis and regurgitation. Cardiac MRI is useful for quantifying pulmonary regurgitation and right ventricular volumes, particularly after congenital heart repair.",
-    "clinicalCase": "A patient with repaired congenital heart disease has cardiac MRI to quantify pulmonary regurgitation and right ventricular volumes during follow-up."
+    "clinicalCase": "A patient with repaired congenital heart disease has cardiac MRI to quantify pulmonary regurgitation and right ventricular volumes during follow-up.",
+    "histology": "Semilunar cusps are covered by endothelium and contain layered connective tissue, including collagen-rich fibrosa, proteoglycan-rich spongiosa and elastic ventricularis. The cusps open and close with pressure changes rather than papillary-muscle tension."
   }
 ]
