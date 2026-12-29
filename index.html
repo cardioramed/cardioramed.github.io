@@ -3645,7 +3645,7 @@ return null;
 function isProtectedDiagnosticImageQuestion(question) {
 var q = question || {};
 var text = [q.imageQuery, q.image_query, q.topic, q.specialty, q.stem, q.question].join(' ');
-return /\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct scan|computed tomography|mri|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide|skin lesion|melanoma|nevus|psoriasis|eczema|acne|dermatitis|rash|wound|ulcer)\b/i.test(text);
+return /\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct scan|computed tomography|mri|\\bct\\b|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide|skin lesion|melanoma|nevus|psoriasis|eczema|acne|dermatitis|rash|wound|ulcer)\b/i.test(text);
 }
 async function generateCardioraMedicalIllustration(question) {
 var q = question || {};
@@ -3737,7 +3737,13 @@ try {
 var image = await findVerifiedMedicalImage(item);
 if (image) { item.medicalImage = image; item.imageBased = true; }
 } catch (error) {
-console.warn('CardioraMed image retrieval skipped for question ' + (index + 1), error);
+console.warn('CardioraMed Commons lookup failed for question ' + (index + 1), error);
+try {
+var fallbackImage = await generateCardioraMedicalIllustration(item);
+if (fallbackImage) { item.medicalImage = fallbackImage; item.imageBased = true; }
+} catch (fallbackError) {
+console.warn('CardioraMed AI image fallback skipped for question ' + (index + 1), fallbackError);
+}
 }
 }
 // Keep valid questions even if no suitable licensed image is available.
@@ -4290,7 +4296,7 @@ saveCurrentBlockToHistory('In progress');
 startQbankTimer();
 if (!isPro()) { state.qDailyUsed += state.questions.length; persistGuestQuota(); }
 recordAiQuestionUsage(state.questions.length);
-syncQuotas(); scheduleCloudSync(); showToast(selectedImageMode === 'text_only' ? 'Online AI generated ' + state.questions.length + ' topic-matched questions' : 'Generated ' + state.questions.length + ' questions with ' + state.questions.filter(function (q) { return q.medicalImage; }).length + ' licensed medical images');
+syncQuotas(); scheduleCloudSync(); showToast(selectedImageMode === 'text_only' ? 'Online AI generated ' + state.questions.length + ' topic-matched questions' : 'Generated ' + state.questions.length + ' questions with ' + state.questions.filter(function (q) { return q.medicalImage; }).length + ' images from verified sources or AI-generated educational illustrations');
 } else { throw new Error(requestedTopics.length ? 'AI returned no questions matching "' + requestedTopics.join(', ') + '". No off-topic questions were loaded; please retry.' : 'AI returned 0 valid questions — please retry'); }
 }).catch(function (err) {
 state.qbankGenerating = false;
