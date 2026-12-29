@@ -543,3 +543,130 @@ button, input {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-secondary);
 }
+
+
+/* HumanX clinical panel refinement */
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: .9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.panel-title {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+.btn-close {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: .55rem;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.btn-close:hover, .btn-close:focus-visible {
+  color: var(--text-primary);
+  border-color: var(--primary-color);
+  outline: none;
+}
+.panel-content { display: grid; gap: .9rem; }
+.panel-section {
+  padding: .9rem;
+  border: 1px solid var(--border-color);
+  border-radius: .7rem;
+  background: var(--bg-primary);
+}
+.section-title {
+  margin: 0 0 .55rem;
+  color: var(--text-primary);
+  font-size: .9rem;
+  line-height: 1.35;
+  font-weight: 750;
+}
+.panel-section p, .info-item p {
+  margin: .35rem 0 0;
+  color: var(--text-secondary);
+  font-size: .83rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.info-item { margin-top: .65rem; }
+.info-item strong {
+  color: var(--text-primary);
+  font-size: .78rem;
+  letter-spacing: .01em;
+}
+.reference-list {
+  display: grid;
+  gap: .45rem;
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+  font-size: .78rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.disease-list { display: grid; gap: .45rem; }
+.disease-list .disease-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .7rem;
+  width: 100%;
+  margin: 0;
+  padding: .7rem .8rem;
+  text-align: left;
+  font-size: .8rem;
+}
+.disease-category {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: .68rem;
+  font-weight: 500;
+}
+.atlas-toolbar select:focus-visible, .atlas-toolbar button:focus-visible,
+.header-controls button:focus-visible, .search-input:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+#atlasStatus { max-width: 100%; overflow-wrap: anywhere; }
+.humanx-viewer {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(148, 163, 184, .13), transparent 58%),
+    var(--bg-secondary);
+}
+.dark .humanx-viewer {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(56, 189, 248, .08), transparent 60%),
+    #111c30;
+}
+@media (max-width: 1024px) {
+  .humanx-body { overflow-y: auto; }
+  .humanx-viewer { flex: 1 1 48vh; min-height: 320px; }
+  .info-panel {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: min(46vh, 440px);
+    padding: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  #humanxApp { min-height: 100svh; height: auto; }
+  .humanx-header { min-height: 3.4rem; }
+  .humanx-body { min-height: 0; overflow: visible; }
+  .humanx-viewer { flex: none; height: min(58svh, 520px); min-height: 300px; }
+  .info-panel { max-height: 48svh; }
+  .atlas-toolbar label { max-width: calc(50vw - .8rem); }
+  .atlas-toolbar select { max-width: 100%; min-width: 0; }
+  .atlas-disclaimer { line-height: 1.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
