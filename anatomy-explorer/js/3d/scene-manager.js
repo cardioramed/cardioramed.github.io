@@ -55,7 +55,7 @@ class SceneManager {
       console.log(`Creating camera with dimensions: ${width}x${height}`);
       
       this.camera = new THREE.PerspectiveCamera(
-        75,
+        42,
         width / height,
         0.1,
         1000
@@ -73,6 +73,8 @@ class SceneManager {
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFShadowMap;
       this.renderer.outputEncoding = THREE.sRGBEncoding; // Three.js r128 API
+      this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      this.renderer.toneMappingExposure = 1.12;
       this.container.appendChild(this.renderer.domElement);
 
       this.renderer.domElement.addEventListener('webglcontextlost', (event) => {
@@ -218,58 +220,49 @@ class SceneManager {
   }
 
   _setupLights() {
-    // Remove any existing lights
-    this.scene.children.filter(c => c.isLight).forEach(light => {
+    // A soft studio-style rig improves anatomical form without changing source geometry.
+    this.scene.children.filter(child => child.isLight).forEach(light => {
       this.scene.remove(light);
     });
 
-    if (this.isDarkMode) {
-      // Dark mode lighting
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
-      this.scene.add(ambientLight);
-      this.lights.ambient = ambientLight;
+    const dark = this.isDarkMode;
+    const ambient = new THREE.AmbientLight(0xffffff, dark ? 0.48 : 0.62);
+    this.scene.add(ambient);
+    this.lights.ambient = ambient;
 
-      const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-      directionalLight.position.set(10, 15, 10);
-      directionalLight.castShadow = true;
-      directionalLight.shadow.mapSize.width = 2048;
-      directionalLight.shadow.mapSize.height = 2048;
-      directionalLight.shadow.camera.left = -50;
-      directionalLight.shadow.camera.right = 50;
-      directionalLight.shadow.camera.top = 50;
-      directionalLight.shadow.camera.bottom = -50;
-      this.scene.add(directionalLight);
-      this.lights.directional = directionalLight;
+    const hemisphere = new THREE.HemisphereLight(
+      dark ? 0xc9ddff : 0xe8f2ff,
+      dark ? 0x263449 : 0x8a776d,
+      dark ? 0.72 : 0.88
+    );
+    this.scene.add(hemisphere);
+    this.lights.hemisphere = hemisphere;
 
-      const pointLight = new THREE.PointLight(0x00d2ff, 0.3);
-      pointLight.position.set(-10, 10, 10);
-      this.scene.add(pointLight);
-      this.lights.point = pointLight;
-    } else {
-      // Light mode lighting
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-      this.scene.add(ambientLight);
-      this.lights.ambient = ambientLight;
+    const key = new THREE.DirectionalLight(0xffffff, dark ? 1.05 : 1.22);
+    key.position.set(-7, 11, 9);
+    key.castShadow = true;
+    key.shadow.mapSize.width = 2048;
+    key.shadow.mapSize.height = 2048;
+    key.shadow.camera.left = -8;
+    key.shadow.camera.right = 8;
+    key.shadow.camera.top = 9;
+    key.shadow.camera.bottom = -9;
+    key.shadow.bias = -0.0002;
+    this.scene.add(key);
+    this.lights.directional = key;
 
-      const directionalLight = new THREE.DirectionalLight(0xffffff, 0.7);
-      directionalLight.position.set(10, 15, 10);
-      directionalLight.castShadow = true;
-      directionalLight.shadow.mapSize.width = 2048;
-      directionalLight.shadow.mapSize.height = 2048;
-      directionalLight.shadow.camera.left = -50;
-      directionalLight.shadow.camera.right = 50;
-      directionalLight.shadow.camera.top = 50;
-      directionalLight.shadow.camera.bottom = -50;
-      this.scene.add(directionalLight);
-      this.lights.directional = directionalLight;
+    const fill = new THREE.DirectionalLight(dark ? 0x8acfff : 0xb8d9ff, dark ? 0.42 : 0.5);
+    fill.position.set(8, 3, -7);
+    this.scene.add(fill);
+    this.lights.fill = fill;
 
-      const pointLight = new THREE.PointLight(0x0084d2, 0.2);
-      pointLight.position.set(-10, 10, 10);
-      this.scene.add(pointLight);
-      this.lights.point = pointLight;
-    }
+    const accent = new THREE.PointLight(dark ? 0x00bfe8 : 0x268bd2, dark ? 0.22 : 0.16);
+    accent.position.set(-8, 5, 7);
+    this.scene.add(accent);
+    this.lights.point = accent;
+
+    this.invalidate();
   }
-
   _setupOrbitControls() {
     this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
     this.controls.addEventListener('change', () => this.invalidate());
