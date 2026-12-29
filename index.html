@@ -1008,7 +1008,7 @@ Upgrade to Student Pro ($9.99/mo)
 <span><span class="block text-xs font-extrabold">Both</span><span class="block text-[10px] text-slate-500 mt-0.5">Mix image and text cases when possible</span></span>
 </label>
 </div>
-<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-amber-700 dark:text-amber-300" role="status" aria-live="polite">Verified medical-image retrieval is not connected yet. With Images and Both will safely fall back to text cases; no synthetic or unverified images are attached.</p>
+<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-amber-700 dark:text-amber-300" role="status" aria-live="polite">Images are retrieved from Wikimedia Commons when a relevant image with license information is available. With Images requires an image for every question; Both includes a mix of image-based and text-based questions.</p>
 </fieldset>
 <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
 <div class="md:col-span-2">
@@ -3644,17 +3644,32 @@ return null;
 }
 async function findVerifiedMedicalImage(question) {
 var q = question || {};
-var terms = String(q.imageQuery || q.image_query || '').trim();
-if (!terms) terms = String(q.topic || q.specialty || '') + ' ' + String(q.stem || '').slice(0, 180);
-terms = terms.replace(/[\r\n]+/g, ' ').replace(/[^\w\s-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
-if (terms.length < 4) return null;
-var endpoint = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent('filetype:bitmap ' + terms) + '&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1000&format=json&origin=*';
+var rawTerms = String(q.imageQuery || q.image_query || '').trim();
+if (!rawTerms) rawTerms = String(q.topic || q.specialty || '') + ' ' + String(q.stem || '').slice(0, 180);
+rawTerms = rawTerms.replace(/[\\r\\n]+/g, ' ').replace(/[^\\w\\s-]/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 140);
+if (rawTerms.length < 4) return null;
+// Try several focused variants: exact AI query first, then modality/anatomy/finding terms.
+var variants = [rawTerms];
+var words = rawTerms.split(/\\s+/).filter(function (word) { return word.length > 2; });
+if (words.length > 4) variants.push(words.slice(0, 6).join(' '));
+if (words.length > 3) variants.push(words.slice(0, 4).join(' '));
+var modality = /\\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|computed tomography|mri|magnetic resonance|ultrasound|histopathology|microscopy|clinical photograph|dermoscopy)\\b/i.exec(rawTerms);
+if (modality) {
+var modalityWords = words.filter(function (word) { return /^(ecg|ekg|electrocardiogram|xray|radiograph|ct|computed|tomography|mri|magnetic|resonance|ultrasound|histopathology|microscopy|clinical|photograph|dermoscopy)$/i.test(word); });
+var findingWords = words.filter(function (word) { return !modalityWords.includes(word); }).slice(0, 5);
+if (findingWords.length) variants.push([modality[0]].concat(findingWords).join(' '));
+}
+variants = variants.filter(function (value, index, array) { return value.length >= 4 && array.indexOf(value) === index; }).slice(0, 4);
+var allCandidates = [];
+for (var v = 0; v < variants.length; v++) {
+var terms = variants[v];
+var endpoint = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent('filetype:bitmap ' + terms) + '&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1000&format=json&origin=*';
 var response = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
-if (!response.ok) throw new Error('Medical image library request failed (' + response.status + ').');
+if (!response.ok) continue;
 var data = await response.json();
 var pages = data && data.query && data.query.pages ? Object.keys(data.query.pages).map(function (key) { return data.query.pages[key]; }) : [];
-var tokens = terms.toLowerCase().split(/\s+/).filter(function (word) { return word.length > 3; });
-var candidates = pages.map(function (page) {
+var tokens = terms.toLowerCase().split(/\\s+/).filter(function (word) { return word.length > 2; });
+pages.forEach(function (page) {
 var info = page.imageinfo && page.imageinfo[0];
 var meta = info && info.extmetadata || {};
 var title = String(page.title || '').replace(/^File:/, '');
@@ -3663,11 +3678,16 @@ var score = tokens.reduce(function (sum, token) { return sum + (lower.indexOf(to
 var mime = String(info && info.mime || '').toLowerCase();
 var license = String((meta.LicenseShortName && meta.LicenseShortName.value) || (meta.License && meta.License.value) || '').replace(/<[^>]*>/g, '').trim();
 var url = info && (info.thumburl || info.url);
-return { title: title, url: url, pageUrl: info && info.descriptionurl, license: license, score: score, mime: mime };
-}).filter(function (item) { return item.url && /^https?:\/\//i.test(item.url) && /^image\//.test(item.mime) && item.license && item.score > 0; });
-candidates.sort(function (a, b) { return b.score - a.score; });
-if (!candidates.length) return null;
-var best = candidates[0];
+if (url && /^https?:\\/\\//i.test(url) && /^image\\//.test(mime) && license) {
+var candidate = { title: title, url: url, pageUrl: info.descriptionurl, license: license, score: score, mime: mime, variant: v };
+if (!allCandidates.some(function (existing) { return existing.url === candidate.url; })) allCandidates.push(candidate);
+}
+});
+if (allCandidates.some(function (item) { return item.score >= Math.min(2, tokens.length); })) break;
+}
+allCandidates.sort(function (a, b) { return b.score - a.score || a.variant - b.variant; });
+if (!allCandidates.length || allCandidates[0].score < 1) return null;
+var best = allCandidates[0];
 return { url: best.url, title: best.title, source: best.pageUrl || '', license: best.license };
 }
 async function attachMedicalImages(questions, mode, minimumImages) {
@@ -4088,7 +4108,7 @@ if (imageModeOptions) imageModeOptions.classList.toggle('opacity-50', isCardiora
 var imageModeNote = document.getElementById('qbImageModeNote');
 if (imageModeNote) imageModeNote.textContent = isCardiora
 ? 'Cardiora Bank uses fixed offline questions; image mode applies only to Online Bank generation.'
-: 'Verified medical-image retrieval is not connected yet. With Images and Both will safely fall back to text cases; no synthetic or unverified images are attached.';
+: 'Images are retrieved from Wikimedia Commons when a relevant image with license information is available. With Images requires an image for every question; Both includes a mix of image-based and text-based questions.';
 var style = document.getElementById('qbExamStyle').value;
 var note = document.getElementById('qbBankModeNote');
 var availability = document.getElementById('qbBankAvailability');
