@@ -1008,7 +1008,7 @@ Upgrade to Student Pro ($9.99/mo)
 <span><span class="block text-xs font-extrabold">Both</span><span class="block text-[10px] text-slate-500 mt-0.5">Mix image and text cases when possible</span></span>
 </label>
 </div>
-<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-amber-700 dark:text-amber-300" role="status" aria-live="polite">Images are retrieved from Wikimedia Commons when a relevant image with license information is available. With Images requires an image for every question; Both includes a mix of image-based and text-based questions.</p>
+<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400" role="status" aria-live="polite">Image retrieval is attempted for image-based questions. If a suitable licensed image is unavailable, question generation will continue and the question will remain available without an image.</p>
 </fieldset>
 <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
 <div class="md:col-span-2">
@@ -3694,17 +3694,20 @@ async function attachMedicalImages(questions, mode, minimumImages) {
 var list = Array.isArray(questions) ? questions : [];
 if (mode === 'text_only' || !list.length) return list;
 var target = mode === 'with_images' ? list.length : Math.min(list.length, Math.max(1, Number(minimumImages) || Math.ceil(list.length / 2)));
-var attached = 0;
-for (var i = 0; i < list.length && attached < target; i++) {
+var attempted = 0;
+for (var i = 0; i < list.length && attempted < target; i++) {
 var item = list[i];
 if (mode === 'both' && item.imageBased !== true && item.image_based !== true) continue;
+attempted++;
 try {
 var image = await findVerifiedMedicalImage(item);
-if (image) { item.medicalImage = image; item.imageBased = true; attached++; }
-} catch (error) { if (mode === 'with_images') throw error; }
+if (image) { item.medicalImage = image; item.imageBased = true; }
+} catch (error) {
+console.warn('CardioraMed image retrieval skipped for question ' + (i + 1), error);
 }
-if (mode === 'with_images' && attached !== list.length) throw new Error('Could not retrieve a licensed medical image for every question. No text-only fallback was used. Please retry or choose Both.');
-if (mode === 'both' && attached < target) throw new Error('Only ' + attached + ' of the requested ' + target + ' medical images could be retrieved. Please retry or choose Text Only.');
+}
+// Image retrieval is best-effort: never discard valid AI-generated questions
+// just because Wikimedia has no suitable licensed match or is temporarily unavailable.
 return list;
 }
 function normalizeOnlineQuestions(payload, diff, reviewStatus) {
