@@ -62,12 +62,29 @@ class SceneManager {
       );
       this.camera.position.set(0, 0, 25);
 
-      // Set up renderer
-      this.renderer = new THREE.WebGLRenderer({ 
-        antialias: true, 
-        alpha: true,
-        powerPreference: 'high-performance'
-      });
+      // Set up renderer. Some iPad/iPhone GPUs reject the high-performance
+      // antialiased context; retry with conservative WebGL settings before failing.
+      try {
+        this.renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+      } catch (primaryError) {
+        console.warn('HumanX: high-performance WebGL context unavailable; retrying with compatible settings.', primaryError);
+        try {
+          this.renderer = new THREE.WebGLRenderer({
+            antialias: false,
+            alpha: true,
+            powerPreference: 'default'
+          });
+        } catch (fallbackError) {
+          const detail = fallbackError && fallbackError.message
+            ? fallbackError.message
+            : (primaryError && primaryError.message ? primaryError.message : 'WebGL is unavailable.');
+          throw new Error(`3D graphics could not start on this device: ${detail}`);
+        }
+      }
       this.renderer.setSize(width, height);
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       this.renderer.shadowMap.enabled = true;
