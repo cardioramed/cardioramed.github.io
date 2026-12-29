@@ -2,7 +2,10 @@
   {
     "id": "structure_heart",
     "name": "Heart",
-    "aliases": ["cardiac organ", "myocardium"],
+    "aliases": [
+      "cardiac organ",
+      "myocardium"
+    ],
     "system": "cardiovascular",
     "parent": null,
     "definition": "A muscular, four-chambered organ that pumps blood throughout the body. The heart is divided into right and left halves by the interventricular septum, with each side containing an atrium and a ventricle.",
@@ -15,13 +18,30 @@
     "functions": "Receives deoxygenated blood from the body via the vena cava, pumps it to the lungs via the pulmonary artery, receives oxygenated blood from the lungs via pulmonary veins, and pumps it to the body via the aorta. Maintains circulation and oxygen delivery to all tissues.",
     "variations": "Heart size varies with body size and sex. Normal adult heart weighs 250-350g. Can be positioned more to the left or right depending on individual anatomy.",
     "clinical": "The heart is the site of multiple pathologies including coronary artery disease, myocardial infarction, heart failure, arrhythmias, and valvular disease. These conditions are leading causes of morbidity and mortality worldwide.",
-    "linkedDiseases": ["disease_cad", "disease_mi_lad", "disease_mi_lcx", "disease_heart_failure", "disease_atherosclerosis"],
-    "references": ["Gray's Anatomy", "Netter's Atlas of Human Anatomy", "OpenStax Anatomy & Physiology"]
+    "linkedDiseases": [
+      "disease_cad",
+      "disease_mi_lad",
+      "disease_mi_lcx",
+      "disease_heart_failure",
+      "disease_atherosclerosis"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas of Human Anatomy",
+      "OpenStax Anatomy & Physiology"
+    ],
+    "embryology": "The heart develops from cardiogenic mesoderm in the splanchnic layer of the lateral plate mesoderm. Paired endocardial tubes fuse into a primitive heart tube, which loops and undergoes septation and valve formation. The major events occur during weeks 3–8; congenital defects may result from abnormal looping, septation, or outflow-tract development.",
+    "lymphatic": "Cardiac lymphatic capillaries drain through subepicardial and myocardial networks, generally accompanying coronary vessels toward tracheobronchial and mediastinal lymph nodes."
   },
   {
     "id": "structure_lad",
     "name": "Left Anterior Descending Artery (LAD)",
-    "aliases": ["LAD", "left anterior interventricular artery", "anterior interventricular artery", "left descending coronary artery"],
+    "aliases": [
+      "LAD",
+      "left anterior interventricular artery",
+      "anterior interventricular artery",
+      "left descending coronary artery"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The LAD is the largest of the coronary arteries and provides blood supply to the anterior portion of the left ventricle, anterior interventricular septum, and diagonal branches. It is the most commonly occluded coronary artery.",
@@ -33,13 +53,28 @@
     "functions": "Provides oxygenated blood to: anterior left ventricle (40-50% of left ventricular myocardium), anterior interventricular septum, and portion of lateral wall via diagonal branches.",
     "variations": "LAD length typically 8-13cm. Can be dominant or non-dominant depending on individual anatomy. Diagonal branch number and size vary.",
     "clinical": "LAD occlusion causes the largest myocardial infarctions (anterior STEMI). LAD atherosclerotic disease is common and clinically significant. LAD occlusion can cause cardiogenic shock and sudden cardiac death.",
-    "linkedDiseases": ["disease_cad", "disease_mi_lad", "disease_atherosclerosis", "disease_lad_occlusion"],
-    "references": ["Gray's Anatomy", "Netter's Atlas", "OpenStax Anatomy"]
+    "linkedDiseases": [
+      "disease_cad",
+      "disease_mi_lad",
+      "disease_atherosclerosis",
+      "disease_lad_occlusion"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas",
+      "OpenStax Anatomy"
+    ],
+    "embryology": "The coronary arterial system develops in coordination with the epicardium and developing aortic root. Coronary connections to the aortic sinuses are established during early fetal development; the precise developmental mechanisms remain an active research area.",
+    "lymphatic": "Lymph from the myocardium supplied by the LAD enters the cardiac lymphatic network and ultimately drains toward tracheobronchial and mediastinal lymph nodes."
   },
   {
     "id": "structure_lcx",
     "name": "Left Circumflex Artery (LCX)",
-    "aliases": ["LCX", "left circumflex coronary artery", "left obtuse marginal artery"],
+    "aliases": [
+      "LCX",
+      "left circumflex coronary artery",
+      "left obtuse marginal artery"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The second major branch of the left coronary artery that supplies the left atrium, posterolateral wall of the left ventricle, and in some individuals the AV node and posterior descending artery.",
@@ -51,13 +86,25 @@
     "functions": "Provides blood supply to: left atrium, posterolateral wall of left ventricle, and in left-dominant systems may also supply the AV nodal artery and posterior descending artery.",
     "variations": "LCX diameter ranges from 2-4mm. Can be dominant (supplies right ventricle and inferior wall) or non-dominant. Obtuse marginal branches vary in number and size.",
     "clinical": "LCX stenosis or occlusion causes lateral or posterolateral wall myocardial infarction. LCX occlusion typically causes smaller infarcts than LAD. Associated with left circumflex dominant disease.",
-    "linkedDiseases": ["disease_cad", "disease_mi_lcx", "disease_atherosclerosis"],
-    "references": ["Gray's Anatomy", "Netter's Atlas"]
+    "linkedDiseases": [
+      "disease_cad",
+      "disease_mi_lcx",
+      "disease_atherosclerosis"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas"
+    ],
+    "embryology": "The circumflex artery forms as part of the developing coronary arterial network, which connects to the aortic root during fetal heart development.",
+    "lymphatic": "The myocardium supplied by the circumflex artery drains through cardiac lymphatic channels that accompany coronary vessels toward mediastinal and tracheobronchial nodes."
   },
   {
     "id": "structure_rca",
     "name": "Right Coronary Artery (RCA)",
-    "aliases": ["RCA", "right coronary artery"],
+    "aliases": [
+      "RCA",
+      "right coronary artery"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The right coronary artery is the largest coronary artery in many individuals and typically supplies the right atrium, right ventricle, inferior wall of the left ventricle (via posterior descending artery in right-dominant systems), and the AV node and sinus node.",
@@ -69,13 +116,27 @@
     "functions": "Provides blood supply to: right atrium, right ventricle, sinoatrial (SA) node, atrioventricular (AV) node, inferior wall of left ventricle (in right-dominant systems), and posterior interventricular septum (in right-dominant systems).",
     "variations": "RCA is dominant (supplies inferior wall and posterior descending artery) in approximately 50-80% of individuals. Co-dominant in some. Left-dominant in 10%. Diameter ranges 2-4mm.",
     "clinical": "RCA occlusion causes inferior wall myocardial infarction. Can cause complications including bradycardia (due to AV node ischemia), right ventricular infarction, and cardiogenic shock if extensive. Associated with conduction abnormalities.",
-    "linkedDiseases": ["disease_cad", "disease_mi_rca", "disease_atherosclerosis", "disease_rca_occlusion"],
-    "references": ["Gray's Anatomy", "Netter's Atlas"]
+    "linkedDiseases": [
+      "disease_cad",
+      "disease_mi_rca",
+      "disease_atherosclerosis",
+      "disease_rca_occlusion"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas"
+    ],
+    "embryology": "The right coronary artery develops as part of the coronary arterial network, establishing its connection with the right aortic sinus during fetal development.",
+    "lymphatic": "The right-sided myocardium drains through cardiac lymphatic channels toward mediastinal and tracheobronchial lymph nodes."
   },
   {
     "id": "structure_vena_cava_superior",
     "name": "Superior Vena Cava",
-    "aliases": ["SVC", "superior vena cava", "cranial vena cava"],
+    "aliases": [
+      "SVC",
+      "superior vena cava",
+      "cranial vena cava"
+    ],
     "system": "cardiovascular",
     "parent": null,
     "definition": "The superior vena cava is the large vein that collects deoxygenated blood from the head, neck, upper limbs, and upper trunk and delivers it to the right atrium.",
@@ -85,13 +146,23 @@
     "bloodSupply": "Receives blood from: right and left brachiocephalic veins (from head, neck, upper limbs), azygos vein (from posterior thorax), intercostal veins.",
     "functions": "Delivers deoxygenated blood from head, neck, upper extremities, and upper trunk to the right atrium for pumping to the lungs.",
     "clinical": "SVC obstruction (SVC syndrome) can occur from malignancy, thrombosis, or fibrosis. SVC can be cannulated for central venous catheter placement.",
-    "linkedDiseases": ["disease_svc_syndrome"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_svc_syndrome"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The superior vena cava develops mainly from the right common cardinal vein and the proximal right anterior cardinal vein. Persistence of the left anterior cardinal vein can produce a persistent left superior vena cava.",
+    "lymphatic": "The superior vena cava itself is a venous conduit rather than a lymphatic organ. Lymph from tissues in its drainage territory returns to the venous circulation through the right lymphatic duct and thoracic duct at the venous angles."
   },
   {
     "id": "structure_vena_cava_inferior",
     "name": "Inferior Vena Cava",
-    "aliases": ["IVC", "inferior vena cava", "caudal vena cava"],
+    "aliases": [
+      "IVC",
+      "inferior vena cava",
+      "caudal vena cava"
+    ],
     "system": "cardiovascular",
     "parent": null,
     "definition": "The inferior vena cava is the large vein that collects deoxygenated blood from the lower body, abdomen, and pelvis and delivers it to the right atrium.",
@@ -99,13 +170,23 @@
     "relations": "Anterior: right kidney, right renal artery, hepatic portal vein, liver. Posterior: right psoas major, right lumbar vessels.",
     "functions": "Delivers deoxygenated blood from lower extremities, abdomen, and pelvis to the right atrium.",
     "clinical": "IVC obstruction can lead to lower extremity edema and venous stasis. IVC filters can be placed to prevent pulmonary embolism.",
-    "linkedDiseases": ["disease_dvt", "disease_pe"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_dvt",
+      "disease_pe"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The inferior vena cava develops through a complex sequence of anastomoses and regression involving the posterior cardinal, subcardinal, and supracardinal venous systems. Developmental variants include left-sided or duplicated IVC.",
+    "lymphatic": "The inferior vena cava is not a lymphatic drainage channel. Lymph from the lower limbs, pelvis, and abdomen returns to the venous circulation through the thoracic duct, which usually empties at the left venous angle."
   },
   {
     "id": "structure_aorta",
     "name": "Aorta",
-    "aliases": ["systemic aorta", "aortic trunk"],
+    "aliases": [
+      "systemic aorta",
+      "aortic trunk"
+    ],
     "system": "cardiovascular",
     "parent": null,
     "definition": "The aorta is the largest artery in the body, originating from the left ventricle. It delivers oxygenated blood to the entire body. Divided into ascending, arch, descending thoracic, and abdominal portions.",
@@ -115,13 +196,25 @@
     "functions": "Main systemic arterial trunk delivering oxygenated blood from the left ventricle to all tissues. Major branches include coronary arteries, brachiocephalic trunk, left common carotid, left subclavian, thoracic branches, and abdominal branches.",
     "variations": "Aortic diameter approximately 2.5-3.5cm at the ascending portion. Can develop aneurysms or atherosclerotic plaques.",
     "clinical": "Aortic aneurysms (thoracic or abdominal) can rupture causing life-threatening hemorrhage. Aortic atherosclerosis and stenosis are common. Aortic dissection is a medical emergency.",
-    "linkedDiseases": ["disease_aortic_aneurysm", "disease_atherosclerosis", "disease_aortic_dissection"],
-    "references": ["Gray's Anatomy", "Netter's Atlas"]
+    "linkedDiseases": [
+      "disease_aortic_aneurysm",
+      "disease_atherosclerosis",
+      "disease_aortic_dissection"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas"
+    ],
+    "embryology": "The ascending aorta and aortic arch derivatives arise from the aortic sac, pharyngeal arch arteries, and aortic roots; the descending aorta develops largely from the left dorsal aorta. Abnormal remodeling can cause arch variants or congenital vascular rings.",
+    "lymphatic": "The aorta is not a lymphatic vessel. Lymph from adjacent thoracic and abdominal structures drains through regional lymphatic vessels and nodes, eventually returning via the thoracic duct or right lymphatic duct."
   },
   {
     "id": "structure_pulmonary_artery",
     "name": "Pulmonary Artery",
-    "aliases": ["pulmonary trunk", "pulmonary arteries"],
+    "aliases": [
+      "pulmonary trunk",
+      "pulmonary arteries"
+    ],
     "system": "cardiovascular",
     "parent": null,
     "definition": "The pulmonary trunk originates from the right ventricle and splits into right and left pulmonary arteries, delivering deoxygenated blood to the lungs for oxygenation.",
@@ -131,13 +224,25 @@
     "functions": "Delivers deoxygenated blood from the right ventricle to the lungs where gas exchange occurs.",
     "variations": "Main pulmonary artery trunk is approximately 5cm long and 2-3cm in diameter.",
     "clinical": "Pulmonary hypertension increases pulmonary artery pressure and can lead to right heart failure. Pulmonary embolism obstructs pulmonary arteries.",
-    "linkedDiseases": ["disease_pulmonary_hypertension", "disease_pe"],
-    "references": ["Gray's Anatomy", "Netter's Atlas"]
+    "linkedDiseases": [
+      "disease_pulmonary_hypertension",
+      "disease_pe"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas"
+    ],
+    "embryology": "The pulmonary trunk and proximal pulmonary arteries develop from the truncus arteriosus and conotruncal outflow tract, with septation separating the aortic and pulmonary channels. Abnormal conotruncal development can cause congenital outflow-tract defects.",
+    "lymphatic": "The pulmonary arteries are not lymphatic vessels. Lymph from the lungs follows pulmonary lymphatic pathways toward hilar and tracheobronchial lymph nodes."
   },
   {
     "id": "structure_pulmonary_veins",
     "name": "Pulmonary Veins",
-    "aliases": ["four pulmonary veins", "right upper and lower", "left upper and lower"],
+    "aliases": [
+      "four pulmonary veins",
+      "right upper and lower",
+      "left upper and lower"
+    ],
     "system": "cardiovascular",
     "parent": null,
     "definition": "Four veins (typically: right upper, right lower, left upper, left lower) that deliver oxygenated blood from the lungs to the left atrium. These are the only systemic veins that carry oxygenated blood.",
@@ -146,13 +251,24 @@
     "functions": "Deliver oxygenated blood from the lungs to the left atrium for distribution to the systemic circulation.",
     "variations": "Number can vary (3-5 veins), though four is most common. Veins typically arise from hilum region of each lung.",
     "clinical": "Pulmonary vein stenosis (can be congenital or acquired) restricts blood flow to the left atrium. Pulmonary vein isolation is a treatment for atrial fibrillation. Anomalous pulmonary venous return is a congenital cardiac defect.",
-    "linkedDiseases": ["disease_afib", "disease_pv_stenosis"],
-    "references": ["Gray's Anatomy", "Netter's Atlas"]
+    "linkedDiseases": [
+      "disease_afib",
+      "disease_pv_stenosis"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas"
+    ],
+    "embryology": "The pulmonary venous system develops from a common pulmonary vein that connects the developing lung venous plexus to the left atrium; incorporation of this vein forms the smooth-walled portion of the left atrium. Abnormal connection can cause partial or total anomalous pulmonary venous return.",
+    "lymphatic": "Pulmonary veins are not lymphatic vessels. Lymph from the lung parenchyma drains through superficial and deep pulmonary lymphatic plexuses toward hilar and tracheobronchial nodes."
   },
   {
     "id": "structure_right_atrium",
     "name": "Right Atrium",
-    "aliases": ["right atrial chamber", "RA"],
+    "aliases": [
+      "right atrial chamber",
+      "RA"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The right atrium is the thin-walled receiving chamber on the right side of the heart that collects deoxygenated blood from the systemic circulation via the superior and inferior vena cava.",
@@ -161,13 +277,23 @@
     "histology": "Thin muscular wall (thinner than ventricles) with endocardial lining. Contains pectinate muscles and crista terminalis.",
     "functions": "Receives deoxygenated blood from superior and inferior vena cava and coronary sinus. Contracts to push blood into the right ventricle through the tricuspid valve.",
     "clinical": "Right atrial infarction can occur with RCA occlusion. Atrial arrhythmias originate in the right atrium. Right atrial volume overload occurs in pulmonary hypertension and right heart failure.",
-    "linkedDiseases": ["disease_arrhythmia", "disease_heart_failure"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_arrhythmia",
+      "disease_heart_failure"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The smooth posterior part of the right atrium is derived mainly from incorporation of the right horn of the sinus venosus. The trabeculated anterior portion and right auricle derive from the primitive atrium. The sinoatrial node develops near the superior vena cava–right atrial junction.",
+    "lymphatic": "The right atrial myocardium drains through the cardiac lymphatic network toward mediastinal and tracheobronchial lymph nodes."
   },
   {
     "id": "structure_left_atrium",
     "name": "Left Atrium",
-    "aliases": ["left atrial chamber", "LA"],
+    "aliases": [
+      "left atrial chamber",
+      "LA"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The left atrium is the thin-walled receiving chamber on the left side of the heart that collects oxygenated blood from the lungs via the four pulmonary veins.",
@@ -176,13 +302,23 @@
     "histology": "Thin muscular wall with pectinate muscles and smooth posterior wall.",
     "functions": "Receives oxygenated blood from four pulmonary veins. Contracts to push blood into the left ventricle through the mitral (bicuspid) valve.",
     "clinical": "Left atrial enlargement occurs in mitral stenosis and left ventricular dysfunction. Atrial fibrillation can originate from the left atrium, particularly near pulmonary veins. Source of emboli in atrial fibrillation.",
-    "linkedDiseases": ["disease_afib", "disease_mitral_stenosis"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_afib",
+      "disease_mitral_stenosis"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The smooth-walled portion of the left atrium forms largely by incorporation of the common pulmonary vein and its branches. The trabeculated left auricle derives from the primitive atrium.",
+    "lymphatic": "The left atrial myocardium drains through cardiac lymphatic channels toward mediastinal and tracheobronchial lymph nodes."
   },
   {
     "id": "structure_right_ventricle",
     "name": "Right Ventricle",
-    "aliases": ["RV", "right ventricular chamber"],
+    "aliases": [
+      "RV",
+      "right ventricular chamber"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The right ventricle is a muscular chamber that receives blood from the right atrium and pumps it to the lungs via the pulmonary artery. The RV wall is thinner than the LV due to lower afterload.",
@@ -191,13 +327,24 @@
     "histology": "Muscular wall (thinner than left ventricle) with trabecular (rough) endocardial surface. Contains moderator band.",
     "functions": "Receives deoxygenated blood from right atrium through the tricuspid valve. Contracts to pump blood through the pulmonary valve into the pulmonary artery toward the lungs.",
     "clinical": "RV infarction occurs with RCA occlusion and can cause cardiogenic shock. RV dysfunction leads to pulmonary hypertension and right heart failure. RV dilation occurs in chronic pulmonary disease.",
-    "linkedDiseases": ["disease_rvi", "disease_pulmonary_hypertension", "disease_heart_failure"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_rvi",
+      "disease_pulmonary_hypertension",
+      "disease_heart_failure"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The right ventricle develops predominantly from the proximal bulbus cordis, including the primitive ventricular outflow region. Conotruncal septation contributes to separation of the pulmonary and systemic outflow tracts.",
+    "lymphatic": "The right ventricular myocardium drains through cardiac lymphatic vessels accompanying coronary pathways toward mediastinal and tracheobronchial nodes."
   },
   {
     "id": "structure_left_ventricle",
     "name": "Left Ventricle",
-    "aliases": ["LV", "left ventricular chamber"],
+    "aliases": [
+      "LV",
+      "left ventricular chamber"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The left ventricle is the thick-walled muscular chamber that receives oxygenated blood from the left atrium and pumps it through the aorta to supply the entire body. It is the most muscular chamber of the heart.",
@@ -206,13 +353,26 @@
     "histology": "Thick muscular wall (thickest of all chambers) composed of three layers of myocardial fibers (circumferential, radial, longitudinal). Contains smooth endocardial lining.",
     "functions": "Receives oxygenated blood from the left atrium through the mitral valve. Contracts powerfully to pump blood through the aortic valve into the aorta for systemic distribution.",
     "clinical": "LV hypertrophy occurs in chronic hypertension. LV dilatation occurs in heart failure. LV dysfunction impairs systemic perfusion. Anterior wall MI affects LV function. LV ejection fraction is key measure of cardiac function.",
-    "linkedDiseases": ["disease_heart_failure", "disease_lv_hypertrophy", "disease_mi_lad"],
-    "references": ["Gray's Anatomy", "Netter's Atlas"]
+    "linkedDiseases": [
+      "disease_heart_failure",
+      "disease_lv_hypertrophy",
+      "disease_mi_lad"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas"
+    ],
+    "embryology": "The left ventricle develops mainly from the primitive ventricle. The interventricular septum forms through muscular growth and subsequent membranous closure involving the endocardial cushions and conotruncal ridges.",
+    "lymphatic": "The left ventricular myocardium drains through an extensive cardiac lymphatic network toward mediastinal and tracheobronchial lymph nodes."
   },
   {
     "id": "structure_interventricular_septum",
     "name": "Interventricular Septum",
-    "aliases": ["IVS", "ventricular septum", "cardiac septum"],
+    "aliases": [
+      "IVS",
+      "ventricular septum",
+      "cardiac septum"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The interventricular septum is the muscular and membranous wall that divides the right and left ventricles. It is composed of muscular (anterior two-thirds) and membranous (posterior one-third) portions.",
@@ -222,13 +382,26 @@
     "bloodSupply": "Supplied by septal branches from LAD (anterior two-thirds) and RCA (posterior one-third).",
     "functions": "Separates right and left ventricular chambers. Contributes to LV contraction and systolic function.",
     "clinical": "Septal infarction occurs with LAD or RCA occlusion. Ventricular septal defect (VSD) is a congenital defect. Septal hypertrophy occurs in hypertrophic cardiomyopathy.",
-    "linkedDiseases": ["disease_vsd", "disease_septal_mi", "disease_hcm"],
-    "references": ["Gray's Anatomy", "Netter's Atlas"]
+    "linkedDiseases": [
+      "disease_vsd",
+      "disease_septal_mi",
+      "disease_hcm"
+    ],
+    "references": [
+      "Gray's Anatomy",
+      "Netter's Atlas"
+    ],
+    "embryology": "The muscular interventricular septum grows upward from the floor of the primitive ventricle. Its membranous portion forms through fusion of endocardial cushion tissue and conotruncal ridges; incomplete fusion can cause a ventricular septal defect.",
+    "lymphatic": "The septal myocardium drains through intramyocardial cardiac lymphatics toward the mediastinal and tracheobronchial lymphatic pathways."
   },
   {
     "id": "structure_mitral_valve",
     "name": "Mitral Valve (Bicuspid Valve)",
-    "aliases": ["mitral valve", "bicuspid valve", "left atrioventricular valve"],
+    "aliases": [
+      "mitral valve",
+      "bicuspid valve",
+      "left atrioventricular valve"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The mitral valve is a bicuspid valve (two leaflets: anterior and posterior) that prevents backflow of blood from the left ventricle into the left atrium during systole.",
@@ -236,13 +409,25 @@
     "histology": "Consists of valve leaflets (endocardium and collagen core), chordae tendineae, and papillary muscles.",
     "functions": "Allows unidirectional blood flow from left atrium to left ventricle during diastole. Closes during systole to prevent regurgitation.",
     "clinical": "Mitral stenosis restricts flow from LA to LV (often rheumatic). Mitral regurgitation allows backflow into LA. Mitral prolapse is common and often benign. Can be repaired or replaced surgically.",
-    "linkedDiseases": ["disease_mitral_stenosis", "disease_mitral_regurgitation", "disease_mvp"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_mitral_stenosis",
+      "disease_mitral_regurgitation",
+      "disease_mvp"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The mitral valve develops from endocardial cushion and ventricular wall tissues, with remodeling of the atrioventricular canal and formation of leaflets, chordae tendineae, and papillary muscles during cardiac morphogenesis.",
+    "lymphatic": "The valve is not a lymphatic structure. Lymph from adjacent left atrial and ventricular myocardium drains through the cardiac lymphatic network."
   },
   {
     "id": "structure_aortic_valve",
     "name": "Aortic Valve",
-    "aliases": ["aortic valve", "semilunar valve", "aortic semilunar valve"],
+    "aliases": [
+      "aortic valve",
+      "semilunar valve",
+      "aortic semilunar valve"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The aortic valve is a tricuspid semilunar valve (three cusps: right, left, and posterior) that prevents backflow of blood from the aorta into the left ventricle during diastole.",
@@ -250,33 +435,59 @@
     "histology": "Consists of three semilunar cusps with collagen-based structure and endocardial covering.",
     "functions": "Allows unidirectional blood flow from left ventricle into aorta during systole. Closes during diastole to prevent regurgitation.",
     "clinical": "Aortic stenosis restricts flow from LV to aorta (can be rheumatic or calcific). Aortic regurgitation allows backflow into LV. Can be repaired or replaced surgically.",
-    "linkedDiseases": ["disease_aortic_stenosis", "disease_aortic_regurgitation"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_aortic_stenosis",
+      "disease_aortic_regurgitation"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The aortic valve develops from mesenchymal swellings in the truncus arteriosus and conotruncal outflow tract. Remodeling forms the three semilunar cusps and their supporting sinuses.",
+    "lymphatic": "The valve is not a lymphatic structure. Adjacent myocardial lymph drains through cardiac lymphatic vessels toward mediastinal nodes."
   },
   {
     "id": "structure_tricuspid_valve",
     "name": "Tricuspid Valve",
-    "aliases": ["tricuspid valve", "right atrioventricular valve"],
+    "aliases": [
+      "tricuspid valve",
+      "right atrioventricular valve"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The tricuspid valve is a tricuspid valve (three leaflets) that prevents backflow of blood from the right ventricle into the right atrium during systole.",
     "location": "Located between the right atrium and right ventricle at the right atrioventricular plane.",
     "functions": "Allows unidirectional blood flow from right atrium to right ventricle during diastole. Closes during systole to prevent regurgitation.",
     "clinical": "Tricuspid regurgitation is common and can be functional (secondary to RV dilatation) or primary. Tricuspid stenosis is less common.",
-    "linkedDiseases": ["disease_tricuspid_regurgitation"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_tricuspid_regurgitation"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The tricuspid valve forms through remodeling of endocardial cushion tissue and the developing right ventricular wall. Delamination and remodeling contribute to formation of leaflets, chordae tendineae, and papillary muscles.",
+    "lymphatic": "The valve is not a lymphatic structure. Lymph from adjacent right atrial and ventricular myocardium drains through the cardiac lymphatic network."
   },
   {
     "id": "structure_pulmonary_valve",
     "name": "Pulmonary Valve",
-    "aliases": ["pulmonary valve", "semilunar valve", "pulmonary semilunar valve"],
+    "aliases": [
+      "pulmonary valve",
+      "semilunar valve",
+      "pulmonary semilunar valve"
+    ],
     "system": "cardiovascular",
     "parent": "structure_heart",
     "definition": "The pulmonary valve is a tricuspid semilunar valve that prevents backflow of blood from the pulmonary artery into the right ventricle during diastole.",
     "location": "Located between the right ventricle and pulmonary artery at the pulmonary orifice.",
     "functions": "Allows unidirectional blood flow from right ventricle into pulmonary artery during systole. Closes during diastole to prevent regurgitation.",
     "clinical": "Pulmonary stenosis restricts flow from RV (can be congenital or rheumatic). Pulmonary regurgitation allows backflow. Often secondary to pulmonary hypertension.",
-    "linkedDiseases": ["disease_pulmonary_stenosis"],
-    "references": ["Gray's Anatomy"]
+    "linkedDiseases": [
+      "disease_pulmonary_stenosis"
+    ],
+    "references": [
+      "Gray's Anatomy"
+    ],
+    "embryology": "The pulmonary valve develops from conotruncal outflow-tract mesenchymal swellings. Septation and remodeling of these swellings produce the three pulmonary semilunar cusps.",
+    "lymphatic": "The valve is not a lymphatic structure. Lymph from adjacent right ventricular myocardium drains through cardiac lymphatic channels."
   }
 ]
