@@ -347,6 +347,13 @@ class BodyAtlas {
           id: 'structure_heart', name: 'Heart (available components)',
           members: this.parts.filter(part => heartIds.has(part.id))
         });
+        const leftAtriumIds = new Set(this.reference === 'female'
+          ? ['HRAF0616'] : ['FJ2425', 'FJ2438']);
+        this.choices.push({
+          id: 'structure_left_atrium',
+          name: 'Left atrium — complete chamber',
+          members: this.parts.filter(part => leftAtriumIds.has(part.id))
+        });
       }
       this.partGroups = new Map(keys.flatMap(key =>
         this.partsBySystem.get(key).map(part => [part.id, key])));
