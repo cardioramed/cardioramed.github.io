@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HumanX by CardioraMed - Interactive 3D Anatomy & Disease Explorer</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./css/main.css?v=humanx-organ-encyclopedia-1">
+  <link rel="stylesheet" href="./css/main.css?v=humanx-isolation-deep-layers-1">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
@@ -90,6 +90,9 @@
         <label>Specialty <select id="diseaseSpecialty"><option value="">All specialties</option></select></label>
       </details>
       <button class="btn" type="button" id="atlasIsolate" disabled>Isolate structure</button>
+      <button class="btn" type="button" id="atlasHideSelected" disabled>Hide selected</button>
+      <button class="btn" type="button" id="atlasShowAll" disabled>Show all layers</button>
+      <button class="btn" type="button" id="atlasDeepMuscles" disabled>Reveal deep muscles</button>
       <button class="btn" type="button" data-atlas-view="front">Front</button>
       <button class="btn" type="button" data-atlas-view="back">Back</button>
       <button class="btn" type="button" data-atlas-view="side">Side</button>
@@ -145,7 +148,7 @@
   <script src="./js/core/search-engine.js?v=humanx-search-1"></script>
   <script src="./js/core/atlas-reading.js?v=body-atlas-6"></script>
   <script src="./js/3d/scene-manager.js?v=humanx-webgl-fallback-1"></script>
-  <script src="./js/3d/body-atlas.js?v=body-atlas-8"></script>
+  <script src="./js/3d/body-atlas.js?v=humanx-isolation-deep-layers-1"></script>
   <script src="./js/ui/info-panel.js?v=humanx-organ-encyclopedia-2"></script>
 
   <!-- Main Application -->
