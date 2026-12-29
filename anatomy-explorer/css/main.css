@@ -670,3 +670,30 @@ button, input {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* HumanX reference link and clinical-note refinement */
+.reference-list a, .panel-section > a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+.reference-list a:hover, .panel-section > a:hover {
+  text-decoration-thickness: 2px;
+}
+.reference-list a:focus-visible, .panel-section > a:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.clinical-reference-note {
+  border-left: 3px solid var(--accent-color);
+  background: var(--bg-secondary);
+}
+.clinical-reference-note p {
+  margin: 0;
+  font-size: .78rem;
+  line-height: 1.6;
+}
