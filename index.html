@@ -3642,6 +3642,26 @@ start = fenced.indexOf('['); end = fenced.lastIndexOf(']');
 if (start >= 0 && end > start) { try { return JSON.parse(fenced.slice(start, end + 1)); } catch (e) {} }
 return null;
 }
+function isProtectedDiagnosticImageQuestion(question) {
+var q = question || {};
+var text = [q.imageQuery, q.image_query, q.topic, q.specialty, q.stem, q.question].join(' ');
+return /\\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct scan|computed tomography|mri|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide|skin lesion|melanoma|nevus|psoriasis|eczema|acne|dermatitis|rash|wound|ulcer)\\b/i.test(text);
+}
+async function generateCardioraMedicalIllustration(question) {
+var q = question || {};
+if (isProtectedDiagnosticImageQuestion(q)) return null;
+var topic = String(q.topic || q.specialty || 'medical concept').trim().slice(0, 180);
+var stem = String(q.stem || q.question || '').trim().slice(0, 500);
+try {
+var reply = await queryOnlineMedicalAI({ mode: 'medical_image_generation', prompt: 'Generate one original educational medical concept illustration for: ' + topic, topic: topic, stem: stem });
+var generated = parseOnlineJson(reply);
+if (!generated || !generated.url || !/^https:\\/\\//i.test(generated.url)) return null;
+return { url: generated.url, title: 'AI-generated educational illustration', source: generated.url, license: 'Original AI-generated educational illustration', generated: true, model: generated.model || 'gpt-image-2.6-flare', promptVersion: generated.promptVersion || 'cardioramed-medical-illustration-v1' };
+} catch (error) {
+console.warn('CardioraMed AI image fallback unavailable:', error && error.message ? error.message : error);
+return null;
+}
+}
 async function findVerifiedMedicalImage(question) {
 var q = question || {};
 var rawTerms = String(q.imageQuery || q.image_query || '').trim();
@@ -3678,17 +3698,19 @@ var score = tokens.reduce(function (sum, token) { return sum + (lower.indexOf(to
 var mime = String(info && info.mime || '').toLowerCase();
 var license = String((meta.LicenseShortName && meta.LicenseShortName.value) || (meta.License && meta.License.value) || '').replace(/<[^>]*>/g, '').trim();
 var url = info && (info.thumburl || info.url);
-if (url && /^https?:\/\//i.test(url) && /^image\//.test(mime) && license) {
-var candidate = { title: title, url: url, pageUrl: info.descriptionurl, license: license, score: score, mime: mime, variant: v };
+var licenseUrl = String((meta.LicenseUrl && meta.LicenseUrl.value) || '').trim();
+var commercialLicense = /public domain|cc0|\\bcc\\s*by(?:-sa)?\\b/i.test(license) && !/\\b(?:NC|ND)\\b/i.test(license);
+if (url && /^https?:\\/\\//i.test(url) && /^image\\//.test(mime) && commercialLicense) {
+var candidate = { title: title, url: url, pageUrl: info.descriptionurl, license: license, licenseUrl: licenseUrl, score: score, mime: mime, variant: v };
 if (!allCandidates.some(function (existing) { return existing.url === candidate.url; })) allCandidates.push(candidate);
 }
 });
 if (allCandidates.some(function (item) { return item.score >= Math.min(2, tokens.length); })) break;
 }
 allCandidates.sort(function (a, b) { return b.score - a.score || a.variant - b.variant; });
-if (!allCandidates.length || allCandidates[0].score < 1) return null;
+if (!allCandidates.length || allCandidates[0].score < Math.min(2, tokens.length)) return await generateCardioraMedicalIllustration(q);
 var best = allCandidates[0];
-return { url: best.url, title: best.title, source: best.pageUrl || '', license: best.license };
+return { url: best.url, title: best.title, source: best.pageUrl || '', license: best.license, licenseUrl: best.licenseUrl || '', generated: false };
 }
 async function attachMedicalImages(questions, mode, minimumImages) {
 var list = Array.isArray(questions) ? questions : [];
