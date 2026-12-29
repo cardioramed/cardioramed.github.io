@@ -3777,32 +3777,15 @@ console.warn('CardioraMed Cloudflare image lookup unavailable:', error && error.
 }
 }
 }
-// AI is a fallback for educational illustrations only, never fabricated diagnostic imagery.
-if (currentUser && typeof currentUser.getIdToken === 'function') {
-var diagnosticPattern = /\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|ct scan|computed tomography|mri|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide)\b/i;
-if (!diagnosticPattern.test(rawTerms + ' ' + String(q.topic || '') + ' ' + String(q.stem || ''))) {
+// Open-i is a real-image fallback. Resolve the image's own detail-page license before accepting it.
 try {
-var generationToken = await currentUser.getIdToken();
-var generationResponse = await fetch(WORKER_ENDPOINT, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + generationToken },
-body: JSON.stringify({mode:'medical_image_generation',prompt:'Create a medically grounded educational illustration. Do not present it as a real patient image or diagnostic scan.',topic:String(q.topic || rawTerms).slice(0,180),stem:String(q.stem || '').slice(0,500)})
-});
-if (generationResponse.ok) {
-var generatedPayload = await generationResponse.json(), generatedData = {};
-try { generatedData = JSON.parse(generatedPayload.reply || '{}'); } catch (_) {}
-var generatedUrl = String(generatedData.url || '');
-if (generatedData.generated === true && /^https:\/\/cardioramed-ai-api\.abulawiahmad2\.workers\.dev\/medical-images\/[0-9a-f-]{36}$/i.test(generatedUrl) && await verifyMedicalImageLoads(generatedUrl)) {
-return {title:'AI-generated educational illustration',url:generatedUrl,source:'https://www.cardioramed.com/',sourceName:'CardioraMed AI',license:'Original AI-generated educational illustration',licenseUrl:'',creator:'CardioraMed AI',credit:'AI-generated illustration — not a real clinical image',generated:true};
+var openiImage = await searchOpenIMedicalImage(variants);
+if (openiImage && openiImage.url && openiImage.source && openiImage.license && openiImage.licenseUrl &&
+hasReusableMedicalImageLicense(openiImage.license, openiImage.licenseUrl)) return openiImage;
+} catch (openiError) {
+console.warn('CardioraMed Open-i fallback unavailable:', openiError && openiError.message ? openiError.message : openiError);
 }
-} else {
-var generationError = await generationResponse.text().catch(function () { return ''; });
-console.warn('CardioraMed educational illustration fallback unavailable:', generationResponse.status, generationError.slice(0,160));
-}
-} catch (generationError) { console.warn('CardioraMed educational illustration fallback failed:', generationError && generationError.message ? generationError.message : generationError); }
-}
-}
-return null; // No suitable real image or safe educational illustration was available.
+return null; // Only a real image with a verified reusable license is accepted.
 }
 function renderMedicalImageCredit(image) {
 if (!image) return '';
@@ -3826,7 +3809,7 @@ if (position >= selected.length) return;
 var index = selected[position], item = list[index];
 try {
 var image = await findVerifiedMedicalImage(item);
-if (image && image.url && image.source && image.license && (image.generated === true || image.licenseUrl)) {
+if (image && image.url && image.source && image.license && image.licenseUrl && image.generated !== true && hasReusableMedicalImageLicense(image.license, image.licenseUrl)) {
 item.medicalImage = image; item.imageBased = true; successful++;
 } else if (item) { item.medicalImage = null; item.imageBased = false; }
 } catch (error) {
@@ -4380,6 +4363,17 @@ state.qbankGenerating = false;
 var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
 if (specVal && specVal !== 'All') online = online.map(function (q) { q.specialty = specVal; return q; });
 var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); }).slice(0, n);
+if (selectedImageMode === 'with_images') {
+var weakQuestions = relevant.filter(function (q) {
+return !q || !Array.isArray(q.options) || q.options.length !== 5 ||
+q.stem.length < 60 ||
+q.options.some(function (option) {
+return !option || option.why.length < 35 || /^Review the clinical vignette and compare this option/i.test(option.why);
+}) ||
+!q.pearl || q.pearl.length < 30 || /^Review the primary clinical mechanism/i.test(q.pearl);
+});
+if (weakQuestions.length) throw new Error('The AI returned incomplete or generic explanations. No weak image questions were loaded; please regenerate or choose a narrower topic.');
+}
 if (selectedImageMode !== 'text_only') {
 var requiredImageCount = selectedImageMode === 'with_images' ? relevant.length : Math.ceil(n / 2);
 if (relevant.length < n) throw new Error('The AI returned fewer topic-matched questions than requested. Please retry.');
