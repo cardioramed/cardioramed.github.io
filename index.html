@@ -3665,8 +3665,8 @@ var href = hrefMatch[1].replace(/&amp;/g, '&');
 var label = cleanMedicalImageMeta(anchors[i].replace(/<[^>]*>/g, ' '));
 if (/creativecommons\.org\/licenses\/(?:by|by-sa|zero)\//i.test(href) || /creativecommons\.org\/publicdomain\/mark\//i.test(href)) {
 if (/\/by-nc(?:-sa)?\/|\/by-nd\//i.test(href)) continue;
-var path = href.match(/(?:licenses|publicdomain)\/([^?#]+)/i);
-var inferred = label || (path ? path[1].replace(/\//g, ' ').toUpperCase() : 'Creative Commons license');
+var path = href.match(/\/licenses\/([^/]+)\/([^/?#]+)/i);
+var inferred = path ? (path[1].toLowerCase() === 'zero' ? 'CC0 ' + path[2] : 'CC ' + path[1].toUpperCase() + ' ' + path[2]) : (label || 'Creative Commons license');
 if (/creativecommons\.org\/publicdomain\/mark\//i.test(href)) inferred = 'Public Domain Mark';
 return { license: inferred, licenseUrl: href };
 }
@@ -3704,7 +3704,6 @@ var pageLicense = await extractOpenILicenseFromDetail(detailUrl || sourceUrl);
 if (pageLicense) { license = pageLicense.license; licenseUrl = pageLicense.licenseUrl; }
 }
 if (hasReusableMedicalImageLicense(license, licenseUrl)) return { url: imageUrl, title: title, source: sourceUrl, sourceName: 'Open-i / U.S. National Library of Medicine', license: license, licenseUrl: licenseUrl, creator: creator, credit: creator, caption: caption, generated: false };
-}
 }
 }
 } catch (error) { console.warn('CardioraMed Open-i lookup unavailable:', error && error.message ? error.message : error); }
