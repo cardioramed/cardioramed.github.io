@@ -527,6 +527,160 @@
         "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
       ],
       "clinicalCase": "A patient has gradual-onset scrotal pain, tenderness and urinary symptoms. Epididymitis is considered, but torsion must be assessed promptly when the presentation is acute or uncertain."
+    },
+    "tibia": {
+      "definition": "The tibia is the major weight-bearing bone of the leg, forming the knee joint proximally and the ankle mortise distally.",
+      "histology": "A dense cortical shaft surrounds a medullary cavity; trabecular bone is prominent at the proximal and distal ends. Osteons and marrow spaces are characteristic of mature bone.",
+      "embryology": "The tibia develops by endochondral ossification from a cartilage model, with a primary diaphyseal centre and secondary epiphyseal centres.",
+      "bloodSupply": "The nutrient artery usually arises from the posterior tibial artery; periosteal and metaphyseal vessels provide additional supply.",
+      "nerveSup": "Periosteal sensory fibres accompany regional nerves; the tibial and common fibular nerves are closely related to surrounding compartments rather than supplying the bone as a single nerve.",
+      "functions": "Transmits body weight from the femur to the ankle and provides attachment for leg muscles.",
+      "clinical": "Tibial plateau fractures, shaft fractures, stress injuries and compartment syndrome are important clinical problems.",
+      "clinicalAnatomy": "The tibial tuberosity receives the patellar ligament. The fibular head lies laterally; the common fibular nerve winds around its neck. The distal tibia forms the medial malleolus.",
+      "radiology": "AP and lateral radiographs are initial studies for suspected fracture. CT defines complex plateau or plafond fractures; MRI detects stress injury and associated soft-tissue damage.",
+      "clinicalCase": "A patient has a tibial plateau fracture after a fall. CT is used to define articular depression and fracture configuration for planning.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NICE. Fractures (complex): assessment and management. https://www.nice.org.uk/guidance/ng37"
+      ]
+    },
+    "fibula": {
+      "definition": "The fibula is the slender lateral bone of the leg. It contributes to ankle stability and provides muscle attachments but transmits relatively little body weight.",
+      "histology": "The shaft contains compact cortical bone surrounding a medullary cavity; the ends contain trabecular bone and articular surfaces.",
+      "embryology": "The fibula develops through endochondral ossification from a cartilaginous precursor.",
+      "bloodSupply": "The fibular (peroneal) artery contributes to the shaft through nutrient and periosteal branches; regional supply varies.",
+      "nerveSup": "The common fibular nerve winds around the fibular neck and divides into superficial and deep fibular nerves; this is a key nearby nerve at risk in trauma.",
+      "functions": "Stabilises the lateral ankle through the lateral malleolus and provides attachment for lateral and posterior leg muscles.",
+      "clinical": "Fibular neck fractures may injure the common fibular nerve and cause foot drop. Lateral malleolar fractures can affect ankle stability.",
+      "clinicalAnatomy": "The fibular head articulates with the lateral tibial condyle. The distal fibula forms the lateral malleolus and is an important component of the ankle mortise.",
+      "radiology": "Ankle and leg radiographs assess fracture alignment and ankle mortise congruence. CT is useful for complex distal fibular or syndesmotic injuries.",
+      "clinicalCase": "A patient with a fibular neck fracture develops weakness of ankle dorsiflexion and eversion. The common fibular nerve is examined for injury.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "radius": {
+      "definition": "The radius is the lateral forearm bone in anatomical position and rotates around the ulna during pronation and supination.",
+      "histology": "Compact cortical bone forms the shaft, with trabecular bone at the epiphyses and a medullary cavity containing marrow.",
+      "embryology": "The radius develops by endochondral ossification, with primary and secondary ossification centres.",
+      "bloodSupply": "Nutrient and periosteal vessels arise from regional forearm arterial branches, including the radial artery and interosseous circulation.",
+      "nerveSup": "Regional periosteal sensory fibres accompany forearm nerves; the radial nerve and its branches are important neighbouring structures.",
+      "functions": "Participates in the wrist and elbow joints and enables forearm rotation with the ulna.",
+      "clinical": "Distal radius fractures are common after a fall on an outstretched hand. Radial head fractures can restrict pronation and supination.",
+      "clinicalAnatomy": "The radial head articulates with the capitulum and radial notch of the ulna. Distally, the radius articulates with the scaphoid and lunate and forms the major bony part of the wrist joint.",
+      "radiology": "Wrist and forearm radiographs assess alignment, articular involvement and associated ulnar injury. CT clarifies complex intra-articular fractures; MRI evaluates selected occult fractures and ligament injuries.",
+      "clinicalCase": "An older adult falls onto an outstretched hand and has a displaced distal radius fracture. Radiographs assess dorsal tilt, radial height and articular congruity.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NICE. Fractures (non-complex): assessment and management. https://www.nice.org.uk/guidance/ng38"
+      ]
+    },
+    "ulna": {
+      "definition": "The ulna is the medial forearm bone in anatomical position and forms the principal hinge articulation with the humerus at the elbow.",
+      "histology": "The ulna is a long bone with compact cortical shaft, trabecular ends and a marrow-containing medullary cavity.",
+      "embryology": "The ulna develops through endochondral ossification from a cartilage model.",
+      "bloodSupply": "Nutrient and periosteal branches arise from regional forearm vessels, including the ulnar and interosseous arterial systems.",
+      "nerveSup": "The ulnar nerve passes posterior to the medial epicondyle of the humerus and then travels along the forearm; it is adjacent to but not a nerve supply of the ulna itself.",
+      "functions": "Provides the stable medial column of the forearm and contributes to elbow flexion-extension and forearm rotation.",
+      "clinical": "Olecranon fractures, Monteggia fracture-dislocations and ulnar shaft fractures are important injuries.",
+      "clinicalAnatomy": "The olecranon forms the point of the elbow and the trochlear notch articulates with the trochlea. The radial notch receives the radial head.",
+      "radiology": "AP and lateral elbow or forearm radiographs assess alignment and associated dislocation. CT is useful for complex articular fractures.",
+      "clinicalCase": "A patient with an ulnar shaft fracture is assessed for radial head alignment because a Monteggia injury can be missed if the elbow is not examined.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "scapula": {
+      "definition": "The scapula is a flat triangular bone on the posterolateral thoracic wall that connects the upper limb to the axial skeleton through the clavicle.",
+      "histology": "A thin shell of compact bone surrounds trabecular bone; the scapula provides broad surfaces and processes for muscle and ligament attachment.",
+      "embryology": "The scapula develops mainly by endochondral ossification, with multiple ossification centres contributing to its processes and borders.",
+      "bloodSupply": "Branches of the subscapular, suprascapular and dorsal scapular arterial systems contribute to scapular anastomoses.",
+      "nerveSup": "The scapula is associated with several nerves supplying attached muscles, including suprascapular, dorsal scapular and long thoracic nerves; these nerves are not direct sensory innervation of the bone.",
+      "functions": "Provides a mobile base for shoulder movement and attachment for rotator cuff and other shoulder-girdle muscles.",
+      "clinical": "Scapular fractures are uncommon and often indicate substantial trauma. Scapular winging may result from long thoracic or spinal accessory nerve dysfunction.",
+      "clinicalAnatomy": "The glenoid cavity articulates with the humeral head. The acromion and coracoid processes provide important ligament and muscle attachments; the suprascapular notch transmits the suprascapular nerve.",
+      "radiology": "Dedicated shoulder radiographs assess alignment and fracture. CT defines complex scapular and glenoid fractures; MRI evaluates rotator cuff and associated soft-tissue injury.",
+      "clinicalCase": "A patient has medial scapular winging when pushing against a wall. The long thoracic nerve and serratus anterior function are assessed.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "vertebra": {
+      "definition": "A typical vertebra consists of a vertebral body and posterior vertebral arch enclosing the vertebral foramen; regional vertebrae have specialised features.",
+      "histology": "Vertebral bodies contain trabecular bone with a thin cortical shell and marrow; posterior elements contain cortical and trabecular bone. Intervertebral discs are fibrocartilaginous and are not bone.",
+      "embryology": "Vertebrae develop from sclerotome cells of somites, which migrate around the notochord and neural tube. Resegmentation contributes to formation of vertebral bodies and intervertebral discs.",
+      "bloodSupply": "Segmental arteries supply vertebral bodies and posterior elements; cervical, thoracic and lumbar sources differ by region.",
+      "nerveSup": "Recurrent meningeal (sinuvertebral) nerves and periosteal sensory fibres contribute to pain pathways; spinal nerve roots exit through intervertebral foramina adjacent to vertebrae.",
+      "functions": "Protects the spinal cord and nerve roots, supports the trunk and permits controlled spinal movement.",
+      "clinical": "Compression fractures, spondylolysis, spondylolisthesis, degenerative disease and spinal canal stenosis are common clinical problems.",
+      "clinicalAnatomy": "The vertebral body is anterior; pedicles connect it to the laminae and posterior processes. Intervertebral foramina transmit spinal nerves. Cervical, thoracic and lumbar vertebrae have characteristic regional features.",
+      "radiology": "Radiographs assess alignment and some fractures; CT provides detailed bone anatomy. MRI evaluates spinal canal, discs, nerve roots, marrow and cord.",
+      "clinicalCase": "A patient with back pain after minor trauma has vertebral height loss on imaging. MRI can help distinguish an acute osteoporotic compression fracture from an old deformity.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NICE. Spinal injury: assessment and initial management. https://www.nice.org.uk/guidance/ng41"
+      ]
+    },
+    "rib": {
+      "definition": "Ribs are curved flat bones forming the thoracic cage with the sternum and thoracic vertebrae. Typical ribs have a head, neck, tubercle, angle and shaft.",
+      "histology": "The bony portions contain compact cortical bone and trabecular bone with marrow; anterior costal cartilages are hyaline cartilage.",
+      "embryology": "Ribs develop from costal processes of thoracic vertebral sclerotomes.",
+      "bloodSupply": "Intercostal arteries supply the ribs and intercostal spaces; posterior intercostal arteries arise mainly from the thoracic aorta, with anterior intercostal branches from internal thoracic and musculophrenic arteries.",
+      "nerveSup": "Intercostal nerves run in the costal groove with the intercostal vessels along the inferior border of each rib.",
+      "functions": "Protects thoracic organs and contributes to ventilation by changing thoracic volume.",
+      "clinical": "Rib fractures can cause pain, impaired ventilation and, depending on location and mechanism, injury to pleura, lung or underlying abdominal organs.",
+      "clinicalAnatomy": "The neurovascular bundle lies in the costal groove, usually arranged vein, artery, nerve from superior to inferior. Procedures are generally planned near the superior border of the rib below to reduce risk to the main bundle.",
+      "radiology": "Chest radiographs may miss nondisplaced rib fractures. CT is more sensitive and assesses associated intrathoracic injury when clinically indicated; ultrasound can identify selected cortical disruptions.",
+      "clinicalCase": "A patient with blunt chest trauma has focal rib tenderness and respiratory splinting. Assessment includes oxygenation and evaluation for pneumothorax or haemothorax, not just the fracture itself.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "sternum": {
+      "definition": "The sternum is a flat midline bone of the anterior thoracic wall, composed of the manubrium, body and xiphoid process.",
+      "histology": "The sternum contains trabecular bone and red marrow surrounded by a thin compact cortical shell; costal notches articulate with costal cartilages.",
+      "embryology": "The sternum develops from paired sternal bars in the ventral body wall that fuse in the midline.",
+      "bloodSupply": "Internal thoracic artery perforators and intercostal branches contribute to sternal vascular supply.",
+      "nerveSup": "Periosteal sensory fibres arise from adjacent intercostal nerves.",
+      "functions": "Protects mediastinal structures, anchors costal cartilages and provides a central attachment for thoracic muscles.",
+      "clinical": "Sternal fractures may accompany high-energy trauma. The sternum is also a site for bone marrow aspiration in selected settings.",
+      "clinicalAnatomy": "The sternal angle at the manubriosternal joint is a landmark for the second costal cartilage and approximate T4–T5 plane. The xiphoid is a landmark for the inferior sternum.",
+      "radiology": "Lateral chest radiography may show displaced sternal fractures; CT is more sensitive and evaluates associated thoracic injuries.",
+      "clinicalCase": "Following a high-energy collision, a patient has anterior chest pain. CT evaluates a suspected sternal fracture and associated mediastinal or pulmonary injury.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
+    },
+    "pelvis": {
+      "definition": "The hip bone is formed by the ilium, ischium and pubis, which fuse around the acetabulum to form part of the pelvic ring.",
+      "histology": "The bones contain compact cortical and trabecular cancellous bone with marrow; articular surfaces are covered by hyaline cartilage.",
+      "embryology": "The ilium, ischium and pubis develop from separate ossification centres that converge at the triradiate cartilage around the acetabulum.",
+      "bloodSupply": "Regional branches from internal iliac vessels supply the pelvis and hip bone, including obturator, superior and inferior gluteal and iliolumbar contributions.",
+      "nerveSup": "The bone is adjacent to the lumbosacral plexus and major pelvic nerves; sensory supply is regional and not a single named nerve.",
+      "functions": "Transfers load between the spine and lower limbs, protects pelvic viscera and provides attachment for trunk and lower-limb muscles.",
+      "clinical": "Pelvic ring fractures can cause major haemorrhage and associated urogenital or neurological injury. Acetabular fractures affect the hip joint surface.",
+      "clinicalAnatomy": "The acetabulum receives the femoral head. The obturator foramen is largely closed by the obturator membrane; the greater and lesser sciatic notches form foramina with their ligaments.",
+      "radiology": "AP pelvis and inlet/outlet views assess pelvic ring alignment. CT is commonly used for complex pelvic and acetabular fractures and associated injury assessment.",
+      "clinicalCase": "A patient with high-energy pelvic trauma is assessed for haemodynamic instability and pelvic ring injury. CT is used when stable to map fracture pattern and associated injuries.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e",
+        "NICE. Fractures (complex): assessment and management. https://www.nice.org.uk/guidance/ng37"
+      ]
+    },
+    "clavicle": {
+      "definition": "The clavicle is an S-shaped long bone that connects the sternum to the scapula and holds the upper limb away from the thorax.",
+      "histology": "The clavicle is unusual among long bones: most of it forms by intramembranous ossification, with endochondral contributions at its ends; it contains cortical and trabecular bone.",
+      "embryology": "The clavicle is among the first bones to begin ossification and develops predominantly by intramembranous ossification.",
+      "bloodSupply": "Periosteal and nutrient vessels arise from branches of the thoracoacromial, suprascapular and internal thoracic systems.",
+      "nerveSup": "Supraclavicular nerves cross superficially over the clavicle and are vulnerable in surgical approaches; the bone itself has periosteal sensory innervation.",
+      "functions": "Acts as a strut supporting the shoulder and transmits forces from the upper limb to the axial skeleton.",
+      "clinical": "Midshaft clavicle fractures are common. Displacement can threaten skin; posterior displacement of the medial fragment can endanger mediastinal structures.",
+      "clinicalAnatomy": "The subclavian vessels and brachial plexus pass deep to the clavicle. The sternoclavicular joint is the only direct bony connection between the upper limb and axial skeleton.",
+      "radiology": "Clavicle radiographs assess fracture location, shortening and displacement. CT is reserved for complex medial-end injuries or suspected associated thoracic complications.",
+      "clinicalCase": "A patient falls onto the shoulder and sustains a displaced midshaft clavicle fracture. Examination includes skin integrity, distal pulses and brachial plexus function.",
+      "references": [
+        "OpenStax. Anatomy & Physiology 2e. https://openstax.org/details/books/anatomy-and-physiology-2e"
+      ]
     }
   },
   "structureMap": {
@@ -696,6 +850,67 @@
     "FJ3144": "ureter",
     "FJ3146": "ureter",
     "FJ3136": "epididymis",
-    "FJ3141": "epididymis"
+    "FJ3141": "epididymis",
+    "FJ3282": "tibia",
+    "FJ3387": "tibia",
+    "FJ3260": "fibula",
+    "FJ3366": "fibula",
+    "FJ3277": "radius",
+    "FJ3349": "radius",
+    "FJ3286": "ulna",
+    "FJ3391": "ulna",
+    "FJ3279": "scapula",
+    "FJ3384": "scapula",
+    "FJ3154": "vertebra",
+    "FJ3155": "vertebra",
+    "FJ3156": "vertebra",
+    "FJ3157": "vertebra",
+    "FJ3158": "vertebra",
+    "FJ3159": "vertebra",
+    "FJ3160": "vertebra",
+    "FJ3161": "vertebra",
+    "FJ3162": "vertebra",
+    "FJ3163": "vertebra",
+    "FJ3164": "vertebra",
+    "FJ3165": "vertebra",
+    "FJ3166": "vertebra",
+    "FJ3167": "vertebra",
+    "FJ3168": "vertebra",
+    "FJ3169": "vertebra",
+    "FJ3170": "vertebra",
+    "FJ3171": "vertebra",
+    "FJ3172": "vertebra",
+    "FJ3173": "vertebra",
+    "FJ3174": "vertebra",
+    "FJ3175": "vertebra",
+    "FJ3225": "rib",
+    "FJ3226": "rib",
+    "FJ3227": "rib",
+    "FJ3228": "rib",
+    "FJ3229": "rib",
+    "FJ3230": "rib",
+    "FJ3231": "rib",
+    "FJ3232": "rib",
+    "FJ3233": "rib",
+    "FJ3234": "rib",
+    "FJ3235": "rib",
+    "FJ3236": "rib",
+    "FJ3330": "rib",
+    "FJ3331": "rib",
+    "FJ3332": "rib",
+    "FJ3334": "rib",
+    "FJ3336": "rib",
+    "FJ3338": "rib",
+    "FJ3340": "rib",
+    "FJ3342": "rib",
+    "FJ3344": "rib",
+    "FJ3346": "rib",
+    "FJ3347": "rib",
+    "FJ3348": "rib",
+    "FJ3178": "sternum",
+    "FJ3152": "pelvis",
+    "FJ3288": "pelvis",
+    "FJ3237": "clavicle",
+    "FJ3362": "clavicle"
   }
 }
