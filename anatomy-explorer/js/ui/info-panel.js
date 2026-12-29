@@ -54,6 +54,20 @@ class InfoPanel {
           ` : ''}
           ${structure.embryology ? `<section class="panel-section"><h3 class="section-title">Embryology</h3><p>${this._escape(structure.embryology)}</p></section>` : ''}
 
+          ${structure.clinicalAnatomy ? `
+          <section class="panel-section">
+            <h3 class="section-title">Clinical Anatomy</h3>
+            <p>${this._escape(structure.clinicalAnatomy)}</p>
+          </section>
+          ` : ''}
+
+          ${structure.radiology ? `
+          <section class="panel-section">
+            <h3 class="section-title">Radiology & Imaging</h3>
+            <p>${this._escape(structure.radiology)}</p>
+          </section>
+          ` : ''}
+
           <!-- Vascular Supply -->
           ${structure.bloodSupply || structure.venousDrainage ? `
           <section class="panel-section">
