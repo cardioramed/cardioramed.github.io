@@ -4331,7 +4331,19 @@ state.qbankGenerating = false;
 var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
 if (specVal && specVal !== 'All') online = online.map(function (q) { q.specialty = specVal; return q; });
 var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); }).slice(0, n);
-if (selectedImageMode !== 'text_only') relevant = await attachMedicalImages(relevant, selectedImageMode, selectedImageMode === 'both' ? Math.ceil(n / 2) : n);
+if (selectedImageMode !== 'text_only') {
+var requiredImageCount = selectedImageMode === 'with_images' ? relevant.length : Math.ceil(n / 2);
+if (relevant.length < n) throw new Error('The AI returned fewer topic-matched questions than requested. Please retry.');
+/* Do not depend on the model remembering imageBased=true. The selected mode is authoritative. */
+relevant.forEach(function (q, index) {
+var needsImage = selectedImageMode === 'with_images' || index < requiredImageCount;
+if (needsImage) {
+q.imageBased = true;
+if (!String(q.imageQuery || '').trim()) q.imageQuery = String(q.topic || '') + ' ' + String(q.stem || '').slice(0, 180);
+} else { q.imageBased = false; q.imageQuery = ''; }
+});
+relevant = await attachMedicalImages(relevant, selectedImageMode, requiredImageCount);
+}
 if (selectedImageMode === 'with_images' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < n) throw new Error('Image requirement not met: a reusable image could not be verified for every question from Wikimedia Commons or NLM Open-i. No text-only questions were loaded. Please retry or reduce the question count.');
 if (selectedImageMode === 'both' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(n / 2)) throw new Error('Image requirement not met: the required image-based questions could not be verified from Wikimedia Commons or NLM Open-i. No incomplete image session was loaded. Please retry.');
 if (relevant.length > 0) {
