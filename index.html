@@ -6590,10 +6590,11 @@ pdfCloseQuizConfig();
 try {
 var result = JSON.parse(reply);
 var questions = Array.isArray(result.quiz) ? result.quiz : [];
+questions = questions.slice(0, Math.max(1, Number(config.count) || 10));
 if (config.imageMode !== 'text_only') questions = await attachMedicalImages(questions, config.imageMode === 'images_only' ? 'with_images' : 'both', config.imageMode === 'both' ? Math.ceil(config.count / 2) : config.count);
 if (questions.length === 0) { status.textContent = 'Could not generate quiz questions.'; return; }
-if (config.imageMode === 'images_only' && questions.some(function (q) { return !q.medicalImage || !q.medicalImage.url; })) { status.textContent = 'Image requirement not met. No text-only questions were included. Please retry or reduce the question count.'; return; }
-if (config.imageMode === 'both' && questions.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(questions.length / 2)) { status.textContent = 'Could not find enough verified, reusable images for the requested quiz. Please retry.'; return; }
+if (config.imageMode === 'images_only' && (questions.length < config.count || questions.some(function (q) { return !q.medicalImage || !q.medicalImage.url; }))) { status.textContent = 'Image requirement not met. Every requested question must have a verified image. No incomplete quiz was loaded; please retry or reduce the question count.'; return; }
+if (config.imageMode === 'both' && (questions.length < config.count || questions.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(config.count / 2))) { status.textContent = 'Could not find the requested number of questions with at least half carrying verified, reusable images. No incomplete quiz was loaded; please retry.'; return; }
 var quizHtml = '<div class="space-y-4 py-3"><p class="text-sm font-bold text-[#8B5CF6] dark:text-[#A78BFA]">' + questions.length + ' Quiz Question' + (questions.length !== 1 ? 's' : '') + ' Generated</p>';
 questions.forEach(function (q, idx) {
 quizHtml += '<div class="rounded-xl bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-[#2D1B4E] dark:to-[#1B2D4E] border border-purple-200/60 dark:border-purple-400/30 p-4 space-y-3">' +
