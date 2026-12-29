@@ -376,10 +376,11 @@ class BodyAtlas {
     }
   }
 
-  isPartVisible(part, selectedIds) {
+  isPartVisible(part, selectedIds, system) {
     if (this.isolated) return selectedIds.has(part.id);
     if (this.hiddenPartIds && this.hiddenPartIds.has(part.id)) return false;
     if (this.deepMusclesActive && this.current === 'musculoskeletal' &&
+        (system === 'muscular' || system === 'donor_muscle') &&
         this.isSuperficialMuscle(part)) return false;
     return true;
   }
@@ -447,7 +448,7 @@ class BodyAtlas {
         if (!baseIndex) return;
         mesh.userData.baseIndex = baseIndex;
         const visibleParts = mesh.userData.parts.filter(part =>
-          this.isPartVisible(part, selectedIds));
+          this.isPartVisible(part, selectedIds, key));
         if (visibleParts.length === mesh.userData.parts.length) {
           mesh.geometry.setIndex(baseIndex);
           mesh.visible = true;
