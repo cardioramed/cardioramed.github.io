@@ -4150,7 +4150,7 @@ if (imageModeOptions) imageModeOptions.classList.toggle('opacity-50', isCardiora
 var imageModeNote = document.getElementById('qbImageModeNote');
 if (imageModeNote) imageModeNote.textContent = isCardiora
 ? 'Cardiora Bank uses fixed offline questions; image mode applies only to Online Bank generation.'
-: 'Online Bank will attempt to attach relevant, licensed medical images. If no suitable image is found, the question remains available without an image.';
+: 'Online Bank prioritizes relevant Wikimedia images with commercial-use licenses. If none is suitable, it may generate an original educational illustration. ECG, CT, MRI, ultrasound, histology, and clinical-photo questions require a verified real image source.';
 var style = document.getElementById('qbExamStyle').value;
 var note = document.getElementById('qbBankModeNote');
 var availability = document.getElementById('qbBankAvailability');
