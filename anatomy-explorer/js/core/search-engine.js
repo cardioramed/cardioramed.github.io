@@ -35,7 +35,9 @@ class AnatomySearch {
         name: structure.name,
         aliases: structure.aliases || [],
         category: structure.system,
-        searchText: this._buildSearchText(structure.name, structure.aliases)
+        searchText: this._buildSearchText(structure.name, structure.aliases, [
+          structure.system, structure.definition, structure.location, structure.clinical
+        ])
       });
     }
 
@@ -51,7 +53,10 @@ class AnatomySearch {
         system: disease.system || (legacyCardiac ? 'Cardiovascular' : 'Unclassified'),
         organ: disease.organ || (legacyCardiac ? 'Heart and arteries' : 'Unclassified'),
         specialty: disease.specialty || (legacyCardiac ? 'Cardiology' : 'Unclassified'),
-        searchText: this._buildSearchText(disease.name, disease.aliases)
+        searchText: this._buildSearchText(disease.name, disease.aliases, [
+          disease.category, disease.system, disease.organ, disease.specialty,
+          disease.overview, disease.relevantAnatomy, disease.symptoms, disease.pathophysiology
+        ])
       });
     }
 
@@ -61,8 +66,8 @@ class AnatomySearch {
   /**
    * Build concatenated search text
    */
-  _buildSearchText(name, aliases = []) {
-    return [name, ...aliases].join(' ').toLowerCase();
+  _buildSearchText(name, aliases = [], details = []) {
+    return [name, ...aliases, ...details].filter(Boolean).join(' ').toLowerCase();
   }
 
   /**
