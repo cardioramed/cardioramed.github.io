@@ -3235,7 +3235,7 @@ document.getElementById('qbScoreTag').textContent = 'Score: ' + state.score + ' 
 document.getElementById('qbStem').textContent = q.stem;
 var imageBox = document.getElementById('qbQuestionImage');
 if (imageBox) {
-if (q.medicalImage && q.medicalImage.url) { imageBox.innerHTML = '<img src="' + escapeHtml(q.medicalImage.url) + '" alt="Medical image for ' + escapeHtml(q.topic || 'clinical question') + '" loading="lazy" referrerpolicy="no-referrer" class="block w-full max-h-[520px] object-contain rounded-xl"><p class="text-[10px] text-slate-500 px-1">Source: <a class="underline" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(q.medicalImage.source) + '">' + escapeHtml(q.medicalImage.sourceName || q.medicalImage.title || 'Image source') + '</a> • <a class="underline" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(q.medicalImage.licenseUrl) + '">' + escapeHtml(q.medicalImage.license) + '</a>' + (q.medicalImage.credit ? ' • Credit: ' + escapeHtml(q.medicalImage.credit) : '') + '</p>'; imageBox.classList.remove('hidden'); }
+if (q.medicalImage && q.medicalImage.url) { imageBox.innerHTML = '<img src="' + escapeHtml(q.medicalImage.url) + '" alt="Medical image for ' + escapeHtml(q.topic || 'clinical question') + '" loading="lazy" referrerpolicy="no-referrer" class="block w-full max-h-[520px] object-contain rounded-xl">'+renderMedicalImageCredit(q.medicalImage)+''; imageBox.classList.remove('hidden'); }
 else { imageBox.innerHTML = ''; imageBox.classList.add('hidden'); }
 }
 var blockLocked = Boolean(state.activeBlock && (state.activeBlock.paused || state.activeBlock.completed || state.activeBlock.ended));
@@ -3777,7 +3777,37 @@ console.warn('CardioraMed Cloudflare image lookup unavailable:', error && error.
 }
 }
 }
-return null; // All external image-source lookups are handled by the authenticated Cloudflare Worker.
+// AI is a fallback for educational illustrations only, never fabricated diagnostic imagery.
+if (currentUser && typeof currentUser.getIdToken === 'function') {
+var diagnosticPattern = /\\b(ecg|ekg|electrocardiogram|x.?ray|radiograph|ct|ct scan|computed tomography|mri|magnetic resonance|ultrasound|sonogram|echocardiogram|histopathology|histology slide|microscopy|dermoscopy|dermatoscopy|clinical photograph|fundoscopy|retinal image|angiogram|mammogram|pathology slide)\\b/i;
+if (!diagnosticPattern.test(rawTerms)) {
+try {
+var generationToken = await currentUser.getIdToken();
+var generationResponse = await fetch(WORKER_ENDPOINT, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + generationToken },
+body: JSON.stringify({mode:'medical_image_generation',prompt:'Create a medically grounded educational illustration. Do not present it as a real patient image or diagnostic scan.',topic:String(q.topic || rawTerms).slice(0,180),stem:String(q.stem || '').slice(0,500)})
+});
+if (generationResponse.ok) {
+var generatedPayload = await generationResponse.json(), generatedData = {};
+try { generatedData = JSON.parse(generatedPayload.reply || '{}'); } catch (_) {}
+var generatedUrl = String(generatedData.url || '');
+if (generatedData.generated === true && /^https:\\/\\/cardioramed-ai-api\\.abulawiahmad2\\.workers\\.dev\\/medical-images\\/[0-9a-f-]{36}$/i.test(generatedUrl) && await verifyMedicalImageLoads(generatedUrl)) {
+return {title:'AI-generated educational illustration',url:generatedUrl,source:'https://www.cardioramed.com/',sourceName:'CardioraMed AI',license:'Original AI-generated educational illustration',licenseUrl:'',creator:'CardioraMed AI',credit:'AI-generated illustration — not a real clinical image',generated:true};
+}
+} else {
+var generationError = await generationResponse.text().catch(function () { return ''; });
+console.warn('CardioraMed educational illustration fallback unavailable:', generationResponse.status, generationError.slice(0,160));
+}
+} catch (generationError) { console.warn('CardioraMed educational illustration fallback failed:', generationError && generationError.message ? generationError.message : generationError); }
+}
+}
+return null; // No suitable real image or safe educational illustration was available.
+}
+function renderMedicalImageCredit(image) {
+if (!image) return '';
+if (image.generated === true) return '<p class="text-[10px] text-amber-700 dark:text-amber-300 px-1">AI-generated educational illustration • Not a real patient image or diagnostic scan.</p>';
+return '<p class="text-[10px] text-slate-500 px-1">Source: <a class="underline" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(image.source) + '">' + escapeHtml(image.sourceName || image.title || 'Image source') + '</a> • <a class="underline" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(image.licenseUrl) + '">' + escapeHtml(image.license) + '</a>' + (image.credit ? ' • Credit: ' + escapeHtml(image.credit) : '') + '</p>';
 }
 async function attachMedicalImages(questions, mode, minimumImages) {
 var list = Array.isArray(questions) ? questions : [];
@@ -3788,7 +3818,7 @@ list.forEach(function (item, index) {
 if (item && (item.imageBased === true || item.image_based === true || mode === 'both') && (String(item.imageQuery || item.image_query || '').trim() || String(item.stem || '').trim())) selected.push(index);
 });
 var cursor = 0, successful = 0;
-var concurrency = Math.min(4, selected.length);
+var concurrency = Math.min(3, selected.length);
 async function worker() {
 while (successful < target) {
 var position = cursor++;
@@ -6632,7 +6662,7 @@ questions.forEach(function (q, idx) {
 quizHtml += '<div class="rounded-xl bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-[#2D1B4E] dark:to-[#1B2D4E] border border-purple-200/60 dark:border-purple-400/30 p-4 space-y-3">' +
 '<div class="flex items-start justify-between gap-2"><p class="text-sm font-bold">' + (idx + 1) + '. ' + escapeHtml(q.stem || 'Question') + '</p>' +
 '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/15 text-purple-700 dark:text-purple-300">' + escapeHtml(q.difficulty || 'Medium') + '</span></div>' +
-(q.medicalImage ? '<figure class="rounded-xl border border-cyan-300/30 bg-white/70 dark:bg-black/20 p-2 space-y-1"><img src="' + escapeHtml(q.medicalImage.url) + '" alt="Medical image for question ' + (idx + 1) + '" loading="lazy" referrerpolicy="no-referrer" class="block w-full max-h-[460px] object-contain rounded-lg"><figcaption class="text-[10px] text-slate-500">Source: <a class="underline" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(q.medicalImage.source) + '">' + escapeHtml(q.medicalImage.sourceName || q.medicalImage.title || 'Image source') + '</a> • <a class="underline" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(q.medicalImage.licenseUrl) + '">' + escapeHtml(q.medicalImage.license) + '</a>' + (q.medicalImage.credit ? ' • Credit: ' + escapeHtml(q.medicalImage.credit) : '') + '</figcaption></figure>' : '') +
+(q.medicalImage ? '<figure class="rounded-xl border border-cyan-300/30 bg-white/70 dark:bg-black/20 p-2 space-y-1"><img src="' + escapeHtml(q.medicalImage.url) + '" alt="Medical image for question ' + (idx + 1) + '" loading="lazy" referrerpolicy="no-referrer" class="block w-full max-h-[460px] object-contain rounded-lg"><figcaption>'+renderMedicalImageCredit(q.medicalImage)+'</figcaption>></figure>' : '') +
 '<div class="space-y-1.5 text-xs"><p class="font-semibold text-slate-600 dark:text-slate-400">Select your answer:</p>' + (q.options || []).map(function (opt, i) {
 return '<label class="flex items-center gap-2 p-2 rounded-lg hover:bg-white/50 dark:hover:bg-black/20 cursor-pointer"><input type="radio" name="q' + idx + '" value="' + String.fromCharCode(65 + i) + '" class="accent-purple-600"><span class="text-xs">' + escapeHtml(opt || '') + '</span></label>';
 }).join('') + '</div>' +
