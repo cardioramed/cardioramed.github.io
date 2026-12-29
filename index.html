@@ -3737,7 +3737,7 @@ var modalityWords = words.filter(function (word) { return /^(ecg|ekg|electrocard
 var findingWords = words.filter(function (word) { return !modalityWords.includes(word); }).slice(0, 5);
 if (findingWords.length) variants.push([modality[0]].concat(findingWords).join(' '));
 }
-variants = variants.filter(function (value, index, array) { return value.length >= 4 && array.indexOf(value) === index; }).slice(0, 4);
+variants = variants.filter(function (value, index, array) { return value.length >= 4 && array.indexOf(value) === index; }).slice(0, 2);
 var currentUser = window.currentCardioraUser;
 if (currentUser && typeof currentUser.getIdToken === 'function') {
 for (var v = 0; v < variants.length; v++) {
@@ -3785,18 +3785,27 @@ if (mode === 'text_only' || !list.length) return list;
 var target = mode === 'with_images' ? list.length : Math.min(list.length, Math.max(1, Number(minimumImages) || Math.ceil(list.length / 2)));
 var selected = [];
 list.forEach(function (item, index) {
-if (item && (item.imageBased === true || item.image_based === true) && String(item.imageQuery || item.image_query || '').trim()) selected.push(index);
+if (item && (item.imageBased === true || item.image_based === true || mode === 'both') && (String(item.imageQuery || item.image_query || '').trim() || String(item.stem || '').trim())) selected.push(index);
 });
-var attempted = selected.slice();
-var successful = 0;
-for (var p = 0; p < attempted.length && successful < target; p++) {
-var item = list[attempted[p]];
+var cursor = 0, successful = 0;
+var concurrency = Math.min(4, selected.length);
+async function worker() {
+while (successful < target) {
+var position = cursor++;
+if (position >= selected.length) return;
+var index = selected[position], item = list[index];
 try {
 var image = await findVerifiedMedicalImage(item);
-if (image && image.url && image.source && image.license && image.licenseUrl) { item.medicalImage = image; item.imageBased = true; successful++; }
-else if (item) { item.medicalImage = null; item.imageBased = false; }
-} catch (error) { console.warn('CardioraMed image lookup failed for question ' + (attempted[p] + 1), error); if (item) { item.medicalImage = null; item.imageBased = false; } }
+if (image && image.url && image.source && image.license && image.licenseUrl) {
+item.medicalImage = image; item.imageBased = true; successful++;
+} else if (item) { item.medicalImage = null; item.imageBased = false; }
+} catch (error) {
+console.warn('CardioraMed image lookup failed for question ' + (index + 1), error);
+if (item) { item.medicalImage = null; item.imageBased = false; }
 }
+}
+}
+await Promise.all(Array.from({length: concurrency}, worker));
 list.forEach(function (item) { if (item) item.imageBased = Boolean(item.medicalImage && item.medicalImage.url); });
 if (mode === 'with_images') return list.filter(function (item) { return Boolean(item && item.medicalImage && item.medicalImage.url); });
 return list;
