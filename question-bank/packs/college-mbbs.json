@@ -11857,52 +11857,52 @@
     {
       "id": "cardiora-mbbs-img-0001",
       "specialty": "Cardiology",
-      "topic": "Atrial fibrillation: ECG interpretation",
-      "stem": "A 54-year-old man reports intermittent palpitations. He is haemodynamically stable. The 12-lead ECG shown was recorded at a ventricular rate of approximately 90/min. Which rhythm best explains the tracing?",
+      "topic": "Acute coronary occlusion: De Winter ECG pattern",
+      "stem": "A 52-year-old man presents with 45 minutes of severe central chest pressure and diaphoresis. The ECG is shown. Which interpretation is most important because it changes the urgency and reperfusion pathway?",
       "options": [
         {
           "letter": "A",
-          "text": "Atrial flutter with fixed 2:1 atrioventricular conduction",
-          "why": "Fixed 2:1 flutter usually produces a regular ventricular rhythm, often near 150/min, with organised flutter waves."
+          "text": "Benign early repolarisation",
+          "why": "Early repolarisation is generally a stable pattern with J-point elevation; it does not explain the characteristic upsloping ST depression with tall, symmetric precordial T waves in this acute ischaemic presentation."
         },
         {
           "letter": "B",
-          "text": "Sinus rhythm with frequent premature atrial complexes",
-          "why": "Sinus rhythm should retain identifiable sinus P waves before conducted QRS complexes; premature atrial complexes do not explain the continuously irregularly irregular pattern."
+          "text": "De Winter pattern, a STEMI-equivalent pattern associated with acute proximal LAD occlusion",
+          "why": "The upsloping ST depression at the J point with tall, symmetric T waves in the precordial leads is the De Winter pattern, an important occlusion-MI pattern requiring urgent reperfusion assessment."
         },
         {
           "letter": "C",
-          "text": "Atrial fibrillation with a controlled ventricular response",
-          "why": "The tracing shows an irregularly irregular ventricular response without consistent discrete P waves, supporting atrial fibrillation; the rate is not markedly rapid."
+          "text": "Wellens syndrome in a pain-free interval",
+          "why": "Wellens syndrome classically features deeply inverted or biphasic T waves in V2–V3 during a pain-free interval, rather than the prominent De Winter morphology shown."
         },
         {
           "letter": "D",
-          "text": "Multifocal atrial tachycardia",
-          "why": "Multifocal atrial tachycardia has at least three distinct P-wave morphologies and an isoelectric baseline between P waves; the displayed tracing lacks consistent organised P waves."
+          "text": "Acute pericarditis",
+          "why": "Pericarditis usually causes widespread concave ST elevation and PR depression, not this localised precordial pattern."
         },
         {
           "letter": "E",
-          "text": "Atrioventricular nodal re-entrant tachycardia",
-          "why": "AV nodal re-entry typically causes a regular narrow-complex tachycardia, unlike the irregularly irregular rhythm shown."
+          "text": "Isolated right bundle branch block",
+          "why": "RBBB is characterised by QRS widening with a typical right-precordial terminal R wave; it does not account for the described ST-T pattern."
         }
       ],
-      "correct": "C",
-      "pearl": "Atrial fibrillation is recognised by absent consistent P waves and an irregularly irregular ventricular rhythm; assess stroke risk and reversible contributors after confirming the rhythm.",
-      "ref": "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation.",
-      "difficulty": "Hard",
+      "correct": "B",
+      "pearl": "Recognise De Winter ECG morphology as an acute coronary occlusion pattern and treat it as a time-critical STEMI equivalent rather than reassuring yourself because classic ST elevation is absent.",
+      "ref": "EM Vilela, MD. De Winter ECG pattern. NCBI Bookshelf; 2022. doi/source page linked in image attribution.",
+      "difficulty": "Very Hard",
       "contentOrigin": "Original CardioraMed image-interpretation draft; no proprietary exam-bank source used",
       "reviewStatus": "Cardiora Bank • accuracy under review",
       "questionType": "image_interpretation",
       "imageBased": true,
       "medicalImage": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/ECG_Atrial_Fibrillation_90_bpm.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:ECG_Atrial_Fibrillation_90_bpm.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/DeWinterECG.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:DeWinterECG.jpg",
         "sourceName": "Wikimedia Commons",
-        "title": "ECG Atrial Fibrillation 90 bpm",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "creator": "Ewingdo",
-        "credit": "Ewingdo"
+        "title": "De Winter pattern ECG",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "EM Vilela, MD",
+        "credit": "EM Vilela, MD; image source credited on Wikimedia Commons"
       }
     }
   ],
