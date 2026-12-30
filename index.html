@@ -120,6 +120,8 @@ background-size: 24px 24px;
 /* Non-blocking Intro Splash Screen */
 #introSplash {
 transition: opacity 0.35s ease, transform 0.35s ease;
+/* Decorative startup layer must never intercept taps, even if startup JS fails. */
+pointer-events: none !important;
 }
 #introSplash.intro-hidden {
 opacity: 0;
