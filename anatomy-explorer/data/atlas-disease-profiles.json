@@ -429,5 +429,185 @@
       "https://www.ninds.nih.gov/health-information/disorders/spinal-cord-injury",
       "https://medlineplus.gov/spinalcordinjuries.html"
     ]
+  },
+  "atlas_disease_cholecystitis": {
+    "overview": "Acute cholecystitis is inflammation of the gallbladder, most often caused by persistent obstruction of the cystic duct by a gallstone. Acalculous cholecystitis occurs particularly in critically ill patients.",
+    "relevantAnatomy": "The gallbladder lies beneath the liver and connects to the biliary tree through the cystic duct. The cystic duct joins the common hepatic duct to form the common bile duct.",
+    "etiology": "Gallstone obstruction is the commonest cause. Acalculous disease is associated with critical illness, major surgery, trauma, prolonged fasting and severe systemic disease.",
+    "riskFactors": "Gallstones, female sex, increasing age, obesity, rapid weight loss and pregnancy are associated with gallstone disease. Critical illness increases risk of acalculous cholecystitis.",
+    "pathophysiology": "Cystic duct obstruction causes gallbladder distension, chemical irritation and inflammation; secondary bacterial infection may occur. Ischaemia can contribute in severe disease.",
+    "clinical": "Persistent right upper-quadrant or epigastric pain, fever, nausea and vomiting are typical. Murphy sign may be present. Jaundice suggests possible common bile duct obstruction or another complication.",
+    "diagnosis": "Ultrasound is usually the first-line imaging test. Diagnosis combines characteristic symptoms, examination, inflammatory markers and imaging findings.",
+    "investigations": "CBC, liver tests and inflammatory markers are supportive. Ultrasound may show gallstones, wall thickening, pericholecystic fluid and sonographic Murphy sign. HIDA scanning is useful when ultrasound is equivocal.",
+    "management": "Prompt clinical and surgical assessment is important. Supportive care and antibiotics are selected according to severity and local guidance; assess for common bile duct stones and sepsis.",
+    "treatment": "Early laparoscopic cholecystectomy is generally preferred for suitable patients. Selected high-risk patients may need gallbladder drainage. ERCP is used when common bile duct obstruction or cholangitis requires intervention.",
+    "complications": "Empyema, gangrene, perforation, abscess, biliary peritonitis, sepsis and gallstone pancreatitis.",
+    "pearls": "Biliary colic is typically episodic and lacks systemic inflammation; acute cholecystitis causes persistent pain and inflammatory findings. Jaundice raises concern for ductal disease.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones",
+      "https://medlineplus.gov/cholecystitis.html"
+    ]
+  },
+  "atlas_disease_gastroesophageal_reflux": {
+    "overview": "Gastroesophageal reflux disease (GERD) occurs when reflux of gastric contents causes troublesome symptoms or complications. Occasional reflux is common and does not by itself establish GERD.",
+    "relevantAnatomy": "The lower oesophageal sphincter, diaphragmatic crura, gastro-oesophageal junction and oesophageal clearance mechanisms help prevent reflux. Hiatal hernia can impair this barrier.",
+    "etiology": "Transient lower oesophageal sphincter relaxations and reduced barrier function are major mechanisms. Hiatal hernia and impaired oesophageal clearance may contribute.",
+    "riskFactors": "Obesity, pregnancy, hiatal hernia, smoking and certain medicines can increase reflux or symptoms. Dietary triggers vary between individuals.",
+    "pathophysiology": "Refluxate contacts the oesophageal mucosa, producing symptoms and sometimes inflammation. Chronic injury can lead to erosive oesophagitis, stricture or Barrett oesophagus.",
+    "clinical": "Heartburn and regurgitation are typical. Dysphagia, odynophagia, gastrointestinal bleeding, anaemia, persistent vomiting or unexplained weight loss are alarm features requiring evaluation.",
+    "diagnosis": "Typical symptoms may support a clinical diagnosis. Endoscopy is indicated for alarm features or selected persistent symptoms; ambulatory reflux monitoring can clarify uncertain cases.",
+    "investigations": "Upper endoscopy evaluates mucosal injury and complications. Ambulatory pH or impedance-pH monitoring assesses reflux when diagnosis is uncertain or before selected interventions.",
+    "management": "Weight reduction when appropriate, avoiding individual trigger factors, not lying down soon after meals and head-of-bed elevation for nocturnal symptoms may help.",
+    "treatment": "Acid suppression with proton-pump inhibitors is commonly used when indicated. Persistent symptoms require reassessment of adherence, timing and alternative diagnoses; selected patients may be considered for anti-reflux procedures.",
+    "complications": "Erosive oesophagitis, peptic stricture, Barrett oesophagus and, in a subset, oesophageal adenocarcinoma.",
+    "pearls": "Dysphagia, bleeding, anaemia and weight loss are alarm features. GERD symptoms do not always correlate with endoscopic severity.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults",
+      "https://medlineplus.gov/gerd.html"
+    ]
+  },
+  "atlas_disease_renal_stones": {
+    "overview": "Kidney stones are solid deposits formed from crystals in urine. Stones may remain in the kidney or migrate into the ureter, causing renal colic and sometimes urinary obstruction.",
+    "relevantAnatomy": "Urine drains from renal calyces into the renal pelvis and ureter. Obstruction along the ureter can cause upstream dilatation and pain.",
+    "etiology": "Stones form when urine becomes supersaturated with stone-forming substances. Calcium oxalate and calcium phosphate are common; uric acid, struvite and cystine stones have distinct mechanisms.",
+    "riskFactors": "Low fluid intake, prior stones, family history, high urinary calcium or oxalate, gout, recurrent urinary infection, malabsorption and selected metabolic disorders.",
+    "pathophysiology": "Crystal nucleation, growth and aggregation occur when urinary inhibitors are insufficient relative to stone-forming solutes. Ureteral obstruction raises pressure and triggers smooth-muscle spasm.",
+    "clinical": "Severe colicky flank pain radiating toward the groin, nausea, vomiting and haematuria are common. Fever or systemic illness with obstruction suggests infected obstruction and is an emergency.",
+    "diagnosis": "Non-contrast CT is highly accurate in many non-pregnant adults. Ultrasound is preferred in pregnancy and often used in children; urinalysis supports evaluation but a normal result does not exclude a stone.",
+    "investigations": "Urinalysis, urine culture when infection is suspected, renal function and imaging assess stone and obstruction. Recurrent or high-risk stone formers may need stone analysis and metabolic evaluation.",
+    "management": "Analgesia, hydration to maintain normal intake and assessment for infection or renal impairment are important. Do not force excessive fluids during acute obstruction.",
+    "treatment": "Many small uncomplicated stones pass spontaneously with observation and symptom control. Ureteroscopy, shock-wave lithotripsy or percutaneous nephrolithotomy are selected according to size, location and composition. Infected obstruction requires urgent drainage and antimicrobial treatment.",
+    "complications": "Hydronephrosis, infection, urosepsis, recurrent stones and renal impairment.",
+    "pearls": "Fever plus an obstructed urinary system is a urological emergency. Stone composition guides prevention; increased fluid intake is a key long-term preventive measure.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones",
+      "https://medlineplus.gov/kidneystones.html"
+    ]
+  },
+  "atlas_disease_hepatitis_b": {
+    "overview": "Hepatitis B is a viral infection of the liver caused by HBV. Infection may be acute or chronic; chronic infection can lead to cirrhosis and hepatocellular carcinoma.",
+    "relevantAnatomy": "HBV infects hepatocytes. Liver inflammation and fibrosis can progressively alter hepatic architecture and portal circulation.",
+    "etiology": "HBV is transmitted through infected blood and body fluids, including perinatal transmission, sexual exposure and sharing contaminated needles or equipment.",
+    "riskFactors": "Birth to an infected mother, household or sexual exposure, unvaccinated status, injection equipment sharing and exposure to unscreened blood products.",
+    "pathophysiology": "Much of liver injury is immune-mediated as host immune responses target infected hepatocytes. Persistent infection can cause chronic inflammation, fibrosis, cirrhosis and hepatocellular carcinoma.",
+    "clinical": "Acute infection may be asymptomatic or cause fatigue, nausea, abdominal discomfort, dark urine and jaundice. Chronic infection is often silent until advanced liver disease develops.",
+    "diagnosis": "Serologic testing distinguishes current infection, past infection and immunity. HBsAg, anti-HBs and total anti-HBc are interpreted together; IgM anti-HBc supports recent acute infection.",
+    "investigations": "Assess HBV DNA, HBeAg/anti-HBe, liver enzymes, synthetic function and fibrosis. Screen for coinfections and evaluate for hepatocellular carcinoma according to risk and guidelines.",
+    "management": "Vaccination prevents infection. Counsel on transmission prevention and household/sexual contact vaccination. Chronic infection requires periodic assessment of viral activity, fibrosis and cancer risk.",
+    "treatment": "Not all acute or chronic infections require antiviral therapy. Selected chronic cases benefit from nucleos(t)ide analogues or interferon-based treatment under specialist guidance.",
+    "complications": "Chronic hepatitis, cirrhosis, hepatic decompensation, hepatocellular carcinoma and extrahepatic immune-complex disease.",
+    "pearls": "HBsAg indicates current infection; anti-HBs indicates immunity. Chronic HBV is defined by persistence of HBsAg for at least six months.",
+    "references": [
+      "https://www.cdc.gov/hepatitis-b/about/index.html",
+      "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+    ]
+  },
+  "atlas_disease_prostate_cancer": {
+    "overview": "Prostate cancer is a malignant neoplasm of the prostate, most commonly adenocarcinoma. Many tumours are slow-growing, while some behave aggressively and metastasise.",
+    "relevantAnatomy": "The prostate lies below the bladder and surrounds the proximal urethra. Many cancers arise in the peripheral zone, which can be assessed by digital rectal examination.",
+    "etiology": "Prostate carcinogenesis involves age-related and inherited genetic changes with hormonal and environmental influences. A single cause is usually not identifiable.",
+    "riskFactors": "Increasing age, family history, inherited pathogenic variants and Black ancestry are associated with increased risk. Risk and screening decisions require individual discussion.",
+    "pathophysiology": "Malignant glandular cells proliferate and may invade surrounding tissues. Spread commonly involves pelvic lymph nodes and bone, where metastases are often osteoblastic or mixed.",
+    "clinical": "Localised disease is often asymptomatic. Advanced disease may cause urinary symptoms, haematuria, bone pain, weight loss or symptoms from metastases.",
+    "diagnosis": "Evaluation may include PSA, digital rectal examination and multiparametric MRI. Histological confirmation is generally obtained by prostate biopsy when indicated.",
+    "investigations": "PSA is not cancer-specific and can rise with benign enlargement or inflammation. MRI, biopsy with grading and risk-adapted staging imaging help determine extent and prognosis.",
+    "management": "Active surveillance may be appropriate for selected low-risk disease. Decisions depend on tumour risk, life expectancy, comorbidity and patient preferences.",
+    "treatment": "Options include surveillance, surgery, radiotherapy, androgen-deprivation therapy and systemic agents for advanced disease. Treatment is stage- and risk-specific.",
+    "complications": "Local obstruction, bone metastases, pathological fracture, spinal cord compression and treatment-related urinary, bowel or sexual dysfunction.",
+    "pearls": "PSA is a risk-assessment tool, not a definitive diagnostic test. Bone pain in advanced disease warrants evaluation for metastases.",
+    "references": [
+      "https://www.cancer.gov/types/prostate",
+      "https://medlineplus.gov/prostatecancer.html"
+    ]
+  },
+  "atlas_disease_testicular_cancer": {
+    "overview": "Testicular cancer is a malignancy arising in the testis, most often a germ-cell tumour. It is highly treatable, particularly when detected before extensive spread.",
+    "relevantAnatomy": "The testes lie in the scrotum and contain seminiferous tubules and interstitial Leydig cells. Lymphatic drainage is primarily to retroperitoneal para-aortic nodes.",
+    "etiology": "Most tumours arise from germ cells and are classified broadly as seminoma or non-seminomatous germ-cell tumours. The precise initiating cause is often unknown.",
+    "riskFactors": "Cryptorchidism, personal or family history of testicular cancer and certain disorders of testicular development increase risk.",
+    "pathophysiology": "Germ-cell neoplasia develops within testicular tissue and may spread through lymphatics to retroperitoneal nodes and haematogenously, particularly to lungs.",
+    "clinical": "A painless testicular mass or enlargement is common. Heaviness, dull ache or acute discomfort may occur. Any new intratesticular mass needs prompt evaluation.",
+    "diagnosis": "Scrotal ultrasound distinguishes intratesticular from extratesticular lesions. Serum AFP, beta-hCG and LDH support classification and staging but do not replace histology.",
+    "investigations": "Perform ultrasound and pre-treatment tumour markers, then stage with appropriate imaging. Inguinal orchiectomy is generally the diagnostic and initial therapeutic procedure when malignancy is suspected.",
+    "management": "Urgent urology referral is required. Fertility preservation and sperm banking should be discussed before treatment when appropriate.",
+    "treatment": "Radical inguinal orchiectomy is standard initial management for suspected testicular cancer. Further surveillance, chemotherapy, radiotherapy or retroperitoneal surgery depends on histology and stage.",
+    "complications": "Metastatic disease, treatment-related infertility, hypogonadism, cardiovascular or renal late effects and psychosocial distress.",
+    "pearls": "Avoid trans-scrotal biopsy when testicular cancer is suspected. AFP is not elevated in pure seminoma.",
+    "references": [
+      "https://www.cancer.gov/types/testicular",
+      "https://medlineplus.gov/testicularcancer.html"
+    ]
+  },
+  "atlas_disease_uterine_fibroids": {
+    "overview": "Uterine fibroids (leiomyomas) are benign smooth-muscle tumours of the myometrium. They vary in size and location and may be asymptomatic or cause bleeding, pressure and reproductive symptoms.",
+    "relevantAnatomy": "The uterus has endometrium, myometrium and serosa. Fibroids may be submucosal, intramural or subserosal; location influences bleeding, bulk symptoms and fertility effects.",
+    "etiology": "Fibroids arise from clonal proliferation of myometrial smooth-muscle cells and are influenced by ovarian hormones and genetic changes.",
+    "riskFactors": "Increasing reproductive age, family history and selected ancestry-related epidemiological factors are associated with fibroid prevalence. Obesity and other factors may influence risk.",
+    "pathophysiology": "Smooth-muscle proliferation and extracellular-matrix deposition produce discrete uterine masses. Submucosal lesions can distort the cavity and increase menstrual bleeding.",
+    "clinical": "Heavy or prolonged menstrual bleeding, pelvic pressure, urinary frequency, constipation, pain or reproductive difficulties may occur. Many fibroids are incidental.",
+    "diagnosis": "Pelvic ultrasound is usually first-line. MRI may clarify number, size and location when planning treatment or when diagnosis is uncertain.",
+    "investigations": "Assess anaemia when bleeding is heavy. Pregnancy testing and evaluation for other causes of abnormal uterine bleeding are guided by clinical context.",
+    "management": "Observation is appropriate for asymptomatic or mildly symptomatic fibroids. Treatment depends on symptoms, fibroid location, anaemia, fertility goals and patient preference.",
+    "treatment": "Medical options may reduce bleeding or symptoms. Procedures include myomectomy, uterine artery embolisation and hysterectomy; choice is individualised, especially when future pregnancy is desired.",
+    "complications": "Iron-deficiency anaemia, bulk-related urinary or bowel symptoms, infertility or pregnancy complications in selected cases.",
+    "pearls": "Submucosal fibroids are particularly associated with heavy bleeding and fertility effects. Fibroids are benign and are not considered a usual precursor of leiomyosarcoma.",
+    "references": [
+      "https://www.nichd.nih.gov/health/topics/uterine",
+      "https://medlineplus.gov/uterinefibroids.html"
+    ]
+  },
+  "atlas_disease_ovarian_cancer": {
+    "overview": "Ovarian cancer includes several malignancies arising in the ovary, fallopian tube or primary peritoneum. Epithelial tumours account for most cases and are often diagnosed at an advanced stage.",
+    "relevantAnatomy": "The ovaries lie in the pelvis near the fallopian tubes and peritoneal surfaces. Peritoneal spread can produce ascites and omental or surface implants.",
+    "etiology": "Most epithelial ovarian cancers are sporadic, while a significant subset is associated with inherited susceptibility such as BRCA1/2 or mismatch-repair gene variants.",
+    "riskFactors": "Increasing age, family history, inherited pathogenic variants and some reproductive factors influence risk. Risk-reducing strategies are considered for selected high-risk individuals.",
+    "pathophysiology": "Many high-grade serous cancers originate in the distal fallopian tube and spread across peritoneal surfaces. Tumour dissemination may cause ascites and omental disease.",
+    "clinical": "Persistent bloating, early satiety, pelvic or abdominal pain and urinary urgency or frequency may occur. Symptoms are often vague and persistent rather than acute.",
+    "diagnosis": "Evaluation includes pelvic examination and imaging, commonly transvaginal ultrasound. CA-125 may support assessment but is neither sufficiently sensitive nor specific for population screening.",
+    "investigations": "Ultrasound or CT assesses adnexal masses and spread. Histopathology confirms diagnosis; genetic testing is important for many patients and may guide treatment.",
+    "management": "Refer suspicious masses to appropriate gynaecologic oncology services. Treatment planning considers histology, stage, resectability, molecular findings and patient goals.",
+    "treatment": "Cytoreductive surgery and platinum-based chemotherapy are common components. PARP inhibitors, anti-angiogenic therapy and other systemic treatments may be used in selected settings.",
+    "complications": "Peritoneal carcinomatosis, ascites, bowel obstruction, venous thromboembolism, malnutrition and treatment-related toxicity.",
+    "pearls": "CA-125 is not a screening test for average-risk asymptomatic patients. Persistent abdominal distension and early satiety warrant assessment.",
+    "references": [
+      "https://www.cancer.gov/types/ovarian",
+      "https://medlineplus.gov/ovariancancer.html"
+    ]
+  },
+  "atlas_disease_adrenal_insufficiency": {
+    "overview": "Adrenal insufficiency occurs when the adrenal cortex cannot produce adequate glucocorticoids, with or without mineralocorticoid deficiency. It may be primary, secondary or tertiary.",
+    "relevantAnatomy": "The adrenal cortex has zona glomerulosa, fasciculata and reticularis, producing mineralocorticoids, glucocorticoids and androgens respectively. The medulla produces catecholamines.",
+    "etiology": "Primary disease may result from autoimmune adrenalitis, infection, haemorrhage, infiltration or genetic causes. Secondary and tertiary causes involve pituitary or hypothalamic dysfunction, commonly after glucocorticoid withdrawal.",
+    "riskFactors": "Autoimmune disease, chronic glucocorticoid exposure, pituitary disorders, adrenal infection, haemorrhage and infiltrative disease.",
+    "pathophysiology": "Cortisol deficiency impairs vascular responsiveness and glucose homeostasis. Primary adrenal failure also reduces aldosterone, causing sodium loss, volume depletion and hyperkalaemia; ACTH rises and may cause hyperpigmentation.",
+    "clinical": "Fatigue, weight loss, nausea, abdominal pain and postural dizziness may occur. Primary disease may cause hyperpigmentation and salt craving. Crisis can cause hypotension, vomiting, confusion and shock.",
+    "diagnosis": "Morning cortisol and ACTH guide initial evaluation, followed by ACTH stimulation testing when appropriate. Interpret results using assay-specific thresholds and clinical context.",
+    "investigations": "Check electrolytes, glucose, cortisol, ACTH, renin and aldosterone as indicated. Determine cause with adrenal antibodies, imaging or pituitary assessment when appropriate.",
+    "management": "Recognise adrenal crisis immediately. Patients with known adrenal insufficiency need education about sick-day rules, emergency steroid plans and medical identification.",
+    "treatment": "Glucocorticoid replacement is required; mineralocorticoid replacement is added in many primary cases. Suspected adrenal crisis requires immediate emergency glucocorticoid and fluid treatment without waiting for confirmatory tests.",
+    "complications": "Adrenal crisis, severe hypotension, hypoglycaemia, electrolyte disturbance and chronic impaired quality of life.",
+    "pearls": "Primary adrenal insufficiency often causes hyperpigmentation and hyperkalaemia; secondary disease usually preserves aldosterone. Do not delay emergency treatment for suspected adrenal crisis.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease",
+      "https://medlineplus.gov/adrenalinsufficiency.html"
+    ]
+  },
+  "atlas_disease_rectal_cancer": {
+    "overview": "Rectal cancer is a malignancy arising in the rectum, most often adenocarcinoma. Local anatomy within the pelvis makes staging and treatment planning distinct from colon cancer.",
+    "relevantAnatomy": "The rectum lies within the pelvis and is related to the mesorectal fascia, sphincters, bladder, prostate or reproductive organs. Mesorectal lymphovascular drainage is important for local spread.",
+    "etiology": "Most cases arise through sporadic molecular pathways; inherited syndromes and chronic inflammatory bowel disease contribute to a minority.",
+    "riskFactors": "Increasing age, family history, prior advanced polyps, inflammatory bowel disease, smoking, obesity and physical inactivity.",
+    "pathophysiology": "Dysplastic epithelial cells progress to invasive adenocarcinoma and may spread through mesorectal lymphatics, adjacent pelvic tissues and distant sites.",
+    "clinical": "Rectal bleeding, tenesmus, altered bowel habits, narrow stools, iron-deficiency anaemia or weight loss may occur. Early tumours may be asymptomatic.",
+    "diagnosis": "Colonoscopy with biopsy confirms diagnosis. Digital rectal examination may identify low lesions but does not replace endoscopic evaluation.",
+    "investigations": "Pelvic MRI is central for local staging and mesorectal fascia assessment; CT chest, abdomen and pelvis evaluates distant spread. Tumour molecular profiling informs systemic treatment.",
+    "management": "Multidisciplinary planning integrates stage, tumour height, sphincter involvement, molecular features and patient priorities. Organ preservation may be considered in selected response settings.",
+    "treatment": "Treatment may include neoadjuvant chemoradiotherapy or total neoadjuvant therapy, followed by total mesorectal excision when indicated. Selected early lesions may be locally excised.",
+    "complications": "Obstruction, bleeding, perforation, local recurrence, metastases and bowel, urinary or sexual dysfunction after treatment.",
+    "pearls": "Pelvic MRI is important for local staging. Rectal cancer treatment is not identical to colon cancer treatment because of pelvic anatomy and local recurrence risk.",
+    "references": [
+      "https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
+      "https://medlineplus.gov/colorectalcancer.html"
+    ]
   }
 }
