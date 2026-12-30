@@ -13700,6 +13700,86 @@
       "difficultyTier": "Expert",
       "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
       "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-plab-adv-0003",
+      "specialty": "Acute Medicine",
+      "topic": "Sepsis with suspected adrenal crisis",
+      "stem": "A 52-year-old man taking long-term prednisolone stopped it abruptly five days ago. He presents with vomiting, abdominal pain and profound weakness. BP is 78/46 mmHg despite initial fluid, sodium 124 mmol/L, potassium 5.9 mmol/L and glucose 2.8 mmol/L. What is the most appropriate immediate management?",
+      "options": [
+        [
+          "A",
+          "Give intravenous hydrocortisone immediately with isotonic fluid and glucose support; do not delay for cortisol results",
+          "Abrupt withdrawal after chronic glucocorticoid exposure can cause adrenal crisis. Refractory hypotension, hyponatraemia, hyperkalaemia and hypoglycaemia support the diagnosis; treat immediately with parenteral hydrocortisone and resuscitation."
+        ],
+        [
+          "B",
+          "Wait for a short Synacthen test before giving steroids",
+          "Dynamic testing must not delay treatment in a patient with suspected adrenal crisis and shock."
+        ],
+        [
+          "C",
+          "Restart the previous oral prednisolone dose and observe",
+          "Oral absorption may be unreliable with vomiting and shock; emergency parenteral glucocorticoid and fluid resuscitation are required."
+        ],
+        [
+          "D",
+          "Treat isolated septic shock with vasopressors and avoid corticosteroids",
+          "Sepsis may coexist, but the history and biochemical pattern strongly suggest adrenal crisis. Hydrocortisone is urgently indicated while investigating and treating precipitating causes."
+        ],
+        [
+          "E",
+          "Give insulin and dextrose to correct the potassium without addressing cortisol deficiency",
+          "This may transiently shift potassium but does not treat the underlying adrenal crisis or shock; glucose is already low and requires correction."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "Suspected adrenal crisis is a treat-first emergency: give parenteral hydrocortisone and fluids; confirmatory testing comes later when safe.",
+      "ref": "Society for Endocrinology Emergency Guidance: Emergency management of acute adrenal insufficiency (adrenal crisis) in adults.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-plab-adv-0004",
+      "specialty": "Neurology",
+      "topic": "Subarachnoid haemorrhage after negative CT",
+      "stem": "A 46-year-old woman presents with a sudden severe headache reaching maximum intensity within seconds, with vomiting and neck stiffness. A high-quality non-contrast CT head performed 18 hours after onset is reported as normal. Clinical suspicion for subarachnoid haemorrhage remains high. What is the most appropriate next step?",
+      "options": [
+        [
+          "A",
+          "Discuss further investigation urgently with the stroke/neurosurgical team; lumbar puncture is generally considered after a negative CT when presentation is beyond the early high-sensitivity window",
+          "CT sensitivity for subarachnoid blood decreases with time. With persistent suspicion and imaging performed well after six hours, further evaluation is required; local pathways commonly use lumbar puncture after an appropriate interval, or alternative vascular imaging after specialist discussion."
+        ],
+        [
+          "B",
+          "Discharge because a normal CT excludes subarachnoid haemorrhage at any time point",
+          "A negative CT is not equally sensitive at all times after onset; a later normal scan does not safely exclude SAH when clinical suspicion remains high."
+        ],
+        [
+          "C",
+          "Repeat non-contrast CT in six months",
+          "Delayed repeat imaging does not address the current potentially life-threatening diagnosis."
+        ],
+        [
+          "D",
+          "Give triptan therapy for migraine and arrange routine follow-up",
+          "A thunderclap headache with meningism requires exclusion of secondary causes before treating as primary migraine."
+        ],
+        [
+          "E",
+          "Perform lumbar puncture immediately without checking for contraindications or discussing timing",
+          "LP may be appropriate after negative CT in this time window, but it should follow clinical assessment for contraindications and local protocol, with specialist input where indicated."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "A normal non-contrast CT obtained more than six hours after thunderclap onset does not automatically rule out SAH; follow the local CT/LP or CT-angiography pathway.",
+      "ref": "NICE guideline NG228: Subarachnoid haemorrhage caused by a ruptured aneurysm: diagnosis and management.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
   "questionCount": 347
