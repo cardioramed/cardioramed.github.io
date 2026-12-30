@@ -805,3 +805,34 @@ button, input {
 .humanx-deep-card p { margin: 0; line-height: 1.65; }
 .humanx-deep-card ul { margin: 0; padding-left: 1.25rem; }
 .humanx-deep-card li { margin: 7px 0; line-height: 1.55; }
+
+
+/* HumanX advanced structure atlas */
+.humanx-advanced-atlas { scroll-margin-top: 1rem; }
+.humanx-advanced-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.humanx-advanced-card, .humanx-pathology-card, .humanx-self-check {
+  min-width: 0;
+  padding: 14px 16px;
+  margin: 10px 0;
+  border: 1px solid var(--border-color, rgba(128,128,128,.24));
+  border-radius: 12px;
+  background: var(--card-bg, rgba(128,128,128,.045));
+}
+.humanx-advanced-card h4, .humanx-advanced-subsection > h4,
+.humanx-pathology-card h4 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.humanx-advanced-card p, .humanx-pathology-card p, .humanx-self-check p {
+  margin: 6px 0 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.humanx-advanced-subsection { margin: 16px 0; }
+.humanx-pathology-card { border-left: 3px solid var(--accent-color, #5287b8); }
+.humanx-self-check summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 640px) {
+  .humanx-advanced-grid { grid-template-columns: 1fr; }
+}
