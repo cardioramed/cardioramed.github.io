@@ -11853,7 +11853,58 @@
       "contentOrigin": "User-supplied educational draft",
       "reviewStatus": "Cardiora Bank • accuracy under review",
       "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "cardiora-mbbs-img-0001",
+      "specialty": "Cardiology",
+      "topic": "Atrial fibrillation: ECG interpretation",
+      "stem": "A 54-year-old man reports intermittent palpitations. He is haemodynamically stable. The 12-lead ECG shown was recorded at a ventricular rate of approximately 90/min. Which rhythm best explains the tracing?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Atrial flutter with fixed 2:1 atrioventricular conduction",
+          "why": "Fixed 2:1 flutter usually produces a regular ventricular rhythm, often near 150/min, with organised flutter waves."
+        },
+        {
+          "letter": "B",
+          "text": "Sinus rhythm with frequent premature atrial complexes",
+          "why": "Sinus rhythm should retain identifiable sinus P waves before conducted QRS complexes; premature atrial complexes do not explain the continuously irregularly irregular pattern."
+        },
+        {
+          "letter": "C",
+          "text": "Atrial fibrillation with a controlled ventricular response",
+          "why": "The tracing shows an irregularly irregular ventricular response without consistent discrete P waves, supporting atrial fibrillation; the rate is not markedly rapid."
+        },
+        {
+          "letter": "D",
+          "text": "Multifocal atrial tachycardia",
+          "why": "Multifocal atrial tachycardia has at least three distinct P-wave morphologies and an isoelectric baseline between P waves; the displayed tracing lacks consistent organised P waves."
+        },
+        {
+          "letter": "E",
+          "text": "Atrioventricular nodal re-entrant tachycardia",
+          "why": "AV nodal re-entry typically causes a regular narrow-complex tachycardia, unlike the irregularly irregular rhythm shown."
+        }
+      ],
+      "correct": "C",
+      "pearl": "Atrial fibrillation is recognised by absent consistent P waves and an irregularly irregular ventricular rhythm; assess stroke risk and reversible contributors after confirming the rhythm.",
+      "ref": "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation.",
+      "difficulty": "Hard",
+      "contentOrigin": "Original CardioraMed image-interpretation draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "questionType": "image_interpretation",
+      "imageBased": true,
+      "medicalImage": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/ECG_Atrial_Fibrillation_90_bpm.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:ECG_Atrial_Fibrillation_90_bpm.jpg",
+        "sourceName": "Wikimedia Commons",
+        "title": "ECG Atrial Fibrillation 90 bpm",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Ewingdo",
+        "credit": "Ewingdo"
+      }
     }
   ],
-  "questionCount": 302
+  "questionCount": 303
 }
