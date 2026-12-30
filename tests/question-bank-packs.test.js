@@ -50,8 +50,8 @@ for (const [style, file] of Object.entries(manifest.packFiles)) {
     assert.match(image.source, /^https:\/\//, style + ': source page must use HTTPS');
     assert.match(image.licenseUrl, /^https:\/\//, style + ': licence URL must use HTTPS');
     assert.ok(image.license && image.title, style + ': image licence and title are required');
-    assert.match(image.license, /^(CC0 1\\.0|CC BY 4\\.0|Public Domain(?: Mark)?)$/i, style + ': only CC0, public domain or CC BY 4.0 images are accepted');
-    assert.ok(/publicdomain\\/zero\\/1\\.0\\/?$/i.test(image.licenseUrl) || /licenses\\/by\\/4\\.0\\/?$/i.test(image.licenseUrl) || /publicdomain\\/mark\\//i.test(image.licenseUrl), style + ': licence URL must match an allowed licence');
+    assert.ok(['CC0 1.0', 'CC BY 4.0', 'Public Domain', 'Public Domain Mark'].includes(image.license), style + ': only CC0, public domain or CC BY 4.0 images are accepted');
+    assert.ok(image.licenseUrl.includes('/publicdomain/zero/1.0/') || image.licenseUrl.includes('/licenses/by/4.0/') || image.licenseUrl.includes('/publicdomain/mark/'), style + ': licence URL must match an allowed licence');
   }
 }
 console.log('Question bank pack checks passed; new drafts remain subject to medical accuracy and source review.');
