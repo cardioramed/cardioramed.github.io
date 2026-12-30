@@ -35,5 +35,15 @@ for (const [style, file] of Object.entries(manifest.packFiles)) {
     assert.equal(new Set(question.options.map((option) => normalize(option.why))).size, 5, `${label}: duplicate explanations`);
   }
   assert.equal(pack.questionCount, pack.questions.length, `${style}: questionCount metadata is stale`);
+  const imageCount = pack.questions.filter((question) => question.medicalImage && question.medicalImage.url).length;
+  assert.equal(imageCount, manifest.imageAvailableByExamStyle[style], style + ': image availability metadata is stale');
+  for (const question of pack.questions) {
+    if (!question.medicalImage) continue;
+    const image = question.medicalImage;
+    assert.match(image.url, /^https:\/\//, style + ': image URL must use HTTPS');
+    assert.match(image.source, /^https:\/\//, style + ': source page must use HTTPS');
+    assert.match(image.licenseUrl, /^https:\/\//, style + ': licence URL must use HTTPS');
+    assert.ok(image.license && image.title, style + ': image licence and title are required');
+  }
 }
 console.log('Question bank pack checks passed; new drafts remain subject to medical accuracy and source review.');
