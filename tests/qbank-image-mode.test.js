@@ -31,7 +31,10 @@ assert.doesNotMatch(source, /input\.disabled = isCardiora/, 'Cardiora Bank keeps
 assert.match(source, /Cardiora Bank: questions are filtered against real, reusable medical images/, 'Cardiora Bank explains image filtering');
 assert.match(source, /loadCardioraBankQuestions\(examStyle, specVal, selectedTopics, topicVal, n, exactTopic, selectedImageMode\)/, 'Selected image mode reaches Cardiora Bank loading');
 assert.match(source, /selectQbankQuestionsForImageMode\(offlineQuestions, selectedImageMode, n\)/, 'Cardiora Bank filters the loaded questions by verified image availability');
-assert.match(source, /offlineQuestions\.forEach\(function \(q\) \{ q\.imageBased = true; q\.imageQuery =/, 'Cardiora Bank candidates receive targeted image searches');
+assert.match(source, /offlineQuestions\.forEach\(function \(q\) \{ q\.imageQuery = String\(q\.imageQuery \|\| q\.image_query \|\| ''\)\.trim\(\) \|\|/, 'Cardiora Bank preserves curated question-specific image searches');
+assert.match(source, /q\.imageBased = selectedImageMode === 'with_images' \|\| \(q\.imageBased !== false && q\.image_based !== false\)/, 'Cardiora Bank preserves explicit text-only candidates in Both mode');
+assert.match(source, /mode === 'both' && item\.imageBased !== false && item\.image_based !== false/, 'Both mode does not force explicitly text-only questions into image search');
+assert.match(source, /q\.imageBased = selectedImageMode === 'with_images' \|\| \(q\.imageBased !== false && q\.image_based !== false\)/, 'Online Bank respects the model imageBased flag in Both mode');
 assert.match(source, /var generationLimit = selectedImageMode === 'text_only' \? n : Math\.min\(40, Math\.max\(n \* 3, n \+ 5\)\)/, 'Online image modes request a larger candidate pool within the API limit');
 assert.match(source, /function selectQbankQuestionsForImageMode\(questions, mode, count\)/, 'Both banks share the same strict image-mode selector');
 assert.match(source, /Only ' \+ withImages\.length \+ ' verified image questions were found/, 'Mixed mode enforces its minimum image count');
