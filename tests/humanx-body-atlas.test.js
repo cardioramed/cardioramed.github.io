@@ -285,3 +285,37 @@ test('per-structure visibility isolates or hides triangles inside a shared batch
   atlas.applyVisibility();
   assert.deepEqual(Array.from(mesh.geometry.index.array), [3, 4, 5]);
 });
+
+
+test('picking maps filtered batch triangles back to their original structure', () => {
+  const elements = new Map();
+  const document = { getElementById(id) {
+    if (!elements.has(id)) elements.set(id, {});
+    return elements.get(id);
+  } };
+  const window = {};
+  const source = fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/body-atlas.js'), 'utf8');
+  vm.runInNewContext(source, { window, document });
+  const canvas = { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) };
+  const hidden = { id: 'hidden', indexStart: 0, indexCount: 6 };
+  const visible = { id: 'visible', indexStart: 6, indexCount: 3 };
+  const hit = {
+    faceIndex: 0,
+    object: { userData: {
+      parts: [hidden, visible],
+      // The first remaining triangle now starts at offset zero in the filtered index.
+      pickRanges: [{ start: 0, end: 3, part: visible }]
+    } }
+  };
+  const scene = {
+    renderer: { domElement: canvas },
+    mouse: { set() {} },
+    raycaster: { setFromCamera() {}, intersectObjects: () => [hit] },
+    camera: {}
+  };
+  const atlas = new window.BodyAtlas(scene, {});
+  atlas.activeBatches = [hit.object];
+  atlas.select = part => { atlas.selected = part; };
+  atlas.pick({ target: canvas, clientX: 50, clientY: 50 });
+  assert.equal(atlas.selected.id, 'visible');
+});
