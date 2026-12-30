@@ -9,6 +9,8 @@ on:
   push:
     branches:
       - main
+      - humanx-organ-encyclopedia-v1
+      - humanx-isolation-deep-layers
     paths:
       - 'anatomy-explorer/**'
       - 'tests/humanx-body-atlas.test.js'
