@@ -61,6 +61,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   };
   vm.runInNewContext(`
     ${extract('function normalizeOnlineQuestions(', '\nfunction balanceQbankAnswerPositions(')}
+    ${extract('function hasCardioraBankImageLicense(', '\nasync function extractOpenILicenseFromDetail(')}
     ${extract('var CARDIORA_BANK_FILES =', '\nfunction inferQbankSpecialty(')}
     ${extract('function qbankQuestionMatchesTopics(', '\nfunction refreshQbankModeUI(')}
     ${extract('function loadCardioraBankQuestions(', '\n// PDF Engine Presets')}
@@ -124,12 +125,13 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   const controls = { classList: { toggle: (name, value) => { controls.hidden = value; } } };
   const allDifficulties = { classList: { toggle: (name, value) => { allDifficulties.hidden = value; } } };
   const buttons = [{ disabled: false }, { disabled: false }];
+  const imageModeInputs = [{ disabled: false }, { disabled: false }];
   let resolveManifest;
   const uiContext = {
     document: {
       querySelector: () => mode,
       getElementById: (id) => ({ qbExamStyle: style, qbBankAvailability: availability, qbBankModeNote: {}, qbDifficultyControls: controls, qbAllDifficulties: allDifficulties })[id],
-      querySelectorAll: () => buttons,
+      querySelectorAll: (selector) => selector === '.diff-btn' ? buttons : imageModeInputs,
     },
     readCardioraManifest: () => new Promise((resolve) => { resolveManifest = resolve; }),
     cardioraBankStyleKey: (value) => value,
@@ -142,7 +144,8 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.ok(buttons.every((button) => button.disabled));
   resolveManifest({ availableByExamStyle: { 'College/MBBS': 5 } });
   await new Promise((resolve) => setImmediate(resolve));
-  assert.match(availability.textContent, /^5 in this pack/);
+  assert.match(availability.textContent, /^5 questions/);
+  assert.ok(imageModeInputs.every((input) => !input.disabled), 'Cardiora Bank image modes remain enabled');
   uiContext.refreshQbankModeUI();
   mode.value = 'online';
   uiContext.refreshQbankModeUI();
