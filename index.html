@@ -4137,7 +4137,7 @@ pruneBlockHistoryReviewData();
 renderBlockHistory();
 if (typeof window.saveQbankBlockToCloud === 'function') window.saveQbankBlockToCloud(record);
 scheduleCloudSync();
-refreshCardioraBankAvailabilityIfSelected();
+if (typeof refreshCardioraBankAvailabilityIfSelected === 'function') refreshCardioraBankAvailabilityIfSelected();
 }
 function removeSavedBlock(blockId) {
 if (!blockId) return;
@@ -4163,7 +4163,7 @@ if (typeof renderQuestion === 'function') renderQuestion();
 renderBlockHistory();
 if (typeof window.deleteQbankBlockFromCloud === 'function') window.deleteQbankBlockFromCloud(blockId);
 scheduleCloudSync();
-refreshCardioraBankAvailabilityIfSelected();
+if (typeof refreshCardioraBankAvailabilityIfSelected === 'function') refreshCardioraBankAvailabilityIfSelected();
 showToast('Question block removed — its questions are available again');
 }
 function finishCurrentBlockIfComplete() {
