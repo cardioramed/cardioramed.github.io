@@ -24,7 +24,7 @@ assert.match(generation, /imageMode: selectedImageMode, prompt: prompt/, 'The se
 assert.match(generation, /Never generate an image with AI/i, 'Prompts forbid fabricated image evidence');
 assert.match(source, /async function searchWikimediaCommonsImage\(variants\)/, 'Inline image mode has a direct Commons fallback');
 assert.match(source, /hasReusableMedicalImageLicense\(license, licenseUrl\)/, 'Fallback images require reusable licenses');
-assert.match(generation, /Image requirement not met:/, 'Image requests do not load incomplete sessions');
+assert.match(generation, /No questions with verified reusable medical images were found/, 'Image mode never silently substitutes text-only questions');
 
 
 assert.doesNotMatch(source, /input\.disabled = isCardiora/, 'Cardiora Bank keeps image-mode controls enabled');
