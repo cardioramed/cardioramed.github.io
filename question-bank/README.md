@@ -26,3 +26,7 @@ Automated structure and duplicate checks do not prove medical accuracy. Correctn
 ## Image delivery note
 
 Question JSON is stored in the Cardiora Bank packs. The current pilot images are served from Wikimedia Commons using their file URLs and require an internet connection unless the browser has cached them. The question pack must not claim that image files are fully offline until the assets are bundled locally and tested offline.
+
+## Image licence allowlist
+
+For Cardiora Bank, the import pipeline accepts only CC0 1.0, public-domain/public-domain-mark, or CC BY 4.0 image licences. It rejects NonCommercial, NoDerivatives, and ShareAlike-only licences to keep reuse conditions simpler for a commercial educational product. Every image record must include an HTTPS image URL, source page, exact licence name, and HTTPS licence URL; creator credit is included where available. CC BY 4.0 still requires attribution and a link to the licence. These licences permit reuse under their terms; they are not a guarantee that every third-party rights issue is impossible.
