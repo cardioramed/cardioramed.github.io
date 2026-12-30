@@ -609,5 +609,185 @@
       "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones",
       "https://medlineplus.gov/kidneystones.html"
     ]
+  },
+  "atlas_disease_renal_cell_carcinoma": {
+    "overview": "Renal cell carcinoma is the most common adult kidney cancer and arises from renal tubular epithelium.",
+    "relevantAnatomy": "The condition primarily involves the kidney; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Smoking, obesity, hypertension, chronic kidney disease and inherited cancer syndromes are recognised risk factors.",
+    "pathophysiology": "Tumour develops in renal parenchyma and may invade renal veins or the inferior vena cava; distant spread commonly involves lung and bone.",
+    "clinical": "Often asymptomatic when localised; possible haematuria, flank pain or palpable mass. Advanced disease may cause weight loss, fever or metastatic symptoms.",
+    "diagnosis": "Contrast-enhanced CT or MRI characterises the renal mass and assesses local extension. Histology is obtained when required to guide management.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "Partial or radical nephrectomy is selected by tumour size, location, renal function and stage. Active surveillance or ablation may suit selected small masses; systemic therapy is used for advanced disease.",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "https://www.cancer.gov/types/kidney",
+      "https://medlineplus.gov/kidneycancer.html"
+    ]
+  },
+  "atlas_disease_pyelonephritis": {
+    "overview": "Urinary obstruction, reflux, stones, pregnancy, diabetes and urinary instrumentation increase risk.",
+    "relevantAnatomy": "The condition primarily involves the kidney; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Ascending bacteria trigger renal interstitial inflammation and can cause focal suppuration or systemic infection.",
+    "pathophysiology": "Fever, chills, flank pain, costovertebral-angle tenderness, nausea and urinary symptoms are typical; older or vulnerable patients may present atypically.",
+    "clinical": "Urinalysis and urine culture support diagnosis. Imaging is considered for obstruction, severe illness, atypical presentation or failure to improve.",
+    "diagnosis": "Antibiotic selection depends on severity, local resistance and culture results. Hospital assessment and intravenous therapy may be needed for sepsis, vomiting, pregnancy or complicated infection; relieve obstruction urgently.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://medlineplus.gov/kidneyinfections.html",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Acute pyelonephritis is a bacterial infection involving the renal pelvis and kidney parenchyma, usually ascending from the lower urinary tract.",
+      null
+    ]
+  },
+  "atlas_disease_nephrotic_syndrome": {
+    "overview": "Causes include minimal change disease, focal segmental glomerulosclerosis, membranous nephropathy, diabetes, lupus and infections.",
+    "relevantAnatomy": "The condition primarily involves the kidney; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Increased glomerular permeability causes urinary protein loss; reduced plasma oncotic pressure and renal sodium retention contribute to oedema.",
+    "pathophysiology": "Periorbital or dependent oedema, frothy urine and weight gain may occur. Patients are at increased risk of infection and venous thrombosis.",
+    "clinical": "Urine protein quantification, serum albumin, renal function, lipid profile and targeted serology are used. Kidney biopsy is considered according to age, cause and clinical context.",
+    "diagnosis": "Treat the underlying cause, control oedema and blood pressure, reduce proteinuria when appropriate and assess thrombosis and infection risks. Specialist nephrology input is important.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://www.niddk.nih.gov/health-information/kidney-disease/nephrotic-syndrome",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Nephrotic syndrome is a clinical constellation of heavy proteinuria, hypoalbuminaemia, oedema and often hyperlipidaemia caused by glomerular filtration-barrier injury.",
+      null
+    ]
+  },
+  "atlas_disease_autosomal_dominant_polycystic_kidney_disease": {
+    "overview": "A pathogenic variant in PKD1 or PKD2 is common; family history is a major clue, although de novo variants occur.",
+    "relevantAnatomy": "The condition primarily involves the kidney; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Cyst expansion distorts renal architecture, activates inflammatory and fibrotic pathways and progressively reduces renal function.",
+    "pathophysiology": "Hypertension, flank or abdominal pain, haematuria, kidney stones and recurrent urinary infections may occur. Liver cysts and intracranial aneurysms are recognised extra-renal associations.",
+    "clinical": "Ultrasound is commonly used for diagnosis in at-risk relatives; CT or MRI can quantify kidney volume. Genetic testing is useful in selected uncertain cases and family planning.",
+    "diagnosis": "Control blood pressure, manage complications and monitor renal function. Selected rapidly progressive adults may be considered for tolvaptan under specialist monitoring; counsel about family screening.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://www.niddk.nih.gov/health-information/kidney-disease/autosomal-dominant-polycystic-kidney-disease",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Autosomal dominant polycystic kidney disease (ADPKD) is an inherited disorder characterised by progressive development and enlargement of renal cysts.",
+      null
+    ]
+  },
+  "atlas_disease_pancreatic_adenocarcinoma": {
+    "overview": "Smoking, chronic pancreatitis, obesity, older age, family history and inherited cancer-predisposition variants increase risk.",
+    "relevantAnatomy": "The condition primarily involves the pancreas; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Tumour growth causes local invasion and early spread through lymphatic and vascular routes. A tumour in the pancreatic head may obstruct the common bile duct.",
+    "pathophysiology": "Painless progressive jaundice, weight loss, epigastric pain radiating to the back, anorexia and new-onset diabetes may occur.",
+    "clinical": "Pancreas-protocol CT is central to staging and resectability assessment. Endoscopic ultrasound-guided tissue sampling is used when histological confirmation is required; CA 19-9 is not a screening test.",
+    "diagnosis": "Management is multidisciplinary. Resectable disease may undergo pancreatic surgery and systemic chemotherapy; borderline, locally advanced and metastatic disease require stage-specific systemic or palliative approaches.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://www.cancer.gov/types/pancreatic",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Pancreatic ductal adenocarcinoma is an aggressive malignancy arising from pancreatic ductal epithelium.",
+      null
+    ]
+  },
+  "atlas_disease_pancreatic_neuroendocrine_tumour": {
+    "overview": "Most are sporadic; some occur with inherited syndromes such as MEN1, von Hippel-Lindau disease, tuberous sclerosis or NF1.",
+    "relevantAnatomy": "The condition primarily involves the pancreas; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Tumours may secrete biologically active hormones or present through local mass effect and metastatic spread, particularly to liver.",
+    "pathophysiology": "Functional tumours cause syndrome-specific findings such as hypoglycaemia with insulinoma or refractory ulcer disease and diarrhoea with gastrinoma. Non-functional tumours may present late with pain or jaundice.",
+    "clinical": "Evaluation may include hormone-specific tests, multiphasic CT or MRI, somatostatin-receptor imaging and tissue sampling with grading by Ki-67.",
+    "diagnosis": "Treatment depends on functionality, grade, stage and resectability; options include surgery, somatostatin analogues, targeted therapy, peptide receptor radionuclide therapy and chemotherapy in selected cases.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://www.cancer.gov/types/pancreatic/patient/pnet-treatment-pdq",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Pancreatic neuroendocrine tumours arise from hormone-producing or neuroendocrine cells and may be functional or non-functional.",
+      null
+    ]
+  },
+  "atlas_disease_splenic_rupture": {
+    "overview": "Blunt trauma, splenomegaly, infectious mononucleosis, haematologic malignancy and selected infiltrative disorders increase risk.",
+    "relevantAnatomy": "The condition primarily involves the spleen; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Bleeding into the peritoneal cavity can cause haemodynamic instability and haemorrhagic shock. Delayed rupture may follow an initially contained injury.",
+    "pathophysiology": "Left upper-quadrant pain, left shoulder referred pain, abdominal tenderness, dizziness or shock may occur. Clinical deterioration can be rapid.",
+    "clinical": "In haemodynamically stable patients, contrast-enhanced CT grades injury and detects active bleeding. Unstable patients need immediate trauma assessment and resuscitation; bedside ultrasound may detect free fluid.",
+    "diagnosis": "Management is based on haemodynamic status, injury grade and resources. Stable patients may undergo monitored non-operative management with or without embolisation; instability or failed conservative care may require surgery.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://www.ncbi.nlm.nih.gov/books/NBK525951",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Splenic rupture is disruption of the splenic capsule or parenchyma, most often after blunt abdominal trauma but sometimes spontaneously in diseased or enlarged spleens.",
+      null
+    ]
+  },
+  "atlas_disease_splenomegaly": {
+    "overview": "Causes include portal hypertension, infections, haemolytic disorders, lymphomas, leukaemias and infiltrative diseases.",
+    "relevantAnatomy": "The condition primarily involves the spleen; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Congestion, immune-cell proliferation or infiltration expands splenic tissue and may cause hypersplenism with sequestration and cytopenias.",
+    "pathophysiology": "May be asymptomatic or cause left upper-quadrant fullness, early satiety, anaemia, thrombocytopenia or leukopenia.",
+    "clinical": "CBC and blood film, liver tests and targeted infectious or haematologic investigations guide evaluation. Ultrasound is commonly used to assess spleen size and associated findings.",
+    "diagnosis": "Treat the underlying cause and avoid activities that risk splenic injury when enlargement is substantial. Splenectomy is reserved for selected indications because of infection and thrombosis risks.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://medlineplus.gov/ency/article/003276.htm",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Splenomegaly is enlargement of the spleen and is a sign rather than a single disease.",
+      null
+    ]
+  },
+  "atlas_disease_bronchiectasis": {
+    "overview": "Causes include prior severe infection, cystic fibrosis, primary ciliary dyskinesia, immune deficiency, allergic bronchopulmonary aspergillosis and airway obstruction.",
+    "relevantAnatomy": "The condition primarily involves the bronchi; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Airway injury and impaired clearance promote mucus retention, chronic infection and neutrophilic inflammation, creating a cycle of progressive bronchial damage.",
+    "pathophysiology": "Chronic productive cough, recurrent respiratory infections, haemoptysis, breathlessness and crackles are common.",
+    "clinical": "High-resolution CT confirms bronchial dilation and characteristic airway changes. Sputum cultures, spirometry and evaluation for underlying causes are important.",
+    "diagnosis": "Airway-clearance techniques, exercise, vaccination and treatment of exacerbations are central. Long-term antibiotics or inhaled therapies are reserved for selected patients based on exacerbation history and microbiology.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://www.nhlbi.nih.gov/health/bronchiectasis",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Bronchiectasis is permanent abnormal dilation of bronchi associated with impaired mucociliary clearance and recurrent airway infection or inflammation.",
+      null
+    ]
+  },
+  "atlas_disease_tracheal_stenosis": {
+    "overview": "Prolonged intubation or tracheostomy, airway trauma, surgery, inflammatory disease and idiopathic causes are recognised contributors.",
+    "relevantAnatomy": "The condition primarily involves the trachea; the mapped HumanX structures support anatomical orientation and clinical correlation.",
+    "etiology": "Aetiology is heterogeneous and should be interpreted with the patient's history, examination and investigations.",
+    "riskFactors": "Circumferential scar formation or cartilage injury reduces airway calibre and increases resistance to airflow, especially during exertion.",
+    "pathophysiology": "Progressive dyspnoea, wheeze or stridor, cough and exercise intolerance may be mistaken for asthma. Severe narrowing can cause respiratory distress.",
+    "clinical": "CT of the neck and chest defines length and severity. Bronchoscopy directly assesses the lesion and may allow intervention; pulmonary function flow-volume loops can show fixed upper-airway obstruction.",
+    "diagnosis": "Management depends on cause, length and severity and may include endoscopic dilation, selected local therapies, airway stenting or surgical resection and reconstruction. Significant stridor or respiratory distress is an emergency.",
+    "investigations": "Investigations are selected according to clinical severity and suspected cause; assess organ function, complications and relevant alternative diagnoses.",
+    "management": "Management is individualised according to severity, cause, complications and patient factors; urgent specialist assessment is required when instability or organ-threatening complications are suspected.",
+    "treatment": "https://www.ncbi.nlm.nih.gov/books/NBK554561",
+    "complications": "Potential complications depend on disease severity and delay to diagnosis; monitor for organ dysfunction, infection, bleeding or metastatic/systemic progression as relevant.",
+    "pearls": "Connect the clinical presentation to the affected organ, recognise red flags early, and use imaging and laboratory tests to answer a defined clinical question.",
+    "references": [
+      "Tracheal stenosis is fixed narrowing of the tracheal lumen, which may be acquired or congenital.",
+      null
+    ]
   }
 }
