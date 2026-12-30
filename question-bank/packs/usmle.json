@@ -240,7 +240,11 @@
       "difficulty": "Easy",
       "id": "2-0006",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "hypertrophic cardiomyopathy echocardiogram asymmetric septal hypertrophy systolic anterior motion",
+      "imageModality": "echocardiography",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "specialty": "Cardiology",
@@ -279,7 +283,11 @@
       "difficulty": "Medium",
       "id": "2-0007",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "AV nodal reentrant tachycardia ECG narrow complex regular tachycardia",
+      "imageModality": "ECG",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "specialty": "Endocrinology",
@@ -435,7 +443,11 @@
       "difficulty": "Very Hard",
       "id": "2-0011",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "anti GBM disease kidney biopsy linear IgG immunofluorescence",
+      "imageModality": "renal histopathology immunofluorescence",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "specialty": "Neurology",
@@ -1683,7 +1695,11 @@
       "difficulty": "Easy",
       "id": "2-0043",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "idiopathic pulmonary fibrosis high resolution CT UIP honeycombing",
+      "imageModality": "HRCT chest",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "specialty": "Emergency & ICU",
@@ -2112,7 +2128,11 @@
       "difficulty": "Medium",
       "id": "2-0054",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "intussusception ultrasound target sign transverse image",
+      "imageModality": "ultrasound",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "specialty": "Pediatrics",
