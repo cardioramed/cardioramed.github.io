@@ -36,10 +36,10 @@ assert.match(source, /var generationLimit = selectedImageMode === 'text_only' \?
 assert.match(source, /function selectQbankQuestionsForImageMode\(questions, mode, count\)/, 'Both banks share the same strict image-mode selector');
 assert.match(source, /Only ' \+ withImages\.length \+ ' verified image questions were found/, 'Mixed mode enforces its minimum image count');
 
-assert.match(source, /function qbankImageLibraryKey\\(question\\)/, 'Question-based image library uses a stable question key');
+assert.match(source, /function qbankImageLibraryKey\(question\)/, 'Question-based image library uses a stable question key');
 assert.match(source, /cm_qbank_image_library_v1/, 'Verified image metadata is persisted between sessions');
-assert.match(source, /saveQbankImageLibraryEntry\\(item, image\\)/, 'Only accepted verified images are saved to the library');
-assert.match(source, /getQbankImageLibraryEntry\\(q\\)/, 'Existing question images are reused before external searches');
-assert.match(source, /id: String\\(q\\.id \\|\\| q\\.questionId \\|\\| q\\.question_id \\|\\| ''\\)/, 'Question IDs survive online question normalization');
+assert.match(source, /saveQbankImageLibraryEntry\(item, image\)/, 'Only accepted verified images are saved to the library');
+assert.match(source, /getQbankImageLibraryEntry\(q\)/, 'Existing question images are reused before external searches');
+assert.match(source, /id: String\(q\.id \|\| q\.questionId \|\| q\.question_id \|\| ''\)/, 'Question IDs survive online question normalization');
 
 console.log('Q-Bank image mode selection and safe-fallback checks passed.');
