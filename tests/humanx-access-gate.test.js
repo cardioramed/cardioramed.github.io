@@ -35,12 +35,11 @@ vm.runInNewContext(
 
 assert.equal(context.requireHumanXAccess(), false, 'guests cannot enter HumanX');
 assert.equal(authModalClasses.has('flex'), true, 'guests are shown the sign-in modal');
-assert.match(authMessage.textContent, /sign in.*free trial or choose a paid plan/i);
+assert.match(authMessage.textContent, /sign in or create an account.*humanx for free/i);
 context.window.currentCardioraUser = { uid: 'signed-in-user' };
-assert.equal(context.requireHumanXAccess(), false, 'signed-in free users still need trial or paid access');
-assert.equal(pricingNavigations, 1, 'signed-in free users get routed to the pricing and trial options');
-assert.match(messages[0], /3-day free trial or choose a paid plan/);
-context.window.cardioraAccessLocked = false;
-assert.equal(context.requireHumanXAccess(), true, 'trial and paid users can enter HumanX');
+assert.equal(context.requireHumanXAccess(), true, 'signed-in free users can enter HumanX');
+assert.equal(pricingNavigations, 0, 'HumanX does not route signed-in free users to pricing');
+assert.equal(messages.length, 0, 'HumanX does not show a paid-plan prompt');
+assert.equal(context.window.cardioraAccessLocked, true, 'other site features remain under the existing site-wide lock');
 
 console.log('HumanX sign-in and membership gate checks passed.');
