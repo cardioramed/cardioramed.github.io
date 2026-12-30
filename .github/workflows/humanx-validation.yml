@@ -1,0 +1,41 @@
+name: HumanX validation
+
+on:
+  pull_request:
+    paths:
+      - 'anatomy-explorer/**'
+      - 'tests/humanx-body-atlas.test.js'
+      - '.github/workflows/humanx-validation.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'anatomy-explorer/**'
+      - 'tests/humanx-body-atlas.test.js'
+      - '.github/workflows/humanx-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  humanx:
+    name: HumanX anatomy and interaction tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate HumanX JavaScript syntax
+        run: |
+          node --check anatomy-explorer/js/3d/body-atlas.js
+          node --check anatomy-explorer/js/core/anatomy-data.js
+          node --check anatomy-explorer/js/ui/info-panel.js
+          node --check tests/humanx-body-atlas.test.js
+      - name: Validate clinical learning data
+        run: node -e "const fs=require('node:fs'); JSON.parse(fs.readFileSync('anatomy-explorer/data/clinical-learning-profiles.json','utf8')); JSON.parse(fs.readFileSync('anatomy-explorer/data/organ-encyclopedia.json','utf8'));"
+      - name: Run HumanX body atlas regression suite
+        run: node --test tests/humanx-body-atlas.test.js
