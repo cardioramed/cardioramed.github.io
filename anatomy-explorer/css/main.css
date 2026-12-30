@@ -697,3 +697,142 @@ button, input {
   font-size: .78rem;
   line-height: 1.6;
 }
+
+/* HumanX connected learning pathways */
+.humanx-learning-hub { border-color: var(--accent-color); }
+.humanx-hub-intro, .humanx-hub-footnote {
+  color: var(--text-secondary);
+  font-size: .76rem;
+  line-height: 1.55;
+  margin: .25rem 0 .65rem;
+}
+.humanx-hub-footnote { margin: .65rem 0 0; font-size: .68rem; }
+.humanx-learning-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.humanx-learning-link {
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: .42rem .65rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.humanx-learning-link:hover, .humanx-learning-link:focus-visible {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  outline: none;
+}
+#infoPanel [id^="humanx-"] { scroll-margin-top: .75rem; }
+
+/* HumanX clinical case library */
+.humanx-case-library { display: grid; gap: .8rem; }
+.humanx-case-card {
+  border: 1px solid var(--border-color);
+  border-radius: .7rem;
+  padding: .8rem;
+  background: var(--bg-primary);
+  min-width: 0;
+}
+.humanx-case-card h4 {
+  color: var(--text-primary);
+  font-size: .92rem;
+  line-height: 1.35;
+  margin: .35rem 0 .55rem;
+}
+.humanx-case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  color: var(--text-secondary);
+  font-size: .67rem;
+}
+.humanx-case-vignette, .humanx-case-question, .humanx-case-answer-body p {
+  font-size: .79rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.humanx-case-question {
+  border-left: 2px solid var(--accent-color);
+  padding-left: .6rem;
+  margin: .6rem 0;
+}
+.humanx-case-answer {
+  border-top: 1px solid var(--border-color);
+  padding-top: .55rem;
+}
+.humanx-case-answer summary {
+  cursor: pointer;
+  color: var(--primary-color);
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .25rem 0;
+}
+.humanx-case-answer summary:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.humanx-case-answer-body { padding-top: .5rem; }
+.humanx-case-answer-body p { margin: .35rem 0; }
+.humanx-case-pearl {
+  padding: .55rem;
+  border-radius: .45rem;
+  background: var(--bg-secondary);
+}
+.humanx-case-answer-body .reference-list { margin: .35rem 0 0 1rem; }
+@media (max-width: 640px) {
+  .humanx-case-card { padding: .65rem; }
+  .humanx-case-meta { flex-direction: column; gap: .15rem; }
+}
+
+
+/* HumanX deep clinical integration */
+.humanx-deep-dive { scroll-margin-top: 1rem; }
+.humanx-deep-card {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color, rgba(128,128,128,.24));
+  border-radius: 12px;
+  background: var(--card-bg, rgba(128,128,128,.045));
+}
+.humanx-deep-card h4 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.humanx-deep-card p { margin: 0; line-height: 1.65; }
+.humanx-deep-card ul { margin: 0; padding-left: 1.25rem; }
+.humanx-deep-card li { margin: 7px 0; line-height: 1.55; }
+
+
+/* HumanX advanced structure atlas */
+.humanx-advanced-atlas { scroll-margin-top: 1rem; }
+.humanx-advanced-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.humanx-advanced-card, .humanx-pathology-card, .humanx-self-check {
+  min-width: 0;
+  padding: 14px 16px;
+  margin: 10px 0;
+  border: 1px solid var(--border-color, rgba(128,128,128,.24));
+  border-radius: 12px;
+  background: var(--card-bg, rgba(128,128,128,.045));
+}
+.humanx-advanced-card h4, .humanx-advanced-subsection > h4,
+.humanx-pathology-card h4 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.humanx-advanced-card p, .humanx-pathology-card p, .humanx-self-check p {
+  margin: 6px 0 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.humanx-advanced-subsection { margin: 16px 0; }
+.humanx-pathology-card { border-left: 3px solid var(--accent-color, #5287b8); }
+.humanx-self-check summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 640px) {
+  .humanx-advanced-grid { grid-template-columns: 1fr; }
+}
