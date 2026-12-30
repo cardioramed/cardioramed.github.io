@@ -2639,8 +2639,16 @@ function initializeCardioraPaddle() {
             };
             setTimeout(retry, 2500);
           }
+        } else if (event.name === "checkout.error") {
+          console.error("Paddle checkout error:", event);
+          var errorStatus = document.getElementById("coStatusMsg");
+          var errorCode = event.code ? " [" + String(event.code).slice(0, 80) + "]" : "";
+          var errorDetail = event.detail ? String(event.detail).slice(0, 320) : "Paddle could not create this checkout.";
+          if (errorStatus) errorStatus.textContent = "Paddle checkout error" + errorCode + ": " + errorDetail + " — please share this message with CardioraMed support.";
         } else if (event.name === "checkout.warning") {
           console.warn("Paddle checkout warning:", event);
+          var warningStatus = document.getElementById("coStatusMsg");
+          if (warningStatus && event.detail) warningStatus.textContent = "Paddle checkout warning: " + String(event.detail).slice(0, 240);
         }
       }
     });
