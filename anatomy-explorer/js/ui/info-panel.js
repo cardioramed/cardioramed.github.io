@@ -38,6 +38,7 @@ class InfoPanel {
           </section>
           ${this._buildLearningHub(structure)}
           ${this._buildClinicalCases(structure)}
+          ${this._buildDeepDive(structure)}
           <!-- Anatomical Information -->
           <section class="panel-section" id="humanx-anatomy">
             <h3 class="section-title">Anatomical Information</h3>
@@ -156,11 +157,13 @@ class InfoPanel {
     ].filter(item => item[2]);
     const count = (structure.linkedDiseases || []).filter(id => window.anatomyData.getDisease(id)).length;
     const caseCount = (window.HumanXClinicalCases || []).filter(item => item.structures.includes(structure.id)).length;
-    if (!topics.length && !count && !caseCount) return '';
+    const hasDeepDive = !!(window.HumanXDeepDives && window.HumanXDeepDives[structure.id]);
+    if (!topics.length && !count && !caseCount && !hasDeepDive) return '';
     const buttons = topics.map(item => '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'' + item[0] + '\')">' + this._escape(item[1]) + ' <span aria-hidden="true">↘</span></button>').join('');
     const diseaseButton = count ? '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'humanx-diseases\')">Related diseases (' + count + ') ↘</button>' : '';
     const caseButton = caseCount ? '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'humanx-case-library\')">Clinical cases (' + caseCount + ') ↘</button>' : '';
-    return '<section class="panel-section humanx-learning-hub"><h3 class="section-title">Explore this structure</h3><p class="humanx-hub-intro">Move from normal anatomy to function, clinical application, imaging and related conditions.</p><div class="humanx-learning-links">' + buttons + diseaseButton + caseButton + '</div><p class="humanx-hub-footnote">Content availability varies by structure; unavailable topics are not presented as established facts.</p></section>';
+    const deepButton = hasDeepDive ? '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'humanx-deep-dive\')">Deep clinical integration ↘</button>' : '';
+    return '<section class="panel-section humanx-learning-hub"><h3 class="section-title">Explore this structure</h3><p class="humanx-hub-intro">Move from normal anatomy to function, clinical application, imaging and related conditions.</p><div class="humanx-learning-links">' + buttons + diseaseButton + caseButton + deepButton + '</div><p class="humanx-hub-footnote">Content availability varies by structure; unavailable topics are not presented as established facts.</p></section>';
   }
 
   _buildClinicalCases(structure) {
@@ -171,6 +174,21 @@ class InfoPanel {
       <p class="humanx-hub-intro">${cases.length} curated teaching case(s) linked to this structure. Vignettes are fictional and educational, not patient records or clinical decision support.</p>
       ${cases.map(item => `<article class="humanx-case-card"><div class="humanx-case-meta"><span>${this._escape(item.level)}</span><span>${this._escape(item.focus)}</span></div><h4>${this._escape(item.title)}</h4><p class="humanx-case-vignette">${this._escape(item.vignette)}</p><p class="humanx-case-question"><strong>Think it through:</strong> ${this._escape(item.question)}</p><details class="humanx-case-answer"><summary>Reveal answer & clinical reasoning</summary><div class="humanx-case-answer-body"><p><strong>Answer</strong> ${this._escape(item.answer)}</p><p><strong>Why</strong> ${this._escape(item.reasoning)}</p><p class="humanx-case-pearl"><strong>Clinical pearl</strong> ${this._escape(item.pearl)}</p><p><strong>References</strong></p><ul class="reference-list">${item.references.map(ref => `<li>${this._formatReference(ref)}</li>`).join("")}</ul></div></details></article>`).join("")}
       <p class="humanx-hub-footnote">Use current local protocols and qualified clinical supervision for real patients. These cases are for learning only.</p>
+    </section>`;
+  }
+  _buildDeepDive(structure) {
+    const item = window.HumanXDeepDives && window.HumanXDeepDives[structure.id];
+    if (!item) return '';
+    const list = (values) => (values || []).map(value => '<li>' + this._escape(value) + '</li>').join('');
+    return `<section class="panel-section humanx-deep-dive" id="humanx-deep-dive">
+      <h3 class="section-title">Deep clinical integration</h3>
+      <p class="humanx-hub-intro">A mechanism-first bridge between structure, physiology, clinical presentation and diagnostic reasoning. Static educational content; no AI request is made.</p>
+      <article class="humanx-deep-card"><h4>Mechanism & functional physiology</h4><p>${this._escape(item.mechanism)}</p></article>
+      <article class="humanx-deep-card"><h4>Clinical correlations</h4><ul>${list(item.correlations)}</ul></article>
+      <article class="humanx-deep-card"><h4>Diagnostic reasoning</h4><ul>${list(item.reasoning)}</ul></article>
+      <article class="humanx-deep-card"><h4>Common reasoning pitfalls</h4><ul>${list(item.pitfalls)}</ul></article>
+      <article class="humanx-deep-card"><h4>Connected structures & systems</h4><ul>${list(item.connections)}</ul></article>
+      <p class="humanx-hub-footnote">Educational material only. Diagnostic tests and management decisions must be individualised and based on current clinical guidance.</p>
     </section>`;
   }
   jumpToSection(id) {
