@@ -10,10 +10,10 @@
     "MRCP": 500
   },
   "availableByExamStyle": {
-    "College/MBBS": 302,
-    "USMLE": 263,
-    "PLAB": 346,
-    "MRCP": 224
+    "College/MBBS": 303,
+    "USMLE": 264,
+    "PLAB": 347,
+    "MRCP": 225
   },
   "packFiles": {
     "College/MBBS": "./question-bank/packs/college-mbbs.json",
@@ -41,9 +41,10 @@
     "MRCP": 350
   },
   "imageAvailableByExamStyle": {
-    "College/MBBS": 0,
-    "USMLE": 0,
-    "PLAB": 0,
-    "MRCP": 0
-  }
+    "College/MBBS": 1,
+    "USMLE": 1,
+    "PLAB": 1,
+    "MRCP": 1
+  },
+  "imageDelivery": "Licensed medical images are currently referenced from Wikimedia Commons; question packs are stored locally, but image display requires an internet connection unless the browser has cached the image."
 }
