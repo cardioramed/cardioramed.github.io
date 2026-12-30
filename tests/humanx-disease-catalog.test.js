@@ -164,6 +164,6 @@ test('expanded clinical profiles are complete, linked and contain references', (
     const profile = profiles[topic.id];
     assert.ok(profile && profile.overview && profile.pathophysiology && profile.diagnosis && profile.management, name + ' core content');
     assert.ok(Array.isArray(profile.references) && profile.references.length >= 2, name + ' references');
-    assert.ok(profile.references.every(ref => /^https:\\/\\//.test(ref)), name + ' reference URLs');
+    assert.ok(profile.references.every(ref => ref.startsWith('https://')), name + ' reference URLs');
   }
 });
