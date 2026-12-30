@@ -8864,6 +8864,86 @@
         "creator": "Mikael Häggström, M.D.",
         "credit": "Mikael Häggström, M.D. (CC0 1.0)"
       }
+    },
+    {
+      "id": "cardiora-mrcp-adv-0001",
+      "specialty": "Respiratory Medicine",
+      "topic": "Pulmonary embolism in pregnancy",
+      "stem": "A woman at 26 weeks' gestation presents with pleuritic chest pain and new dyspnoea. She is haemodynamically stable, oxygen saturation is 96% on air, and there are no clinical signs of DVT. Chest radiograph is normal. A pregnancy-adapted clinical assessment does not exclude pulmonary embolism. Which investigation is the most appropriate next step in a structured diagnostic pathway?",
+      "options": [
+        [
+          "A",
+          "Use a validated pregnancy-adapted diagnostic pathway, including D-dimer where appropriate, and proceed to V/Q imaging or CTPA according to the pathway and local expertise",
+          "Pregnancy does not justify ignoring suspected PE. A structured pregnancy-adapted algorithm can avoid imaging in selected low-risk patients; when imaging is indicated, a normal chest radiograph often supports considering V/Q scanning, while CTPA is also an accepted option based on availability and clinical context."
+        ],
+        [
+          "B",
+          "Exclude pulmonary embolism because oxygen saturation is normal",
+          "Normal oxygen saturation does not exclude PE; symptoms and structured risk assessment remain important."
+        ],
+        [
+          "C",
+          "Perform lower-limb Doppler ultrasound only and exclude PE if it is negative",
+          "A negative leg ultrasound does not exclude pulmonary embolism in a patient without demonstrable DVT signs; further assessment may be required."
+        ],
+        [
+          "D",
+          "Order a D-dimer and diagnose PE if it is above the non-pregnant reference range",
+          "D-dimer rises physiologically during pregnancy and must be interpreted only within a validated pregnancy-adapted pathway, not as a standalone diagnostic test."
+        ],
+        [
+          "E",
+          "Start long-term anticoagulation without further assessment because all imaging is contraindicated in pregnancy",
+          "Appropriate imaging is not categorically contraindicated in pregnancy. Anticoagulation may be started while investigations are arranged when clinical suspicion warrants it, but diagnostic assessment should proceed."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "Do not use normal oxygen saturation or an isolated D-dimer to rule PE in or out during pregnancy; use a validated pregnancy-specific diagnostic pathway.",
+      "ref": "European Society of Cardiology Guidelines for the diagnosis and management of acute pulmonary embolism; pregnancy-adapted YEARS study.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mrcp-adv-0002",
+      "specialty": "Rheumatology",
+      "topic": "ANCA-associated vasculitis and pulmonary–renal syndrome",
+      "stem": "A 63-year-old man presents with haemoptysis, rapidly rising creatinine and microscopic haematuria. Urine microscopy shows dysmorphic red cells and red-cell casts. CT chest shows bilateral patchy ground-glass opacities. Anti-GBM antibodies are negative; MPO-ANCA is strongly positive. Which additional finding would most strongly support microscopic polyangiitis rather than granulomatosis with polyangiitis?",
+      "options": [
+        [
+          "A",
+          "Absence of granulomatous inflammation in tissue and absence of destructive upper-airway disease",
+          "Microscopic polyangiitis is a pauci-immune small-vessel vasculitis commonly associated with MPO-ANCA and pulmonary–renal disease, but it lacks the granulomatous inflammation and characteristic destructive upper-airway disease of GPA."
+        ],
+        [
+          "B",
+          "Presence of necrotising granulomatous inflammation in a nasal biopsy",
+          "Necrotising granulomatous inflammation strongly favours GPA rather than microscopic polyangiitis."
+        ],
+        [
+          "C",
+          "A cavitating pulmonary nodule with chronic sinusitis",
+          "Cavitating nodules and chronic destructive sinonasal disease are characteristic clues for GPA."
+        ],
+        [
+          "D",
+          "PR3-ANCA positivity",
+          "PR3-ANCA is more strongly associated with GPA, although neither antigen specificity alone is completely diagnostic."
+        ],
+        [
+          "E",
+          "A pauci-immune necrotising crescentic glomerulonephritis",
+          "This renal histology can occur in both MPA and GPA and therefore does not reliably distinguish them."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "Pauci-immune crescentic GN and pulmonary capillaritis overlap across ANCA vasculitides; granulomatous upper-airway or lung disease points toward GPA.",
+      "ref": "EULAR recommendations for the management of ANCA-associated vasculitis; standard nephropathology and rheumatology references.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
   "questionCount": 225
