@@ -729,3 +729,64 @@ button, input {
   outline: none;
 }
 #infoPanel [id^="humanx-"] { scroll-margin-top: .75rem; }
+
+/* HumanX clinical case library */
+.humanx-case-library { display: grid; gap: .8rem; }
+.humanx-case-card {
+  border: 1px solid var(--border-color);
+  border-radius: .7rem;
+  padding: .8rem;
+  background: var(--bg-primary);
+  min-width: 0;
+}
+.humanx-case-card h4 {
+  color: var(--text-primary);
+  font-size: .92rem;
+  line-height: 1.35;
+  margin: .35rem 0 .55rem;
+}
+.humanx-case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  color: var(--text-secondary);
+  font-size: .67rem;
+}
+.humanx-case-vignette, .humanx-case-question, .humanx-case-answer-body p {
+  font-size: .79rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.humanx-case-question {
+  border-left: 2px solid var(--accent-color);
+  padding-left: .6rem;
+  margin: .6rem 0;
+}
+.humanx-case-answer {
+  border-top: 1px solid var(--border-color);
+  padding-top: .55rem;
+}
+.humanx-case-answer summary {
+  cursor: pointer;
+  color: var(--primary-color);
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .25rem 0;
+}
+.humanx-case-answer summary:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.humanx-case-answer-body { padding-top: .5rem; }
+.humanx-case-answer-body p { margin: .35rem 0; }
+.humanx-case-pearl {
+  padding: .55rem;
+  border-radius: .45rem;
+  background: var(--bg-secondary);
+}
+.humanx-case-answer-body .reference-list { margin: .35rem 0 0 1rem; }
+@media (max-width: 640px) {
+  .humanx-case-card { padding: .65rem; }
+  .humanx-case-meta { flex-direction: column; gap: .15rem; }
+}
