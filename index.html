@@ -8536,7 +8536,7 @@ if (statusEl) statusEl.textContent = "Please sign in first before verifying paym
 return false;
 }
 if (statusEl && showFeedback) {
-statusEl.textContent = "Checking Ko-fi payment & Firestore activation...";
+statusEl.textContent = "Checking payment & account activation...";
 }
 const ok = await checkPaidAccessInFirestore(user, true);
 if (ok) {
@@ -8550,7 +8550,7 @@ m.classList.add("hidden");
 m.classList.remove("flex");
 }
 } else if (statusEl && showFeedback) {
-statusEl.textContent = "Payment is still being confirmed by Ko-fi. Make sure you used the same email on Ko-fi and CardioraMed; access will activate automatically after confirmation.";
+statusEl.textContent = "Payment is still being confirmed by the payment provider. Make sure you used the same email at checkout and on CardioraMed; access will activate automatically after confirmation.";
 }
 return ok;
 };
