@@ -10392,31 +10392,31 @@
       "topic": "Microangiopathic hemolysis and thrombotic thrombocytopenic purpura",
       "stem": "A 29-year-old woman presents with confusion, petechiae and abdominal discomfort. Hemoglobin is 8.1 g/dL, platelets 18,000/mm³, creatinine 1.4 mg/dL, and LDH is markedly elevated. Blood film shows schistocytes; PT, aPTT and fibrinogen are normal. ADAMTS13 activity is sent but will not return for 24 hours. What is the best immediate management?",
       "options": [
-        [
-          "A",
-          "Begin urgent therapeutic plasma exchange and corticosteroids without waiting for ADAMTS13",
-          "The combination of thrombocytopenia and microangiopathic haemolytic anaemia with neurological symptoms and normal coagulation studies is highly concerning for TTP. Severe ADAMTS13 deficiency is confirmatory, but treatment must begin immediately because delay is dangerous."
-        ],
-        [
-          "B",
-          "Wait for ADAMTS13 activity before initiating treatment",
-          "Waiting for confirmation risks rapid progression; suspected TTP is a time-critical haematological emergency."
-        ],
-        [
-          "C",
-          "Give platelet transfusions prophylactically",
-          "Platelet transfusion is generally avoided in TTP unless there is life-threatening bleeding or an urgent invasive procedure because it may worsen microvascular thrombosis."
-        ],
-        [
-          "D",
-          "Treat as disseminated intravascular coagulation with cryoprecipitate",
-          "Normal coagulation tests and fibrinogen argue against DIC; the characteristic microangiopathic picture supports TTP."
-        ],
-        [
-          "E",
-          "Start heparin for presumed heparin-induced thrombocytopenia",
-          "There is no stated heparin exposure, and HIT does not explain the prominent microangiopathic haemolysis and schistocytes."
-        ]
+        {
+          "letter": "A",
+          "text": "Begin urgent therapeutic plasma exchange and corticosteroids without waiting for ADAMTS13",
+          "why": "The combination of thrombocytopenia and microangiopathic haemolytic anaemia with neurological symptoms and normal coagulation studies is highly concerning for TTP. Severe ADAMTS13 deficiency is confirmatory, but treatment must begin immediately because delay is dangerous."
+        },
+        {
+          "letter": "B",
+          "text": "Wait for ADAMTS13 activity before initiating treatment",
+          "why": "Waiting for confirmation risks rapid progression; suspected TTP is a time-critical haematological emergency."
+        },
+        {
+          "letter": "C",
+          "text": "Give platelet transfusions prophylactically",
+          "why": "Platelet transfusion is generally avoided in TTP unless there is life-threatening bleeding or an urgent invasive procedure because it may worsen microvascular thrombosis."
+        },
+        {
+          "letter": "D",
+          "text": "Treat as disseminated intravascular coagulation with cryoprecipitate",
+          "why": "Normal coagulation tests and fibrinogen argue against DIC; the characteristic microangiopathic picture supports TTP."
+        },
+        {
+          "letter": "E",
+          "text": "Start heparin for presumed heparin-induced thrombocytopenia",
+          "why": "There is no stated heparin exposure, and HIT does not explain the prominent microangiopathic haemolysis and schistocytes."
+        }
       ],
       "correct": "A",
       "pearl": "TTP is a clinical emergency: MAHA plus thrombocytopenia should trigger urgent plasma exchange while ADAMTS13 testing is pending; do not wait for the classic pentad.",
@@ -10432,31 +10432,31 @@
       "topic": "Drug-induced QT prolongation and torsades de pointes",
       "stem": "A hospitalized patient receiving sotalol develops syncope. Telemetry shows polymorphic ventricular tachycardia with QRS complexes twisting around the baseline. QTc immediately before the event was 560 ms. Potassium is 3.0 mmol/L and magnesium is 1.3 mg/dL. Which intervention is the most appropriate immediate treatment?",
       "options": [
-        [
-          "A",
-          "Give intravenous magnesium sulfate, correct potassium, and stop sotalol",
-          "This is torsades de pointes in the setting of acquired QT prolongation. IV magnesium is first-line even if serum magnesium were normal; correct hypokalaemia, remove the offending drug and address recurrent episodes urgently."
-        ],
-        [
-          "B",
-          "Give intravenous amiodarone to terminate the polymorphic rhythm",
-          "Amiodarone can further prolong repolarization and worsen torsades; it is not the preferred treatment for long-QT-associated polymorphic VT."
-        ],
-        [
-          "C",
-          "Give adenosine as a diagnostic trial",
-          "Adenosine is used for selected regular narrow-complex tachycardias and does not treat torsades de pointes."
-        ],
-        [
-          "D",
-          "Give intravenous calcium gluconate",
-          "There is no evidence of hyperkalaemia or hypocalcaemia; calcium does not correct the prolonged-QT mechanism."
-        ],
-        [
-          "E",
-          "Observe after stopping sotalol because the rhythm is self-terminating",
-          "Torsades can deteriorate into ventricular fibrillation. Immediate magnesium and electrolyte correction are required; unstable or pulseless patients need electrical therapy according to resuscitation protocols."
-        ]
+        {
+          "letter": "A",
+          "text": "Give intravenous magnesium sulfate, correct potassium, and stop sotalol",
+          "why": "This is torsades de pointes in the setting of acquired QT prolongation. IV magnesium is first-line even if serum magnesium were normal; correct hypokalaemia, remove the offending drug and address recurrent episodes urgently."
+        },
+        {
+          "letter": "B",
+          "text": "Give intravenous amiodarone to terminate the polymorphic rhythm",
+          "why": "Amiodarone can further prolong repolarization and worsen torsades; it is not the preferred treatment for long-QT-associated polymorphic VT."
+        },
+        {
+          "letter": "C",
+          "text": "Give adenosine as a diagnostic trial",
+          "why": "Adenosine is used for selected regular narrow-complex tachycardias and does not treat torsades de pointes."
+        },
+        {
+          "letter": "D",
+          "text": "Give intravenous calcium gluconate",
+          "why": "There is no evidence of hyperkalaemia or hypocalcaemia; calcium does not correct the prolonged-QT mechanism."
+        },
+        {
+          "letter": "E",
+          "text": "Observe after stopping sotalol because the rhythm is self-terminating",
+          "why": "Torsades can deteriorate into ventricular fibrillation. Immediate magnesium and electrolyte correction are required; unstable or pulseless patients need electrical therapy according to resuscitation protocols."
+        }
       ],
       "correct": "A",
       "pearl": "For torsades associated with prolonged QT, give IV magnesium and correct potassium; avoid additional QT-prolonging antiarrhythmics such as amiodarone.",
@@ -10472,31 +10472,31 @@
       "topic": "Complement deficiency and recurrent Neisseria infection",
       "stem": "A 19-year-old college student has had two episodes of meningococcal meningitis caused by different Neisseria meningitidis serogroups. Immunoglobulin concentrations and lymphocyte subsets are normal. Which immune defect is most strongly associated with this pattern?",
       "options": [
-        [
-          "A",
-          "Deficiency of terminal complement components C5–C9",
-          "The membrane attack complex is essential for efficient killing of Neisseria. Deficiency of C5 through C9 predisposes particularly to recurrent invasive Neisseria infections despite otherwise normal immunoglobulins."
-        ],
-        [
-          "B",
-          "Deficiency of C1 esterase inhibitor",
-          "This causes hereditary angioedema through dysregulated bradykinin and does not classically cause recurrent meningococcal infection."
-        ],
-        [
-          "C",
-          "Selective IgA deficiency",
-          "IgA deficiency is associated with mucosal infections and allergy/autoimmunity, but recurrent invasive Neisseria infection is a classic clue to terminal complement deficiency."
-        ],
-        [
-          "D",
-          "Defective NADPH oxidase in neutrophils",
-          "Chronic granulomatous disease predisposes to catalase-positive bacterial and fungal infections, not specifically recurrent Neisseria meningitis."
-        ],
-        [
-          "E",
-          "Absent thymic development with T-cell deficiency",
-          "A thymic developmental defect causes impaired cellular immunity and opportunistic infections; it is not the characteristic association here."
-        ]
+        {
+          "letter": "A",
+          "text": "Deficiency of terminal complement components C5–C9",
+          "why": "The membrane attack complex is essential for efficient killing of Neisseria. Deficiency of C5 through C9 predisposes particularly to recurrent invasive Neisseria infections despite otherwise normal immunoglobulins."
+        },
+        {
+          "letter": "B",
+          "text": "Deficiency of C1 esterase inhibitor",
+          "why": "This causes hereditary angioedema through dysregulated bradykinin and does not classically cause recurrent meningococcal infection."
+        },
+        {
+          "letter": "C",
+          "text": "Selective IgA deficiency",
+          "why": "IgA deficiency is associated with mucosal infections and allergy/autoimmunity, but recurrent invasive Neisseria infection is a classic clue to terminal complement deficiency."
+        },
+        {
+          "letter": "D",
+          "text": "Defective NADPH oxidase in neutrophils",
+          "why": "Chronic granulomatous disease predisposes to catalase-positive bacterial and fungal infections, not specifically recurrent Neisseria meningitis."
+        },
+        {
+          "letter": "E",
+          "text": "Absent thymic development with T-cell deficiency",
+          "why": "A thymic developmental defect causes impaired cellular immunity and opportunistic infections; it is not the characteristic association here."
+        }
       ],
       "correct": "A",
       "pearl": "Recurrent invasive Neisseria infection with normal immunoglobulins should prompt evaluation of terminal complement function (CH50/AH50) and C5–C9.",
@@ -10512,31 +10512,31 @@
       "topic": "Pressure-volume loops and acute changes in afterload",
       "stem": "In an isolated left-ventricular preparation, a sudden increase in aortic pressure occurs while preload and intrinsic contractility are initially unchanged. Which immediate change is expected on the pressure-volume loop?",
       "options": [
-        [
-          "A",
-          "Increased end-systolic volume and reduced stroke volume",
-          "Higher afterload makes ejection more difficult. At unchanged preload and contractility, the ventricle ejects less, leaving a larger end-systolic volume and reducing stroke volume."
-        ],
-        [
-          "B",
-          "Reduced end-systolic volume and increased stroke volume",
-          "This is the expected direction with reduced afterload or increased contractility, not an acute increase in afterload."
-        ],
-        [
-          "C",
-          "Reduced end-diastolic volume with unchanged end-systolic volume",
-          "A sudden afterload increase does not immediately reduce venous return or preload; the principal immediate effect is impaired ejection."
-        ],
-        [
-          "D",
-          "Increased stroke volume because systolic pressure is higher",
-          "Higher generated pressure does not imply greater ejected volume; increased afterload generally reduces stroke volume acutely."
-        ],
-        [
-          "E",
-          "No change in the loop because contractility is unchanged",
-          "Afterload independently affects ejection and therefore changes end-systolic volume and stroke volume even when contractility is initially constant."
-        ]
+        {
+          "letter": "A",
+          "text": "Increased end-systolic volume and reduced stroke volume",
+          "why": "Higher afterload makes ejection more difficult. At unchanged preload and contractility, the ventricle ejects less, leaving a larger end-systolic volume and reducing stroke volume."
+        },
+        {
+          "letter": "B",
+          "text": "Reduced end-systolic volume and increased stroke volume",
+          "why": "This is the expected direction with reduced afterload or increased contractility, not an acute increase in afterload."
+        },
+        {
+          "letter": "C",
+          "text": "Reduced end-diastolic volume with unchanged end-systolic volume",
+          "why": "A sudden afterload increase does not immediately reduce venous return or preload; the principal immediate effect is impaired ejection."
+        },
+        {
+          "letter": "D",
+          "text": "Increased stroke volume because systolic pressure is higher",
+          "why": "Higher generated pressure does not imply greater ejected volume; increased afterload generally reduces stroke volume acutely."
+        },
+        {
+          "letter": "E",
+          "text": "No change in the loop because contractility is unchanged",
+          "why": "Afterload independently affects ejection and therefore changes end-systolic volume and stroke volume even when contractility is initially constant."
+        }
       ],
       "correct": "A",
       "pearl": "On the pressure-volume loop, acute afterload elevation shifts the end-systolic point rightward along the unchanged ESPVR, increasing ESV and lowering stroke volume.",
