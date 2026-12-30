@@ -33,6 +33,16 @@
       ids: ['HRAF0066', 'HRAF0068'] },
     { title: 'Tuberculous meningitis', url: 'https://medlineplus.gov/ency/article/000650.htm',
       ids: ['HRAF0066', 'HRAF0068'] },
+    { title: 'Aortic aneurysm', url: 'https://medlineplus.gov/aorticaneurysm.html', ids: ['FJ3411', 'FJ3413', 'FJ1931', 'FJ1932', 'FJ3427'] },
+    { title: 'Aortic dissection', url: 'https://medlineplus.gov/aorticdissection.html', ids: ['FJ3411', 'FJ3413', 'FJ1931', 'FJ1932', 'FJ3427'] },
+    { title: 'Pancreatitis', url: 'https://medlineplus.gov/pancreatitis.html', ids: ['FJ1895', 'FJ2629', 'HRAF0493', 'HRAF0494'] },
+    { title: 'Cirrhosis', url: 'https://medlineplus.gov/cirrhosis.html', ids: ['FJ2816'] },
+    { title: 'COPD', url: 'https://www.nhlbi.nih.gov/health/copd', ids: ['FJ2450', 'FJ2539', 'HRAF0776', 'HRAF0778'] },
+    { title: 'Colorectal cancer', url: 'https://medlineplus.gov/colorectalcancer.html', ids: ['FJ2566', 'FJ2567', 'FJ2572', 'HRAF0517', 'HRAF0518', 'HRAF0519', 'HRAF0521', 'HRAF0525'] },
+    { title: 'Appendicitis', url: 'https://medlineplus.gov/appendicitis.html', ids: ['FJ2565'] },
+    { title: 'Retinal detachment', url: 'https://medlineplus.gov/ency/article/001027.htm', ids: ['FJ1316', 'FJ1367', 'HRAF0020', 'HRAF0043'] },
+    { title: 'Benign prostatic hyperplasia', url: 'https://medlineplus.gov/benignprostatichyperplasia.html', ids: ['FJ3139'] },
+    { title: 'Spinal cord injury', url: 'https://www.ninds.nih.gov/health-information/disorders/spinal-cord-injury', ids: ['HRAF0353', 'HRAF0354', 'HRAF0355', 'HRAF0356', 'HRAF0357', 'HRAF0358', 'HRAF0359', 'HRAF0360', 'HRAF0361', 'HRAF0362', 'HRAF0363', 'HRAF0364', 'HRAF0365', 'HRAF0366', 'HRAF0367', 'HRAF0368', 'HRAF0369', 'HRAF0370', 'HRAF0371', 'HRAF0372', 'HRAF0373', 'HRAF0374', 'HRAF0375', 'HRAF0376', 'HRAF0377', 'HRAF0378', 'HRAF0379', 'HRAF0380', 'HRAF0381'] },
     { title: 'Cryptococcal meningitis (fungal)', url: 'https://medlineplus.gov/ency/article/000642.htm',
       ids: ['HRAF0066', 'HRAF0068'] },
     { title: 'Corneal ulcer', url: 'https://medlineplus.gov/ency/article/001032.htm',
@@ -58,6 +68,16 @@
     'Eczema': ['Integumentary', 'Skin', 'Dermatology'],
     'Cataracts': ['Special senses', 'Lens', 'Ophthalmology'],
     'Lymphoma': ['Lymphatic', 'Spleen', 'Hematology'],
+    'Aortic aneurysm': ['Cardiovascular', 'Aorta', 'Vascular surgery'],
+    'Aortic dissection': ['Cardiovascular', 'Aorta', 'Cardiothoracic surgery'],
+    'Pancreatitis': ['Digestive', 'Pancreas', 'Gastroenterology'],
+    'Cirrhosis': ['Digestive', 'Liver', 'Hepatology'],
+    'COPD': ['Respiratory', 'Bronchi', 'Pulmonology'],
+    'Colorectal cancer': ['Digestive', 'Colon and rectum', 'Oncology'],
+    'Appendicitis': ['Digestive', 'Appendix', 'General surgery'],
+    'Retinal detachment': ['Special senses', 'Retina', 'Ophthalmology'],
+    'Benign prostatic hyperplasia': ['Urinary', 'Prostate', 'Urology'],
+    'Spinal cord injury': ['Nervous', 'Spinal cord', 'Neurology'],
     'Meningitis': ['Nervous', 'Meninges', 'Neurology'],
     'Bacterial meningitis': ['Nervous', 'Meninges', 'Neurology'],
     'Viral meningitis': ['Nervous', 'Meninges', 'Neurology'],
@@ -71,7 +91,9 @@
   };
   const profiles = new Set(['Asthma', 'Chronic kidney disease', 'Meningitis', 'Corneal ulcer',
     'Endometriosis', 'Diabetes', 'Osteoporosis', 'Stroke', 'Peptic ulcer', 'Bladder cancer',
-    'Eczema', 'Cataracts', 'Lymphoma']);
+    'Eczema', 'Cataracts', 'Lymphoma', 'Aortic aneurysm', 'Aortic dissection',
+    'Pancreatitis', 'Cirrhosis', 'COPD', 'Colorectal cancer', 'Appendicitis',
+    'Retinal detachment', 'Benign prostatic hyperplasia', 'Spinal cord injury']);
   const reading = {};
   window.atlasDiseaseCatalog = topics.map(({ title, url, ids }) => {
     const [system, organ, specialty] = classification[title];
