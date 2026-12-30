@@ -232,3 +232,95 @@ test('touch tap selects without a synthetic click, but a drag does not', () => {
   listeners.touchend({ changedTouches: [touch(50, 20)] });
   assert.equal(picks.length, 1);
 });
+
+
+test('per-structure visibility isolates or hides triangles inside a shared batch', () => {
+  const window = {};
+  const document = { getElementById: () => ({}) };
+  class BufferAttribute {
+    constructor(array, itemSize) { this.array = array; this.itemSize = itemSize; }
+  }
+  const THREE = { BufferAttribute };
+  const source = fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/body-atlas.js'), 'utf8');
+  vm.runInNewContext(source, { window, document, THREE });
+  const atlas = Object.create(window.BodyAtlas.prototype);
+  const baseIndex = { array: new Uint16Array([0, 1, 2, 3, 4, 5]) };
+  const max = { id: 'max', name: 'Gluteus maximus (left)', indexStart: 0, indexCount: 3 };
+  const min = { id: 'min', name: 'Gluteus minimus (left)', indexStart: 3, indexCount: 3 };
+  const mesh = {
+    isMesh: true,
+    visible: true,
+    geometry: { index: baseIndex, setIndex(index) { this.index = index; } },
+    userData: { parts: [max, min], baseIndex },
+    material: {}
+  };
+  const group = { visible: true, traverse: callback => callback(mesh) };
+  atlas.groups = new Map([['muscular', group]]);
+  atlas.keys = ['muscular'];
+  atlas.current = 'musculoskeletal';
+  atlas.surfaceSystem = 'surface';
+  atlas.contextInput = { value: 'isolated' };
+  atlas.isolated = false;
+  atlas.hiddenPartIds = new Set(['max']);
+  atlas.deepMusclesActive = false;
+  atlas.selected = null;
+  atlas.showAllButton = {};
+  atlas.deepMusclesButton = {};
+  atlas.hideSelectedButton = {};
+  atlas.scene = { invalidate() {} };
+
+  atlas.applyVisibility();
+  assert.deepEqual(Array.from(mesh.geometry.index.array), [3, 4, 5]);
+  assert.equal(mesh.visible, true);
+  assert.equal(JSON.stringify(mesh.userData.pickRanges.map(range => ({
+    start: range.start, end: range.end, id: range.part.id
+  }))), JSON.stringify([{ start: 0, end: 3, id: 'min' }]));
+
+  atlas.hiddenPartIds.clear();
+  atlas.selected = min;
+  atlas.isolated = true;
+  atlas.applyVisibility();
+  assert.deepEqual(Array.from(mesh.geometry.index.array), [3, 4, 5]);
+  assert.equal(mesh.userData.pickRanges[0].part.id, 'min');
+
+  atlas.selected = null;
+  atlas.isolated = false;
+  atlas.deepMusclesActive = true;
+  atlas.applyVisibility();
+  assert.deepEqual(Array.from(mesh.geometry.index.array), [3, 4, 5]);
+  assert.equal(mesh.userData.pickRanges[0].part.id, 'min');
+});
+
+
+test('picking maps filtered batch triangles back to their original structure', () => {
+  const elements = new Map();
+  const document = { getElementById(id) {
+    if (!elements.has(id)) elements.set(id, {});
+    return elements.get(id);
+  } };
+  const window = {};
+  const source = fs.readFileSync(path.join(__dirname, '../anatomy-explorer/js/3d/body-atlas.js'), 'utf8');
+  vm.runInNewContext(source, { window, document });
+  const canvas = { getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) };
+  const hidden = { id: 'hidden', indexStart: 0, indexCount: 6 };
+  const visible = { id: 'visible', indexStart: 6, indexCount: 3 };
+  const hit = {
+    faceIndex: 0,
+    object: { userData: {
+      parts: [hidden, visible],
+      // The first remaining triangle now starts at offset zero in the filtered index.
+      pickRanges: [{ start: 0, end: 3, part: visible }]
+    } }
+  };
+  const scene = {
+    renderer: { domElement: canvas },
+    mouse: { set() {} },
+    raycaster: { setFromCamera() {}, intersectObjects: () => [hit] },
+    camera: {}
+  };
+  const atlas = new window.BodyAtlas(scene, {});
+  atlas.activeBatches = [hit.object];
+  atlas.select = part => { atlas.selected = part; };
+  atlas.pick({ target: canvas, clientX: 50, clientY: 50 });
+  assert.equal(atlas.selected.id, 'visible');
+});

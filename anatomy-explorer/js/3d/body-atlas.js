@@ -22,6 +22,11 @@ class BodyAtlas {
     this.retryButton = document.getElementById('atlasRetry');
     this.borrowedInput = document.getElementById('atlasBorrowed');
     this.donorInput = document.getElementById('atlasDonor');
+    this.hideSelectedButton = document.getElementById('atlasHideSelected');
+    this.showAllButton = document.getElementById('atlasShowAll');
+    this.deepMusclesButton = document.getElementById('atlasDeepMuscles');
+    this.hiddenPartIds = new Set();
+    this.deepMusclesActive = false;
   }
 
   async initialize() {
@@ -104,6 +109,10 @@ class BodyAtlas {
         group.traverse(mesh => {
           if (mesh.isMesh) {
             mesh.userData.parts = [];
+            // Keep the source index buffer so visibility can be changed per anatomical
+            // structure even though the GLB packs many structures into one mesh.
+            mesh.userData.baseIndex = mesh.geometry.index || null;
+            mesh.userData.pickRanges = null;
             if (this.reference === 'female' && system === 'surface') {
               mesh.userData.referenceGeometry = mesh.geometry;
               mesh.userData.overviewGeometry = BodyAtlas.makeFemaleOverview(mesh.geometry);
@@ -292,6 +301,9 @@ class BodyAtlas {
       this.applyVisibility();
       this.fit(this.selected.members || [this.selected]);
     });
+    this.hideSelectedButton.addEventListener('click', () => this.hideSelected());
+    this.showAllButton.addEventListener('click', () => this.restoreLayers());
+    this.deepMusclesButton.addEventListener('click', () => this.toggleDeepMuscles());
     this.retryButton.addEventListener('click', () => this.showSystem(this.systemInput.value));
     document.getElementById('atlasBody').addEventListener('click', () => {
       this.systemInput.value = 'body';
@@ -336,6 +348,13 @@ class BodyAtlas {
           id: 'structure_heart', name: 'Heart (available components)',
           members: this.parts.filter(part => heartIds.has(part.id))
         });
+        const leftAtriumIds = new Set(this.reference === 'female'
+          ? ['HRAF0616'] : ['FJ2425', 'FJ2438']);
+        this.choices.push({
+          id: 'structure_left_atrium',
+          name: 'Left atrium — complete chamber',
+          members: this.parts.filter(part => leftAtriumIds.has(part.id))
+        });
       }
       this.partGroups = new Map(keys.flatMap(key =>
         this.partsBySystem.get(key).map(part => [part.id, key])));
@@ -358,7 +377,62 @@ class BodyAtlas {
     }
   }
 
+  isPartVisible(part, selectedIds, system) {
+    if (this.isolated) return selectedIds.has(part.id);
+    if (this.hiddenPartIds && this.hiddenPartIds.has(part.id)) return false;
+    if (this.deepMusclesActive && this.current === 'musculoskeletal' &&
+        (system === 'muscular' || system === 'donor_muscle') &&
+        this.isSuperficialMuscle(part)) return false;
+    return true;
+  }
+
+  isSuperficialMuscle(part) {
+    const name = String(part && part.name || '').toLowerCase();
+    // Curated superficial groups represented in the current BodyParts3D muscle
+    // manifest. This is a reveal-deeper-layers preset, not a claim that every
+    // muscle in every region has been assigned a complete depth classification.
+    return /gluteus maximus|gluteus medius|pectoralis major|deltoid|trapezius|latissimus dorsi|external oblique|sartorius|rectus femoris|vastus lateralis|vastus medialis|biceps brachii|brachioradialis|gastrocnemius|sternocleidomastoid|platysma|tibialis anterior|fibularis longus|extensor digitorum longus|gracilis|tensor fasciae latae/i.test(name);
+  }
+
+  hideSelected() {
+    if (!this.selected) return;
+    const members = this.selected.members || [this.selected];
+    members.forEach(part => this.hiddenPartIds.add(part.id));
+    this.clearSelection();
+    this.applyVisibility();
+    this.updateLayerControls();
+  }
+
+  restoreLayers() {
+    this.hiddenPartIds.clear();
+    this.deepMusclesActive = false;
+    this.isolated = false;
+    this.applyVisibility();
+    this.updateLayerControls();
+  }
+
+  toggleDeepMuscles() {
+    this.deepMusclesActive = !this.deepMusclesActive;
+    this.isolated = false;
+    this.applyVisibility();
+    this.updateLayerControls();
+    this.status.textContent = this.deepMusclesActive
+      ? 'Deeper muscle view: curated superficial groups are hidden.'
+      : 'All available muscle layers are shown.';
+  }
+
+  updateLayerControls() {
+    const hiddenCount = this.hiddenPartIds.size + (this.deepMusclesActive ? 1 : 0);
+    this.showAllButton.disabled = hiddenCount === 0 && !this.isolated;
+    this.deepMusclesButton.textContent = this.deepMusclesActive
+      ? 'Show all muscle layers' : 'Reveal deep muscles';
+    this.deepMusclesButton.disabled = this.current !== 'musculoskeletal';
+    this.hideSelectedButton.disabled = !this.selected;
+  }
+
   applyVisibility() {
+    const selectedIds = new Set(this.selected
+      ? (this.selected.members || [this.selected]).map(part => part.id) : []);
     this.groups.forEach((group, key) => {
       const context = key === this.surfaceSystem && !this.keys.includes(key) &&
         this.current !== 'body' &&
@@ -371,13 +445,46 @@ class BodyAtlas {
           mesh.geometry = this.current === 'body'
             ? mesh.userData.overviewGeometry : mesh.userData.referenceGeometry;
         }
-        mesh.visible = !this.isolated;
+        const baseIndex = mesh.userData.baseIndex || mesh.geometry.index;
+        if (!baseIndex) return;
+        mesh.userData.baseIndex = baseIndex;
+        const visibleParts = mesh.userData.parts.filter(part =>
+          this.isPartVisible(part, selectedIds, key));
+        if (visibleParts.length === mesh.userData.parts.length) {
+          mesh.geometry.setIndex(baseIndex);
+          mesh.userData.pickRanges = null;
+          mesh.visible = true;
+        } else if (!visibleParts.length) {
+          mesh.userData.pickRanges = [];
+          mesh.visible = false;
+        } else {
+          const filtered = new baseIndex.array.constructor(
+            visibleParts.reduce((total, part) => total + part.indexCount, 0)
+          );
+          let offset = 0;
+          mesh.userData.pickRanges = [];
+          visibleParts.forEach(part => {
+            const range = baseIndex.array.subarray(
+              part.indexStart, part.indexStart + part.indexCount
+            );
+            filtered.set(range, offset);
+            mesh.userData.pickRanges.push({
+              start: offset,
+              end: offset + range.length,
+              part
+            });
+            offset += range.length;
+          });
+          mesh.geometry.setIndex(new THREE.BufferAttribute(filtered, 1));
+          mesh.visible = true;
+        }
         mesh.material.transparent = context;
         mesh.material.opacity = context ? 0.12 : 1;
         mesh.material.depthWrite = !context;
         mesh.material.needsUpdate = true;
       });
     });
+    this.updateLayerControls();
     this.scene.invalidate();
   }
 
@@ -393,8 +500,11 @@ class BodyAtlas {
       return;
     }
     const index = hit.faceIndex * 3;
-    const part = hit.object.userData.parts.find(item =>
-      index >= item.indexStart && index < item.indexStart + item.indexCount);
+    const pickRanges = hit.object.userData.pickRanges;
+    const part = Array.isArray(pickRanges)
+      ? (pickRanges.find(range => index >= range.start && index < range.end) || {}).part
+      : hit.object.userData.parts.find(item =>
+          index >= item.indexStart && index < item.indexStart + item.indexCount);
     if (part) this.select(part, false);
   }
 
@@ -406,7 +516,8 @@ class BodyAtlas {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', batch.geometry.attributes.position);
       geometry.setAttribute('normal', batch.geometry.attributes.normal);
-      const indices = batch.geometry.index.array.subarray(member.indexStart, member.indexStart + member.indexCount);
+      const sourceIndex = batch.userData.baseIndex || batch.geometry.index;
+      const indices = sourceIndex.array.subarray(member.indexStart, member.indexStart + member.indexCount);
       geometry.setIndex(new THREE.BufferAttribute(indices, 1));
       const material = batch.material.clone();
       material.emissive.setHex(0x00aabb);
@@ -436,6 +547,7 @@ class BodyAtlas {
     this.isolated = false;
     this.structureInput.value = '';
     this.isolateButton.disabled = true;
+    if (this.hideSelectedButton) this.hideSelectedButton.disabled = true;
     this.panel.close();
     if (this.keys) this.applyVisibility();
   }
