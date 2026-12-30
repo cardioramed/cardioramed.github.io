@@ -13,7 +13,11 @@
     "prognosis": "Symptoms and course vary. Endometriosis can persist or recur after treatment, and there is currently no known cure.",
     "prevention": "No proven method of preventing endometriosis is currently known.",
     "pearls": "A normal pelvic ultrasound does not exclude endometriosis. Take symptoms seriously and consider patient preferences and reproductive goals in management.",
-    "references": ["World Health Organization. Endometriosis. https://www.who.int/news-room/fact-sheets/detail/endometriosis", "NICE. Endometriosis: diagnosis and management, NG73. https://www.nice.org.uk/guidance/ng73", "U.S. National Library of Medicine. MedlinePlus: Endometriosis. https://medlineplus.gov/endometriosis.html"]
+    "references": [
+      "World Health Organization. Endometriosis. https://www.who.int/news-room/fact-sheets/detail/endometriosis",
+      "NICE. Endometriosis: diagnosis and management, NG73. https://www.nice.org.uk/guidance/ng73",
+      "U.S. National Library of Medicine. MedlinePlus: Endometriosis. https://medlineplus.gov/endometriosis.html"
+    ]
   },
   "atlas_disease_diabetes": {
     "overview": "Diabetes mellitus comprises conditions in which blood glucose is persistently elevated. Its main forms include type 1, type 2 and gestational diabetes.",
@@ -28,7 +32,11 @@
     "complications": "Over time diabetes can affect the eyes, kidneys, nerves, heart and blood vessels. Acute complications can include hypoglycaemia from treatment and hyperglycaemic emergencies.",
     "prevention": "Type 2 diabetes risk can be reduced or delayed in some people through appropriate lifestyle interventions. There is currently no established general method to prevent type 1 diabetes.",
     "pearls": "Distinguish diabetes type rather than assuming all patients have type 2 disease; insulin is essential in type 1 diabetes.",
-    "references": ["National Institute of Diabetes and Digestive and Kidney Diseases. Diabetes Overview. https://www.niddk.nih.gov/health-information/diabetes/overview", "NIDDK. The A1C Test & Diabetes. https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test", "U.S. National Library of Medicine. MedlinePlus: Diabetes. https://medlineplus.gov/diabetes.html"]
+    "references": [
+      "National Institute of Diabetes and Digestive and Kidney Diseases. Diabetes Overview. https://www.niddk.nih.gov/health-information/diabetes/overview",
+      "NIDDK. The A1C Test & Diabetes. https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
+      "U.S. National Library of Medicine. MedlinePlus: Diabetes. https://medlineplus.gov/diabetes.html"
+    ]
   },
   "atlas_disease_osteoporosis": {
     "overview": "Osteoporosis is a skeletal disease characterised by reduced bone strength and an increased risk of fracture.",
@@ -45,7 +53,10 @@
     "prognosis": "Risk and outcomes depend on age, fracture history, bone strength, falls risk and treatment. Treatment can reduce fracture risk.",
     "prevention": "Supporting bone health and reducing falls are important throughout life. Avoid smoking and excessive alcohol and address nutritional or activity needs individually.",
     "pearls": "Osteoporosis can be silent before a fracture. The 3D bone surface cannot diagnose osteoporosis; assessment requires clinical information and appropriate testing.",
-    "references": ["National Institute of Arthritis and Musculoskeletal and Skin Diseases. Osteoporosis: Diagnosis, Treatment, and Steps to Take. https://www.niams.nih.gov/health-topics/osteoporosis/diagnosis-treatment-and-steps-to-take", "U.S. National Library of Medicine. MedlinePlus: Osteoporosis. https://medlineplus.gov/osteoporosis.html"]
+    "references": [
+      "National Institute of Arthritis and Musculoskeletal and Skin Diseases. Osteoporosis: Diagnosis, Treatment, and Steps to Take. https://www.niams.nih.gov/health-topics/osteoporosis/diagnosis-treatment-and-steps-to-take",
+      "U.S. National Library of Medicine. MedlinePlus: Osteoporosis. https://medlineplus.gov/osteoporosis.html"
+    ]
   },
   "atlas_disease_meningitis": {
     "overview": "Meningitis is inflammation of the protective membranes around the brain and spinal cord. Infectious causes include bacteria, viruses, fungi and Mycobacterium tuberculosis; noninfectious causes also occur. The underlying cause determines treatment and prognosis.",
@@ -63,7 +74,11 @@
     "prevention": "Vaccines against selected pneumococcal, meningococcal and Haemophilus influenzae type b infections reduce the risk of meningitis caused by those organisms. Public-health guidance determines whether close contacts require preventive antibiotics.",
     "prognosis": "Outcomes depend on the pathogen, timeliness of treatment and severity. Bacterial meningitis can be fatal or leave permanent sequelae even with treatment; viral meningitis often has a more favourable course.",
     "pearls": "Treat suspected bacterial meningitis urgently. Collect specimens before antibiotics when feasible, but never postpone treatment for lumbar puncture or imaging.",
-    "references": ["World Health Organization. WHO guidelines on meningitis diagnosis, treatment and care. 2025. https://iris.who.int/items/46c45d2e-3bcb-44fd-97e9-28bbc103a538", "U.S. Centers for Disease Control and Prevention. About Meningitis. 2025. https://www.cdc.gov/meningitis/about/index.html", "U.S. National Library of Medicine. MedlinePlus: Meningitis. https://medlineplus.gov/meningitis.html"]
+    "references": [
+      "World Health Organization. WHO guidelines on meningitis diagnosis, treatment and care. 2025. https://iris.who.int/items/46c45d2e-3bcb-44fd-97e9-28bbc103a538",
+      "U.S. Centers for Disease Control and Prevention. About Meningitis. 2025. https://www.cdc.gov/meningitis/about/index.html",
+      "U.S. National Library of Medicine. MedlinePlus: Meningitis. https://medlineplus.gov/meningitis.html"
+    ]
   },
   "atlas_disease_corneal_ulcer": {
     "overview": "A corneal ulcer is an open sore on the cornea, the transparent tissue at the front of the eye. Infection is a common cause and prompt evaluation is important to protect vision.",
@@ -77,7 +92,10 @@
     "complications": "Corneal scarring can impair vision; severe infection can threaten the integrity of the eye.",
     "prevention": "Follow professional guidance on contact lens hygiene and replacement, and avoid sleeping in lenses unless specifically directed. Seek prompt assessment for pain or visual changes.",
     "pearls": "A painful red eye with photophobia or reduced vision warrants prompt assessment; do not assume that it is simple conjunctivitis.",
-    "references": ["U.S. National Library of Medicine. MedlinePlus: Corneal ulcers and infections. https://medlineplus.gov/ency/article/001032.htm", "U.S. National Library of Medicine. MedlinePlus: Corneal Disorders. https://medlineplus.gov/cornealdisorders.html"]
+    "references": [
+      "U.S. National Library of Medicine. MedlinePlus: Corneal ulcers and infections. https://medlineplus.gov/ency/article/001032.htm",
+      "U.S. National Library of Medicine. MedlinePlus: Corneal Disorders. https://medlineplus.gov/cornealdisorders.html"
+    ]
   },
   "atlas_disease_asthma": {
     "overview": "Asthma is a chronic condition involving inflammation and variable narrowing of the airways. Symptoms can fluctuate over time and may worsen during exacerbations.",
@@ -93,7 +111,11 @@
     "prevention": "Regular prescribed controller treatment, correct inhaler technique, avoidance of individual triggers when feasible, and a personalised action plan can help reduce exacerbation risk.",
     "prognosis": "Asthma is usually a long-term condition, but appropriate treatment can control symptoms and enable an active life.",
     "pearls": "A normal examination between episodes does not rule out asthma. Assess objective lung function where possible and check inhaler technique before concluding that treatment has failed.",
-    "references": ["World Health Organization. Asthma. https://www.who.int/news-room/fact-sheets/detail/asthma", "U.S. National Library of Medicine. MedlinePlus: Asthma. https://medlineplus.gov/asthma.html", "National Heart, Lung, and Blood Institute. What Is Asthma? https://www.nhlbi.nih.gov/health/asthma"]
+    "references": [
+      "World Health Organization. Asthma. https://www.who.int/news-room/fact-sheets/detail/asthma",
+      "U.S. National Library of Medicine. MedlinePlus: Asthma. https://medlineplus.gov/asthma.html",
+      "National Heart, Lung, and Blood Institute. What Is Asthma? https://www.nhlbi.nih.gov/health/asthma"
+    ]
   },
   "atlas_disease_chronic_kidney_disease": {
     "overview": "Chronic kidney disease (CKD) is a persistent abnormality of kidney structure or function with health implications. Chronicity is established over at least three months; one abnormal test alone does not establish CKD.",
@@ -111,6 +133,121 @@
     "prevention": "Managing diabetes and blood pressure, avoiding tobacco, and evaluating kidney risk in people at increased risk can help prevent or delay kidney damage. Avoiding unnecessary kidney-harming medicines is also important.",
     "prognosis": "Progression is variable. Cause, GFR and albuminuria help estimate risk; treatment can slow progression for many people.",
     "pearls": "Interpret eGFR and uACR together, confirm chronicity, and investigate the cause rather than relying on a single result.",
-    "references": ["KDIGO. 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf", "U.S. Centers for Disease Control and Prevention. Chronic Kidney Disease Basics. https://www.cdc.gov/kidney-disease/about/index.html", "U.S. Centers for Disease Control and Prevention. Testing for Chronic Kidney Disease. https://www.cdc.gov/kidney-disease/testing/index.html"]
+    "references": [
+      "KDIGO. 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+      "U.S. Centers for Disease Control and Prevention. Chronic Kidney Disease Basics. https://www.cdc.gov/kidney-disease/about/index.html",
+      "U.S. Centers for Disease Control and Prevention. Testing for Chronic Kidney Disease. https://www.cdc.gov/kidney-disease/testing/index.html"
+    ]
+  },
+  "atlas_disease_stroke": {
+    "overview": "Stroke is an acute neurological syndrome caused by interruption of blood flow to part of the brain (ischaemic stroke) or bleeding into or around the brain (haemorrhagic stroke). It is a time-critical emergency.",
+    "relevantAnatomy": "The brain receives blood mainly from the paired internal carotid and vertebral arteries, which contribute to the Circle of Willis and its branches. The mapped brain meshes are normal anatomical references and do not show an infarct or haemorrhage.",
+    "etiology": "Ischaemic stroke may result from large-artery atherosclerosis, small-vessel disease or embolism, including atrial-fibrillation-related embolism. Haemorrhagic stroke may be related to chronic hypertension, cerebral amyloid angiopathy, vascular malformations or anticoagulant-associated bleeding.",
+    "riskFactors": "Important modifiable risks include hypertension, smoking, diabetes, dyslipidaemia, atrial fibrillation and physical inactivity. Age and family history also influence risk.",
+    "pathophysiology": "Arterial occlusion reduces oxygen and glucose delivery, causing energy failure, excitotoxicity and cellular injury. A core of severely injured tissue may be surrounded by hypoperfused but potentially salvageable tissue. Haemorrhage causes direct tissue injury and raised intracranial pressure.",
+    "clinical": "Sudden facial weakness, unilateral arm or leg weakness, speech or visual disturbance, imbalance or severe unusual headache may occur. Symptoms can resolve in a transient ischaemic attack, but still require urgent evaluation.",
+    "diagnosis": "Use an emergency stroke pathway. Establish last-known-well time, assess airway and vital signs, perform a focused neurological examination and rapidly distinguish ischaemia from haemorrhage with brain imaging.",
+    "investigations": "Non-contrast head CT is commonly used initially to detect haemorrhage. CT angiography may identify large-vessel occlusion; MRI with diffusion-weighted imaging can detect acute ischaemia in selected settings. Check glucose and investigate cardiac and vascular sources as appropriate.",
+    "management": "Activate emergency services and a specialist stroke pathway. Reperfusion eligibility depends on timing, imaging, stroke type and contraindications. Do not give antithrombotic treatment until haemorrhage has been excluded and a clinician has selected the appropriate pathway.",
+    "treatment": "Selected patients with acute ischaemic stroke may be eligible for intravenous thrombolysis and/or mechanical thrombectomy under current protocols. Haemorrhagic stroke requires specialist blood-pressure, anticoagulant-reversal, neurosurgical and neurocritical-care decisions as indicated.",
+    "complications": "Cerebral oedema, haemorrhagic transformation, aspiration, seizures, venous thromboembolism, depression and persistent neurological disability can occur.",
+    "prevention": "Risk reduction includes blood-pressure control, smoking cessation, diabetes and lipid management, physical activity and appropriate anticoagulation for selected patients with atrial fibrillation.",
+    "pearls": "Time is brain. Sudden focal neurological symptoms need emergency assessment even if they improve. CT helps distinguish haemorrhage from ischaemia before treatment decisions.",
+    "references": [
+      "U.S. National Library of Medicine. MedlinePlus: Stroke. https://medlineplus.gov/stroke.html",
+      "American Stroke Association. About Stroke. https://www.stroke.org/en/about-stroke",
+      "NINDS. Stroke Overview. https://www.ninds.nih.gov/health-information/disorders/stroke"
+    ]
+  },
+  "atlas_disease_peptic_ulcer": {
+    "overview": "Peptic ulcer disease is a break in the gastric or duodenal mucosa that extends through the muscularis mucosae. Helicobacter pylori infection and non-steroidal anti-inflammatory drugs (NSAIDs) are major causes.",
+    "relevantAnatomy": "Ulcers commonly occur in the stomach or proximal duodenum. The stomach's mucosal barrier and local blood flow protect tissue from acid and pepsin; the normal stomach mesh does not depict an ulcer.",
+    "etiology": "H. pylori infection and NSAID exposure are leading causes. Other contributors include smoking and uncommon hypersecretory conditions. Stress-related mucosal disease in critical illness is a distinct clinical context.",
+    "riskFactors": "H. pylori exposure, regular NSAID or aspirin use, previous ulcer or bleeding, older age and certain concomitant medicines increase risk.",
+    "pathophysiology": "Ulceration occurs when mucosal defence and repair are overwhelmed by acid-peptic injury. H. pylori causes chronic gastritis and alters mucosal defence; NSAIDs reduce protective prostaglandin synthesis.",
+    "clinical": "Epigastric pain or discomfort, nausea, early satiety and bloating may occur, but symptoms are not specific. Bleeding may present with melaena, haematemesis, dizziness or anaemia. Sudden severe abdominal pain may indicate perforation.",
+    "diagnosis": "Assessment considers alarm features, medication exposure and H. pylori status. Upper endoscopy is used when indicated, particularly with bleeding or concerning features, and allows biopsy of gastric ulcers.",
+    "investigations": "H. pylori can be assessed with urea breath testing, stool antigen testing or biopsy-based tests. Endoscopy evaluates ulcers and permits biopsy; testing strategy and timing should account for medicines that can affect results.",
+    "management": "Stop or minimise ulcer-causing NSAIDs when clinically possible, assess for bleeding or perforation, and eradicate H. pylori when present. Follow-up may be needed to confirm eradication and healing, especially for gastric ulcers.",
+    "treatment": "Acid suppression with a proton-pump inhibitor is commonly used. H. pylori requires a complete guideline-based combination eradication regimen selected according to local resistance and prior antibiotic exposure; do not use a single antibiotic alone.",
+    "complications": "Upper gastrointestinal bleeding, perforation, penetration into adjacent organs and gastric outlet obstruction are important complications.",
+    "pearls": "H. pylori and NSAIDs are the major causes. Haematemesis, melaena, syncope or sudden severe abdominal pain requires urgent medical assessment.",
+    "references": [
+      "U.S. National Library of Medicine. MedlinePlus: Peptic Ulcer. https://medlineplus.gov/pepticulcer.html",
+      "NIDDK. Peptic Ulcers (Stomach Ulcers). https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers"
+    ]
+  },
+  "atlas_disease_bladder_cancer": {
+    "overview": "Bladder cancer is a malignancy arising from the urinary bladder. Urothelial carcinoma is the most common histological type in many regions; disease may be non-muscle-invasive or muscle-invasive.",
+    "relevantAnatomy": "The bladder is a distensible muscular reservoir lined by urothelium. Tumour stage depends importantly on whether disease is confined to mucosa or lamina propria or invades the detrusor muscle.",
+    "etiology": "Carcinogenesis is associated with cumulative exposure to carcinogens, particularly from tobacco smoke. Occupational chemical exposures and selected chronic inflammatory conditions are also associated with risk.",
+    "riskFactors": "Cigarette smoking is a major risk factor. Risk also increases with age and can be associated with certain workplace chemical exposures, prior pelvic radiation and some chemotherapy agents.",
+    "pathophysiology": "Urothelial cells acquire molecular alterations that permit abnormal proliferation and invasion. Non-muscle-invasive tumours can recur; muscle invasion substantially changes risk and treatment planning.",
+    "clinical": "Painless visible haematuria is a classic presentation. Irritative urinary symptoms may occur; symptoms alone cannot distinguish cancer from infection or stones.",
+    "diagnosis": "Visible haematuria warrants clinical evaluation. Diagnosis is established by cystoscopy and histopathological assessment of sampled or resected tissue; staging determines depth of invasion and spread.",
+    "investigations": "Urinalysis and urine culture assess alternative causes. Cystoscopy with transurethral resection provides tissue and staging information. Upper-tract imaging and additional staging tests are selected according to risk and findings.",
+    "management": "Care is stage- and risk-dependent and generally involves urology and oncology teams. Smoking cessation and structured surveillance are important. A normal bladder 3D model cannot identify or exclude a tumour.",
+    "treatment": "Non-muscle-invasive disease may be treated with transurethral resection and intravesical therapy with surveillance. Muscle-invasive or advanced disease may require multimodal approaches including cystectomy, systemic therapy, radiotherapy or newer systemic treatments, selected by a specialist.",
+    "complications": "Recurrence, progression, urinary obstruction, bleeding and treatment-related urinary or sexual effects can occur.",
+    "pearls": "Painless haematuria is an important warning sign. Histology and depth of invasion, especially detrusor muscle involvement, guide management.",
+    "references": [
+      "U.S. National Library of Medicine. MedlinePlus: Bladder Cancer. https://medlineplus.gov/bladdercancer.html",
+      "National Cancer Institute. Bladder Cancer Treatment (PDQ). https://www.cancer.gov/types/bladder/patient/bladder-treatment-pdq"
+    ]
+  },
+  "atlas_disease_eczema": {
+    "overview": "Eczema is a broad term for inflammatory skin disorders. Atopic dermatitis is a common chronic, relapsing form characterised by itch and eczematous lesions.",
+    "relevantAnatomy": "The epidermis provides a barrier over the dermis. Barrier dysfunction, immune activation and sensory itch pathways contribute to atopic dermatitis; the skin mesh is normal reference anatomy, not an active rash.",
+    "etiology": "Atopic dermatitis reflects interactions among skin-barrier genetics, immune dysregulation and environmental factors. Contact dermatitis is a separate eczema pattern caused by irritant or allergic exposures.",
+    "riskFactors": "Personal or family history of atopy, asthma or allergic rhinitis is common in atopic dermatitis. Irritants, fragrances, harsh cleansers, dry climate and specific allergens can aggravate some patients.",
+    "pathophysiology": "Impaired epidermal barrier function increases water loss and exposure to irritants and allergens. Type 2-skewed inflammation contributes to itch and inflammation; scratching further damages the barrier and sustains the itch-scratch cycle.",
+    "clinical": "Intense itch, dry skin and recurrent eczematous patches are typical. Distribution varies with age; chronic lesions may become thickened from scratching. Secondary infection can cause crusting, oozing or worsening pain.",
+    "diagnosis": "Diagnosis is usually clinical, based on itch, morphology, distribution and chronic or relapsing course. Consider contact dermatitis, scabies, psoriasis and infection when the pattern is atypical.",
+    "investigations": "Routine laboratory testing is usually unnecessary for typical atopic dermatitis. Patch testing may be considered when allergic contact dermatitis is suspected or disease persists despite appropriate care.",
+    "management": "Use regular bland emollients, gentle skin care and avoidance of identified irritants. Treatment should be adjusted to severity, site and age, with review for infection and treatment response.",
+    "treatment": "Topical corticosteroids are commonly used for flares with potency and duration selected for the body site and patient. Topical calcineurin inhibitors and other prescription options may be appropriate; severe disease may need specialist-directed phototherapy or systemic therapy.",
+    "complications": "Sleep disturbance, impaired quality of life, skin infection and lichenification can occur. Eczema herpeticum is a potentially serious complication requiring urgent assessment.",
+    "pearls": "Itch is central to atopic dermatitis. Moisturising and appropriate anti-inflammatory treatment are complementary; avoid assuming every eczema pattern is atopic dermatitis.",
+    "references": [
+      "U.S. National Library of Medicine. MedlinePlus: Eczema. https://medlineplus.gov/eczema.html",
+      "National Institute of Arthritis and Musculoskeletal and Skin Diseases. Atopic Dermatitis. https://www.niams.nih.gov/health-topics/atopic-dermatitis"
+    ]
+  },
+  "atlas_disease_cataracts": {
+    "overview": "A cataract is opacity of the crystalline lens that can reduce visual acuity and contrast. Age-related cataract is common, but cataracts can also be congenital or secondary to other causes.",
+    "relevantAnatomy": "The transparent lens lies behind the iris and focuses light onto the retina. Lens fibres and crystallins maintain transparency; the normal lens mesh does not show opacity.",
+    "etiology": "Ageing is the most common context. Other causes include diabetes, ocular trauma, prolonged corticosteroid exposure, radiation and congenital or inherited conditions.",
+    "riskFactors": "Increasing age, diabetes, smoking, ultraviolet exposure, eye injury and prolonged corticosteroid use are recognised risk factors.",
+    "pathophysiology": "Changes in lens proteins, hydration and fibre organisation scatter light and reduce transparency. The location and density of opacity influence the visual symptoms.",
+    "clinical": "Painless, gradual blurred vision, glare, halos, reduced contrast and difficulty with night driving may occur. A sudden painful red eye is not typical of an uncomplicated cataract.",
+    "diagnosis": "Diagnosis is made by an eye-care professional using visual assessment and slit-lamp examination after pupil dilation when appropriate. Other causes of reduced vision should be considered.",
+    "investigations": "Visual acuity and slit-lamp examination assess the lens. Retinal assessment helps identify coexisting disease that may affect visual prognosis and surgical planning.",
+    "management": "Management depends on functional impact and patient goals. Updated glasses and lighting adjustments may help early symptoms; surgery is considered when cataract-related visual impairment affects daily activities.",
+    "treatment": "Cataract surgery removes the cloudy lens and usually replaces it with an intraocular lens. Surgical planning considers ocular comorbidities, refractive goals and individual risks.",
+    "complications": "Untreated visually significant cataract can cause progressive visual impairment. Surgery can have complications such as infection, inflammation, retinal complications or posterior capsule opacification.",
+    "pearls": "Cataract is usually painless and progressive. Lens opacity is diagnosed on examination; symptoms should not automatically be attributed to cataract without checking the retina and other causes.",
+    "references": [
+      "U.S. National Library of Medicine. MedlinePlus: Cataract. https://medlineplus.gov/cataract.html",
+      "National Eye Institute. Cataracts. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/cataracts"
+    ]
+  },
+  "atlas_disease_lymphoma": {
+    "overview": "Lymphoma is a group of cancers arising from lymphocytes. The major categories are Hodgkin lymphoma and non-Hodgkin lymphoma, each containing biologically distinct subtypes.",
+    "relevantAnatomy": "Lymphocytes circulate through lymph nodes, spleen, marrow and other lymphoid tissues. The spleen is one potential site of involvement, but a normal spleen mesh does not show lymphoma.",
+    "etiology": "Most cases arise from acquired genetic and molecular changes in lymphocytes. Some infections, immune disorders and immunosuppressive states are associated with particular lymphoma subtypes.",
+    "riskFactors": "Risk varies by subtype and may include older age, immune suppression, selected infections, autoimmune disease and family history. Many patients have no identifiable risk factor.",
+    "pathophysiology": "Abnormal lymphocytes escape normal growth and survival controls and accumulate in lymphoid or extranodal tissues. Subtype determines growth pattern, clinical behaviour and treatment sensitivity.",
+    "clinical": "Painless lymph-node enlargement, fever, drenching night sweats, unexplained weight loss and fatigue may occur. Symptoms depend on sites involved; enlarged nodes also have many non-malignant causes.",
+    "diagnosis": "Diagnosis generally requires tissue biopsy with morphology, immunophenotyping and appropriate molecular studies. Excisional or core biopsy is selected based on the suspected subtype and accessible site.",
+    "investigations": "Blood tests and imaging such as PET/CT or CT are used for staging and baseline assessment according to subtype. Bone-marrow assessment is performed selectively. Staging and prognostic systems differ between lymphoma types.",
+    "management": "Treatment is subtype- and stage-specific and should be planned by a haematology/oncology team. Some indolent lymphomas may be observed initially, while aggressive or symptomatic disease often needs prompt treatment.",
+    "treatment": "Options may include combination chemotherapy, immunotherapy, targeted agents, radiotherapy, cellular therapy or stem-cell transplantation. The regimen depends on histology, molecular features, stage, fitness and treatment goals.",
+    "complications": "Complications can result from tumour burden, immune dysfunction, cytopenias, organ compression and treatment toxicity. Tumour lysis syndrome is a concern in selected high-burden or highly responsive disease.",
+    "pearls": "Do not diagnose lymphoma from lymph-node size alone. Tissue diagnosis and subtype classification are essential because treatment and prognosis vary widely.",
+    "references": [
+      "U.S. National Library of Medicine. MedlinePlus: Lymphoma. https://medlineplus.gov/lymphoma.html",
+      "National Cancer Institute. Adult Hodgkin Lymphoma Treatment (PDQ). https://www.cancer.gov/types/lymphoma/patient/adult-hodgkin-treatment-pdq",
+      "National Cancer Institute. Adult Non-Hodgkin Lymphoma Treatment (PDQ). https://www.cancer.gov/types/lymphoma/patient/adult-non-hodgkin-treatment-pdq"
+    ]
   }
 }
