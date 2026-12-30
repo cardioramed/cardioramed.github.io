@@ -13569,7 +13569,58 @@
       "contentOrigin": "User-supplied educational draft",
       "reviewStatus": "Cardiora Bank • accuracy under review",
       "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "cardiora-plab-img-0001",
+      "specialty": "Pulmonology",
+      "topic": "Community-acquired pneumonia: chest radiograph",
+      "stem": "A 67-year-old man presents with fever, productive cough and pleuritic right-sided chest pain. His oxygen saturation is 93% on room air. The chest radiograph is shown; the arrow marks the principal abnormality. What is the most likely radiographic diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Right middle-lobe consolidation",
+          "why": "The focal air-space opacity indicated by the arrow is described on the source image as right middle-lobe lobar pneumonia."
+        },
+        {
+          "letter": "B",
+          "text": "Right-sided pneumothorax",
+          "why": "A pneumothorax would show a visceral pleural line with absent peripheral lung markings, not focal air-space opacity."
+        },
+        {
+          "letter": "C",
+          "text": "Left lower-lobe collapse",
+          "why": "The abnormality is on the right and has an air-space consolidation appearance rather than left-sided volume loss."
+        },
+        {
+          "letter": "D",
+          "text": "Bilateral pulmonary oedema",
+          "why": "Pulmonary oedema more often produces bilateral perihilar or diffuse interstitial/alveolar changes, not this focal lobar opacity."
+        },
+        {
+          "letter": "E",
+          "text": "Right pleural effusion",
+          "why": "A pleural effusion typically causes dependent meniscus-shaped opacity and blunting of the costophrenic angle rather than focal parenchymal consolidation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "On a chest radiograph, lobar pneumonia produces focal air-space consolidation; interpret the image with the clinical presentation and assess severity separately.",
+      "ref": "NICE guideline NG250: Pneumonia—diagnosis and management.",
+      "difficulty": "Hard",
+      "contentOrigin": "Original CardioraMed image-interpretation draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "questionType": "image_interpretation",
+      "imageBased": true,
+      "medicalImage": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/X-ray_of_lobar_pneumonia.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg",
+        "sourceName": "Wikimedia Commons",
+        "title": "X-ray of lobar pneumonia",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Mikael Häggström, M.D.",
+        "credit": "Mikael Häggström, M.D. (CC0 1.0)"
+      }
     }
   ],
-  "questionCount": 346
+  "questionCount": 347
 }
