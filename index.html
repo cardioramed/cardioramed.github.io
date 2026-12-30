@@ -2845,15 +2845,12 @@ authModal.classList.add('flex');
 }
 if (authMessage) {
 authMessage.style.color = '#F59E0B';
-authMessage.textContent = 'Sign in, then start your 3-day free trial or choose a paid plan to access HumanX.';
+authMessage.textContent = 'Sign in or create an account to access HumanX for free.';
 }
 return false;
 }
-if (window.cardioraAccessLocked) {
-switchView('pricing');
-showToast('Start your 3-day free trial or choose a paid plan to access HumanX.');
-return false;
-}
+// HumanX is free for every authenticated account. Keep the site's
+// subscription checks unchanged for all other protected features.
 return true;
 }
 function switchView(viewName) {
