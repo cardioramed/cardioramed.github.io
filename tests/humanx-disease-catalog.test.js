@@ -184,3 +184,20 @@ test('second expansion adds ten linked, referenced clinical profiles', () => {
     assert.ok(profile.references.every(ref => ref.startsWith('https://')), name + ' secure reference URLs');
   }
 });
+
+
+test('third expansion adds ten anatomy-linked, referenced HumanX disease profiles', () => {
+  const window = catalog();
+  const profiles = JSON.parse(read('data/atlas-disease-profiles.json'));
+  const expected = ['Cholecystitis', 'GERD', 'Kidney stones', 'Hepatitis B', 'Prostate cancer', 'Testicular cancer', 'Uterine fibroids', 'Ovarian cancer', 'Adrenal insufficiency', 'Rectal cancer'];
+  for (const name of expected) {
+    const topic = window.atlasDiseaseCatalog.find(item => item.name === name);
+    assert.ok(topic, name + ' catalog entry');
+    assert.equal(topic.hasAtlasProfile, true, name + ' profile flag');
+    assert.ok(Object.values(window.atlasReading).some(ids => ids.includes(topic.id)), name + ' linked to anatomy');
+    const profile = profiles[topic.id];
+    assert.ok(profile && profile.overview && profile.relevantAnatomy && profile.pathophysiology && profile.diagnosis && profile.management, name + ' core sections');
+    assert.ok(Array.isArray(profile.references) && profile.references.length >= 2, name + ' references');
+    assert.ok(profile.references.every(ref => ref.startsWith('https://')), name + ' HTTPS references');
+  }
+});
