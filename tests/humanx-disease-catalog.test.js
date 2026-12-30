@@ -151,3 +151,19 @@ test('female pelvic anatomy and newly detailed conditions remain connected to th
   atlas.registerPart({ id: 'HRAF0435', name: 'Body of uterus' }, 'reproductive');
   assert.match(structures.get('HRAF0435').embryology, /paramesonephric/i);
 });
+
+
+test('expanded clinical profiles are complete, linked and contain references', () => {
+  const window = catalog();
+  const profiles = JSON.parse(read('data/atlas-disease-profiles.json'));
+  const expected = ['Stroke', 'Peptic ulcer', 'Bladder cancer', 'Eczema', 'Cataracts', 'Lymphoma'];
+  for (const name of expected) {
+    const topic = window.atlasDiseaseCatalog.find(item => item.name === name);
+    assert.ok(topic, name + ' catalog entry');
+    assert.equal(topic.hasAtlasProfile, true, name + ' profile flag');
+    const profile = profiles[topic.id];
+    assert.ok(profile && profile.overview && profile.pathophysiology && profile.diagnosis && profile.management, name + ' core content');
+    assert.ok(Array.isArray(profile.references) && profile.references.length >= 2, name + ' references');
+    assert.ok(profile.references.every(ref => /^https:\\/\\//.test(ref)), name + ' reference URLs');
+  }
+});
