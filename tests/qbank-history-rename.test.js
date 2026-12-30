@@ -83,7 +83,7 @@ const removeContext = {
 };
 vm.runInNewContext(source.slice(removeStart, removeEnd), removeContext);
 removeContext.removeSavedBlock('bank-block-1');
-assert.equal(removedHistory.length, 0, 'removing a saved block releases its reserved questions');
+assert.equal(removeContext.state.blockHistory.length, 0, 'removing a saved block releases its reserved questions');
 assert.deepEqual(removedCloudIds, ['bank-block-1'], 'removing a saved block also deletes its cloud history record');
 
 console.log('Q-Bank history rename and question-release checks passed.');
