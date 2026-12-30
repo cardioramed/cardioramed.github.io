@@ -112,6 +112,7 @@ class BodyAtlas {
             // Keep the source index buffer so visibility can be changed per anatomical
             // structure even though the GLB packs many structures into one mesh.
             mesh.userData.baseIndex = mesh.geometry.index || null;
+            mesh.userData.pickRanges = null;
             if (this.reference === 'female' && system === 'surface') {
               mesh.userData.referenceGeometry = mesh.geometry;
               mesh.userData.overviewGeometry = BodyAtlas.makeFemaleOverview(mesh.geometry);
@@ -451,17 +452,27 @@ class BodyAtlas {
           this.isPartVisible(part, selectedIds, key));
         if (visibleParts.length === mesh.userData.parts.length) {
           mesh.geometry.setIndex(baseIndex);
+          mesh.userData.pickRanges = null;
           mesh.visible = true;
         } else if (!visibleParts.length) {
+          mesh.userData.pickRanges = [];
           mesh.visible = false;
         } else {
-          const ranges = visibleParts.map(part =>
-            baseIndex.array.subarray(part.indexStart, part.indexStart + part.indexCount));
-          const length = ranges.reduce((total, range) => total + range.length, 0);
-          const filtered = new baseIndex.array.constructor(length);
+          const filtered = new baseIndex.array.constructor(
+            visibleParts.reduce((total, part) => total + part.indexCount, 0)
+          );
           let offset = 0;
-          ranges.forEach(range => {
+          mesh.userData.pickRanges = [];
+          visibleParts.forEach(part => {
+            const range = baseIndex.array.subarray(
+              part.indexStart, part.indexStart + part.indexCount
+            );
             filtered.set(range, offset);
+            mesh.userData.pickRanges.push({
+              start: offset,
+              end: offset + range.length,
+              part
+            });
             offset += range.length;
           });
           mesh.geometry.setIndex(new THREE.BufferAttribute(filtered, 1));
@@ -489,8 +500,11 @@ class BodyAtlas {
       return;
     }
     const index = hit.faceIndex * 3;
-    const part = hit.object.userData.parts.find(item =>
-      index >= item.indexStart && index < item.indexStart + item.indexCount);
+    const pickRanges = hit.object.userData.pickRanges;
+    const part = Array.isArray(pickRanges)
+      ? (pickRanges.find(range => index >= range.start && index < range.end) || {}).part
+      : hit.object.userData.parts.find(item =>
+          index >= item.indexStart && index < item.indexStart + item.indexCount);
     if (part) this.select(part, false);
   }
 
@@ -502,7 +516,8 @@ class BodyAtlas {
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', batch.geometry.attributes.position);
       geometry.setAttribute('normal', batch.geometry.attributes.normal);
-      const indices = batch.geometry.index.array.subarray(member.indexStart, member.indexStart + member.indexCount);
+      const sourceIndex = batch.userData.baseIndex || batch.geometry.index;
+      const indices = sourceIndex.array.subarray(member.indexStart, member.indexStart + member.indexCount);
       geometry.setIndex(new THREE.BufferAttribute(indices, 1));
       const material = batch.material.clone();
       material.emissive.setHex(0x00aabb);
