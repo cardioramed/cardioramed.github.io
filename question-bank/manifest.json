@@ -10,10 +10,10 @@
     "MRCP": 500
   },
   "availableByExamStyle": {
-    "College/MBBS": 303,
-    "USMLE": 264,
-    "PLAB": 347,
-    "MRCP": 225
+    "College/MBBS": 305,
+    "USMLE": 266,
+    "PLAB": 349,
+    "MRCP": 227
   },
   "packFiles": {
     "College/MBBS": "./question-bank/packs/college-mbbs.json",
@@ -54,5 +54,34 @@
     "Public Domain",
     "Public Domain Mark"
   ],
-  "imageCoverageStatus": "pilot-in-progress"
+  "imageCoverageStatus": "pilot-in-progress",
+  "additionalExpansionTargetByExamStyle": {
+    "College/MBBS": 500,
+    "USMLE": 500,
+    "PLAB": 500,
+    "MRCP": 500
+  },
+  "additionalExpansionImageTargetByExamStyle": {
+    "College/MBBS": 350,
+    "USMLE": 350,
+    "PLAB": 350,
+    "MRCP": 350
+  },
+  "additionalExpansionAddedByExamStyle": {
+    "College/MBBS": 2,
+    "USMLE": 2,
+    "PLAB": 2,
+    "MRCP": 2
+  },
+  "additionalExpansionImageAddedByExamStyle": {
+    "College/MBBS": 0,
+    "USMLE": 0,
+    "PLAB": 0,
+    "MRCP": 0
+  },
+  "additionalExpansionDifficultyTiers": [
+    "Hard",
+    "Very Hard",
+    "Expert"
+  ]
 }
