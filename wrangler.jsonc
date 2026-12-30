@@ -8,5 +8,11 @@
     "ai": {
       "binding": "Cardioramed "
     }
-  }
+  },
+  "r2_buckets": [
+    {
+      "binding": "MEDICAL_IMAGES",
+      "bucket_name": "cardioramed-medical-images"
+    }
+  ]
 }
