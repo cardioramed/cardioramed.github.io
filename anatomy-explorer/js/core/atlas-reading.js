@@ -70,7 +70,8 @@
     'Corneal dystrophies': ['Special senses', 'Cornea', 'Ophthalmology']
   };
   const profiles = new Set(['Asthma', 'Chronic kidney disease', 'Meningitis', 'Corneal ulcer',
-    'Endometriosis', 'Diabetes', 'Osteoporosis']);
+    'Endometriosis', 'Diabetes', 'Osteoporosis', 'Stroke', 'Peptic ulcer', 'Bladder cancer',
+    'Eczema', 'Cataracts', 'Lymphoma']);
   const reading = {};
   window.atlasDiseaseCatalog = topics.map(({ title, url, ids }) => {
     const [system, organ, specialty] = classification[title];
