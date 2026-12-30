@@ -39,7 +39,10 @@ assert.ok(loader.includes('Math.ceil(count / 2)'), 'Both mode requires at least 
 assert.ok(loader.includes('q.medicalImage && q.medicalImage.url'), 'Image mode uses stored image metadata');
 
 assert.ok(source.includes('medicalImage: medicalImage, imageBased: Boolean(medicalImage)'), 'Normalization retains only validated licensed image records');
-assert.ok(source.includes("hasReusableMedicalImageLicense(imageLicense, imageLicenseUrl)"), 'Stored images must pass the reusable-license check');
+assert.ok(source.includes("hasCardioraBankImageLicense(imageLicense, imageLicenseUrl)"), 'Stored images must pass the stricter CC0, public-domain or CC BY 4.0 allowlist');
 assert.ok(source.includes("renderMedicalImageCredit(q.medicalImage)"), 'Displayed images include source and licence attribution');
 
 console.log('Cardiora Bank image-mode support and reusable-license checks passed.');
+
+// Bank images must not accept NC, ND, or ShareAlike-only licenses for this commercial study product.
+assert.ok(source.includes('function hasCardioraBankImageLicense('), 'Cardiora Bank has a dedicated restrictive image-license allowlist');
