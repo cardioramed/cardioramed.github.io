@@ -45,7 +45,11 @@
       "ref": "2023 ESC Guidelines for the management of acute coronary syndromes.",
       "difficulty": "Easy",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "Cardiora Bank • accuracy under review"
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "imageBased": true,
+      "imageQuery": "inferior STEMI 12 lead ECG ST elevation II III aVF",
+      "imageModality": "ECG",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "1-0002",
@@ -357,7 +361,11 @@
       "ref": "2023 ESC Guidelines for the Management of Endocarditis.",
       "difficulty": "Medium",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "infective endocarditis echocardiography vegetation mitral valve",
+      "imageModality": "echocardiography",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "1-0010",
@@ -1761,7 +1769,11 @@
       "ref": "Tokyo Guidelines 2018: Management of Acute Cholangitis and Cholecystitis.",
       "difficulty": "Hard",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "acute cholangitis common bile duct stone ultrasound image",
+      "imageModality": "ultrasound",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "1-0046",
@@ -2034,7 +2046,11 @@
       "ref": "CDC Yellow Book: Malaria.",
       "difficulty": "Very Hard",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "Plasmodium malaria peripheral blood smear thick thin film",
+      "imageModality": "blood film microscopy",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "1-0053",
@@ -5232,7 +5248,11 @@
       "ref": "CDC Guidelines for Preventing the Transmission of Mycobacterium tuberculosis in Health-Care Settings.",
       "difficulty": "Easy",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "under review"
+      "reviewStatus": "under review",
+      "imageBased": true,
+      "imageQuery": "pulmonary tuberculosis chest x ray upper lobe cavitation",
+      "imageModality": "chest radiograph",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "1-0135",
