@@ -151,7 +151,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.ok(buttons.every((button) => button.disabled));
   resolveManifest({ availableByExamStyle: { 'College/MBBS': 5 } });
   await new Promise((resolve) => setImmediate(resolve));
-  assert.match(availability.textContent, /^5 questions/);
+  assert.match(availability.textContent, /^5 remaining \/ 5 questions/);
   assert.ok(imageModeInputs.every((input) => !input.disabled), 'Cardiora Bank image modes remain enabled');
   uiContext.refreshQbankModeUI();
   mode.value = 'online';
