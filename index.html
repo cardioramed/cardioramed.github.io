@@ -3827,7 +3827,7 @@ return '<p class="text-[10px] text-slate-500 px-1">Source: <a class="underline" 
 async function attachMedicalImages(questions, mode, minimumImages) {
 var list = Array.isArray(questions) ? questions : [];
 if (mode === 'text_only' || !list.length) return list;
-var target = mode === 'with_images' ? list.length : Math.min(list.length, Math.max(1, Number(minimumImages) || Math.ceil(list.length / 2)));
+var target = mode === 'with_images' ? Math.min(list.length, Math.max(1, Number(minimumImages) || list.length)) : Math.min(list.length, Math.max(1, Number(minimumImages) || Math.ceil(list.length / 2)));
 var selected = [];
 list.forEach(function (item, index) {
 if (item && (item.imageBased === true || item.image_based === true || mode === 'both') && (String(item.imageQuery || item.image_query || '').trim() || String(item.stem || '').trim())) selected.push(index);
@@ -3854,6 +3854,19 @@ await Promise.all(Array.from({length: concurrency}, worker));
 list.forEach(function (item) { if (item) item.imageBased = Boolean(item.medicalImage && item.medicalImage.url); });
 if (mode === 'with_images') return list.filter(function (item) { return Boolean(item && item.medicalImage && item.medicalImage.url); });
 return list;
+}
+function selectQbankQuestionsForImageMode(questions, mode, count) {
+var list = Array.isArray(questions) ? questions : [];
+var limit = Math.max(1, Number(count) || 1);
+if (mode === 'text_only') return list.slice(0, limit);
+var withImages = list.filter(function (q) { return q && q.medicalImage && q.medicalImage.url; });
+if (mode === 'with_images') return withImages.slice(0, limit);
+var required = Math.ceil(limit / 2);
+if (withImages.length < required) throw new Error('Only ' + withImages.length + ' verified image questions were found; at least ' + required + ' are needed for Both mode.');
+var withoutImages = list.filter(function (q) { return q && !(q.medicalImage && q.medicalImage.url); });
+var selectedImages = withImages.slice(0, Math.min(limit, Math.max(required, limit - withoutImages.length)));
+var selectedText = withoutImages.slice(0, Math.max(0, limit - selectedImages.length));
+return selectedImages.concat(selectedText).slice(0, limit);
 }
 function normalizeOnlineQuestions(payload, diff, reviewStatus) {
 var raw = Array.isArray(payload) ? payload : (payload && (payload.questions || payload.items || payload.data));
@@ -4250,13 +4263,10 @@ var isCardiora = mode === 'cardiora';
 document.getElementById('qbDifficultyControls').classList.toggle('hidden', isCardiora);
 document.getElementById('qbAllDifficulties').classList.toggle('hidden', !isCardiora);
 document.querySelectorAll('.diff-btn').forEach(function (button) { button.disabled = isCardiora; });
-document.querySelectorAll('input[name="qbImageMode"]').forEach(function (input) { input.disabled = isCardiora; });
-var imageModeOptions = document.getElementById('qbImageModeOptions');
-if (imageModeOptions) imageModeOptions.classList.toggle('opacity-50', isCardiora);
 var imageModeNote = document.getElementById('qbImageModeNote');
 if (imageModeNote) imageModeNote.textContent = isCardiora
-? 'Cardiora Bank uses fixed offline questions; image mode applies only to Online Bank generation.'
-: 'Online Bank prioritizes relevant Wikimedia images with commercial-use licenses. If none is suitable, it may generate an original educational illustration. ECG, CT, MRI, ultrasound, histology, and clinical-photo questions require a verified real image source.';
+? 'Cardiora Bank: questions are filtered against real, reusable medical images. With Images shows only questions with a verified image; Both mixes image-based and text-only questions.'
+: 'Online Bank searches Wikimedia Commons and NLM Open-i for real medical images with verified reusable licenses. With Images shows only questions with a verified image; Both mixes image-based and text-only questions. No fabricated diagnostic images.';
 var style = document.getElementById('qbExamStyle').value;
 var note = document.getElementById('qbBankModeNote');
 var availability = document.getElementById('qbBankAvailability');
@@ -4281,7 +4291,7 @@ if (currentMode && currentMode.value === 'cardiora' && document.getElementById('
 note.textContent = 'Cardiora Question Bank: Accuracy and references are under review. For educational purposes only.';
 updateQbankSessionControls();
 }
-function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, count, exactTopic) {
+function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, count, exactTopic, imageMode) {
 return readCardioraManifest().then(function (manifest) {
 var style = cardioraBankStyleKey(examStyle);
 var file = (manifest.packFiles || {})[style] || ('./question-bank/packs/' + CARDIORA_BANK_FILES[style]);
@@ -4314,7 +4324,8 @@ return specialtyMatch && topicMatch;
 });
 for (var i = questions.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = questions[i]; questions[i] = questions[j]; questions[j] = t; }
 if (!questions.length) throw new Error('No Cardiora Bank questions match those filters. Try another specialty, topic, or exam style.');
-return questions.slice(0, count);
+var candidateLimit = imageMode && imageMode !== 'text_only' ? Math.min(80, Math.max(count * 4, count)) : count;
+return questions.slice(0, candidateLimit);
 });
 }
 function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode, exactTopic, requestedImageMode) {
@@ -4323,7 +4334,6 @@ var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
 bankMode = bankMode || 'online';
 var selectedImageMode = requestedImageMode || ((document.querySelector('input[name="qbImageMode"]:checked') || {}).value) || 'text_only';
 if (['text_only', 'with_images', 'both'].indexOf(selectedImageMode) === -1) selectedImageMode = 'text_only';
-if (bankMode === 'cardiora') selectedImageMode = 'text_only';
 if (bankMode === 'cardiora') diff = null;
 if (!isPro() && bankMode !== 'cardiora') {
 var rem = Math.max(0, 5 - state.qDailyUsed);
@@ -4363,8 +4373,13 @@ state.qIdx = 0; state.pickedOpt = null; state.submitted = {};
 renderQuestion();
 if (bankMode === 'cardiora') {
 showToast('Loading Cardiora Bank question pack...');
-loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, n, exactTopic).then(function (offlineQuestions) {
-if (offlineQuestions.length < n && !window.confirm('Only ' + offlineQuestions.length + ' Cardiora Bank question' + (offlineQuestions.length === 1 ? '' : 's') + ' match those filters; you requested ' + n + '. Start with the available questions?')) {
+loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, n, exactTopic, selectedImageMode).then(async function (offlineQuestions) {
+if (selectedImageMode !== 'text_only') {
+var requiredImages = selectedImageMode === 'with_images' ? n : Math.ceil(n / 2);
+offlineQuestions = await attachMedicalImages(offlineQuestions, selectedImageMode, requiredImages);
+offlineQuestions = selectQbankQuestionsForImageMode(offlineQuestions, selectedImageMode, n);
+}
+if (offlineQuestions.length < n && !window.confirm('Only ' + offlineQuestions.length + ' Cardiora Bank question' + (offlineQuestions.length === 1 ? '' : 's') + ' match those filters and image requirements; you requested ' + n + '. Start with the available questions?')) {
 state.qbankGenerating = false; state.activeBlock = null; state.questions = []; renderQuestion();
 showToast('No session started. Change the filters or question count to try again.');
 return;
@@ -4388,13 +4403,15 @@ var imageModeInstructions = selectedImageMode === 'text_only'
 : selectedImageMode === 'with_images'
 ? 'IMAGE MODE: WITH IMAGES. EVERY question must be a genuine image-interpretation case. For each question provide imageBased:true and a precise imageQuery string naming the exact modality, anatomy, and finding to retrieve (for example: ECG atrial fibrillation rhythm strip; chest X-ray right lower lobe consolidation; brain MRI acute ischemic infarct; dermatology clinical photograph psoriasis plaques). A real medical image must be attached from Wikimedia Commons first, then the U.S. National Library of Medicine Open-i only if Commons has no suitable result. Use only images with an explicit reusable license and source page; preserve license URL and creator/credit attribution. Never generate an image with AI. Do not write a question that cannot be answered from the requested image.'
 : 'IMAGE MODE: BOTH. Make approximately half the questions image-based and half text-only. For each image-based question set imageBased:true and provide a precise imageQuery string naming the exact modality, anatomy, and finding. Set imageBased:false for text-only questions.';
-var prompt = 'Create exactly ' + n + ' ORIGINAL medical exam questions as coherent clinical cases. These must be newly written and must not reproduce, quote, or closely paraphrase any copyrighted or proprietary exam-bank question. Use the educational approach, not copied question text. Each case should connect relevant presentation, history, examination, investigation, diagnosis, and management; keep the case appropriate to the topic and question. ' + imageModeInstructions + ' Every one of the five options MUST have a substantive, case-specific explanation in why: for the correct choice explain why it is best using the decisive evidence; for every incorrect choice explain why it is wrong in this case and, where relevant, when it could be appropriate. Do not use generic filler explanations. Include a concise reasoning pearl. Give a suggested authoritative reference only if confident it exists; never invent a citation, guideline title, organization, year, DOI or URL; otherwise write "No specific reference confidently identified — verify with current authoritative guidance". Exam style: ' + examStyle + ' (' + (EXAM_STYLE_GUIDANCE[examStyle] || EXAM_STYLE_GUIDANCE['College/MBBS']) + '). Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","imageBased":true,"imageQuery":"precise medical image search terms","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Student-selected high-yield topics: ' + (selectedTopics.concat(topicVal ? [topicVal] : []).join('; ') || 'mixed high-yield topics').replace(/\n/g, ' ') + (studentLearningContext() ? '. Learner context: ' + studentLearningContext() : '') + '. Keep content educational and aligned with established current guidance; do not infer patient care advice.';
+var generationLimit = selectedImageMode === 'text_only' ? n : Math.min(80, Math.max(n * 4, n + 5));
+var prompt = 'Create exactly ' + generationLimit + ' ORIGINAL medical exam questions as coherent clinical cases. These must be newly written and must not reproduce, quote, or closely paraphrase any copyrighted or proprietary exam-bank question. Use the educational approach, not copied question text. Each case should connect relevant presentation, history, examination, investigation, diagnosis, and management; keep the case appropriate to the topic and question. ' + imageModeInstructions + ' Every one of the five options MUST have a substantive, case-specific explanation in why: for the correct choice explain why it is best using the decisive evidence; for every incorrect choice explain why it is wrong in this case and, where relevant, when it could be appropriate. Do not use generic filler explanations. Include a concise reasoning pearl. Give a suggested authoritative reference only if confident it exists; never invent a citation, guideline title, organization, year, DOI or URL; otherwise write "No specific reference confidently identified — verify with current authoritative guidance". Exam style: ' + examStyle + ' (' + (EXAM_STYLE_GUIDANCE[examStyle] || EXAM_STYLE_GUIDANCE['College/MBBS']) + '). Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","imageBased":true,"imageQuery":"precise medical image search terms","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Student-selected high-yield topics: ' + (selectedTopics.concat(topicVal ? [topicVal] : []).join('; ') || 'mixed high-yield topics').replace(/\n/g, ' ') + (studentLearningContext() ? '. Learner context: ' + studentLearningContext() : '') + '. Keep content educational and aligned with established current guidance; do not infer patient care advice.';
 if (requestedTopics.length) prompt += ' MANDATORY TOPIC LOCK: Every question must be specifically about ' + requestedTopics.join('; ') + '. Do not substitute any unrelated specialty or subject. The topic label, clinical stem, and correct answer must all match the requested topic; explicitly include the requested topic name or its standard abbreviation in every clinical stem.';
-queryOnlineMedicalAI({ mode: 'qbank', questionCount: n, imageMode: selectedImageMode, prompt: prompt, message: prompt, lang: state.lang }).then(async function (reply) {
+queryOnlineMedicalAI({ mode: 'qbank', questionCount: generationLimit, imageMode: selectedImageMode, prompt: prompt, message: prompt, lang: state.lang }).then(async function (reply) {
 state.qbankGenerating = false;
 var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
 if (specVal && specVal !== 'All') online = online.map(function (q) { q.specialty = specVal; return q; });
-var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); }).slice(0, n);
+var generationLimit = selectedImageMode === 'text_only' ? n : Math.min(80, Math.max(n * 4, n + 5));
+var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); }).slice(0, generationLimit);
 if (selectedImageMode === 'with_images') {
 var weakQuestions = relevant.filter(function (q) {
 return !q || !Array.isArray(q.options) || q.options.length !== 5 ||
@@ -4407,20 +4424,17 @@ return !option || option.why.length < 35 || /^Review the clinical vignette and c
 if (weakQuestions.length) throw new Error('The AI returned incomplete or generic explanations. No weak image questions were loaded; please regenerate or choose a narrower topic.');
 }
 if (selectedImageMode !== 'text_only') {
-var requiredImageCount = selectedImageMode === 'with_images' ? relevant.length : Math.ceil(n / 2);
-if (relevant.length < n) throw new Error('The AI returned fewer topic-matched questions than requested. Please retry.');
-/* Do not depend on the model remembering imageBased=true. The selected mode is authoritative. */
-relevant.forEach(function (q, index) {
-var needsImage = selectedImageMode === 'with_images' || index < requiredImageCount;
-if (needsImage) {
+var requiredImageCount = selectedImageMode === 'with_images' ? n : Math.ceil(n / 2);
+if (relevant.length < n && selectedImageMode === 'text_only') throw new Error('The AI returned fewer topic-matched questions than requested. Please retry.');
+/* Search a larger topic-matched pool so image mode can select only cases with verified images. */
+relevant.forEach(function (q) {
 q.imageBased = true;
-if (!String(q.imageQuery || '').trim()) q.imageQuery = String(q.topic || '') + ' ' + String(q.stem || '').slice(0, 180);
-} else { q.imageBased = false; q.imageQuery = ''; }
+if (!String(q.imageQuery || '').trim()) q.imageQuery = [q.specialty, q.topic, String(q.stem || '').slice(0, 180)].filter(Boolean).join(' ');
 });
 relevant = await attachMedicalImages(relevant, selectedImageMode, requiredImageCount);
-}
-if (selectedImageMode === 'with_images' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < n) throw new Error('Image requirement not met: a reusable image could not be verified for every question from Wikimedia Commons or NLM Open-i. No text-only questions were loaded. Please retry or reduce the question count.');
-if (selectedImageMode === 'both' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(n / 2)) throw new Error('Image requirement not met: the required image-based questions could not be verified from Wikimedia Commons or NLM Open-i. No incomplete image session was loaded. Please retry.');
+relevant = selectQbankQuestionsForImageMode(relevant, selectedImageMode, n);
+if (selectedImageMode !== 'text_only' && !relevant.length) throw new Error('No questions with verified reusable medical images were found for these filters. Try another topic or choose Both/Without Images.');
+if (selectedImageMode === 'both' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(relevant.length / 2)) throw new Error('Not enough verified images were found to build a mixed question block. Try another topic or reduce the question count.');
 if (relevant.length > 0) {
 state.questions = balanceQbankAnswerPositions(relevant.slice(0, n)); state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
 saveCurrentBlockToHistory('In progress');
