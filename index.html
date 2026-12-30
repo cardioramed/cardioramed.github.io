@@ -3897,7 +3897,7 @@ var imageLicenseUrl = rawImage ? String(rawImage.licenseUrl || '').trim() : '';
 var medicalImage = rawImage && /^https:\/\//i.test(imageUrl) && /^https:\/\//i.test(imageSource) && /^https:\/\//i.test(imageLicenseUrl) && imageLicense && hasCardioraBankImageLicense(imageLicense, imageLicenseUrl)
 ? { url: imageUrl, source: imageSource, sourceName: String(rawImage.sourceName || 'Medical image archive').trim(), title: String(rawImage.title || 'Medical image').trim(), license: imageLicense, licenseUrl: imageLicenseUrl, creator: String(rawImage.creator || '').trim(), credit: String(rawImage.credit || rawImage.creator || '').trim(), generated: false }
 : null;
-return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, imageQuery: String(q.imageQuery || q.image_query || '').trim(), medicalImage: medicalImage, imageBased: Boolean(medicalImage), reviewStatus: reviewStatus || 'AI-generated' };
+return { id: String(q.id || q.questionId || '').trim(), specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, imageQuery: String(q.imageQuery || q.image_query || '').trim(), medicalImage: medicalImage, imageBased: Boolean(medicalImage), reviewStatus: reviewStatus || 'AI-generated' };
 }).filter(Boolean);
 }
 function balanceQbankAnswerPositions(questions) {
