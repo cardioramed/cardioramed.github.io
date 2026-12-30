@@ -4345,7 +4345,7 @@ var identityValid = raw.every(function (q) { var id = String(q.id || '').trim();
 if (!identityValid) throw new Error('The Cardiora Bank pack has missing or duplicate question IDs/stems and was rejected.');
 var questions = normalizeOnlineQuestions(raw, undefined, clinicianApproved ? 'Cardiora Bank • clinically reviewed' : 'Cardiora Bank • accuracy under review');
 if (questions.length !== raw.length) throw new Error('The Cardiora Bank pack failed question/explanation validation and was rejected.');
-var previouslyUsedIds = new Set(getCardioraBankUsedQuestionIds(style));
+var previouslyUsedIds = new Set(getCardioraBankUsedQuestionIds(cardioraBankStyleKey(pack.examStyle || examStyle)));
 questions = questions.filter(function (q) { return !previouslyUsedIds.has(String(q.id || '').trim()); });
 imageMode = ['text_only', 'with_images', 'both'].indexOf(imageMode) >= 0 ? imageMode : 'text_only';
 var terms = (selectedTopics || []).concat(topicQuery ? [topicQuery] : []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(Boolean);
