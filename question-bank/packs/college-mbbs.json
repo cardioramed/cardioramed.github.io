@@ -11984,6 +11984,86 @@
       "difficultyTier": "Expert",
       "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
       "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mbbs-adv-0003",
+      "specialty": "Neurology",
+      "topic": "Myasthenic crisis versus cholinergic toxicity",
+      "stem": "A 27-year-old woman with acetylcholine-receptor-antibody-positive myasthenia gravis presents with rapidly progressive dysphagia, weak cough and dyspnoea. Forced vital capacity is falling and negative inspiratory force is −18 cm H₂O. She has no miosis, diarrhoea or bradycardia. What is the most appropriate immediate management?",
+      "options": [
+        [
+          "A",
+          "Urgent critical-care assessment, airway planning and ventilatory support; treat the precipitating crisis and initiate rescue immunotherapy",
+          "Bulbar dysfunction and deteriorating respiratory mechanics indicate impending myasthenic crisis. Respiratory support and airway protection take priority; plasma exchange or IV immunoglobulin are standard rapid immunomodulatory options."
+        ],
+        [
+          "B",
+          "Give repeated doses of pyridostigmine until respiratory strength normalises",
+          "Escalating acetylcholinesterase inhibition during severe crisis can increase secretions and complicate airway management; it is not a substitute for respiratory support and rescue therapy."
+        ],
+        [
+          "C",
+          "Administer atropine as definitive treatment for presumed cholinergic crisis",
+          "The clinical picture lacks muscarinic excess such as miosis, bradycardia and diarrhoea. Atropine does not reverse the autoimmune neuromuscular-junction pathology."
+        ],
+        [
+          "D",
+          "Start high-dose intravenous magnesium for neuromuscular relaxation",
+          "Magnesium impairs acetylcholine release and can worsen neuromuscular transmission in myasthenia gravis."
+        ],
+        [
+          "E",
+          "Discharge with oral corticosteroids because oxygen saturation is currently preserved",
+          "Normal oxygen saturation can persist until late in neuromuscular respiratory failure; the falling respiratory mechanics and bulbar weakness require urgent monitored care."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "In myasthenic crisis, do not wait for hypoxaemia: serial respiratory mechanics, bulbar assessment and early airway planning are critical.",
+      "ref": "International Consensus Guidance for Management of Myasthenia Gravis; standard neuromuscular respiratory failure guidance.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mbbs-adv-0004",
+      "specialty": "Gastroenterology",
+      "topic": "Acute severe ulcerative colitis and toxic megacolon",
+      "stem": "A 31-year-old man with ulcerative colitis is admitted with 10 bloody stools daily, fever, tachycardia and abdominal distension. Abdominal radiography shows transverse-colon dilatation of 6.5 cm. He is tender but has no peritonism. Which management plan is most appropriate?",
+      "options": [
+        [
+          "A",
+          "Urgent multidisciplinary inpatient management, intravenous corticosteroids, bowel rest/supportive care, infection assessment and early colorectal surgical involvement",
+          "Systemic toxicity with colonic dilatation over 6 cm is concerning for toxic megacolon complicating acute severe colitis. Treat urgently, monitor closely, exclude infection including C. difficile, and involve surgery early; deterioration or failure of medical therapy requires timely colectomy."
+        ],
+        [
+          "B",
+          "Give loperamide to reduce stool frequency and reassess the next day",
+          "Antimotility drugs can worsen colonic dilatation and precipitate complications in toxic megacolon."
+        ],
+        [
+          "C",
+          "Perform full colonoscopy immediately to define mucosal extent",
+          "Full colonoscopy and bowel preparation increase perforation risk in a markedly dilated, acutely inflamed colon; limited careful assessment may be considered only when clinically appropriate."
+        ],
+        [
+          "D",
+          "Start oral mesalazine alone and discharge with outpatient follow-up",
+          "This is a systemic, potentially life-threatening complication requiring hospital-based treatment and close monitoring."
+        ],
+        [
+          "E",
+          "Delay treatment until stool cultures are finalized",
+          "Microbiological testing is important, but urgent treatment and supportive care should not be delayed while results are pending."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "In acute severe colitis with systemic toxicity and colonic dilatation, avoid antimotility agents and full colonoscopy; involve surgery early rather than waiting for perforation.",
+      "ref": "British Society of Gastroenterology consensus guidelines on the management of inflammatory bowel disease in adults; ECCO guidance.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
   "questionCount": 303
