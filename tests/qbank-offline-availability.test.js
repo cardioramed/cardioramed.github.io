@@ -74,7 +74,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
 (async () => {
   let result = await runSession();
   assert.equal(result.prompts.length, 0);
-  assert.equal(result.state.questions.length, 5);
+  assert.equal(result.state.questions.length, 5, result.messages.join(' | '));
   assert.equal(result.state.activeBlock.total, 5);
   assert.equal(result.state.activeBlock.diff, null);
   assert.equal(result.state.qDailyUsed, 0, 'offline practice does not consume online AI question quota');
