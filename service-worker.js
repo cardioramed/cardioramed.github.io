@@ -1,5 +1,5 @@
 /* CardioraMed offline support. Offline packs are cached only after a successful online fetch. */
-var CACHE_NAME = 'cardioramed-offline-v6';
+var CACHE_NAME = 'cardioramed-offline-v7';
 var APP_SHELL = ['./', './index.html', './question-bank/manifest.json'];
 
 self.addEventListener('install', function (event) {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', function (event) {
   if (!isQuestionBank && !isAppShell && !isStaticDependency) return;
 
   // Network-first keeps deployed fixes and reviewed question packs from being trapped behind an old cache.
-  event.respondWith(fetch(request).then(function (response) {
+  event.respondWith(fetch(isAppShell ? new Request(request, { cache: 'no-store' }) : request).then(function (response) {
     if (response && (response.ok || response.type === 'opaque')) {
       caches.open(CACHE_NAME).then(function (cache) { cache.put(request, response.clone()).catch(function () {}); });
     }
