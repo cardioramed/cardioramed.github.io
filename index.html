@@ -4339,7 +4339,7 @@ var imageQuestions = questions.filter(function (q) { return Boolean(q.medicalIma
 var textQuestions = questions.filter(function (q) { return !(q.medicalImage && q.medicalImage.url); });
 if (imageMode === 'with_images') questions = imageQuestions;
 else if (imageMode === 'text_only') questions = textQuestions;
-else {
+else if (imageMode === 'both') {
 var requiredImages = Math.ceil(count / 2);
 if (imageQuestions.length < requiredImages) throw new Error('Cardiora Bank image requirement not met: this pack has ' + imageQuestions.length + ' verified image questions, but ' + requiredImages + ' are required for a ' + count + '-question mixed block.');
 var requiredText = count - requiredImages;
