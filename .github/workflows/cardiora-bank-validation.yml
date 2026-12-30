@@ -34,6 +34,6 @@ jobs:
         with:
           node-version: 22
       - name: Validate page JavaScript syntax
-        run: node --check index.html
+        run: node -e "const fs=require('node:fs'); const s=fs.readFileSync('index.html','utf8'); const blocks=[...s.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m=>m[1]).filter(x=>x.trim()); for (const block of blocks) new Function(block);"
       - name: Validate Cardiora Bank packs and image licensing metadata
         run: node --test tests/question-bank-packs.test.js tests/user-supplied-question-bank.test.js tests/qbank-image-mode.test.js tests/qbank-offline-availability.test.js tests/qbank-setup-visibility.test.js tests/qbank-annotations.test.js tests/qbank-flags.test.js tests/qbank-history-rename.test.js
