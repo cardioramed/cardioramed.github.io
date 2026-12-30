@@ -448,42 +448,6 @@
       "https://medlineplus.gov/cholecystitis.html"
     ]
   },
-  "atlas_disease_gastroesophageal_reflux": {
-    "overview": "Gastroesophageal reflux disease (GERD) occurs when reflux of gastric contents causes troublesome symptoms or complications. Occasional reflux is common and does not by itself establish GERD.",
-    "relevantAnatomy": "The lower oesophageal sphincter, diaphragmatic crura, gastro-oesophageal junction and oesophageal clearance mechanisms help prevent reflux. Hiatal hernia can impair this barrier.",
-    "etiology": "Transient lower oesophageal sphincter relaxations and reduced barrier function are major mechanisms. Hiatal hernia and impaired oesophageal clearance may contribute.",
-    "riskFactors": "Obesity, pregnancy, hiatal hernia, smoking and certain medicines can increase reflux or symptoms. Dietary triggers vary between individuals.",
-    "pathophysiology": "Refluxate contacts the oesophageal mucosa, producing symptoms and sometimes inflammation. Chronic injury can lead to erosive oesophagitis, stricture or Barrett oesophagus.",
-    "clinical": "Heartburn and regurgitation are typical. Dysphagia, odynophagia, gastrointestinal bleeding, anaemia, persistent vomiting or unexplained weight loss are alarm features requiring evaluation.",
-    "diagnosis": "Typical symptoms may support a clinical diagnosis. Endoscopy is indicated for alarm features or selected persistent symptoms; ambulatory reflux monitoring can clarify uncertain cases.",
-    "investigations": "Upper endoscopy evaluates mucosal injury and complications. Ambulatory pH or impedance-pH monitoring assesses reflux when diagnosis is uncertain or before selected interventions.",
-    "management": "Weight reduction when appropriate, avoiding individual trigger factors, not lying down soon after meals and head-of-bed elevation for nocturnal symptoms may help.",
-    "treatment": "Acid suppression with proton-pump inhibitors is commonly used when indicated. Persistent symptoms require reassessment of adherence, timing and alternative diagnoses; selected patients may be considered for anti-reflux procedures.",
-    "complications": "Erosive oesophagitis, peptic stricture, Barrett oesophagus and, in a subset, oesophageal adenocarcinoma.",
-    "pearls": "Dysphagia, bleeding, anaemia and weight loss are alarm features. GERD symptoms do not always correlate with endoscopic severity.",
-    "references": [
-      "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults",
-      "https://medlineplus.gov/gerd.html"
-    ]
-  },
-  "atlas_disease_renal_stones": {
-    "overview": "Kidney stones are solid deposits formed from crystals in urine. Stones may remain in the kidney or migrate into the ureter, causing renal colic and sometimes urinary obstruction.",
-    "relevantAnatomy": "Urine drains from renal calyces into the renal pelvis and ureter. Obstruction along the ureter can cause upstream dilatation and pain.",
-    "etiology": "Stones form when urine becomes supersaturated with stone-forming substances. Calcium oxalate and calcium phosphate are common; uric acid, struvite and cystine stones have distinct mechanisms.",
-    "riskFactors": "Low fluid intake, prior stones, family history, high urinary calcium or oxalate, gout, recurrent urinary infection, malabsorption and selected metabolic disorders.",
-    "pathophysiology": "Crystal nucleation, growth and aggregation occur when urinary inhibitors are insufficient relative to stone-forming solutes. Ureteral obstruction raises pressure and triggers smooth-muscle spasm.",
-    "clinical": "Severe colicky flank pain radiating toward the groin, nausea, vomiting and haematuria are common. Fever or systemic illness with obstruction suggests infected obstruction and is an emergency.",
-    "diagnosis": "Non-contrast CT is highly accurate in many non-pregnant adults. Ultrasound is preferred in pregnancy and often used in children; urinalysis supports evaluation but a normal result does not exclude a stone.",
-    "investigations": "Urinalysis, urine culture when infection is suspected, renal function and imaging assess stone and obstruction. Recurrent or high-risk stone formers may need stone analysis and metabolic evaluation.",
-    "management": "Analgesia, hydration to maintain normal intake and assessment for infection or renal impairment are important. Do not force excessive fluids during acute obstruction.",
-    "treatment": "Many small uncomplicated stones pass spontaneously with observation and symptom control. Ureteroscopy, shock-wave lithotripsy or percutaneous nephrolithotomy are selected according to size, location and composition. Infected obstruction requires urgent drainage and antimicrobial treatment.",
-    "complications": "Hydronephrosis, infection, urosepsis, recurrent stones and renal impairment.",
-    "pearls": "Fever plus an obstructed urinary system is a urological emergency. Stone composition guides prevention; increased fluid intake is a key long-term preventive measure.",
-    "references": [
-      "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones",
-      "https://medlineplus.gov/kidneystones.html"
-    ]
-  },
   "atlas_disease_hepatitis_b": {
     "overview": "Hepatitis B is a viral infection of the liver caused by HBV. Infection may be acute or chronic; chronic infection can lead to cirrhosis and hepatocellular carcinoma.",
     "relevantAnatomy": "HBV infects hepatocytes. Liver inflammation and fibrosis can progressively alter hepatic architecture and portal circulation.",
@@ -608,6 +572,42 @@
     "references": [
       "https://www.cancer.gov/types/colorectal/patient/rectal-treatment-pdq",
       "https://medlineplus.gov/colorectalcancer.html"
+    ]
+  },
+  "atlas_disease_gerd": {
+    "overview": "Gastroesophageal reflux disease (GERD) occurs when reflux of gastric contents causes troublesome symptoms or complications. Occasional reflux is common and does not by itself establish GERD.",
+    "relevantAnatomy": "The lower oesophageal sphincter, diaphragmatic crura, gastro-oesophageal junction and oesophageal clearance mechanisms help prevent reflux. Hiatal hernia can impair this barrier.",
+    "etiology": "Transient lower oesophageal sphincter relaxations and reduced barrier function are major mechanisms. Hiatal hernia and impaired oesophageal clearance may contribute.",
+    "riskFactors": "Obesity, pregnancy, hiatal hernia, smoking and certain medicines can increase reflux or symptoms. Dietary triggers vary between individuals.",
+    "pathophysiology": "Refluxate contacts the oesophageal mucosa, producing symptoms and sometimes inflammation. Chronic injury can lead to erosive oesophagitis, stricture or Barrett oesophagus.",
+    "clinical": "Heartburn and regurgitation are typical. Dysphagia, odynophagia, gastrointestinal bleeding, anaemia, persistent vomiting or unexplained weight loss are alarm features requiring evaluation.",
+    "diagnosis": "Typical symptoms may support a clinical diagnosis. Endoscopy is indicated for alarm features or selected persistent symptoms; ambulatory reflux monitoring can clarify uncertain cases.",
+    "investigations": "Upper endoscopy evaluates mucosal injury and complications. Ambulatory pH or impedance-pH monitoring assesses reflux when diagnosis is uncertain or before selected interventions.",
+    "management": "Weight reduction when appropriate, avoiding individual trigger factors, not lying down soon after meals and head-of-bed elevation for nocturnal symptoms may help.",
+    "treatment": "Acid suppression with proton-pump inhibitors is commonly used when indicated. Persistent symptoms require reassessment of adherence, timing and alternative diagnoses; selected patients may be considered for anti-reflux procedures.",
+    "complications": "Erosive oesophagitis, peptic stricture, Barrett oesophagus and, in a subset, oesophageal adenocarcinoma.",
+    "pearls": "Dysphagia, bleeding, anaemia and weight loss are alarm features. GERD symptoms do not always correlate with endoscopic severity.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults",
+      "https://medlineplus.gov/gerd.html"
+    ]
+  },
+  "atlas_disease_kidney_stones": {
+    "overview": "Kidney stones are solid deposits formed from crystals in urine. Stones may remain in the kidney or migrate into the ureter, causing renal colic and sometimes urinary obstruction.",
+    "relevantAnatomy": "Urine drains from renal calyces into the renal pelvis and ureter. Obstruction along the ureter can cause upstream dilatation and pain.",
+    "etiology": "Stones form when urine becomes supersaturated with stone-forming substances. Calcium oxalate and calcium phosphate are common; uric acid, struvite and cystine stones have distinct mechanisms.",
+    "riskFactors": "Low fluid intake, prior stones, family history, high urinary calcium or oxalate, gout, recurrent urinary infection, malabsorption and selected metabolic disorders.",
+    "pathophysiology": "Crystal nucleation, growth and aggregation occur when urinary inhibitors are insufficient relative to stone-forming solutes. Ureteral obstruction raises pressure and triggers smooth-muscle spasm.",
+    "clinical": "Severe colicky flank pain radiating toward the groin, nausea, vomiting and haematuria are common. Fever or systemic illness with obstruction suggests infected obstruction and is an emergency.",
+    "diagnosis": "Non-contrast CT is highly accurate in many non-pregnant adults. Ultrasound is preferred in pregnancy and often used in children; urinalysis supports evaluation but a normal result does not exclude a stone.",
+    "investigations": "Urinalysis, urine culture when infection is suspected, renal function and imaging assess stone and obstruction. Recurrent or high-risk stone formers may need stone analysis and metabolic evaluation.",
+    "management": "Analgesia, hydration to maintain normal intake and assessment for infection or renal impairment are important. Do not force excessive fluids during acute obstruction.",
+    "treatment": "Many small uncomplicated stones pass spontaneously with observation and symptom control. Ureteroscopy, shock-wave lithotripsy or percutaneous nephrolithotomy are selected according to size, location and composition. Infected obstruction requires urgent drainage and antimicrobial treatment.",
+    "complications": "Hydronephrosis, infection, urosepsis, recurrent stones and renal impairment.",
+    "pearls": "Fever plus an obstructed urinary system is a urological emergency. Stone composition guides prevention; increased fluid intake is a key long-term preventive measure.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones",
+      "https://medlineplus.gov/kidneystones.html"
     ]
   }
 }
