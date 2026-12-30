@@ -37,3 +37,6 @@ For Cardiora Bank, the import pipeline accepts only CC0 1.0, public-domain/publi
 A separate expansion target has been established: **500 additional questions per exam style** (2,000 additional across College/MBBS, USMLE, PLAB and MRCP), on top of the existing packs. The target is not represented as completed. The image target for this additional batch is 350 per exam style (70%); only image questions with verified reusable source and license metadata count toward it. Difficulty tiers are Hard, Very Hard and Expert. Existing questions remain intact.
 
 First content batch added: 2 original advanced clinical reasoning questions per exam style (8 total), all currently text-based. Current additional-batch progress: 2/500 per exam style; 0/350 image questions per exam style. Drafts remain pending clinical review and must not be described as clinician-approved.
+
+
+Progress update: the first two advanced batches now add **4 questions per exam style (16 total)** toward the 500-per-style expansion target. These additions are text-based clinical reasoning drafts; the separate image target remains **0/350 per exam style** and is not being counted as complete. Clinical review remains pending.
