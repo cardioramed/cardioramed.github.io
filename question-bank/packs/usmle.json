@@ -10385,6 +10385,86 @@
         "creator": "Shazia Mirza and Sankalp Gokhale",
         "credit": "Shazia Mirza and Sankalp Gokhale; image source credited on Wikimedia Commons"
       }
+    },
+    {
+      "id": "cardiora-usmle-adv-0001",
+      "specialty": "Hematology",
+      "topic": "Microangiopathic hemolysis and thrombotic thrombocytopenic purpura",
+      "stem": "A 29-year-old woman presents with confusion, petechiae and abdominal discomfort. Hemoglobin is 8.1 g/dL, platelets 18,000/mm³, creatinine 1.4 mg/dL, and LDH is markedly elevated. Blood film shows schistocytes; PT, aPTT and fibrinogen are normal. ADAMTS13 activity is sent but will not return for 24 hours. What is the best immediate management?",
+      "options": [
+        [
+          "A",
+          "Begin urgent therapeutic plasma exchange and corticosteroids without waiting for ADAMTS13",
+          "The combination of thrombocytopenia and microangiopathic haemolytic anaemia with neurological symptoms and normal coagulation studies is highly concerning for TTP. Severe ADAMTS13 deficiency is confirmatory, but treatment must begin immediately because delay is dangerous."
+        ],
+        [
+          "B",
+          "Wait for ADAMTS13 activity before initiating treatment",
+          "Waiting for confirmation risks rapid progression; suspected TTP is a time-critical haematological emergency."
+        ],
+        [
+          "C",
+          "Give platelet transfusions prophylactically",
+          "Platelet transfusion is generally avoided in TTP unless there is life-threatening bleeding or an urgent invasive procedure because it may worsen microvascular thrombosis."
+        ],
+        [
+          "D",
+          "Treat as disseminated intravascular coagulation with cryoprecipitate",
+          "Normal coagulation tests and fibrinogen argue against DIC; the characteristic microangiopathic picture supports TTP."
+        ],
+        [
+          "E",
+          "Start heparin for presumed heparin-induced thrombocytopenia",
+          "There is no stated heparin exposure, and HIT does not explain the prominent microangiopathic haemolysis and schistocytes."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "TTP is a clinical emergency: MAHA plus thrombocytopenia should trigger urgent plasma exchange while ADAMTS13 testing is pending; do not wait for the classic pentad.",
+      "ref": "American Society of Hematology guidance on thrombotic thrombocytopenic purpura; ISTH guidelines for diagnosis of TTP.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-usmle-adv-0002",
+      "specialty": "Pharmacology",
+      "topic": "Drug-induced QT prolongation and torsades de pointes",
+      "stem": "A hospitalized patient receiving sotalol develops syncope. Telemetry shows polymorphic ventricular tachycardia with QRS complexes twisting around the baseline. QTc immediately before the event was 560 ms. Potassium is 3.0 mmol/L and magnesium is 1.3 mg/dL. Which intervention is the most appropriate immediate treatment?",
+      "options": [
+        [
+          "A",
+          "Give intravenous magnesium sulfate, correct potassium, and stop sotalol",
+          "This is torsades de pointes in the setting of acquired QT prolongation. IV magnesium is first-line even if serum magnesium were normal; correct hypokalaemia, remove the offending drug and address recurrent episodes urgently."
+        ],
+        [
+          "B",
+          "Give intravenous amiodarone to terminate the polymorphic rhythm",
+          "Amiodarone can further prolong repolarization and worsen torsades; it is not the preferred treatment for long-QT-associated polymorphic VT."
+        ],
+        [
+          "C",
+          "Give adenosine as a diagnostic trial",
+          "Adenosine is used for selected regular narrow-complex tachycardias and does not treat torsades de pointes."
+        ],
+        [
+          "D",
+          "Give intravenous calcium gluconate",
+          "There is no evidence of hyperkalaemia or hypocalcaemia; calcium does not correct the prolonged-QT mechanism."
+        ],
+        [
+          "E",
+          "Observe after stopping sotalol because the rhythm is self-terminating",
+          "Torsades can deteriorate into ventricular fibrillation. Immediate magnesium and electrolyte correction are required; unstable or pulseless patients need electrical therapy according to resuscitation protocols."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "For torsades associated with prolonged QT, give IV magnesium and correct potassium; avoid additional QT-prolonging antiarrhythmics such as amiodarone.",
+      "ref": "AHA/ACLS guidance on management of torsades de pointes and drug-induced QT prolongation.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
   "questionCount": 264
