@@ -3946,7 +3946,11 @@ var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
 var remaining = 350000;
 for (var i = history.length - 1; i >= 0; i--) {
 var entry = history[i];
-if (!entry || !Array.isArray(entry.questions)) continue;
+if (!entry) continue;
+if ((!Array.isArray(entry.questionIds) || !entry.questionIds.length) && Array.isArray(entry.questions)) {
+entry.questionIds = entry.questions.map(function (q) { return String(q && q.id || '').trim(); }).filter(Boolean);
+}
+if (!Array.isArray(entry.questions)) continue;
 var bytes = 0;
 try {
 var serialized = JSON.stringify({ questions: entry.questions, submitted: entry.submitted || {} });
@@ -4378,7 +4382,7 @@ var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
 history.forEach(function (block) {
 if (!block || String(block.bankMode || '').toLowerCase() !== 'cardiora bank') return;
 if (cardioraBankStyleKey(block.examStyle) !== style) return;
-var ids = Array.isArray(block.questionIds) ? block.questionIds : (Array.isArray(block.questions) ? block.questions.map(function (q) { return q && q.id; }) : []);
+var ids = Array.isArray(block.questionIds) && block.questionIds.length ? block.questionIds : (Array.isArray(block.questions) ? block.questions.map(function (q) { return q && q.id; }) : []);
 ids.forEach(function (id) { id = String(id || '').trim(); if (id) used.add(id); });
 });
 return Array.from(used);
