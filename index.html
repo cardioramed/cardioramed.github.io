@@ -4442,52 +4442,72 @@ var generationLimit = selectedImageMode === 'text_only' ? n : Math.min(40, Math.
 var prompt = 'Create exactly ' + generationLimit + ' ORIGINAL medical exam questions as coherent clinical cases. These must be newly written and must not reproduce, quote, or closely paraphrase any copyrighted or proprietary exam-bank question. Use the educational approach, not copied question text. Each case should connect relevant presentation, history, examination, investigation, diagnosis, and management; keep the case appropriate to the topic and question. ' + imageModeInstructions + ' Every one of the five options MUST have a substantive, case-specific explanation in why: for the correct choice explain why it is best using the decisive evidence; for every incorrect choice explain why it is wrong in this case and, where relevant, when it could be appropriate. Do not use generic filler explanations. Include a concise reasoning pearl. Give a suggested authoritative reference only if confident it exists; never invent a citation, guideline title, organization, year, DOI or URL; otherwise write "No specific reference confidently identified — verify with current authoritative guidance". Exam style: ' + examStyle + ' (' + (EXAM_STYLE_GUIDANCE[examStyle] || EXAM_STYLE_GUIDANCE['College/MBBS']) + '). Return JSON only, no markdown, with this shape: {"questions":[{"specialty":"...","topic":"...","stem":"...","imageBased":true,"imageQuery":"precise medical image search terms","options":[{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."},{"text":"...","why":"..."}],"correct":"A","pearl":"...","ref":"..."}]}. Difficulty: ' + diff + '. Specialty: ' + (specVal || 'All') + '. Student-selected high-yield topics: ' + (selectedTopics.concat(topicVal ? [topicVal] : []).join('; ') || 'mixed high-yield topics').replace(/\n/g, ' ') + (studentLearningContext() ? '. Learner context: ' + studentLearningContext() : '') + '. Keep content educational and aligned with established current guidance; do not infer patient care advice.';
 if (requestedTopics.length) prompt += ' MANDATORY TOPIC LOCK: Every question must be specifically about ' + requestedTopics.join('; ') + '. Do not substitute any unrelated specialty or subject. The topic label, clinical stem, and correct answer must all match the requested topic; explicitly include the requested topic name or its standard abbreviation in every clinical stem.';
 queryOnlineMedicalAI({ mode: 'qbank', questionCount: generationLimit, imageMode: selectedImageMode, prompt: prompt, message: prompt, lang: state.lang }).then(async function (reply) {
-state.qbankGenerating = false;
-var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
-if (specVal && specVal !== 'All') online = online.map(function (q) { q.specialty = specVal; return q; });
-var generationLimit = selectedImageMode === 'text_only' ? n : Math.min(40, Math.max(n * 3, n + 5));
-var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); }).slice(0, generationLimit);
-if (selectedImageMode === 'with_images') {
-var weakQuestions = relevant.filter(function (q) {
-return !q || !Array.isArray(q.options) || q.options.length !== 5 ||
-q.stem.length < 60 ||
-q.options.some(function (option) {
-return !option || option.why.length < 35 || /^Review the clinical vignette and compare this option/i.test(option.why);
-}) ||
-!q.pearl || q.pearl.length < 30 || /^Review the primary clinical mechanism/i.test(q.pearl);
-});
-if (weakQuestions.length) throw new Error('The AI returned incomplete or generic explanations. No weak image questions were loaded; please regenerate or choose a narrower topic.');
-}
-if (selectedImageMode !== 'text_only') {
-var requiredImageCount = selectedImageMode === 'with_images' ? n : Math.ceil(n / 2);
-if (relevant.length < n && selectedImageMode === 'text_only') throw new Error('The AI returned fewer topic-matched questions than requested. Please retry.');
-/* Search a larger topic-matched pool so image mode can select only cases with verified images. */
-relevant.forEach(function (q) {
-q.imageBased = selectedImageMode === 'with_images' || (q.imageBased !== false && q.image_based !== false);
-if (!String(q.imageQuery || q.image_query || '').trim()) q.imageQuery = [q.specialty, q.topic, String(q.stem || '').slice(0, 180)].filter(Boolean).join(' ');
-});
-relevant = await attachMedicalImages(relevant, selectedImageMode, requiredImageCount);
-relevant = selectQbankQuestionsForImageMode(relevant, selectedImageMode, n);
-if (selectedImageMode !== 'text_only' && !relevant.length) throw new Error('No questions with verified reusable medical images were found for these filters. Try another topic or choose Both/Without Images.');
-if (selectedImageMode === 'both' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(relevant.length / 2)) throw new Error('Not enough verified images were found to build a mixed question block. Try another topic or reduce the question count.');
-if (relevant.length > 0) {
-state.questions = balanceQbankAnswerPositions(relevant.slice(0, n)); state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
-saveCurrentBlockToHistory('In progress');
-startQbankTimer();
-if (!isPro()) { state.qDailyUsed += state.questions.length; persistGuestQuota(); }
-recordAiQuestionUsage(state.questions.length);
-syncQuotas(); scheduleCloudSync(); showToast(selectedImageMode === 'text_only' ? 'Online AI generated ' + state.questions.length + ' topic-matched questions' : 'Generated ' + state.questions.length + ' questions with verified, attributed images from Wikimedia Commons or NLM Open-i');
-} else { throw new Error(requestedTopics.length ? 'AI returned no questions matching "' + requestedTopics.join(', ') + '". No off-topic questions were loaded; please retry.' : 'AI returned 0 valid questions — please retry'); }
+  state.qbankGenerating = false;
+  var online = normalizeOnlineQuestions(parseOnlineJson(reply), diff);
+  if (specVal && specVal !== 'All') online = online.map(function (q) { q.specialty = specVal; return q; });
+  var relevant = online.filter(function (q) { return qbankQuestionMatchesTopics(q, requestedTopics); }).slice(0, generationLimit);
+
+  if (selectedImageMode === 'with_images') {
+    var weakQuestions = relevant.filter(function (q) {
+      return !q || !Array.isArray(q.options) || q.options.length !== 5 ||
+        q.stem.length < 60 ||
+        q.options.some(function (option) {
+          return !option || option.why.length < 35 || /^Review the clinical vignette and compare this option/i.test(option.why);
+        }) ||
+        !q.pearl || q.pearl.length < 30 || /^Review the primary clinical mechanism/i.test(q.pearl);
+    });
+    if (weakQuestions.length) throw new Error('The AI returned incomplete or generic explanations. No weak image questions were loaded; please regenerate or choose a narrower topic.');
+  }
+
+  if (selectedImageMode === 'text_only') {
+    if (relevant.length < n) throw new Error('The AI returned fewer topic-matched questions than requested. Please retry.');
+    relevant = relevant.slice(0, n);
+  } else {
+    var requiredImageCount = selectedImageMode === 'with_images' ? n : Math.ceil(n / 2);
+    relevant.forEach(function (q) {
+      q.imageBased = selectedImageMode === 'with_images' || (q.imageBased !== false && q.image_based !== false);
+      if (!String(q.imageQuery || q.image_query || '').trim()) {
+        q.imageQuery = [q.specialty, q.topic, String(q.stem || '').slice(0, 180)].filter(Boolean).join(' ');
+      }
+    });
+    relevant = await attachMedicalImages(relevant, selectedImageMode, requiredImageCount);
+    relevant = selectQbankQuestionsForImageMode(relevant, selectedImageMode, n);
+    if (!relevant.length) throw new Error('No questions with verified reusable medical images were found for these filters. Try another topic or choose Both/Without Images.');
+    if (selectedImageMode === 'both' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(relevant.length / 2)) {
+      throw new Error('Not enough verified images were found to build a mixed question block. Try another topic or reduce the question count.');
+    }
+  }
+
+  if (relevant.length > 0) {
+    state.questions = balanceQbankAnswerPositions(relevant.slice(0, n));
+    state.activeBlock.total = state.questions.length;
+    state.qIdx = 0;
+    state.pickedOpt = null;
+    state.submitted = {};
+    renderQuestion();
+    saveCurrentBlockToHistory('In progress');
+    startQbankTimer();
+    if (!isPro()) { state.qDailyUsed += state.questions.length; persistGuestQuota(); }
+    recordAiQuestionUsage(state.questions.length);
+    syncQuotas();
+    scheduleCloudSync();
+    showToast(selectedImageMode === 'text_only'
+      ? 'Online AI generated ' + state.questions.length + ' topic-matched questions'
+      : 'Generated ' + state.questions.length + ' questions with verified, attributed images from Wikimedia Commons or NLM Open-i');
+  } else {
+    throw new Error(requestedTopics.length
+      ? 'AI returned no questions matching "' + requestedTopics.join(', ') + '". No off-topic questions were loaded; please retry.'
+      : 'AI returned 0 valid questions — please retry');
+  }
 }).catch(function (err) {
-state.qbankGenerating = false;
-state.activeBlock = null;
-state.questions = [];
-renderQuestion(); showToast('Online generation failed: ' + ((err && err.message) || 'Please retry'));
-document.getElementById('qbStem').textContent = 'Online AI generation failed. Read the error message and try again.';
-scheduleCloudSync();
+  state.qbankGenerating = false;
+  state.activeBlock = null;
+  state.questions = [];
+  renderQuestion();
+  showToast('Online generation failed: ' + ((err && err.message) || 'Please retry'));
+  document.getElementById('qbStem').textContent = 'Online AI generation failed. Read the error message and try again.';
+  scheduleCloudSync();
 });
-scheduleCloudSync();
-}
 // PDF Engine Presets
 var PRESETS = {
 adhf: {
