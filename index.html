@@ -3651,6 +3651,15 @@ if (!value || !/^https:\/\//i.test(url)) return false;
 if (/\b(?:NC|ND)\b|non.?commercial|no.?derivatives|all rights reserved|copyright(?:ed)?\b/i.test(value)) return false;
 return /public domain|cc0|creative commons attribution|creative commons.*\bby\b|\bcc\s*by(?:-sa)?\b/i.test(value);
 }
+function hasCardioraBankImageLicense(license, licenseUrl) {
+var value = String(license || '').trim(), url = String(licenseUrl || '').trim().replace(/^http:\/\/(creativecommons\.org|creativecommons\.com)\//i, 'https://$1/');
+if (!value || !/^https:\/\//i.test(url)) return false;
+if (/\b(?:NC|ND)\b|non.?commercial|no.?derivatives|all rights reserved|copyright(?:ed)?\b/i.test(value)) return false;
+if (/^CC0(?:\s|$)/i.test(value) && /creativecommons\.org\/publicdomain\/zero\/1\.0\/?$/i.test(url)) return true;
+if (/^CC BY 4\.0$/i.test(value) && /creativecommons\.org\/licenses\/by\/4\.0\/?$/i.test(url)) return true;
+if (/^Public Domain(?: Mark)?$/i.test(value) && /creativecommons\.org\/publicdomain\/mark\//i.test(url)) return true;
+return false;
+}
 async function extractOpenILicenseFromDetail(detailUrl) {
 if (!/^https:\/\/openi\.nlm\.nih\.gov\//i.test(String(detailUrl || ''))) return null;
 try {
@@ -3885,7 +3894,7 @@ var imageUrl = rawImage ? String(rawImage.url || '').trim() : '';
 var imageSource = rawImage ? String(rawImage.source || '').trim() : '';
 var imageLicense = rawImage ? String(rawImage.license || '').trim() : '';
 var imageLicenseUrl = rawImage ? String(rawImage.licenseUrl || '').trim() : '';
-var medicalImage = rawImage && /^https:\/\//i.test(imageUrl) && /^https:\/\//i.test(imageSource) && /^https:\/\//i.test(imageLicenseUrl) && imageLicense && hasReusableMedicalImageLicense(imageLicense, imageLicenseUrl)
+var medicalImage = rawImage && /^https:\/\//i.test(imageUrl) && /^https:\/\//i.test(imageSource) && /^https:\/\//i.test(imageLicenseUrl) && imageLicense && hasCardioraBankImageLicense(imageLicense, imageLicenseUrl)
 ? { url: imageUrl, source: imageSource, sourceName: String(rawImage.sourceName || 'Medical image archive').trim(), title: String(rawImage.title || 'Medical image').trim(), license: imageLicense, licenseUrl: imageLicenseUrl, creator: String(rawImage.creator || '').trim(), credit: String(rawImage.credit || rawImage.creator || '').trim(), generated: false }
 : null;
 return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, imageQuery: String(q.imageQuery || q.image_query || '').trim(), medicalImage: medicalImage, imageBased: Boolean(medicalImage), reviewStatus: reviewStatus || 'AI-generated' };
