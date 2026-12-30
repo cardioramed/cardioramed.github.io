@@ -4470,6 +4470,7 @@ relevant = await attachMedicalImages(relevant, selectedImageMode, requiredImageC
 relevant = selectQbankQuestionsForImageMode(relevant, selectedImageMode, n);
 if (selectedImageMode !== 'text_only' && !relevant.length) throw new Error('No questions with verified reusable medical images were found for these filters. Try another topic or choose Both/Without Images.');
 if (selectedImageMode === 'both' && relevant.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(relevant.length / 2)) throw new Error('Not enough verified images were found to build a mixed question block. Try another topic or reduce the question count.');
+}
 if (relevant.length > 0) {
 state.questions = balanceQbankAnswerPositions(relevant.slice(0, n)); state.activeBlock.total = state.questions.length; state.qIdx = 0; state.pickedOpt = null; state.submitted = {}; renderQuestion();
 saveCurrentBlockToHistory('In progress');
