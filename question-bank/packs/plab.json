@@ -13620,6 +13620,86 @@
         "creator": "Mikael Häggström, M.D.",
         "credit": "Mikael Häggström, M.D. (CC0 1.0)"
       }
+    },
+    {
+      "id": "cardiora-plab-adv-0001",
+      "specialty": "Emergency Medicine",
+      "topic": "Hyperkalaemia with ECG changes",
+      "stem": "A 68-year-old man with chronic kidney disease presents with weakness. Potassium is 7.1 mmol/L. ECG shows broad QRS complexes and absent P waves. He is alert and has stable blood pressure. Which is the most appropriate immediate treatment?",
+      "options": [
+        [
+          "A",
+          "Give intravenous calcium gluconate immediately, then arrange potassium-shifting and potassium-removal treatment",
+          "The ECG demonstrates life-threatening cardiac toxicity from hyperkalaemia. IV calcium stabilises the myocardial membrane immediately but does not lower potassium, so insulin–glucose and definitive potassium removal must follow."
+        ],
+        [
+          "B",
+          "Give nebulised salbutamol alone and repeat the ECG in one hour",
+          "Salbutamol can shift potassium intracellularly but is not adequate as sole immediate therapy when significant ECG changes are present; membrane stabilisation with IV calcium is required."
+        ],
+        [
+          "C",
+          "Give sodium bicarbonate as the only treatment",
+          "Bicarbonate has a limited and context-dependent potassium-shifting effect and does not reliably protect the myocardium; it must not replace IV calcium in hyperkalaemia with ECG changes."
+        ],
+        [
+          "D",
+          "Give oral sodium zirconium cyclosilicate and discharge if symptoms improve",
+          "A potassium binder is not sufficiently rapid as sole emergency treatment for ECG toxicity, and discharge would be unsafe."
+        ],
+        [
+          "E",
+          "Wait for a repeat non-haemolysed sample before treating",
+          "A repeat sample may help exclude pseudohyperkalaemia when appropriate, but severe hyperkalaemia with characteristic ECG changes requires immediate treatment while confirmation is arranged."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "In hyperkalaemia with ECG changes, stabilise the myocardium with IV calcium first; then shift potassium intracellularly and remove potassium from the body.",
+      "ref": "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-plab-adv-0002",
+      "specialty": "Obstetrics",
+      "topic": "Postpartum haemorrhage and uterine atony",
+      "stem": "A woman develops heavy vaginal bleeding shortly after an uncomplicated vaginal birth. The placenta appears complete. The uterus is enlarged and boggy despite initial uterine massage. She is tachycardic but remains conscious. What is the most appropriate next step alongside calling for help and resuscitation?",
+      "options": [
+        [
+          "A",
+          "Administer uterotonic treatment, starting with oxytocin according to the postpartum haemorrhage protocol",
+          "A boggy enlarged uterus with early postpartum bleeding strongly indicates uterine atony. Immediate uterine massage, uterotonics, resuscitation and escalation are required; oxytocin is the usual first-line uterotonic unless contraindicated."
+        ],
+        [
+          "B",
+          "Perform manual removal of the placenta immediately",
+          "The placenta appears complete and there is no stated retained tissue; uterine atony is the more likely cause. Manual removal is considered when retained placenta is suspected."
+        ],
+        [
+          "C",
+          "Arrange pelvic ultrasound before giving medication",
+          "Imaging would delay treatment of a clinical emergency; initial management is immediate and protocol-driven."
+        ],
+        [
+          "D",
+          "Give tranexamic acid only and defer uterotonics",
+          "Early tranexamic acid is an important adjunct in postpartum haemorrhage, but it does not replace treatment of uterine atony with uterotonics and resuscitation."
+        ],
+        [
+          "E",
+          "Observe for 30 minutes because the placenta is complete",
+          "Ongoing heavy bleeding with a boggy uterus is an emergency and must not be observed without active treatment."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "Use the 4 Ts to structure postpartum haemorrhage assessment, but treat the likely cause immediately: a boggy uterus suggests tone failure (atony).",
+      "ref": "RCOG Green-top Guideline No. 52: Prevention and Management of Postpartum Haemorrhage; WHO recommendations for postpartum haemorrhage.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
   "questionCount": 347
