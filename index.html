@@ -2696,7 +2696,7 @@ var saved = JSON.parse(localStorage.getItem('cm_guest_learning_history') || '{}'
 state.qHistory = Array.isArray(saved.qHistory) ? saved.qHistory.slice(-200) : [];
 state.caseHistory = Array.isArray(saved.caseHistory) ? saved.caseHistory.slice(-100) : [];
 state.twinHistory = Array.isArray(saved.twinHistory) ? saved.twinHistory.slice(-100) : [];
-state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory.slice(-100) : [];
+state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory : [];
 } catch (error) {
 console.error('Guest learning history could not be loaded:', error);
 showToast(guestHistoryMessage(0));
@@ -2709,7 +2709,7 @@ localStorage.setItem('cm_guest_learning_history', JSON.stringify({
 qHistory: (state.qHistory || []).slice(-200),
 caseHistory: (state.caseHistory || []).slice(-100),
 twinHistory: (state.twinHistory || []).slice(-100),
-blockHistory: (state.blockHistory || []).slice(-100)
+blockHistory: (state.blockHistory || [])
 }));
 guestHistorySaveFailed = false;
 } catch (error) {
@@ -4128,27 +4128,43 @@ var score = state.questions.reduce(function (sum, question, index) { return sum 
 var now = new Date().toISOString();
 block.status = status;
 block.historySaved = true;
-var record = { id: block.id, name: block.name || '', specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', imageMode: block.imageMode || 'text_only', sessionMode: block.sessionMode || 'tutor', durationMinutes: block.durationMinutes || null, remainingSeconds: block.remainingSeconds == null ? null : block.remainingSeconds, timerEndsAt: block.timerEndsAt || null, total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), submitted: Object.assign({}, state.submitted || {}), flaggedQuestions: qbankFlaggedIndexes(block, state.questions.length), currentQuestionIndex: Number(state.qIdx) || 0 };
+var record = { id: block.id, name: block.name || '', specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', imageMode: block.imageMode || 'text_only', sessionMode: block.sessionMode || 'tutor', durationMinutes: block.durationMinutes || null, remainingSeconds: block.remainingSeconds == null ? null : block.remainingSeconds, timerEndsAt: block.timerEndsAt || null, total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), questionIds: (state.questions || []).map(function (q) { return String(q && q.id || '').trim(); }).filter(Boolean), submitted: Object.assign({}, state.submitted || {}), flaggedQuestions: qbankFlaggedIndexes(block, state.questions.length), currentQuestionIndex: Number(state.qIdx) || 0 };
 if (!Array.isArray(state.blockHistory)) state.blockHistory = [];
 var existing = state.blockHistory.findIndex(function (item) { return item.id === record.id; });
 if (existing >= 0) state.blockHistory[existing] = record;
 else state.blockHistory.push(record);
-if (state.blockHistory.length > 100) state.blockHistory = state.blockHistory.slice(-100);
 pruneBlockHistoryReviewData();
 renderBlockHistory();
 if (typeof window.saveQbankBlockToCloud === 'function') window.saveQbankBlockToCloud(record);
 scheduleCloudSync();
+refreshCardioraBankAvailabilityIfSelected();
 }
 function removeSavedBlock(blockId) {
 if (!blockId) return;
-if (!window.confirm('Remove this question block permanently from your history?')) return;
+var isActiveBlock = Boolean(state.activeBlock && state.activeBlock.id === blockId);
+var confirmMessage = isActiveBlock
+? 'Remove this block from history and abandon its active session? Its questions will become available again.'
+: 'Remove this question block permanently from your history? Its questions will become available again.';
+if (!window.confirm(confirmMessage)) return;
 var before = Array.isArray(state.blockHistory) ? state.blockHistory.length : 0;
 state.blockHistory = (state.blockHistory || []).filter(function (entry) { return entry && entry.id !== blockId; });
 if (state.blockHistory.length === before) return;
+if (isActiveBlock) {
+if (typeof stopQbankTimer === 'function') stopQbankTimer();
+state.activeBlock = null;
+state.questions = [];
+state.qIdx = 0;
+state.pickedOpt = null;
+state.submitted = {};
+state.score = 0;
+state.attempted = 0;
+if (typeof renderQuestion === 'function') renderQuestion();
+}
 renderBlockHistory();
 if (typeof window.deleteQbankBlockFromCloud === 'function') window.deleteQbankBlockFromCloud(blockId);
 scheduleCloudSync();
-showToast('Question block removed from history');
+refreshCardioraBankAvailabilityIfSelected();
+showToast('Question block removed — its questions are available again');
 }
 function finishCurrentBlockIfComplete() {
 var b = state.activeBlock;
@@ -4294,7 +4310,7 @@ if (!currentMode || currentMode.value !== 'cardiora' || document.getElementById(
 var key = cardioraBankStyleKey(style);
 var count = Number((manifest.availableByExamStyle || {})[key]) || 0;
 var imageCount = Number((manifest.imageAvailableByExamStyle || {})[key]) || 0;
-availability.textContent = count.toLocaleString() + ' questions • ' + imageCount.toLocaleString() + ' licensed images';
+var remaining = getCardioraBankRemainingCount(style, count);\navailability.textContent = remaining.toLocaleString() + ' remaining / ' + count.toLocaleString() + ' questions • ' + imageCount.toLocaleString() + ' licensed images';
 }).catch(function () {
 var currentMode = document.querySelector('input[name="qbBankMode"]:checked');
 if (currentMode && currentMode.value === 'cardiora' && document.getElementById('qbExamStyle').value === style) availability.textContent = 'Pack availability unavailable; connect once to check.';
@@ -4328,6 +4344,8 @@ var identityValid = raw.every(function (q) { var id = String(q.id || '').trim();
 if (!identityValid) throw new Error('The Cardiora Bank pack has missing or duplicate question IDs/stems and was rejected.');
 var questions = normalizeOnlineQuestions(raw, undefined, clinicianApproved ? 'Cardiora Bank • clinically reviewed' : 'Cardiora Bank • accuracy under review');
 if (questions.length !== raw.length) throw new Error('The Cardiora Bank pack failed question/explanation validation and was rejected.');
+var previouslyUsedIds = new Set(getCardioraBankUsedQuestionIds(style));
+questions = questions.filter(function (q) { return !previouslyUsedIds.has(String(q.id || '').trim()); });
 imageMode = ['text_only', 'with_images', 'both'].indexOf(imageMode) >= 0 ? imageMode : 'text_only';
 var terms = (selectedTopics || []).concat(topicQuery ? [topicQuery] : []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(Boolean);
 questions = questions.filter(function (q) {
@@ -4351,6 +4369,25 @@ for (var i = questions.length - 1; i > 0; i--) { var j = Math.floor(Math.random(
 if (!questions.length) throw new Error(imageMode === 'with_images' ? 'No Cardiora Bank questions with verified reusable images match these filters.' : 'No Cardiora Bank questions match those filters. Try another specialty, topic, or exam style.');
 return questions.slice(0, count);
 });
+}
+function getCardioraBankUsedQuestionIds(examStyle) {
+var style = cardioraBankStyleKey(examStyle);
+var used = new Set();
+var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
+history.forEach(function (block) {
+if (!block || String(block.bankMode || '').toLowerCase() !== 'cardiora bank') return;
+if (cardioraBankStyleKey(block.examStyle) !== style) return;
+var ids = Array.isArray(block.questionIds) ? block.questionIds : (Array.isArray(block.questions) ? block.questions.map(function (q) { return q && q.id; }) : []);
+ids.forEach(function (id) { id = String(id || '').trim(); if (id) used.add(id); });
+});
+return Array.from(used);
+}
+function getCardioraBankRemainingCount(examStyle, totalAvailable) {
+return Math.max(0, Number(totalAvailable || 0) - getCardioraBankUsedQuestionIds(examStyle).length);
+}
+function refreshCardioraBankAvailabilityIfSelected() {
+var modeEl = document.querySelector('input[name="qbBankMode"]:checked');
+if (modeEl && modeEl.value === 'cardiora' && typeof refreshQbankModeUI === 'function') refreshQbankModeUI();
 }
 function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode, exactTopic, requestedImageMode) {
 if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) { showToast('Resume or End & Save your current block before starting another.'); return; }
@@ -7223,7 +7260,7 @@ aiUsed: state.aiUsed || 0,
 qDailyUsed: state.qDailyUsed || 0,
 aiQuestionWindowCount: state.aiQuestionWindowCount || 0,
 aiQuestionWindowStartedAt: state.aiQuestionWindowStartedAt || null,
-blockHistory: Array.isArray(state.blockHistory) ? state.blockHistory.slice(-100) : [],
+blockHistory: Array.isArray(state.blockHistory) ? state.blockHistory : [],
 activeBlock: state.activeBlock || null,
 studentProfile: state.studentProfile || null,
 diff: state.diff || 'Medium',
@@ -7270,12 +7307,13 @@ state.quotaDate = todayKey;
 if (typeof saved.aiQuestionWindowCount === 'number') state.aiQuestionWindowCount = saved.aiQuestionWindowCount;
 if (typeof saved.aiQuestionWindowStartedAt === 'string') state.aiQuestionWindowStartedAt = saved.aiQuestionWindowStartedAt;
 refreshAiQuestionWindow();
-state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory.slice(-100) : [];
+state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory : [];
 window.__cardioraBlockHistory = state.blockHistory.slice();
 stopQbankTimer();
 state.activeBlock = saved.activeBlock && typeof saved.activeBlock === 'object' ? saved.activeBlock : null;
 if (saved.studentProfile && typeof saved.studentProfile === 'object') { state.studentProfile = Object.assign({}, state.studentProfile, saved.studentProfile); saveLocalStudyProfile(state.studentProfile); }
 renderBlockHistory();
+refreshCardioraBankAvailabilityIfSelected();
 if (state.studentProfile && state.studentProfile.targetExam && document.getElementById('qbExamStyle')) document.getElementById('qbExamStyle').value = state.studentProfile.targetExam;
 if (typeof saved.diff === 'string') state.diff = saved.diff;
 if (Array.isArray(saved.questions) && saved.questions.length > 0) {
@@ -7340,6 +7378,7 @@ if (!Array.isArray(blocks)) return;
 state.blockHistory = blocks;
 window.__cardioraBlockHistory = blocks;
 if (typeof renderBlockHistory === 'function') renderBlockHistory();
+if (typeof refreshCardioraBankAvailabilityIfSelected === 'function') refreshCardioraBankAvailabilityIfSelected();
 };
 window.__cardioraBlockHistory = Array.isArray(state.blockHistory) ? state.blockHistory : [];
 window.resetCardioraLocalUserState = function () {
@@ -7363,6 +7402,7 @@ state.activeBlock = null;
 state.studentProfile = { year: '', curriculum: '', targetExam: '', completed: false, dismissed: false };
 stats = {};
 renderBlockHistory();
+refreshCardioraBankAvailabilityIfSelected();
 state.submitted = {};
 state.pickedOpt = null;
 state.qIdx = 0;
