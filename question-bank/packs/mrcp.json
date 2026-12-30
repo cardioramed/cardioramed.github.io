@@ -279,7 +279,11 @@
       "ref": "European Society of Cardiology/European Association for Cardio-Thoracic Surgery Guidelines for Valvular Heart Disease",
       "difficulty": "Very Hard",
       "contentOrigin": "AI-authored draft; not intentionally copied or paraphrased; originality not independently verified",
-      "reviewStatus": "Cardiora Bank • accuracy under review"
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "imageBased": true,
+      "imageQuery": "severe aortic stenosis echocardiogram calcified aortic valve",
+      "imageModality": "echocardiography",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "4-0008",
@@ -396,7 +400,11 @@
       "ref": "UK Kidney Association Clinical Practice Guideline: Management of Hyperkalaemia in Adults",
       "difficulty": "Very Hard",
       "contentOrigin": "AI-authored draft; not intentionally copied or paraphrased; originality not independently verified",
-      "reviewStatus": "Cardiora Bank • accuracy under review"
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "imageBased": true,
+      "imageQuery": "hyperkalemia ECG peaked T waves widened QRS",
+      "imageModality": "ECG",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "4-0011",
@@ -1605,7 +1613,11 @@
       "ref": "Oxford Handbook of Neurology",
       "difficulty": "Very Hard",
       "contentOrigin": "AI-authored draft; not intentionally copied or paraphrased; originality not independently verified",
-      "reviewStatus": "Cardiora Bank • accuracy under review"
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "imageBased": true,
+      "imageQuery": "posterior reversible encephalopathy syndrome MRI posterior vasogenic edema",
+      "imageModality": "brain MRI",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "4-0042",
@@ -3048,7 +3060,11 @@
       "ref": "Oxford Handbook of Haematology",
       "difficulty": "Easy",
       "contentOrigin": "AI-authored draft; not intentionally copied or paraphrased; originality not independently verified",
-      "reviewStatus": "Cardiora Bank • accuracy under review"
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "imageBased": true,
+      "imageQuery": "chronic lymphocytic leukemia peripheral blood smear smudge cells",
+      "imageModality": "blood film microscopy",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "4-0079",
@@ -3321,7 +3337,11 @@
       "ref": "European Society of Cardiology Guidelines for the Management of Acute Coronary Syndromes",
       "difficulty": "Hard",
       "contentOrigin": "AI-authored draft; not intentionally copied or paraphrased; originality not independently verified",
-      "reviewStatus": "Cardiora Bank • accuracy under review"
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "imageBased": true,
+      "imageQuery": "posterior myocardial infarction ECG V1 V3 ST depression V7 V9 elevation",
+      "imageModality": "12 lead ECG posterior leads",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "4-0086",
