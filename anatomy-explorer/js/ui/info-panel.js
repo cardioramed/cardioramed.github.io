@@ -37,6 +37,7 @@ class InfoPanel {
             <p><strong>Reference anatomy:</strong> This 3D model shows selected normal anatomical structures. It does not depict an individual patient, diagnose disease, or show pathological changes unless explicitly stated. Coverage and anatomical variants are limited; use the cited references and current clinical guidance.</p>
           </section>
           ${this._buildLearningHub(structure)}
+          ${this._buildClinicalCases(structure)}
           <!-- Anatomical Information -->
           <section class="panel-section" id="humanx-anatomy">
             <h3 class="section-title">Anatomical Information</h3>
@@ -150,16 +151,28 @@ class InfoPanel {
       ['humanx-physiology', 'Physiology', !!structure.functions],
       ['humanx-clinical-anatomy', 'Clinical anatomy', !!structure.clinicalAnatomy],
       ['humanx-imaging', 'Imaging', !!structure.radiology],
-      ['humanx-cases', 'Clinical cases', !!structure.clinicalCase],
+      ['humanx-case-library', 'Clinical cases', !!((window.HumanXClinicalCases || []).some(item => item.structures.includes(structure.id))) || !!structure.clinicalCase],
       ['humanx-clinical', 'Clinical relevance', !!structure.clinical]
     ].filter(item => item[2]);
     const count = (structure.linkedDiseases || []).filter(id => window.anatomyData.getDisease(id)).length;
+    const caseCount = (window.HumanXClinicalCases || []).filter(item => item.structures.includes(structure.id)).length;
     if (!topics.length && !count) return '';
     const buttons = topics.map(item => '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'' + item[0] + '\')">' + this._escape(item[1]) + ' <span aria-hidden="true">↘</span></button>').join('');
     const diseaseButton = count ? '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'humanx-diseases\')">Related diseases (' + count + ') ↘</button>' : '';
-    return '<section class="panel-section humanx-learning-hub"><h3 class="section-title">Explore this structure</h3><p class="humanx-hub-intro">Move from normal anatomy to function, clinical application, imaging and related conditions.</p><div class="humanx-learning-links">' + buttons + diseaseButton + '</div><p class="humanx-hub-footnote">Content availability varies by structure; unavailable topics are not presented as established facts.</p></section>';
+    const caseButton = caseCount ? '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'humanx-case-library\')">Clinical cases (' + caseCount + ') ↘</button>' : '';
+    return '<section class="panel-section humanx-learning-hub"><h3 class="section-title">Explore this structure</h3><p class="humanx-hub-intro">Move from normal anatomy to function, clinical application, imaging and related conditions.</p><div class="humanx-learning-links">' + buttons + diseaseButton + caseButton + '</div><p class="humanx-hub-footnote">Content availability varies by structure; unavailable topics are not presented as established facts.</p></section>';
   }
 
+  _buildClinicalCases(structure) {
+    const cases = (window.HumanXClinicalCases || []).filter(item => item.structures.includes(structure.id));
+    if (!cases.length) return "";
+    return `<section class="panel-section humanx-case-library" id="humanx-case-library">
+      <h3 class="section-title">Clinical case library</h3>
+      <p class="humanx-hub-intro">${cases.length} curated teaching case(s) linked to this structure. Vignettes are fictional and educational, not patient records or clinical decision support.</p>
+      ${cases.map(item => `<article class="humanx-case-card"><div class="humanx-case-meta"><span>${this._escape(item.level)}</span><span>${this._escape(item.focus)}</span></div><h4>${this._escape(item.title)}</h4><p class="humanx-case-vignette">${this._escape(item.vignette)}</p><p class="humanx-case-question"><strong>Think it through:</strong> ${this._escape(item.question)}</p><details class="humanx-case-answer"><summary>Reveal answer & clinical reasoning</summary><div class="humanx-case-answer-body"><p><strong>Answer</strong> ${this._escape(item.answer)}</p><p><strong>Why</strong> ${this._escape(item.reasoning)}</p><p class="humanx-case-pearl"><strong>Clinical pearl</strong> ${this._escape(item.pearl)}</p><p><strong>References</strong></p><ul class="reference-list">${item.references.map(ref => `<li>${this._formatReference(ref)}</li>`).join("")}</ul></div></details></article>`).join("")}
+      <p class="humanx-hub-footnote">Use current local protocols and qualified clinical supervision for real patients. These cases are for learning only.</p>
+    </section>`;
+  }
   jumpToSection(id) {
     const target = this.panel.querySelector('#' + id);
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
