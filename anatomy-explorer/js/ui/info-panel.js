@@ -156,7 +156,7 @@ class InfoPanel {
       this.panel.style.display = 'block';
       this.panel.classList.add('active');
       try {
-        const response = await fetch('./data/atlas-disease-profiles.json?v=4');
+        const response = await fetch('./data/atlas-disease-profiles.json?v=5');
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const profiles = await response.json();
         if (!profiles[diseaseId]) throw new Error('Profile not found');
