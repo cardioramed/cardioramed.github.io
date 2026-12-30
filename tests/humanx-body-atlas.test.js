@@ -272,9 +272,9 @@ test('per-structure visibility isolates or hides triangles inside a shared batch
   atlas.applyVisibility();
   assert.deepEqual(Array.from(mesh.geometry.index.array), [3, 4, 5]);
   assert.equal(mesh.visible, true);
-  assert.deepEqual(mesh.userData.pickRanges.map(range => ({
+  assert.equal(JSON.stringify(mesh.userData.pickRanges.map(range => ({
     start: range.start, end: range.end, id: range.part.id
-  })), [{ start: 0, end: 3, id: 'min' }]);
+  }))), JSON.stringify([{ start: 0, end: 3, id: 'min' }]));
 
   atlas.hiddenPartIds.clear();
   atlas.selected = min;
