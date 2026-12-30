@@ -36,8 +36,9 @@ class InfoPanel {
           <section class="panel-section clinical-reference-note" role="note">
             <p><strong>Reference anatomy:</strong> This 3D model shows selected normal anatomical structures. It does not depict an individual patient, diagnose disease, or show pathological changes unless explicitly stated. Coverage and anatomical variants are limited; use the cited references and current clinical guidance.</p>
           </section>
+          ${this._buildLearningHub(structure)}
           <!-- Anatomical Information -->
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-anatomy">
             <h3 class="section-title">Anatomical Information</h3>
             ${structure.provenance ? `<p>${this._escape(structure.provenance)}</p>` : ''}
             ${structure.definition ? `<div class="info-item"><strong>Definition:</strong> <p>${this._escape(structure.definition)}</p></div>` : ''}
@@ -47,29 +48,29 @@ class InfoPanel {
 
           <!-- Structure & Histology -->
           ${structure.histology ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-histology">
             <h3 class="section-title">Structure & Histology</h3>
             <p>${this._escape(structure.histology)}</p>
           </section>
           ` : ''}
-          ${structure.embryology ? `<section class="panel-section"><h3 class="section-title">Embryology</h3><p>${this._escape(structure.embryology)}</p></section>` : ''}
+          ${structure.embryology ? `<section class="panel-section" id="humanx-embryology"><h3 class="section-title">Embryology</h3><p>${this._escape(structure.embryology)}</p></section>` : ''}
 
           ${structure.clinicalAnatomy ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-clinical-anatomy">
             <h3 class="section-title">Clinical Anatomy</h3>
             <p>${this._escape(structure.clinicalAnatomy)}</p>
           </section>
           ` : ''}
 
           ${structure.radiology ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-imaging">
             <h3 class="section-title">Radiology & Imaging</h3>
             <p>${this._escape(structure.radiology)}</p>
           </section>
           ` : ''}
 
           ${structure.clinicalCase ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-cases">
             <h3 class="section-title">Clinical Case & Application</h3>
             <p>${this._escape(structure.clinicalCase)}</p>
           </section>
@@ -77,7 +78,7 @@ class InfoPanel {
 
           <!-- Vascular Supply -->
           ${structure.bloodSupply || structure.venousDrainage ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-vascular">
             <h3 class="section-title">Vascular Supply</h3>
             ${structure.bloodSupply ? `<div class="info-item"><strong>Arterial Supply:</strong> <p>${this._escape(structure.bloodSupply)}</p></div>` : ''}
             ${structure.venousDrainage ? `<div class="info-item"><strong>Venous Drainage:</strong> <p>${this._escape(structure.venousDrainage)}</p></div>` : ''}
@@ -86,7 +87,7 @@ class InfoPanel {
 
           <!-- Innervation & Lymphatics -->
           ${structure.nerveSup || structure.lymphatic ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-innervation">
             <h3 class="section-title">Innervation & Lymphatics</h3>
             ${structure.nerveSup ? `<div class="info-item"><strong>Nerve Supply:</strong> <p>${this._escape(structure.nerveSup)}</p></div>` : ''}
             ${structure.lymphatic ? `<div class="info-item"><strong>Lymphatic Drainage:</strong> <p>${this._escape(structure.lymphatic)}</p></div>` : ''}
@@ -95,7 +96,7 @@ class InfoPanel {
 
           <!-- Functions -->
           ${structure.functions ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-physiology">
             <h3 class="section-title">Physiological Functions</h3>
             <p>${this._escape(structure.functions)}</p>
           </section>
@@ -103,7 +104,7 @@ class InfoPanel {
 
           <!-- Variations -->
           ${structure.variations ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-variations">
             <h3 class="section-title">Anatomical Variations</h3>
             <p>${this._escape(structure.variations)}</p>
           </section>
@@ -111,7 +112,7 @@ class InfoPanel {
 
           <!-- Clinical Significance -->
           ${structure.clinical ? `
-          <section class="panel-section">
+          <section class="panel-section" id="humanx-clinical">
             <h3 class="section-title">Clinical Significance</h3>
             <p>${this._escape(structure.clinical)}</p>
           </section>
@@ -139,6 +140,30 @@ class InfoPanel {
     this.panel.classList.add('active');
   }
 
+  _buildLearningHub(structure) {
+    const topics = [
+      ['humanx-anatomy', 'Anatomy', !!(structure.definition || structure.location || structure.relations)],
+      ['humanx-histology', 'Histology', !!structure.histology],
+      ['humanx-embryology', 'Embryology', !!structure.embryology],
+      ['humanx-vascular', 'Blood supply', !!(structure.bloodSupply || structure.venousDrainage)],
+      ['humanx-innervation', 'Nerves & lymph', !!(structure.nerveSup || structure.lymphatic)],
+      ['humanx-physiology', 'Physiology', !!structure.functions],
+      ['humanx-clinical-anatomy', 'Clinical anatomy', !!structure.clinicalAnatomy],
+      ['humanx-imaging', 'Imaging', !!structure.radiology],
+      ['humanx-cases', 'Clinical cases', !!structure.clinicalCase],
+      ['humanx-clinical', 'Clinical relevance', !!structure.clinical]
+    ].filter(item => item[2]);
+    const count = (structure.linkedDiseases || []).filter(id => window.anatomyData.getDisease(id)).length;
+    if (!topics.length && !count) return '';
+    const buttons = topics.map(item => '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'' + item[0] + '\')">' + this._escape(item[1]) + ' <span aria-hidden="true">↘</span></button>').join('');
+    const diseaseButton = count ? '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'humanx-diseases\')">Related diseases (' + count + ') ↘</button>' : '';
+    return '<section class="panel-section humanx-learning-hub"><h3 class="section-title">Explore this structure</h3><p class="humanx-hub-intro">Move from normal anatomy to function, clinical application, imaging and related conditions.</p><div class="humanx-learning-links">' + buttons + diseaseButton + '</div><p class="humanx-hub-footnote">Content availability varies by structure; unavailable topics are not presented as established facts.</p></section>';
+  }
+
+  jumpToSection(id) {
+    const target = this.panel.querySelector('#' + id);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   /**
    * Display disease information
    */
@@ -320,7 +345,7 @@ class InfoPanel {
     if (diseases.length === 0) return '';
 
     return `
-      <section class="panel-section">
+      <section class="panel-section" id="humanx-diseases">
         <h3 class="section-title">Associated Diseases & Conditions</h3>
         <div class="disease-list">
           ${diseases.map(disease => `
