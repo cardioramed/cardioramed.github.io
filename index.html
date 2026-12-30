@@ -3744,8 +3744,58 @@ probe.src = url;
 if (probe.complete && probe.naturalWidth > 0) finish(true);
 });
 }
+function qbankImageLibraryKey(question) {
+var q = question || {};
+var stableId = String(q.id || q.questionId || '').trim();
+var stem = String(q.stem || q.question || '').toLowerCase().replace(/\\s+/g, ' ').trim();
+var source = stableId ? 'id:' + stableId : 'stem:' + stem;
+var hash = 2166136261;
+for (var i = 0; i < source.length; i++) { hash ^= source.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+return 'qbi-' + (hash >>> 0).toString(16);
+}
+function readQbankImageLibrary() {
+try {
+var raw = localStorage.getItem('cm_qbank_image_library_v1');
+var parsed = raw ? JSON.parse(raw) : {};
+return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+} catch (error) { return {}; }
+}
+function saveQbankImageLibraryEntry(question, image) {
+if (!question || !image || !image.url || !image.source || !image.license || !image.licenseUrl ||
+image.generated === true || !hasReusableMedicalImageLicense(image.license, image.licenseUrl)) return;
+try {
+var library = readQbankImageLibrary();
+var key = qbankImageLibraryKey(question);
+library[key] = {
+questionId: String(question.id || question.questionId || ''),
+topic: String(question.topic || ''),
+specialty: String(question.specialty || ''),
+stemFingerprint: key,
+image: image,
+savedAt: new Date().toISOString()
+};
+var keys = Object.keys(library);
+if (keys.length > 300) {
+keys.sort(function (a, b) { return String(library[a].savedAt || '').localeCompare(String(library[b].savedAt || '')); });
+keys.slice(0, keys.length - 300).forEach(function (oldKey) { delete library[oldKey]; });
+}
+localStorage.setItem('cm_qbank_image_library_v1', JSON.stringify(library));
+} catch (error) { console.warn('CardioraMed image library could not be saved:', error && error.message ? error.message : error); }
+}
+async function getQbankImageLibraryEntry(question) {
+var library = readQbankImageLibrary();
+var entry = library[qbankImageLibraryKey(question)];
+var image = entry && entry.image;
+if (!image || !image.url || !image.source || !image.license || !image.licenseUrl ||
+image.generated === true || !hasReusableMedicalImageLicense(image.license, image.licenseUrl)) return null;
+if (await verifyMedicalImageLoads(image.url)) return image;
+try { delete library[qbankImageLibraryKey(question)]; localStorage.setItem('cm_qbank_image_library_v1', JSON.stringify(library)); } catch (error) {}
+return null;
+}
 async function findVerifiedMedicalImage(question) {
 var q = question || {};
+var savedImage = await getQbankImageLibraryEntry(q);
+if (savedImage) return savedImage;
 var explicitQuery = String(q.imageQuery || q.image_query || '').trim();
 var topic = String(q.topic || '').trim();
 var specialty = String(q.specialty || '').trim();
@@ -3842,7 +3892,7 @@ var index = selected[position], item = list[index];
 try {
 var image = await findVerifiedMedicalImage(item);
 if (image && image.url && image.source && image.license && image.licenseUrl && image.generated !== true && hasReusableMedicalImageLicense(image.license, image.licenseUrl)) {
-item.medicalImage = image; item.imageBased = true; successful++;
+item.medicalImage = image; item.imageBased = true; saveQbankImageLibraryEntry(item, image); successful++;
 } else if (item) { item.medicalImage = null; item.imageBased = false; }
 } catch (error) {
 console.warn('CardioraMed image lookup failed for question ' + (index + 1), error);
@@ -3891,7 +3941,7 @@ var pearl = String(q.pearl || q.explanation || q.takeaway || 'Review the primary
 var ref = String(q.ref || q.reference || 'Verify with current authoritative medical guidelines.').trim();
 var completeOptions = options.every(function (o) { return o.text.length >= 1; });
 if (!stem || stem.length < 15 || !/^[A-E]$/.test(correct) || !completeOptions) return null;
-return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, imageQuery: String(q.imageQuery || q.image_query || '').trim(), imageBased: q.imageBased === true || q.image_based === true, reviewStatus: reviewStatus || 'AI-generated' };
+return { id: String(q.id || q.questionId || q.question_id || ''), specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, imageQuery: String(q.imageQuery || q.image_query || '').trim(), imageBased: q.imageBased === true || q.image_based === true, reviewStatus: reviewStatus || 'AI-generated' };
 }).filter(Boolean);
 }
 function balanceQbankAnswerPositions(questions) {
