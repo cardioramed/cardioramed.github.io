@@ -790,3 +790,18 @@ button, input {
   .humanx-case-card { padding: .65rem; }
   .humanx-case-meta { flex-direction: column; gap: .15rem; }
 }
+
+
+/* HumanX deep clinical integration */
+.humanx-deep-dive { scroll-margin-top: 1rem; }
+.humanx-deep-card {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color, rgba(128,128,128,.24));
+  border-radius: 12px;
+  background: var(--card-bg, rgba(128,128,128,.045));
+}
+.humanx-deep-card h4 { margin: 0 0 8px; font-size: 1rem; font-weight: 700; }
+.humanx-deep-card p { margin: 0; line-height: 1.65; }
+.humanx-deep-card ul { margin: 0; padding-left: 1.25rem; }
+.humanx-deep-card li { margin: 7px 0; line-height: 1.55; }
