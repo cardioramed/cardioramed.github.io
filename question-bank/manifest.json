@@ -32,7 +32,8 @@
     "neverLabelDraftAsClinicianApproved": true,
     "imageQuestionsRequireVerifiedSource": true,
     "imageQuestionsRequireReusableLicense": true,
-    "imageQuestionsRequireHttpsImageAndSourceUrls": true
+    "imageQuestionsRequireHttpsImageAndSourceUrls": true,
+    "excludesNonCommercialNoDerivativesAndShareAlikeImages": true
   },
   "imageTargetByExamStyle": {
     "College/MBBS": 350,
@@ -46,5 +47,11 @@
     "PLAB": 1,
     "MRCP": 1
   },
-  "imageDelivery": "Licensed medical images are currently referenced from Wikimedia Commons; question packs are stored locally, but image display requires an internet connection unless the browser has cached the image."
+  "imageDelivery": "Licensed medical images are currently referenced from Wikimedia Commons; question packs are stored locally, but image display requires an internet connection unless the browser has cached the image.",
+  "allowedImageLicenses": [
+    "CC0 1.0",
+    "CC BY 4.0",
+    "Public Domain",
+    "Public Domain Mark"
+  ]
 }
