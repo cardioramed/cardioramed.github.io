@@ -7,6 +7,12 @@ const manifest = require(path.join(root, 'question-bank/manifest.json'));
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const specialties = new Set([...html.matchAll(/<option value="([^"]+)">[^<]*<\/option>/g)].map((match) => match[1]));
 const difficulties = new Set(['Easy', 'Medium', 'Hard', 'Very Hard']);
+assert.equal(manifest.targetTotal, 2000, 'Cardiora Bank target remains 2,000 questions');
+for (const style of Object.keys(manifest.packFiles)) {
+  assert.equal(manifest.targetByExamStyle[style], 500, style + ': target is 500 questions');
+  assert.equal(manifest.imageTargetByExamStyle[style], 350, style + ': image target is 70 percent');
+  assert.ok(Number.isInteger(manifest.imageAvailableByExamStyle[style]), style + ': actual image availability is tracked');
+}
 const stems = new Set();
 const normalize = (value) => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
 
