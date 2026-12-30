@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "libraryName": "CardioraMed Question-Based Image Curation",
+  "status": "curated-search-targets-awaiting-verified-assets",
+  "totalTargets": 20,
+  "policy": {
+    "onlyShowWithImagesWhenVerified": true,
+    "requiresWorkingImageUrl": true,
+    "requiresSourcePage": true,
+    "requiresCommerciallyReusableLicense": true,
+    "requiresCreatorAttributionWhenRequired": true,
+    "requiresClinicalRelevanceReview": true,
+    "neverTreatSearchQueryAsAnImage": true
+  },
+  "targets": [
+    {
+      "questionId": "1-0001",
+      "examStyle": "College/MBBS",
+      "topic": "Acute coronary syndromes (STEMI/NSTEMI)",
+      "modality": "ECG",
+      "imageQuery": "inferior STEMI 12 lead ECG ST elevation II III aVF",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "1-0009",
+      "examStyle": "College/MBBS",
+      "topic": "Infective endocarditis",
+      "modality": "echocardiography",
+      "imageQuery": "infective endocarditis echocardiography vegetation mitral valve",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "1-0045",
+      "examStyle": "College/MBBS",
+      "topic": "Acute cholangitis",
+      "modality": "ultrasound",
+      "imageQuery": "acute cholangitis common bile duct stone ultrasound image",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "1-0052",
+      "examStyle": "College/MBBS",
+      "topic": "Malaria and fever after travel",
+      "modality": "blood film microscopy",
+      "imageQuery": "Plasmodium malaria peripheral blood smear thick thin film",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "1-0134",
+      "examStyle": "College/MBBS",
+      "topic": "Tuberculosis infection control",
+      "modality": "chest radiograph",
+      "imageQuery": "pulmonary tuberculosis chest x ray upper lobe cavitation",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "2-0006",
+      "examStyle": "USMLE",
+      "topic": "Hypertrophic cardiomyopathy and dynamic outflow obstruction",
+      "modality": "echocardiography",
+      "imageQuery": "hypertrophic cardiomyopathy echocardiogram asymmetric septal hypertrophy systolic anterior motion",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "2-0007",
+      "examStyle": "USMLE",
+      "topic": "AV nodal reentrant tachycardia",
+      "modality": "ECG",
+      "imageQuery": "AV nodal reentrant tachycardia ECG narrow complex regular tachycardia",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "2-0011",
+      "examStyle": "USMLE",
+      "topic": "Anti-glomerular basement membrane disease",
+      "modality": "renal histopathology immunofluorescence",
+      "imageQuery": "anti GBM disease kidney biopsy linear IgG immunofluorescence",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "2-0043",
+      "examStyle": "USMLE",
+      "topic": "Idiopathic pulmonary fibrosis and usual interstitial pneumonia",
+      "modality": "HRCT chest",
+      "imageQuery": "idiopathic pulmonary fibrosis high resolution CT UIP honeycombing",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "2-0054",
+      "examStyle": "USMLE",
+      "topic": "Intussusception",
+      "modality": "ultrasound",
+      "imageQuery": "intussusception ultrasound target sign transverse image",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "3-0070",
+      "examStyle": "PLAB",
+      "topic": "Acute promyelocytic leukaemia",
+      "modality": "blood film microscopy",
+      "imageQuery": "acute promyelocytic leukaemia peripheral blood film Auer rods",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "3-0067",
+      "examStyle": "PLAB",
+      "topic": "Complete heart block",
+      "modality": "ECG",
+      "imageQuery": "complete heart block ECG atrioventricular dissociation",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "3-0102",
+      "examStyle": "PLAB",
+      "topic": "Pleural infection and empyema",
+      "modality": "thoracic ultrasound",
+      "imageQuery": "pleural empyema ultrasound loculated pleural effusion",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "3-0141",
+      "examStyle": "PLAB",
+      "topic": "Pulmonary sarcoidosis",
+      "modality": "chest radiograph",
+      "imageQuery": "pulmonary sarcoidosis chest radiograph bilateral hilar lymphadenopathy",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "3-0099",
+      "examStyle": "PLAB",
+      "topic": "Ovarian torsion",
+      "modality": "pelvic ultrasound",
+      "imageQuery": "ovarian torsion ultrasound enlarged ovary peripheral follicles",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "4-0007",
+      "examStyle": "MRCP",
+      "topic": "Severe aortic stenosis and exertional syncope",
+      "modality": "echocardiography",
+      "imageQuery": "severe aortic stenosis echocardiogram calcified aortic valve",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "4-0010",
+      "examStyle": "MRCP",
+      "topic": "Acute hyperkalaemia with ECG changes",
+      "modality": "ECG",
+      "imageQuery": "hyperkalemia ECG peaked T waves widened QRS",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "4-0041",
+      "examStyle": "MRCP",
+      "topic": "Posterior reversible encephalopathy syndrome",
+      "modality": "brain MRI",
+      "imageQuery": "posterior reversible encephalopathy syndrome MRI posterior vasogenic edema",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "4-0078",
+      "examStyle": "MRCP",
+      "topic": "Chronic lymphocytic leukaemia",
+      "modality": "blood film microscopy",
+      "imageQuery": "chronic lymphocytic leukemia peripheral blood smear smudge cells",
+      "status": "query-curated-image-not-yet-verified"
+    },
+    {
+      "questionId": "4-0085",
+      "examStyle": "MRCP",
+      "topic": "Posterior myocardial infarction",
+      "modality": "12 lead ECG posterior leads",
+      "imageQuery": "posterior myocardial infarction ECG V1 V3 ST depression V7 V9 elevation",
+      "status": "query-curated-image-not-yet-verified"
+    }
+  ]
+}
