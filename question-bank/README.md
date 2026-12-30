@@ -30,3 +30,10 @@ Question JSON is stored in the Cardiora Bank packs. The current pilot images are
 ## Image licence allowlist
 
 For Cardiora Bank, the import pipeline accepts only CC0 1.0, public-domain/public-domain-mark, or CC BY 4.0 image licences. It rejects NonCommercial, NoDerivatives, and ShareAlike-only licences to keep reuse conditions simpler for a commercial educational product. Every image record must include an HTTPS image URL, source page, exact licence name, and HTTPS licence URL; creator credit is included where available. CC BY 4.0 still requires attribution and a link to the licence. These licences permit reuse under their terms; they are not a guarantee that every third-party rights issue is impossible.
+
+
+## Additional advanced expansion (started 2026-12-30)
+
+A separate expansion target has been established: **500 additional questions per exam style** (2,000 additional across College/MBBS, USMLE, PLAB and MRCP), on top of the existing packs. The target is not represented as completed. The image target for this additional batch is 350 per exam style (70%); only image questions with verified reusable source and license metadata count toward it. Difficulty tiers are Hard, Very Hard and Expert. Existing questions remain intact.
+
+First content batch added: 2 original advanced clinical reasoning questions per exam style (8 total), all currently text-based. Current additional-batch progress: 2/500 per exam style; 0/350 image questions per exam style. Drafts remain pending clinical review and must not be described as clinician-approved.
