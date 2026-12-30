@@ -151,12 +151,12 @@ class InfoPanel {
       ['humanx-physiology', 'Physiology', !!structure.functions],
       ['humanx-clinical-anatomy', 'Clinical anatomy', !!structure.clinicalAnatomy],
       ['humanx-imaging', 'Imaging', !!structure.radiology],
-      ['humanx-case-library', 'Clinical cases', !!((window.HumanXClinicalCases || []).some(item => item.structures.includes(structure.id))) || !!structure.clinicalCase],
+      ['humanx-cases', 'Clinical case', !!structure.clinicalCase],
       ['humanx-clinical', 'Clinical relevance', !!structure.clinical]
     ].filter(item => item[2]);
     const count = (structure.linkedDiseases || []).filter(id => window.anatomyData.getDisease(id)).length;
     const caseCount = (window.HumanXClinicalCases || []).filter(item => item.structures.includes(structure.id)).length;
-    if (!topics.length && !count) return '';
+    if (!topics.length && !count && !caseCount) return '';
     const buttons = topics.map(item => '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'' + item[0] + '\')">' + this._escape(item[1]) + ' <span aria-hidden="true">↘</span></button>').join('');
     const diseaseButton = count ? '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'humanx-diseases\')">Related diseases (' + count + ') ↘</button>' : '';
     const caseButton = caseCount ? '<button type="button" class="humanx-learning-link" onclick="infoPanel.jumpToSection(\'humanx-case-library\')">Clinical cases (' + caseCount + ') ↘</button>' : '';
