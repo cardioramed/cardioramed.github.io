@@ -29,6 +29,21 @@
     "requiresSubstantiveExplanationForEveryOption": true,
     "requiresReasoningPearl": true,
     "referencesMustBeVerifiedByReviewer": true,
-    "neverLabelDraftAsClinicianApproved": true
+    "neverLabelDraftAsClinicianApproved": true,
+    "imageQuestionsRequireVerifiedSource": true,
+    "imageQuestionsRequireReusableLicense": true,
+    "imageQuestionsRequireHttpsImageAndSourceUrls": true
+  },
+  "imageTargetByExamStyle": {
+    "College/MBBS": 350,
+    "USMLE": 350,
+    "PLAB": 350,
+    "MRCP": 350
+  },
+  "imageAvailableByExamStyle": {
+    "College/MBBS": 0,
+    "USMLE": 0,
+    "PLAB": 0,
+    "MRCP": 0
   }
 }
