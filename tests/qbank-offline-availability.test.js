@@ -12,7 +12,7 @@ function extract(start, end) {
   return source.slice(first, last);
 }
 
-async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false, dailyUsed = 0, bankMode = 'cardiora', topic = '', exactTopic = false } = {}) {
+async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false, dailyUsed = 0, bankMode = 'cardiora', topic = '', exactTopic = false, usedQuestionIds = [] } = {}) {
   const manifest = {
     ...require(path.join(root, 'question-bank/manifest.json')),
     availableByExamStyle: { 'College/MBBS': 5 },
@@ -21,7 +21,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   const messages = [];
   const aiRequests = [];
   const elements = { qbStem: {}, qbCount: {}, qbTimeLimit: { value: '20' } };
-  const state = { qDailyUsed: dailyUsed };
+  const state = { qDailyUsed: dailyUsed, blockHistory: usedQuestionIds.length ? [{ id: 'previous-block', bankMode: 'Cardiora Bank', examStyle: 'College/MBBS', questionIds: usedQuestionIds }] : [] };
   const context = {
     state,
     document: {
@@ -98,6 +98,12 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.equal(result.prompts.length, 0);
   assert.equal(result.state.questions.length, 2);
 
+  const alreadyUsed = require(path.join(root, 'question-bank/packs/college-mbbs.json')).questions[0].id;
+  result = await runSession({ count: 4, usedQuestionIds: [alreadyUsed] });
+  assert.equal(result.state.questions.length, 4, 'a new block fills from questions not reserved by saved history');
+  assert.ok(result.state.questions.every((question) => question.id !== alreadyUsed), 'questions saved in Cardiora Bank history are not offered again');
+  assert.equal(result.state.qDailyUsed, 0, 'Cardiora Bank reservations do not consume the online AI quota');
+
   result = await runSession({ count: 5, difficulty: 'Very Hard', veryHardFixture: true });
   assert.equal(result.state.questions.length, 5);
   assert.ok(result.state.questions.some((q) => q.diff === 'Very Hard'));
@@ -135,6 +141,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
     },
     readCardioraManifest: () => new Promise((resolve) => { resolveManifest = resolve; }),
     cardioraBankStyleKey: (value) => value,
+    getCardioraBankRemainingCount: (style, total) => total,
     updateQbankSessionControls() {},
   };
   vm.runInNewContext(extract('function refreshQbankModeUI(', '\nfunction loadCardioraBankQuestions('), uiContext);
