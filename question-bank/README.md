@@ -19,3 +19,10 @@ The student-facing status is **“Accuracy under review.”** Questions can be u
 - Original scenarios and wording; no copied, quoted, recalled, or closely paraphrased proprietary question-bank items.
 
 Automated structure and duplicate checks do not prove medical accuracy. Correctness and references remain under review by the site owner and should be revised when needed.
+
+
+## Question-based image curation
+
+The initial image-curation batch is tracked in `image-curation-manifest.json`. It maps 20 existing questions (five per exam style) to a specific requested image modality and targeted search phrase. The corresponding question records carry `imageBased`, `imageQuery`, and `imageModality` metadata so the Q-Bank can search for relevant medical images.
+
+**Important:** these entries are curated search targets, not a claim that 20 image files are already stored or verified. A question may appear in “With Images” only after the Q-Bank obtains a working image URL, confirms a reusable licence and source page, and passes its existing image validation. Attribution must be displayed as required by the individual file licence.
