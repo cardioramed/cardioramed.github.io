@@ -249,5 +249,185 @@
       "National Cancer Institute. Adult Hodgkin Lymphoma Treatment (PDQ). https://www.cancer.gov/types/lymphoma/patient/adult-hodgkin-treatment-pdq",
       "National Cancer Institute. Adult Non-Hodgkin Lymphoma Treatment (PDQ). https://www.cancer.gov/types/lymphoma/patient/adult-non-hodgkin-treatment-pdq"
     ]
+  },
+  "atlas_disease_aortic_aneurysm": {
+    "overview": "An aortic aneurysm is a pathological enlargement of the aorta. Thoracic and abdominal aneurysms differ in risk factors, presentation and management; rupture is a life-threatening emergency.",
+    "relevantAnatomy": "The aorta is an elastic artery with ascending, arch, descending thoracic and abdominal segments. Aneurysm location determines branch-vessel relationships and repair planning.",
+    "etiology": "Degenerative medial changes and atherosclerotic risk factors are common in abdominal aortic aneurysm. Heritable connective-tissue disorders, bicuspid aortic valve and inflammatory conditions contribute to selected thoracic aneurysms.",
+    "riskFactors": "Smoking, older age, male sex, family history and atherosclerotic cardiovascular disease are important for abdominal aneurysm. Family history and genetic aortopathy are important for thoracic disease.",
+    "pathophysiology": "Wall weakening and altered extracellular-matrix remodelling permit progressive dilation. Increasing diameter and adverse wall biology raise rupture risk; thoracic aneurysm may also cause branch-vessel or valve complications.",
+    "clinical": "Many aneurysms are asymptomatic and found incidentally or through screening. Symptoms may include persistent chest, back or abdominal pain, a pulsatile abdominal mass, or compressive symptoms. Sudden severe pain, collapse or shock suggests rupture.",
+    "diagnosis": "Diagnosis and surveillance rely on imaging, commonly ultrasound for abdominal screening and CT or MRI for detailed assessment. Echocardiography can assess the aortic root and associated valve disease.",
+    "investigations": "Measure aortic diameter and extent, assess branch vessels and compare serial studies using consistent imaging methods. Evaluate cardiovascular risk and heritable features when indicated.",
+    "management": "Management depends on segment, diameter, growth, symptoms, anatomy and patient risk. Smoking cessation, blood-pressure control and scheduled imaging are central; symptomatic or rapidly enlarging aneurysms need prompt specialist review.",
+    "treatment": "Repair thresholds and approach are segment- and patient-specific. Endovascular or open repair may be considered by a vascular or cardiothoracic team. Suspected rupture requires emergency care.",
+    "complications": "Rupture, dissection, thromboembolism, branch-vessel malperfusion and compression of adjacent structures can occur.",
+    "pearls": "Aneurysm is defined by abnormal dilation, not simply atherosclerosis. Sudden severe chest, back or abdominal pain with collapse is an emergency.",
+    "references": [
+      "https://medlineplus.gov/aorticaneurysm.html",
+      "https://www.nhlbi.nih.gov/health/aortic-aneurysm"
+    ]
+  },
+  "atlas_disease_aortic_dissection": {
+    "overview": "Aortic dissection occurs when blood enters the aortic wall through an intimal tear or related wall injury and separates its layers, creating a false lumen. It is an acute aortic syndrome.",
+    "relevantAnatomy": "The aortic intima, media and adventitia form the arterial wall. Stanford type A involves the ascending aorta; type B does not involve the ascending aorta. This distinction guides urgent management.",
+    "etiology": "Long-standing hypertension is a major acquired risk. Connective-tissue disorders, bicuspid aortic valve, pregnancy, prior aortic procedures and aortic inflammation can contribute.",
+    "riskFactors": "Hypertension, Marfan or related aortopathy, family history, bicuspid aortic valve, older age and prior aortic aneurysm or intervention.",
+    "pathophysiology": "An intimal disruption allows pressurised blood to split the media. The dissection may compromise branch-vessel flow, cause aortic regurgitation, rupture into adjacent spaces or impair coronary perfusion.",
+    "clinical": "Abrupt severe chest, back or abdominal pain may occur, sometimes described as tearing or migrating. Syncope, pulse or blood-pressure asymmetry, neurological deficits, heart failure or shock may be present; presentations can be atypical.",
+    "diagnosis": "Treat suspected acute dissection as an emergency. CT angiography is commonly used in stable patients; transoesophageal echocardiography or MRI may be used in selected circumstances.",
+    "investigations": "Assess ECG, cardiac biomarkers and organ perfusion while urgently imaging the aorta. A normal chest radiograph or absence of pulse deficit does not exclude dissection.",
+    "management": "Immediate specialist assessment, haemodynamic control and monitoring are required. Initial anti-impulse therapy generally targets heart rate and blood pressure under monitored clinician-directed protocols.",
+    "treatment": "Type A dissection usually requires emergency surgical evaluation and repair. Uncomplicated type B may be managed medically with close monitoring; complicated type B may require endovascular or open intervention.",
+    "complications": "Aortic rupture, tamponade, stroke, myocardial infarction, acute aortic regurgitation, renal or mesenteric ischaemia and limb malperfusion.",
+    "pearls": "Type A involves the ascending aorta and is generally a surgical emergency. A normal initial ECG does not rule out dissection.",
+    "references": [
+      "https://www.nhlbi.nih.gov/health/aortic-dissection",
+      "https://medlineplus.gov/aorticdissection.html"
+    ]
+  },
+  "atlas_disease_pancreatitis": {
+    "overview": "Acute pancreatitis is an acute inflammatory condition of the pancreas, ranging from mild interstitial inflammation to severe disease with persistent organ failure. Chronic pancreatitis causes irreversible fibrosis and exocrine and endocrine dysfunction.",
+    "relevantAnatomy": "The pancreas is a retroperitoneal gland with head, uncinate process, body and tail. Its duct joins the biliary system near the duodenum; obstruction at this region can trigger pancreatitis.",
+    "etiology": "Gallstones and alcohol are common causes of acute pancreatitis. Hypertriglyceridaemia, medications, post-ERCP injury, hypercalcaemia and genetic causes are also recognised.",
+    "riskFactors": "Gallstones, heavy alcohol use, hypertriglyceridaemia, prior episodes, smoking and selected medications or inherited disorders.",
+    "pathophysiology": "Premature intrapancreatic activation of digestive enzymes and inflammatory signalling injure acinar tissue and surrounding structures. Severe inflammation can cause systemic inflammatory response and organ dysfunction.",
+    "clinical": "Persistent severe epigastric pain, often radiating to the back, with nausea and vomiting is typical. Severe cases may include hypotension, respiratory compromise or altered mental status.",
+    "diagnosis": "Acute pancreatitis is usually diagnosed when at least two of three criteria are present: characteristic pain, serum lipase or amylase more than three times the upper limit of normal, or characteristic imaging.",
+    "investigations": "Serum lipase, liver tests, electrolytes, renal function and triglycerides help assess cause and severity. Ultrasound evaluates gallstones; contrast CT is not routinely required at presentation if diagnosis is clear and may be used for complications or uncertainty.",
+    "management": "Early clinician-directed supportive care includes appropriate fluid resuscitation, analgesia, monitoring and early oral or enteral nutrition as tolerated. Identify and treat the underlying cause; antibiotics are not routine for sterile pancreatitis.",
+    "treatment": "Gallstone pancreatitis may require ERCP for cholangitis or persistent biliary obstruction and cholecystectomy at an appropriate time. Chronic pancreatitis care may include alcohol and tobacco cessation, enzyme replacement for exocrine insufficiency and diabetes management.",
+    "complications": "Necrosis, infected collections, pseudocyst, biliary obstruction, respiratory or renal failure, malnutrition and diabetes.",
+    "pearls": "Use two of three diagnostic criteria. Lipase is generally preferred to amylase; routine early CT and prophylactic antibiotics are not indicated in uncomplicated cases.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis",
+      "https://medlineplus.gov/pancreatitis.html"
+    ]
+  },
+  "atlas_disease_cirrhosis": {
+    "overview": "Cirrhosis is advanced hepatic fibrosis with regenerative nodules and architectural distortion. It can remain compensated or progress to portal hypertension and hepatic decompensation.",
+    "relevantAnatomy": "The liver receives portal venous and hepatic arterial inflow and drains through hepatic veins. Fibrosis distorts sinusoids and increases resistance to portal blood flow.",
+    "etiology": "Common causes include chronic viral hepatitis, alcohol-associated liver disease and metabolic dysfunction-associated steatotic liver disease. Autoimmune, cholestatic, genetic and drug-related causes also occur.",
+    "riskFactors": "Chronic hepatitis B or C, harmful alcohol exposure, metabolic disease, obesity, diabetes and selected inherited or autoimmune conditions.",
+    "pathophysiology": "Chronic hepatocyte injury activates hepatic stellate cells and collagen deposition. Fibrosis and nodular regeneration impair synthetic and detoxification functions and increase intrahepatic vascular resistance.",
+    "clinical": "Fatigue and reduced appetite may occur early. Decompensation can present with ascites, variceal bleeding, jaundice or hepatic encephalopathy. Physical signs may include splenomegaly and spider angiomas.",
+    "diagnosis": "Diagnosis integrates history, examination, laboratory tests, imaging and non-invasive fibrosis assessment. Elastography can estimate liver stiffness; biopsy is reserved for selected uncertain cases.",
+    "investigations": "Assess blood count, liver enzymes, bilirubin, albumin, INR, renal function and cause-specific tests. Ultrasound and elastography assess morphology and fibrosis; surveillance for hepatocellular carcinoma is required in appropriate patients.",
+    "management": "Treat the underlying cause, avoid alcohol and hepatotoxic exposures, vaccinate when indicated, and monitor for portal-hypertension complications and liver cancer. Decompensation warrants specialist care.",
+    "treatment": "Cause-specific antiviral or metabolic treatment, nutrition support, management of ascites and varices, and therapy for encephalopathy may be needed. Liver transplantation is considered for selected advanced disease.",
+    "complications": "Portal hypertension, varices and bleeding, ascites, spontaneous bacterial peritonitis, hepatic encephalopathy, hepatorenal syndrome and hepatocellular carcinoma.",
+    "pearls": "Cirrhosis is a structural diagnosis with clinical stages. Normal aminotransferases do not exclude advanced fibrosis; decompensation includes ascites, variceal bleeding and encephalopathy.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis",
+      "https://medlineplus.gov/cirrhosis.html"
+    ]
+  },
+  "atlas_disease_copd": {
+    "overview": "Chronic obstructive pulmonary disease (COPD) is a heterogeneous lung condition with chronic respiratory symptoms and persistent airflow obstruction, commonly related to airway and/or alveolar abnormalities.",
+    "relevantAnatomy": "Small conducting airways and alveoli are key sites. Chronic bronchitis involves mucus hypersecretion and airway inflammation; emphysema involves destruction of alveolar walls and loss of elastic recoil.",
+    "etiology": "Cigarette smoking is a major cause. Biomass fuel exposure, occupational dusts and chemicals, air pollution and alpha-1 antitrypsin deficiency are additional causes.",
+    "riskFactors": "Tobacco exposure, indoor biomass smoke, occupational exposure, recurrent early-life respiratory insults and genetic susceptibility.",
+    "pathophysiology": "Chronic inflammation narrows small airways and promotes mucus production; alveolar destruction reduces elastic recoil and gas-exchange surface. Air trapping and hyperinflation increase work of breathing.",
+    "clinical": "Progressive exertional dyspnoea, chronic cough, sputum production and recurrent exacerbations are common. Symptoms and severity vary; wheeze may occur but is not specific.",
+    "diagnosis": "Confirm persistent airflow obstruction with post-bronchodilator spirometry interpreted in clinical context. Symptoms alone or a chest radiograph cannot establish COPD.",
+    "investigations": "Spirometry, oxygen saturation and assessment of exacerbation history and symptoms are central. Imaging, blood eosinophils, alpha-1 antitrypsin testing and blood gases are selected according to presentation and severity.",
+    "management": "Smoking cessation is the most important intervention for smokers. Vaccination, pulmonary rehabilitation, physical activity, inhaler education and reduction of exposures are important.",
+    "treatment": "Long-acting bronchodilators are central pharmacological therapy; inhaled corticosteroids are reserved for selected patients based on exacerbations and clinical features. Oxygen is used for qualifying chronic severe resting hypoxaemia; exacerbations require prompt assessment and tailored treatment.",
+    "complications": "Acute exacerbations, respiratory failure, pulmonary hypertension, cor pulmonale, weight loss, osteoporosis, anxiety and cardiovascular comorbidity.",
+    "pearls": "COPD diagnosis requires spirometry. Inhaled corticosteroids are not automatically indicated for every patient; smoking cessation and pulmonary rehabilitation matter.",
+    "references": [
+      "https://www.nhlbi.nih.gov/health/copd",
+      "https://goldcopd.org/"
+    ]
+  },
+  "atlas_disease_colorectal_cancer": {
+    "overview": "Colorectal cancer is a malignancy of the colon or rectum, most often an adenocarcinoma arising through accumulated molecular changes in the colorectal epithelium. Screening can detect precancerous lesions and early cancer.",
+    "relevantAnatomy": "The colon includes caecum, ascending, transverse, descending and sigmoid segments; the rectum is the distal pelvic segment. Tumour location affects symptoms, staging and surgical planning.",
+    "etiology": "Most cases are sporadic, arising through adenoma-carcinoma or serrated pathways. A minority are associated with inherited syndromes such as Lynch syndrome or familial adenomatous polyposis.",
+    "riskFactors": "Increasing age, family history, prior advanced polyps, inflammatory bowel disease, smoking, alcohol, obesity, physical inactivity and dietary patterns can influence risk.",
+    "pathophysiology": "Accumulation of driver alterations disrupts epithelial growth regulation, producing dysplasia and invasive carcinoma. Tumours may spread through lymphatics, portal circulation and contiguous tissues.",
+    "clinical": "Change in bowel habits, rectal bleeding, iron-deficiency anaemia, abdominal discomfort or unexplained weight loss may occur. Early disease can be asymptomatic.",
+    "diagnosis": "Colonoscopy with biopsy establishes diagnosis. Screening recommendations depend on age, risk and local guidelines; symptomatic patients need diagnostic evaluation rather than screening tests alone.",
+    "investigations": "Colonoscopy, histopathology and staging imaging are central. CT chest, abdomen and pelvis and selected pelvic MRI for rectal cancer assess spread and local extent. Tumour molecular testing informs treatment.",
+    "management": "Multidisciplinary planning considers site, stage, molecular features and patient fitness. Surgery is central for many localised cancers; systemic therapy and radiotherapy are used according to stage and location.",
+    "treatment": "Options include endoscopic removal of selected early lesions, segmental colectomy or rectal surgery, chemotherapy, radiotherapy and targeted or immune therapies for selected molecular subtypes.",
+    "complications": "Obstruction, perforation, bleeding, metastatic spread, recurrence and treatment-related bowel, urinary or sexual dysfunction.",
+    "pearls": "Iron-deficiency anaemia or persistent rectal bleeding needs evaluation. Screening tests reduce risk through detection and removal of precancerous polyps.",
+    "references": [
+      "https://www.cancer.gov/types/colorectal/patient/colorectal-prevention-pdq",
+      "https://medlineplus.gov/colorectalcancer.html"
+    ]
+  },
+  "atlas_disease_appendicitis": {
+    "overview": "Appendicitis is acute inflammation of the vermiform appendix, usually related to luminal obstruction. It is a common cause of acute abdominal pain requiring timely assessment.",
+    "relevantAnatomy": "The appendix arises from the posteromedial caecum near the ileocaecal junction. Its variable position (retrocaecal, pelvic or other) can alter examination findings.",
+    "etiology": "Obstruction may result from a faecolith, lymphoid hyperplasia or less commonly a tumour or parasite. Some cases have no clearly identified obstructing cause.",
+    "riskFactors": "Appendicitis is most common in adolescents and young adults but can occur at any age. No single modifiable risk factor reliably predicts an individual episode.",
+    "pathophysiology": "Luminal obstruction raises intraluminal pressure, impairs venous drainage and promotes bacterial overgrowth, inflammation and potentially ischaemia, gangrene and perforation.",
+    "clinical": "Pain often begins periumbilically and migrates to the right lower quadrant, with anorexia, nausea or fever. Atypical location and presentation are common, especially in pregnancy, children and older adults.",
+    "diagnosis": "Diagnosis combines history, examination, laboratory findings and imaging when needed. Clinical scores may support risk stratification but do not replace clinical judgement.",
+    "investigations": "CBC and inflammatory markers are supportive but non-specific. Ultrasound is often used first in children and pregnancy; CT is commonly used in non-pregnant adults when diagnosis is uncertain. MRI may be used in pregnancy.",
+    "management": "Urgent clinical assessment is required. Treatment choice depends on severity, imaging, complications, patient factors and local surgical guidance.",
+    "treatment": "Appendectomy is standard for many patients. Antibiotics may be an option for carefully selected uncomplicated cases after shared decision-making, with recurrence risk discussed. Abscess or phlegmon may need antibiotics and drainage or delayed surgery.",
+    "complications": "Perforation, abscess, peritonitis, sepsis and postoperative complications.",
+    "pearls": "Pain migration is classic but not universal. A normal or mildly abnormal white count does not exclude appendicitis; avoid relying on one finding.",
+    "references": [
+      "https://medlineplus.gov/appendicitis.html",
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis"
+    ]
+  },
+  "atlas_disease_retinal_detachment": {
+    "overview": "Retinal detachment is separation of the neurosensory retina from the underlying retinal pigment epithelium. Rhegmatogenous detachment occurs through a retinal break and is an ophthalmic emergency.",
+    "relevantAnatomy": "The neurosensory retina lines the posterior eye and receives metabolic support from the retinal pigment epithelium and choroid. A retinal tear can allow vitreous fluid to enter the subretinal space.",
+    "etiology": "Rhegmatogenous detachment follows a retinal break, often related to vitreous traction. Tractional detachment occurs from fibrovascular membranes; exudative detachment results from fluid accumulation without a retinal break.",
+    "riskFactors": "Myopia, ageing, prior cataract or other ocular surgery, ocular trauma, lattice degeneration and previous detachment in the other eye increase risk.",
+    "pathophysiology": "A retinal break permits liquefied vitreous to pass beneath the retina, separating photoreceptors from their support. Persistent separation threatens irreversible visual loss, especially when the macula is involved.",
+    "clinical": "Sudden flashes, new floaters, a curtain or shadow in the visual field, or sudden painless visual reduction may occur. Symptoms require urgent same-day ophthalmic assessment.",
+    "diagnosis": "Dilated peripheral retinal examination is essential. Ocular ultrasound can help when the fundus view is obscured; optical coherence tomography can assess macular involvement.",
+    "investigations": "Urgent dilated retinal examination with indirect ophthalmoscopy and scleral depression is used when appropriate. Imaging is selected by an ophthalmologist.",
+    "management": "Urgent referral to an ophthalmologist or retinal specialist is required. Avoid delaying assessment while waiting for symptoms to progress.",
+    "treatment": "Treatment may include laser or cryotherapy for selected breaks, pneumatic retinopexy, scleral buckle or pars plana vitrectomy depending on detachment type and extent.",
+    "complications": "Permanent visual loss, proliferative vitreoretinopathy and recurrent detachment.",
+    "pearls": "Flashes, floaters and a curtain-like shadow are red flags. Retinal detachment is usually painless and needs urgent eye assessment.",
+    "references": [
+      "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/retinal-detachment",
+      "https://medlineplus.gov/ency/article/001027.htm"
+    ]
+  },
+  "atlas_disease_benign_prostatic_hyperplasia": {
+    "overview": "Benign prostatic hyperplasia (BPH) is non-malignant proliferation of prostatic stromal and epithelial tissue, commonly causing lower urinary tract symptoms in ageing men. Prostate enlargement does not always correlate with symptom severity.",
+    "relevantAnatomy": "The prostate surrounds the proximal urethra below the bladder. Hyperplasia commonly develops in the transition zone and can compress the prostatic urethra and impede bladder emptying.",
+    "etiology": "Age-related hormonal and tissue-growth changes contribute. BPH is distinct from prostate cancer, although both can coexist.",
+    "riskFactors": "Increasing age and family history are associated with BPH. Metabolic and cardiovascular factors may also correlate with symptom burden.",
+    "pathophysiology": "Stromal and epithelial hyperplasia increases periurethral tissue volume and smooth-muscle tone, raising outlet resistance. Chronic obstruction can cause detrusor changes and incomplete emptying.",
+    "clinical": "Hesitancy, weak stream, intermittency, straining, incomplete emptying, frequency, urgency and nocturia may occur. Acute urinary retention requires prompt assessment.",
+    "diagnosis": "Assess symptom severity, medication history and red flags. Examination may include digital rectal examination; urinalysis helps identify infection or haematuria. PSA testing is individualised and discussed with the patient.",
+    "investigations": "Post-void residual and uroflowmetry are used in selected cases. Renal function and imaging are considered when complications or alternative diagnoses are suspected.",
+    "management": "Watchful waiting and lifestyle adjustments may suit mild symptoms. Review fluid timing, caffeine and medicines that worsen symptoms; monitor progression and complications.",
+    "treatment": "Alpha blockers improve dynamic outlet resistance; 5-alpha-reductase inhibitors can reduce prostate volume in selected enlarged prostates. Procedures are considered for persistent symptoms, retention, recurrent infection, stones, haematuria or renal consequences.",
+    "complications": "Acute or chronic urinary retention, recurrent urinary infection, bladder stones, haematuria and obstructive kidney injury.",
+    "pearls": "BPH is a histological diagnosis, not synonymous with prostate cancer. Prostate size, PSA and symptom severity are related imperfectly.",
+    "references": [
+      "https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems",
+      "https://medlineplus.gov/benignprostatichyperplasia.html"
+    ]
+  },
+  "atlas_disease_spinal_cord_injury": {
+    "overview": "Spinal cord injury is damage to the spinal cord causing temporary or permanent changes in motor, sensory or autonomic function. Primary trauma may be followed by secondary inflammatory and vascular injury.",
+    "relevantAnatomy": "The spinal cord extends from the medulla to approximately the L1-L2 vertebral level in adults. Segmental pathways carry motor, sensory and autonomic signals; neurological level and completeness shape deficits.",
+    "etiology": "Trauma from road traffic collisions, falls, sports or violence is a major cause. Non-traumatic causes include tumours, infection, vascular events and inflammatory disease.",
+    "riskFactors": "Risk depends on exposure to trauma, falls, osteoporosis, high-risk activities and underlying spinal pathology. Older adults are particularly vulnerable to falls.",
+    "pathophysiology": "Mechanical injury causes immediate disruption, haemorrhage and tissue damage. Secondary ischaemia, oedema, excitotoxicity and inflammation can expand injury over hours to days.",
+    "clinical": "Weakness or paralysis, sensory loss, altered reflexes, neuropathic pain and bowel, bladder or sexual dysfunction may occur. High cervical injury can impair breathing and autonomic control.",
+    "diagnosis": "Suspected traumatic spinal cord injury requires spinal motion restriction according to emergency protocols and urgent trauma assessment. Neurological examination documents motor, sensory and sacral function.",
+    "investigations": "CT evaluates bony injury; MRI assesses cord, discs, ligaments and epidural pathology. Serial neurological examination and assessment for associated injuries are important.",
+    "management": "Stabilise airway, breathing and circulation, prevent hypotension and hypoxia, and involve trauma and spine specialists. Avoid unnecessary movement and follow local spinal injury protocols.",
+    "treatment": "Treatment may include surgical decompression and stabilisation when indicated, critical care, rehabilitation, prevention of pressure injury and thrombosis, and coordinated bladder, bowel and respiratory care.",
+    "complications": "Respiratory failure, neurogenic shock, autonomic dysreflexia, pressure injuries, venous thromboembolism, urinary infection, spasticity, chronic pain and psychosocial effects.",
+    "pearls": "Neurological level and completeness are assessed clinically. Hypoxia and hypotension worsen secondary injury; suspected spinal injury is an emergency.",
+    "references": [
+      "https://www.ninds.nih.gov/health-information/disorders/spinal-cord-injury",
+      "https://medlineplus.gov/spinalcordinjuries.html"
+    ]
   }
 }
