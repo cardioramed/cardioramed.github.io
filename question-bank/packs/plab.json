@@ -1722,7 +1722,11 @@
       "ref": "Resuscitation Council UK, Adult advanced life support guidelines.",
       "difficulty": "Very Hard",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "Under review"
+      "reviewStatus": "Under review",
+      "imageBased": true,
+      "imageQuery": "complete heart block ECG atrioventricular dissociation",
+      "imageModality": "ECG",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "3-0068",
@@ -1839,7 +1843,11 @@
       "ref": "European LeukemiaNet recommendations for diagnosis and management of acute promyelocytic leukaemia.",
       "difficulty": "Very Hard",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "Under review"
+      "reviewStatus": "Under review",
+      "imageBased": true,
+      "imageQuery": "acute promyelocytic leukaemia peripheral blood film Auer rods",
+      "imageModality": "blood film microscopy",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "3-0071",
@@ -2970,7 +2978,11 @@
       "ref": "American College of Obstetricians and Gynecologists Committee Opinion No. 783, Adnexal Torsion in Adolescents.",
       "difficulty": "Easy",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "Under review"
+      "reviewStatus": "Under review",
+      "imageBased": true,
+      "imageQuery": "ovarian torsion ultrasound enlarged ovary peripheral follicles",
+      "imageModality": "pelvic ultrasound",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "3-0100",
@@ -3087,7 +3099,11 @@
       "ref": "British Thoracic Society Guideline for Pleural Disease.",
       "difficulty": "Medium",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "Under review"
+      "reviewStatus": "Under review",
+      "imageBased": true,
+      "imageQuery": "pleural empyema ultrasound loculated pleural effusion",
+      "imageModality": "thoracic ultrasound",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "3-0103",
@@ -4608,7 +4624,11 @@
       "ref": "British Thoracic Society Clinical Statement on pulmonary sarcoidosis.",
       "difficulty": "Easy",
       "contentOrigin": "New AI-authored draft; no proprietary exam-bank source used",
-      "reviewStatus": "Under review"
+      "reviewStatus": "Under review",
+      "imageBased": true,
+      "imageQuery": "pulmonary sarcoidosis chest radiograph bilateral hilar lymphadenopathy",
+      "imageModality": "chest radiograph",
+      "imageCurationStatus": "curated-query-pending-verified-asset"
     },
     {
       "id": "3-0142",
