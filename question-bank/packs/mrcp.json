@@ -8944,6 +8944,86 @@
       "difficultyTier": "Expert",
       "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
       "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mrcp-adv-0003",
+      "specialty": "Infectious Diseases",
+      "topic": "Infective endocarditis and culture-negative disease",
+      "stem": "A 58-year-old man with a prosthetic aortic valve has fever, weight loss and a new paravalvular leak on echocardiography. Three sets of blood cultures remain negative; he received no antibiotics before sampling. He reports regular contact with farm animals. Which diagnostic approach is most appropriate?",
+      "options": [
+        [
+          "A",
+          "Investigate for fastidious causes of culture-negative endocarditis, including Coxiella burnetii and Bartonella, using targeted serology/PCR alongside specialist microbiology input",
+          "Prosthetic-valve endocarditis with repeatedly negative cultures and livestock exposure raises concern for fastidious organisms, especially Coxiella. Targeted serology and molecular testing should be guided by exposure history and specialist advice."
+        ],
+        [
+          "B",
+          "Exclude infective endocarditis because all blood cultures are negative",
+          "Culture-negative endocarditis occurs with fastidious organisms, prior antibiotics or other causes; echocardiographic prosthetic-valve complications and systemic features remain highly concerning."
+        ],
+        [
+          "C",
+          "Repeat routine blood cultures daily for two weeks without further testing",
+          "Repeat cultures may be useful in selected circumstances, but persistent negative cultures with relevant exposure should prompt targeted investigation rather than relying only on repeated routine cultures."
+        ],
+        [
+          "D",
+          "Diagnose non-bacterial thrombotic endocarditis and start anticoagulation without further assessment",
+          "The febrile systemic presentation and new paravalvular leak in a prosthetic valve are concerning for infection; anticoagulation without clarifying the diagnosis may be harmful."
+        ],
+        [
+          "E",
+          "Treat empirically for ordinary streptococcal endocarditis and omit microbiological investigation",
+          "Empiric therapy may be necessary after appropriate sampling in unstable patients, but targeted evaluation for culture-negative pathogens is essential and can change treatment."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "Culture-negative endocarditis is not culture-excluded endocarditis: revisit prior antibiotics, fastidious organisms and exposure history, especially in prosthetic-valve disease.",
+      "ref": "2023 ESC Guidelines for the management of endocarditis; AHA scientific statement on blood culture-negative endocarditis.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mrcp-adv-0004",
+      "specialty": "Renal Medicine",
+      "topic": "Monoclonal gammopathy and cast nephropathy",
+      "stem": "A 67-year-old man presents with acute kidney injury, bone pain and anaemia. Serum electrophoresis shows only a small monoclonal spike, but serum free kappa light chains are markedly elevated and urine dipstick shows only trace protein despite substantial total urinary protein on quantification. Which mechanism best explains the discrepancy and renal injury?",
+      "options": [
+        [
+          "A",
+          "Filtered monoclonal light chains cause tubular cast formation, while standard urine dipsticks detect albumin more reliably than free light chains",
+          "Myeloma light chains are filtered and can precipitate with uromodulin in distal tubules, causing cast nephropathy. Dipsticks are relatively insensitive to non-albumin proteins, so substantial light-chain proteinuria may yield only trace dipstick protein."
+        ],
+        [
+          "B",
+          "The dipstick is falsely negative because albumin is not excreted in plasma-cell disorders",
+          "Dipsticks are designed to detect albumin; the key issue is that free light chains are non-albumin proteins and may be underdetected."
+        ],
+        [
+          "C",
+          "Light chains cause glomerular injury exclusively by immune-complex deposition",
+          "Cast nephropathy is a tubular obstructive/inflammatory process; other monoclonal immunoglobulin renal lesions exist but do not explain this classic pattern as directly."
+        ],
+        [
+          "D",
+          "The small serum monoclonal spike excludes clinically significant plasma-cell disease",
+          "A small intact-immunoglobulin spike does not exclude light-chain myeloma; free light-chain assays can reveal substantial clonal production."
+        ],
+        [
+          "E",
+          "The proteinuria is most likely due to rhabdomyolysis-associated myoglobin",
+          "Myoglobin can cause dipstick heme positivity without red cells, but it does not explain markedly elevated monoclonal kappa light chains and the described myeloma features."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "A low urine dipstick protein result does not exclude major light-chain proteinuria; compare total protein with albumin and consider serum free light chains in suspected myeloma kidney.",
+      "ref": "International Myeloma Working Group recommendations on the diagnosis and management of myeloma-related renal impairment; standard renal pathology references.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
   "questionCount": 225
