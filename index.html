@@ -2880,28 +2880,9 @@ return Boolean(el.closest('[data-nav], #cardiacHeroCard, #trialBanner, #authModa
 function showPreviewLockNotice() {
 showToast('Preview only — start your 3-day free trial or choose a paid plan to use this feature.');
 }
-document.addEventListener('click', function (event) {
-if (!window.cardioraAccessLocked) return;
-var control = event.target && event.target.closest ? event.target.closest('button, input, select, textarea, label, form, [contenteditable="true"]') : null;
-if (control && !isPreviewAllowedElement(control)) {
-event.preventDefault();
-event.stopImmediatePropagation();
-showPreviewLockNotice();
-}
-}, true);
-document.addEventListener('submit', function (event) {
-if (window.cardioraAccessLocked && !isPreviewAllowedElement(event.target)) {
-event.preventDefault();
-event.stopImmediatePropagation();
-showPreviewLockNotice();
-}
-}, true);
-document.addEventListener('focusin', function (event) {
-if (window.cardioraAccessLocked && event.target && !isPreviewAllowedElement(event.target) && event.target.matches && event.target.matches('input, select, textarea, [contenteditable="true"]')) {
-event.target.blur();
-showPreviewLockNotice();
-}
-}, true);
+// Do not globally intercept clicks, form submissions, or focus.
+// Individual paid features enforce their own access/quota checks at the action boundary.
+// A document-wide capture handler here made ordinary controls across the app inert for free users.
 // Translations (8 Global Languages)
 var I18N = {
                 en: {
