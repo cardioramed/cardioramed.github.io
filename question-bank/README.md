@@ -4,9 +4,9 @@
 
 The requested target is **2,000 questions total**: 500 College/MBBS, 500 USMLE, 500 PLAB, and 500 MRCP. The manifest reports the current number actually available; target counts must never be presented as completed content.
 
-The manifest records the current draft availability for each exam style. Counts below the target must not be presented as complete.
+The manifest records the current draft availability for each exam style. At this checkpoint, College/MBBS has 303, USMLE 264, PLAB 347, and MRCP 225 questions (1,139 total); each pack has one verified image pilot, so the 70% image target is not yet met. Counts below the target must not be presented as complete.
 
-The question packs contain AI-authored and user-supplied study drafts. The image expansion target is 350 image-based questions per exam style (70% of each 500-question pack); only records with a verified HTTPS image URL, source page, reusable licence name and licence URL are counted as image questions. Current image counts are tracked separately in `imageAvailableByExamStyle` and must never be inferred from the target. They must not be copied or closely paraphrased from proprietary exam banks. Every item should include five distinct options, the answer, a case-specific explanation for each option, a reasoning pearl, specialty/topic, difficulty, and a suggested source when confidently identified. User-supplied questions without a source explicitly say so; their imported Medium difficulty is a placeholder, not a validated difficulty rating.
+The question packs contain AI-authored and user-supplied study drafts. The image expansion target is 350 image-based questions per exam style (70% of each 500-question pack). The current pilot has one image question in each exam style. Only records with a verified HTTPS image URL, source page, reusable licence name and licence URL are counted as image questions. Current image counts are tracked separately in `imageAvailableByExamStyle` and must never be inferred from the target. They must not be copied or closely paraphrased from proprietary exam banks. Every item should include five distinct options, the answer, a case-specific explanation for each option, a reasoning pearl, specialty/topic, difficulty, and a suggested source when confidently identified. User-supplied questions without a source explicitly say so; their imported Medium difficulty is a placeholder, not a validated difficulty rating.
 
 The student-facing status is **“Accuracy under review.”** Questions can be used as study drafts while Ahmad checks them; this status does not claim clinical approval. References also need checking. Do not change the status to clinician-approved unless an appropriately qualified reviewer has actually completed and documented that review.
 
@@ -21,3 +21,8 @@ The student-facing status is **“Accuracy under review.”** Questions can be u
 - Original scenarios and wording; no copied, quoted, recalled, or closely paraphrased proprietary question-bank items.
 
 Automated structure and duplicate checks do not prove medical accuracy. Correctness and references remain under review by the site owner and should be revised when needed.
+
+
+## Image delivery note
+
+Question JSON is stored in the Cardiora Bank packs. The current pilot images are served from Wikimedia Commons using their file URLs and require an internet connection unless the browser has cached them. The question pack must not claim that image files are fully offline until the assets are bundled locally and tested offline.
