@@ -13569,7 +13569,218 @@
       "contentOrigin": "User-supplied educational draft",
       "reviewStatus": "Cardiora Bank • accuracy under review",
       "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "cardiora-plab-img-0001",
+      "specialty": "Pulmonology",
+      "topic": "Community-acquired pneumonia: chest radiograph",
+      "stem": "A 67-year-old man presents with fever, productive cough and pleuritic right-sided chest pain. His oxygen saturation is 93% on room air. The chest radiograph is shown; the arrow marks the principal abnormality. What is the most likely radiographic diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Right middle-lobe consolidation",
+          "why": "The focal air-space opacity indicated by the arrow is described on the source image as right middle-lobe lobar pneumonia."
+        },
+        {
+          "letter": "B",
+          "text": "Right-sided pneumothorax",
+          "why": "A pneumothorax would show a visceral pleural line with absent peripheral lung markings, not focal air-space opacity."
+        },
+        {
+          "letter": "C",
+          "text": "Left lower-lobe collapse",
+          "why": "The abnormality is on the right and has an air-space consolidation appearance rather than left-sided volume loss."
+        },
+        {
+          "letter": "D",
+          "text": "Bilateral pulmonary oedema",
+          "why": "Pulmonary oedema more often produces bilateral perihilar or diffuse interstitial/alveolar changes, not this focal lobar opacity."
+        },
+        {
+          "letter": "E",
+          "text": "Right pleural effusion",
+          "why": "A pleural effusion typically causes dependent meniscus-shaped opacity and blunting of the costophrenic angle rather than focal parenchymal consolidation."
+        }
+      ],
+      "correct": "A",
+      "pearl": "On a chest radiograph, lobar pneumonia produces focal air-space consolidation; interpret the image with the clinical presentation and assess severity separately.",
+      "ref": "NICE guideline NG250: Pneumonia—diagnosis and management.",
+      "difficulty": "Hard",
+      "contentOrigin": "Original CardioraMed image-interpretation draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "questionType": "image_interpretation",
+      "imageBased": true,
+      "medicalImage": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/X-ray_of_lobar_pneumonia.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg",
+        "sourceName": "Wikimedia Commons",
+        "title": "X-ray of lobar pneumonia",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Mikael Häggström, M.D.",
+        "credit": "Mikael Häggström, M.D. (CC0 1.0)"
+      }
+    },
+    {
+      "id": "cardiora-plab-adv-0001",
+      "specialty": "Emergency & ICU",
+      "topic": "Hyperkalaemia with ECG changes",
+      "stem": "A 68-year-old man with chronic kidney disease presents with weakness. Potassium is 7.1 mmol/L. ECG shows broad QRS complexes and absent P waves. He is alert and has stable blood pressure. Which is the most appropriate immediate treatment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Give intravenous calcium gluconate immediately, then arrange potassium-shifting and potassium-removal treatment",
+          "why": "The ECG demonstrates life-threatening cardiac toxicity from hyperkalaemia. IV calcium stabilises the myocardial membrane immediately but does not lower potassium, so insulin–glucose and definitive potassium removal must follow."
+        },
+        {
+          "letter": "B",
+          "text": "Give nebulised salbutamol alone and repeat the ECG in one hour",
+          "why": "Salbutamol can shift potassium intracellularly but is not adequate as sole immediate therapy when significant ECG changes are present; membrane stabilisation with IV calcium is required."
+        },
+        {
+          "letter": "C",
+          "text": "Give sodium bicarbonate as the only treatment",
+          "why": "Bicarbonate has a limited and context-dependent potassium-shifting effect and does not reliably protect the myocardium; it must not replace IV calcium in hyperkalaemia with ECG changes."
+        },
+        {
+          "letter": "D",
+          "text": "Give oral sodium zirconium cyclosilicate and discharge if symptoms improve",
+          "why": "A potassium binder is not sufficiently rapid as sole emergency treatment for ECG toxicity, and discharge would be unsafe."
+        },
+        {
+          "letter": "E",
+          "text": "Wait for a repeat non-haemolysed sample before treating",
+          "why": "A repeat sample may help exclude pseudohyperkalaemia when appropriate, but severe hyperkalaemia with characteristic ECG changes requires immediate treatment while confirmation is arranged."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In hyperkalaemia with ECG changes, stabilise the myocardium with IV calcium first; then shift potassium intracellularly and remove potassium from the body.",
+      "ref": "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-plab-adv-0002",
+      "specialty": "OB/GYN",
+      "topic": "Postpartum haemorrhage and uterine atony",
+      "stem": "A woman develops heavy vaginal bleeding shortly after an uncomplicated vaginal birth. The placenta appears complete. The uterus is enlarged and boggy despite initial uterine massage. She is tachycardic but remains conscious. What is the most appropriate next step alongside calling for help and resuscitation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Administer uterotonic treatment, starting with oxytocin according to the postpartum haemorrhage protocol",
+          "why": "A boggy enlarged uterus with early postpartum bleeding strongly indicates uterine atony. Immediate uterine massage, uterotonics, resuscitation and escalation are required; oxytocin is the usual first-line uterotonic unless contraindicated."
+        },
+        {
+          "letter": "B",
+          "text": "Perform manual removal of the placenta immediately",
+          "why": "The placenta appears complete and there is no stated retained tissue; uterine atony is the more likely cause. Manual removal is considered when retained placenta is suspected."
+        },
+        {
+          "letter": "C",
+          "text": "Arrange pelvic ultrasound before giving medication",
+          "why": "Imaging would delay treatment of a clinical emergency; initial management is immediate and protocol-driven."
+        },
+        {
+          "letter": "D",
+          "text": "Give tranexamic acid only and defer uterotonics",
+          "why": "Early tranexamic acid is an important adjunct in postpartum haemorrhage, but it does not replace treatment of uterine atony with uterotonics and resuscitation."
+        },
+        {
+          "letter": "E",
+          "text": "Observe for 30 minutes because the placenta is complete",
+          "why": "Ongoing heavy bleeding with a boggy uterus is an emergency and must not be observed without active treatment."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Use the 4 Ts to structure postpartum haemorrhage assessment, but treat the likely cause immediately: a boggy uterus suggests tone failure (atony).",
+      "ref": "RCOG Green-top Guideline No. 52: Prevention and Management of Postpartum Haemorrhage; WHO recommendations for postpartum haemorrhage.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-plab-adv-0003",
+      "specialty": "Emergency & ICU",
+      "topic": "Sepsis with suspected adrenal crisis",
+      "stem": "A 52-year-old man taking long-term prednisolone stopped it abruptly five days ago. He presents with vomiting, abdominal pain and profound weakness. BP is 78/46 mmHg despite initial fluid, sodium 124 mmol/L, potassium 5.9 mmol/L and glucose 2.8 mmol/L. What is the most appropriate immediate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Give intravenous hydrocortisone immediately with isotonic fluid and glucose support; do not delay for cortisol results",
+          "why": "Abrupt withdrawal after chronic glucocorticoid exposure can cause adrenal crisis. Refractory hypotension, hyponatraemia, hyperkalaemia and hypoglycaemia support the diagnosis; treat immediately with parenteral hydrocortisone and resuscitation."
+        },
+        {
+          "letter": "B",
+          "text": "Wait for a short Synacthen test before giving steroids",
+          "why": "Dynamic testing must not delay treatment in a patient with suspected adrenal crisis and shock."
+        },
+        {
+          "letter": "C",
+          "text": "Restart the previous oral prednisolone dose and observe",
+          "why": "Oral absorption may be unreliable with vomiting and shock; emergency parenteral glucocorticoid and fluid resuscitation are required."
+        },
+        {
+          "letter": "D",
+          "text": "Treat isolated septic shock with vasopressors and avoid corticosteroids",
+          "why": "Sepsis may coexist, but the history and biochemical pattern strongly suggest adrenal crisis. Hydrocortisone is urgently indicated while investigating and treating precipitating causes."
+        },
+        {
+          "letter": "E",
+          "text": "Give insulin and dextrose to correct the potassium without addressing cortisol deficiency",
+          "why": "This may transiently shift potassium but does not treat the underlying adrenal crisis or shock; glucose is already low and requires correction."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Suspected adrenal crisis is a treat-first emergency: give parenteral hydrocortisone and fluids; confirmatory testing comes later when safe.",
+      "ref": "Society for Endocrinology Emergency Guidance: Emergency management of acute adrenal insufficiency (adrenal crisis) in adults.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-plab-adv-0004",
+      "specialty": "Neurology",
+      "topic": "Subarachnoid haemorrhage after negative CT",
+      "stem": "A 46-year-old woman presents with a sudden severe headache reaching maximum intensity within seconds, with vomiting and neck stiffness. A high-quality non-contrast CT head performed 18 hours after onset is reported as normal. Clinical suspicion for subarachnoid haemorrhage remains high. What is the most appropriate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Discuss further investigation urgently with the stroke/neurosurgical team; lumbar puncture is generally considered after a negative CT when presentation is beyond the early high-sensitivity window",
+          "why": "CT sensitivity for subarachnoid blood decreases with time. With persistent suspicion and imaging performed well after six hours, further evaluation is required; local pathways commonly use lumbar puncture after an appropriate interval, or alternative vascular imaging after specialist discussion."
+        },
+        {
+          "letter": "B",
+          "text": "Discharge because a normal CT excludes subarachnoid haemorrhage at any time point",
+          "why": "A negative CT is not equally sensitive at all times after onset; a later normal scan does not safely exclude SAH when clinical suspicion remains high."
+        },
+        {
+          "letter": "C",
+          "text": "Repeat non-contrast CT in six months",
+          "why": "Delayed repeat imaging does not address the current potentially life-threatening diagnosis."
+        },
+        {
+          "letter": "D",
+          "text": "Give triptan therapy for migraine and arrange routine follow-up",
+          "why": "A thunderclap headache with meningism requires exclusion of secondary causes before treating as primary migraine."
+        },
+        {
+          "letter": "E",
+          "text": "Perform lumbar puncture immediately without checking for contraindications or discussing timing",
+          "why": "LP may be appropriate after negative CT in this time window, but it should follow clinical assessment for contraindications and local protocol, with specialist input where indicated."
+        }
+      ],
+      "correct": "A",
+      "pearl": "A normal non-contrast CT obtained more than six hours after thunderclap onset does not automatically rule out SAH; follow the local CT/LP or CT-angiography pathway.",
+      "ref": "NICE guideline NG228: Subarachnoid haemorrhage caused by a ruptured aneurysm: diagnosis and management.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
-  "questionCount": 346
+  "questionCount": 351
 }

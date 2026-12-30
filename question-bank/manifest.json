@@ -10,10 +10,10 @@
     "MRCP": 500
   },
   "availableByExamStyle": {
-    "College/MBBS": 302,
-    "USMLE": 263,
-    "PLAB": 346,
-    "MRCP": 224
+    "College/MBBS": 307,
+    "USMLE": 268,
+    "PLAB": 351,
+    "MRCP": 229
   },
   "packFiles": {
     "College/MBBS": "./question-bank/packs/college-mbbs.json",
@@ -29,6 +29,59 @@
     "requiresSubstantiveExplanationForEveryOption": true,
     "requiresReasoningPearl": true,
     "referencesMustBeVerifiedByReviewer": true,
-    "neverLabelDraftAsClinicianApproved": true
-  }
+    "neverLabelDraftAsClinicianApproved": true,
+    "imageQuestionsRequireVerifiedSource": true,
+    "imageQuestionsRequireReusableLicense": true,
+    "imageQuestionsRequireHttpsImageAndSourceUrls": true,
+    "excludesNonCommercialNoDerivativesAndShareAlikeImages": true
+  },
+  "imageTargetByExamStyle": {
+    "College/MBBS": 350,
+    "USMLE": 350,
+    "PLAB": 350,
+    "MRCP": 350
+  },
+  "imageAvailableByExamStyle": {
+    "College/MBBS": 1,
+    "USMLE": 1,
+    "PLAB": 1,
+    "MRCP": 1
+  },
+  "imageDelivery": "Licensed medical images are currently referenced from Wikimedia Commons; question packs are stored locally, but image display requires an internet connection unless the browser has cached the image.",
+  "allowedImageLicenses": [
+    "CC0 1.0",
+    "CC BY 4.0",
+    "Public Domain",
+    "Public Domain Mark"
+  ],
+  "imageCoverageStatus": "pilot-in-progress",
+  "additionalExpansionTargetByExamStyle": {
+    "College/MBBS": 500,
+    "USMLE": 500,
+    "PLAB": 500,
+    "MRCP": 500
+  },
+  "additionalExpansionImageTargetByExamStyle": {
+    "College/MBBS": 350,
+    "USMLE": 350,
+    "PLAB": 350,
+    "MRCP": 350
+  },
+  "additionalExpansionAddedByExamStyle": {
+    "College/MBBS": 4,
+    "USMLE": 4,
+    "PLAB": 4,
+    "MRCP": 4
+  },
+  "additionalExpansionImageAddedByExamStyle": {
+    "College/MBBS": 0,
+    "USMLE": 0,
+    "PLAB": 0,
+    "MRCP": 0
+  },
+  "additionalExpansionDifficultyTiers": [
+    "Hard",
+    "Very Hard",
+    "Expert"
+  ]
 }

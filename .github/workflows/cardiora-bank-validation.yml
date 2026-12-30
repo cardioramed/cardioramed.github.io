@@ -1,0 +1,48 @@
+name: Cardiora Bank validation
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'question-bank/**'
+      - 'tests/qbank-*.test.js'
+      - 'tests/question-bank-packs.test.js'
+      - 'tests/user-supplied-question-bank.test.js'
+      - '.github/workflows/cardiora-bank-validation.yml'
+  push:
+    branches:
+      - cardiora-bank-image-expansion
+    paths:
+      - 'index.html'
+      - 'question-bank/**'
+      - 'tests/qbank-*.test.js'
+      - 'tests/question-bank-packs.test.js'
+      - 'tests/user-supplied-question-bank.test.js'
+      - '.github/workflows/cardiora-bank-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  question-bank:
+    name: Cardiora Bank content and image safety
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate inline classic JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const source = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+          for (const [, attributes, body] of scripts) {
+            if (/\bsrc\s*=|application\/ld\+json|\btype\s*=\s*["']module["']/i.test(attributes)) continue;
+            if (body.trim()) new Function(body);
+          }
+          NODE
+      - name: Validate Cardiora Bank packs and image licensing metadata
+        run: node --test tests/question-bank-packs.test.js tests/user-supplied-question-bank.test.js tests/qbank-image-mode.test.js tests/qbank-offline-availability.test.js tests/qbank-setup-visibility.test.js tests/qbank-annotations.test.js tests/qbank-flags.test.js tests/qbank-history-rename.test.js

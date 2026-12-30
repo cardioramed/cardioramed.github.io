@@ -11853,7 +11853,218 @@
       "contentOrigin": "User-supplied educational draft",
       "reviewStatus": "Cardiora Bank • accuracy under review",
       "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "cardiora-mbbs-img-0001",
+      "specialty": "Cardiology",
+      "topic": "Acute coronary occlusion: De Winter ECG pattern",
+      "stem": "A 52-year-old man presents with 45 minutes of severe central chest pressure and diaphoresis. The ECG is shown. Which interpretation is most important because it changes the urgency and reperfusion pathway?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Benign early repolarisation",
+          "why": "Early repolarisation is generally a stable pattern with J-point elevation; it does not explain the characteristic upsloping ST depression with tall, symmetric precordial T waves in this acute ischaemic presentation."
+        },
+        {
+          "letter": "B",
+          "text": "De Winter pattern, a STEMI-equivalent pattern associated with acute proximal LAD occlusion",
+          "why": "The upsloping ST depression at the J point with tall, symmetric T waves in the precordial leads is the De Winter pattern, an important occlusion-MI pattern requiring urgent reperfusion assessment."
+        },
+        {
+          "letter": "C",
+          "text": "Wellens syndrome in a pain-free interval",
+          "why": "Wellens syndrome classically features deeply inverted or biphasic T waves in V2–V3 during a pain-free interval, rather than the prominent De Winter morphology shown."
+        },
+        {
+          "letter": "D",
+          "text": "Acute pericarditis",
+          "why": "Pericarditis usually causes widespread concave ST elevation and PR depression, not this localised precordial pattern."
+        },
+        {
+          "letter": "E",
+          "text": "Isolated right bundle branch block",
+          "why": "RBBB is characterised by QRS widening with a typical right-precordial terminal R wave; it does not account for the described ST-T pattern."
+        }
+      ],
+      "correct": "B",
+      "pearl": "Recognise De Winter ECG morphology as an acute coronary occlusion pattern and treat it as a time-critical STEMI equivalent rather than reassuring yourself because classic ST elevation is absent.",
+      "ref": "EM Vilela, MD. De Winter ECG pattern. NCBI Bookshelf; 2022. doi/source page linked in image attribution.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "Original CardioraMed image-interpretation draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "questionType": "image_interpretation",
+      "imageBased": true,
+      "medicalImage": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/DeWinterECG.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:DeWinterECG.jpg",
+        "sourceName": "Wikimedia Commons",
+        "title": "De Winter pattern ECG",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "EM Vilela, MD",
+        "credit": "EM Vilela, MD; image source credited on Wikimedia Commons"
+      }
+    },
+    {
+      "id": "cardiora-mbbs-adv-0001",
+      "specialty": "Nephrology",
+      "topic": "Acid–base disorders and mixed respiratory alkalosis",
+      "stem": "A 34-year-old woman with type 1 diabetes presents with vomiting and deep rapid breathing. She is alert but tachycardic. Arterial blood gas: pH 7.48, PaCO₂ 20 mmHg, HCO₃⁻ 14 mmol/L. Serum sodium is 138 mmol/L, chloride 100 mmol/L, and albumin 4.0 g/dL. Serum beta-hydroxybutyrate is markedly elevated. Which acid–base interpretation is most accurate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "High-anion-gap metabolic acidosis with an additional respiratory alkalosis",
+          "why": "The anion gap is 24 mmol/L (138 − 100 − 14), indicating high-anion-gap metabolic acidosis. Winter’s expected PaCO₂ is approximately 29 ± 2 mmHg; the measured 20 is substantially lower, proving an additional respiratory alkalosis."
+        },
+        {
+          "letter": "B",
+          "text": "Isolated respiratory alkalosis with renal compensation",
+          "why": "The bicarbonate reduction is too large to be explained by acute respiratory alkalosis alone, and the elevated anion gap identifies a concurrent metabolic acid load."
+        },
+        {
+          "letter": "C",
+          "text": "High-anion-gap metabolic acidosis with appropriate respiratory compensation",
+          "why": "Compensation should yield a PaCO₂ near 29 mmHg, not 20 mmHg; the patient is hyperventilating more than expected."
+        },
+        {
+          "letter": "D",
+          "text": "Normal-anion-gap metabolic acidosis with respiratory alkalosis",
+          "why": "The calculated anion gap is elevated, not normal; the chloride concentration does not account for the bicarbonate deficit."
+        },
+        {
+          "letter": "E",
+          "text": "Primary metabolic alkalosis with compensatory hypoventilation",
+          "why": "The pH is alkalemic, but the bicarbonate is low rather than elevated; the alkalemia is driven by the very low PaCO₂."
+        }
+      ],
+      "correct": "A",
+      "pearl": "Do not infer the primary disorder from pH alone. Calculate the anion gap, then compare measured PaCO₂ with Winter’s formula to detect a second respiratory process.",
+      "ref": "Harrison's Principles of Internal Medicine; standard acid–base analysis using Winter's formula.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mbbs-adv-0002",
+      "specialty": "Endocrinology",
+      "topic": "Adrenal insufficiency and thyroid hormone replacement",
+      "stem": "A 41-year-old woman with autoimmune thyroiditis is reviewed for persistent fatigue and postural dizziness. She has lost 6 kg and reports salt craving. Blood pressure falls from 104/68 mmHg supine to 82/54 mmHg standing. Sodium is 127 mmol/L, potassium 5.8 mmol/L, glucose 3.2 mmol/L, TSH 8.1 mIU/L, and free T4 is mildly reduced. Before increasing levothyroxine, which action is most appropriate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Assess urgently for primary adrenal insufficiency and give glucocorticoids promptly if clinically unstable",
+          "why": "Autoimmune thyroid disease plus hypotension, hyponatraemia, hyperkalaemia and hypoglycaemia strongly suggests autoimmune primary adrenal insufficiency. Thyroid hormone can increase cortisol clearance and precipitate adrenal crisis if cortisol deficiency is untreated."
+        },
+        {
+          "letter": "B",
+          "text": "Increase levothyroxine and repeat thyroid tests in six weeks",
+          "why": "This treats the mild thyroid abnormality while overlooking a potentially life-threatening adrenal crisis; thyroid replacement should not be escalated before addressing suspected cortisol deficiency."
+        },
+        {
+          "letter": "C",
+          "text": "Start fludrocortisone alone and defer glucocorticoid assessment",
+          "why": "Mineralocorticoid replacement alone is inadequate for cortisol deficiency and does not treat the risk of adrenal crisis."
+        },
+        {
+          "letter": "D",
+          "text": "Restrict dietary potassium and repeat electrolytes as an outpatient",
+          "why": "Hyperkalaemia is only one clue; the combined haemodynamic, glucose and sodium abnormalities demand urgent evaluation and treatment rather than isolated dietary advice."
+        },
+        {
+          "letter": "E",
+          "text": "Diagnose SIADH and prescribe fluid restriction",
+          "why": "SIADH does not explain hyperkalaemia, hypoglycaemia and orthostatic hypotension; adrenal insufficiency must be excluded before diagnosing SIADH."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In suspected adrenal crisis, do not delay life-saving hydrocortisone for confirmatory testing in an unstable patient; draw cortisol/ACTH first only if this causes no treatment delay.",
+      "ref": "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Primary Adrenal Insufficiency.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mbbs-adv-0003",
+      "specialty": "Neurology",
+      "topic": "Myasthenic crisis versus cholinergic toxicity",
+      "stem": "A 27-year-old woman with acetylcholine-receptor-antibody-positive myasthenia gravis presents with rapidly progressive dysphagia, weak cough and dyspnoea. Forced vital capacity is falling and negative inspiratory force is −18 cm H₂O. She has no miosis, diarrhoea or bradycardia. What is the most appropriate immediate management?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent critical-care assessment, airway planning and ventilatory support; treat the precipitating crisis and initiate rescue immunotherapy",
+          "why": "Bulbar dysfunction and deteriorating respiratory mechanics indicate impending myasthenic crisis. Respiratory support and airway protection take priority; plasma exchange or IV immunoglobulin are standard rapid immunomodulatory options."
+        },
+        {
+          "letter": "B",
+          "text": "Give repeated doses of pyridostigmine until respiratory strength normalises",
+          "why": "Escalating acetylcholinesterase inhibition during severe crisis can increase secretions and complicate airway management; it is not a substitute for respiratory support and rescue therapy."
+        },
+        {
+          "letter": "C",
+          "text": "Administer atropine as definitive treatment for presumed cholinergic crisis",
+          "why": "The clinical picture lacks muscarinic excess such as miosis, bradycardia and diarrhoea. Atropine does not reverse the autoimmune neuromuscular-junction pathology."
+        },
+        {
+          "letter": "D",
+          "text": "Start high-dose intravenous magnesium for neuromuscular relaxation",
+          "why": "Magnesium impairs acetylcholine release and can worsen neuromuscular transmission in myasthenia gravis."
+        },
+        {
+          "letter": "E",
+          "text": "Discharge with oral corticosteroids because oxygen saturation is currently preserved",
+          "why": "Normal oxygen saturation can persist until late in neuromuscular respiratory failure; the falling respiratory mechanics and bulbar weakness require urgent monitored care."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In myasthenic crisis, do not wait for hypoxaemia: serial respiratory mechanics, bulbar assessment and early airway planning are critical.",
+      "ref": "International Consensus Guidance for Management of Myasthenia Gravis; standard neuromuscular respiratory failure guidance.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mbbs-adv-0004",
+      "specialty": "Gastroenterology",
+      "topic": "Acute severe ulcerative colitis and toxic megacolon",
+      "stem": "A 31-year-old man with ulcerative colitis is admitted with 10 bloody stools daily, fever, tachycardia and abdominal distension. Abdominal radiography shows transverse-colon dilatation of 6.5 cm. He is tender but has no peritonism. Which management plan is most appropriate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Urgent multidisciplinary inpatient management, intravenous corticosteroids, bowel rest/supportive care, infection assessment and early colorectal surgical involvement",
+          "why": "Systemic toxicity with colonic dilatation over 6 cm is concerning for toxic megacolon complicating acute severe colitis. Treat urgently, monitor closely, exclude infection including C. difficile, and involve surgery early; deterioration or failure of medical therapy requires timely colectomy."
+        },
+        {
+          "letter": "B",
+          "text": "Give loperamide to reduce stool frequency and reassess the next day",
+          "why": "Antimotility drugs can worsen colonic dilatation and precipitate complications in toxic megacolon."
+        },
+        {
+          "letter": "C",
+          "text": "Perform full colonoscopy immediately to define mucosal extent",
+          "why": "Full colonoscopy and bowel preparation increase perforation risk in a markedly dilated, acutely inflamed colon; limited careful assessment may be considered only when clinically appropriate."
+        },
+        {
+          "letter": "D",
+          "text": "Start oral mesalazine alone and discharge with outpatient follow-up",
+          "why": "This is a systemic, potentially life-threatening complication requiring hospital-based treatment and close monitoring."
+        },
+        {
+          "letter": "E",
+          "text": "Delay treatment until stool cultures are finalized",
+          "why": "Microbiological testing is important, but urgent treatment and supportive care should not be delayed while results are pending."
+        }
+      ],
+      "correct": "A",
+      "pearl": "In acute severe colitis with systemic toxicity and colonic dilatation, avoid antimotility agents and full colonoscopy; involve surgery early rather than waiting for perforation.",
+      "ref": "British Society of Gastroenterology consensus guidelines on the management of inflammatory bowel disease in adults; ECCO guidance.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
-  "questionCount": 302
+  "questionCount": 307
 }

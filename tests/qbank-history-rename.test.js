@@ -58,4 +58,32 @@ context.renameQbankBlock('saved-1');
 assert.equal(state.activeBlock.name, 'Current block name', 'reject blank names');
 assert.equal(toasts.at(-1), 'Enter a name for this question block.');
 
-console.log('Q-Bank history rename checks passed.');
+
+const removeStart = source.indexOf('function removeSavedBlock(blockId)');
+const removeEnd = source.indexOf('\nfunction finishCurrentBlockIfComplete()', removeStart);
+assert.ok(removeStart >= 0 && removeEnd > removeStart, 'saved block removal handler must exist');
+const removedHistory = [{
+  id: 'bank-block-1',
+  bankMode: 'Cardiora Bank',
+  examStyle: 'College/MBBS',
+  total: 2,
+  questionIds: ['q-1', 'q-2'],
+}];
+const removedCloudIds = [];
+const removeContext = {
+  state: { blockHistory: removedHistory, activeBlock: null, questions: [], submitted: {} },
+  window: {
+    confirm: () => true,
+    deleteQbankBlockFromCloud: (id) => removedCloudIds.push(id),
+  },
+  renderBlockHistory() {},
+  scheduleCloudSync() {},
+  refreshCardioraBankAvailabilityIfSelected() {},
+  showToast() {},
+};
+vm.runInNewContext(source.slice(removeStart, removeEnd), removeContext);
+removeContext.removeSavedBlock('bank-block-1');
+assert.equal(removeContext.state.blockHistory.length, 0, 'removing a saved block releases its reserved questions');
+assert.deepEqual(removedCloudIds, ['bank-block-1'], 'removing a saved block also deletes its cloud history record');
+
+console.log('Q-Bank history rename and question-release checks passed.');

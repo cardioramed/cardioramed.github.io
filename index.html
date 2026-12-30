@@ -1008,7 +1008,7 @@ Upgrade to Student Pro ($9.99/mo)
 <span><span class="block text-xs font-extrabold">Both</span><span class="block text-[10px] text-slate-500 mt-0.5">At least half image-based, with the rest text-based</span></span>
 </label>
 </div>
-<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400" role="status" aria-live="polite">Image mode applies to Online Bank and PDF Quiz; the offline Cardiora Bank remains text-only. With Images: every question must have a verified, reusable medical image or the session will not load. Both: at least half of the questions must have verified images. Sources: Wikimedia Commons first, then NLM Open-i. Source, license, and available creator credit are shown below each image.</p>
+<p id="qbImageModeNote" class="text-[10px] leading-relaxed text-slate-500 dark:text-slate-400" role="status" aria-live="polite">Image mode applies to Cardiora Bank and Online Bank. Cardiora Bank uses only pre-verified image records with reusable licence, source page, and creator credit where available. With Images: every question needs an image; Both: at least half. Missing or unlicensed images are never shown.</p>
 </fieldset>
 <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
 <div class="md:col-span-2">
@@ -2696,7 +2696,7 @@ var saved = JSON.parse(localStorage.getItem('cm_guest_learning_history') || '{}'
 state.qHistory = Array.isArray(saved.qHistory) ? saved.qHistory.slice(-200) : [];
 state.caseHistory = Array.isArray(saved.caseHistory) ? saved.caseHistory.slice(-100) : [];
 state.twinHistory = Array.isArray(saved.twinHistory) ? saved.twinHistory.slice(-100) : [];
-state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory.slice(-100) : [];
+state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory : [];
 } catch (error) {
 console.error('Guest learning history could not be loaded:', error);
 showToast(guestHistoryMessage(0));
@@ -2709,7 +2709,7 @@ localStorage.setItem('cm_guest_learning_history', JSON.stringify({
 qHistory: (state.qHistory || []).slice(-200),
 caseHistory: (state.caseHistory || []).slice(-100),
 twinHistory: (state.twinHistory || []).slice(-100),
-blockHistory: (state.blockHistory || []).slice(-100)
+blockHistory: (state.blockHistory || [])
 }));
 guestHistorySaveFailed = false;
 } catch (error) {
@@ -3651,6 +3651,15 @@ if (!value || !/^https:\/\//i.test(url)) return false;
 if (/\b(?:NC|ND)\b|non.?commercial|no.?derivatives|all rights reserved|copyright(?:ed)?\b/i.test(value)) return false;
 return /public domain|cc0|creative commons attribution|creative commons.*\bby\b|\bcc\s*by(?:-sa)?\b/i.test(value);
 }
+function hasCardioraBankImageLicense(license, licenseUrl) {
+var value = String(license || '').trim(), url = String(licenseUrl || '').trim().replace(/^http:\/\/(creativecommons\.org|creativecommons\.com)\//i, 'https://$1/');
+if (!value || !/^https:\/\//i.test(url)) return false;
+if (/\b(?:NC|ND)\b|non.?commercial|no.?derivatives|all rights reserved|copyright(?:ed)?\b/i.test(value)) return false;
+if (/^CC0(?:\s|$)/i.test(value) && /creativecommons\.org\/publicdomain\/zero\/1\.0\/?$/i.test(url)) return true;
+if (/^CC BY 4\.0$/i.test(value) && /creativecommons\.org\/licenses\/by\/4\.0\/?$/i.test(url)) return true;
+if (/^Public Domain(?: Mark)?$/i.test(value) && /creativecommons\.org\/publicdomain\/mark\//i.test(url)) return true;
+return false;
+}
 async function extractOpenILicenseFromDetail(detailUrl) {
 if (!/^https:\/\/openi\.nlm\.nih\.gov\//i.test(String(detailUrl || ''))) return null;
 try {
@@ -3880,7 +3889,15 @@ var pearl = String(q.pearl || q.explanation || q.takeaway || 'Review the primary
 var ref = String(q.ref || q.reference || 'Verify with current authoritative medical guidelines.').trim();
 var completeOptions = options.every(function (o) { return o.text.length >= 1; });
 if (!stem || stem.length < 15 || !/^[A-E]$/.test(correct) || !completeOptions) return null;
-return { specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, imageQuery: String(q.imageQuery || q.image_query || '').trim(), imageBased: q.imageBased === true || q.image_based === true, reviewStatus: reviewStatus || 'AI-generated' };
+var rawImage = q.medicalImage && typeof q.medicalImage === 'object' ? q.medicalImage : null;
+var imageUrl = rawImage ? String(rawImage.url || '').trim() : '';
+var imageSource = rawImage ? String(rawImage.source || '').trim() : '';
+var imageLicense = rawImage ? String(rawImage.license || '').trim() : '';
+var imageLicenseUrl = rawImage ? String(rawImage.licenseUrl || '').trim() : '';
+var medicalImage = rawImage && /^https:\/\//i.test(imageUrl) && /^https:\/\//i.test(imageSource) && /^https:\/\//i.test(imageLicenseUrl) && imageLicense && hasCardioraBankImageLicense(imageLicense, imageLicenseUrl)
+? { url: imageUrl, source: imageSource, sourceName: String(rawImage.sourceName || 'Medical image archive').trim(), title: String(rawImage.title || 'Medical image').trim(), license: imageLicense, licenseUrl: imageLicenseUrl, creator: String(rawImage.creator || '').trim(), credit: String(rawImage.credit || rawImage.creator || '').trim(), generated: false }
+: null;
+return { id: String(q.id || q.questionId || '').trim(), specialty: String(q.specialty || 'Clinical Medicine'), topic: String(q.topic || 'Online Case'), diff: diff || q.diff || q.difficulty || 'Medium', stem: stem, options: options, correct: correct, pearl: pearl, ref: ref, imageQuery: String(q.imageQuery || q.image_query || '').trim(), medicalImage: medicalImage, imageBased: Boolean(medicalImage), reviewStatus: reviewStatus || 'AI-generated' };
 }).filter(Boolean);
 }
 function balanceQbankAnswerPositions(questions) {
@@ -3929,7 +3946,11 @@ var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
 var remaining = 350000;
 for (var i = history.length - 1; i >= 0; i--) {
 var entry = history[i];
-if (!entry || !Array.isArray(entry.questions)) continue;
+if (!entry) continue;
+if ((!Array.isArray(entry.questionIds) || !entry.questionIds.length) && Array.isArray(entry.questions)) {
+entry.questionIds = entry.questions.map(function (q) { return String(q && q.id || '').trim(); }).filter(Boolean);
+}
+if (!Array.isArray(entry.questions)) continue;
 var bytes = 0;
 try {
 var serialized = JSON.stringify({ questions: entry.questions, submitted: entry.submitted || {} });
@@ -4111,27 +4132,43 @@ var score = state.questions.reduce(function (sum, question, index) { return sum 
 var now = new Date().toISOString();
 block.status = status;
 block.historySaved = true;
-var record = { id: block.id, name: block.name || '', specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', imageMode: block.imageMode || 'text_only', sessionMode: block.sessionMode || 'tutor', durationMinutes: block.durationMinutes || null, remainingSeconds: block.remainingSeconds == null ? null : block.remainingSeconds, timerEndsAt: block.timerEndsAt || null, total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), submitted: Object.assign({}, state.submitted || {}), flaggedQuestions: qbankFlaggedIndexes(block, state.questions.length), currentQuestionIndex: Number(state.qIdx) || 0 };
+var record = { id: block.id, name: block.name || '', specialty: block.specialty, topic: block.topic, diff: block.diff, examStyle: block.examStyle, bankMode: block.bankMode || 'Online Bank', imageMode: block.imageMode || 'text_only', sessionMode: block.sessionMode || 'tutor', durationMinutes: block.durationMinutes || null, remainingSeconds: block.remainingSeconds == null ? null : block.remainingSeconds, timerEndsAt: block.timerEndsAt || null, total: total, answered: answeredKeys.length, score: score, status: status, startedAt: block.startedAt || null, lastUpdatedAt: now, pausedAt: status === 'Paused' ? now : null, completedAt: status === 'Completed' ? now : null, endedAt: status === 'Ended early' ? now : null, questions: JSON.parse(JSON.stringify(state.questions || [])), questionIds: (state.questions || []).map(function (q) { return String(q && q.id || '').trim(); }).filter(Boolean), submitted: Object.assign({}, state.submitted || {}), flaggedQuestions: qbankFlaggedIndexes(block, state.questions.length), currentQuestionIndex: Number(state.qIdx) || 0 };
 if (!Array.isArray(state.blockHistory)) state.blockHistory = [];
 var existing = state.blockHistory.findIndex(function (item) { return item.id === record.id; });
 if (existing >= 0) state.blockHistory[existing] = record;
 else state.blockHistory.push(record);
-if (state.blockHistory.length > 100) state.blockHistory = state.blockHistory.slice(-100);
 pruneBlockHistoryReviewData();
 renderBlockHistory();
 if (typeof window.saveQbankBlockToCloud === 'function') window.saveQbankBlockToCloud(record);
 scheduleCloudSync();
+if (typeof refreshCardioraBankAvailabilityIfSelected === 'function') refreshCardioraBankAvailabilityIfSelected();
 }
 function removeSavedBlock(blockId) {
 if (!blockId) return;
-if (!window.confirm('Remove this question block permanently from your history?')) return;
+var isActiveBlock = Boolean(state.activeBlock && state.activeBlock.id === blockId);
+var confirmMessage = isActiveBlock
+? 'Remove this block from history and abandon its active session? Its questions will become available again.'
+: 'Remove this question block permanently from your history? Its questions will become available again.';
+if (!window.confirm(confirmMessage)) return;
 var before = Array.isArray(state.blockHistory) ? state.blockHistory.length : 0;
 state.blockHistory = (state.blockHistory || []).filter(function (entry) { return entry && entry.id !== blockId; });
 if (state.blockHistory.length === before) return;
+if (isActiveBlock) {
+if (typeof stopQbankTimer === 'function') stopQbankTimer();
+state.activeBlock = null;
+state.questions = [];
+state.qIdx = 0;
+state.pickedOpt = null;
+state.submitted = {};
+state.score = 0;
+state.attempted = 0;
+if (typeof renderQuestion === 'function') renderQuestion();
+}
 renderBlockHistory();
 if (typeof window.deleteQbankBlockFromCloud === 'function') window.deleteQbankBlockFromCloud(blockId);
 scheduleCloudSync();
-showToast('Question block removed from history');
+if (typeof refreshCardioraBankAvailabilityIfSelected === 'function') refreshCardioraBankAvailabilityIfSelected();
+showToast('Question block removed — its questions are available again');
 }
 function finishCurrentBlockIfComplete() {
 var b = state.activeBlock;
@@ -4253,12 +4290,12 @@ var isCardiora = mode === 'cardiora';
 document.getElementById('qbDifficultyControls').classList.toggle('hidden', isCardiora);
 document.getElementById('qbAllDifficulties').classList.toggle('hidden', !isCardiora);
 document.querySelectorAll('.diff-btn').forEach(function (button) { button.disabled = isCardiora; });
-document.querySelectorAll('input[name="qbImageMode"]').forEach(function (input) { input.disabled = isCardiora; });
+document.querySelectorAll('input[name="qbImageMode"]').forEach(function (input) { input.disabled = false; });
 var imageModeOptions = document.getElementById('qbImageModeOptions');
-if (imageModeOptions) imageModeOptions.classList.toggle('opacity-50', isCardiora);
+if (imageModeOptions) imageModeOptions.classList.remove('opacity-50');
 var imageModeNote = document.getElementById('qbImageModeNote');
 if (imageModeNote) imageModeNote.textContent = isCardiora
-? 'Cardiora Bank uses fixed offline questions; image mode applies only to Online Bank generation.'
+? 'Cardiora Bank uses fixed questions with pre-verified image credits. With Images requires an image for every selected question; Both requires at least half. Images are shown only when source and reusable licence metadata are present.'
 : 'Online Bank prioritizes relevant Wikimedia images with commercial-use licenses. If none is suitable, it may generate an original educational illustration. ECG, CT, MRI, ultrasound, histology, and clinical-photo questions require a verified real image source.';
 var style = document.getElementById('qbExamStyle').value;
 var note = document.getElementById('qbBankModeNote');
@@ -4274,8 +4311,11 @@ availability.textContent = 'Checking pack availability...';
 readCardioraManifest().then(function (manifest) {
 var currentMode = document.querySelector('input[name="qbBankMode"]:checked');
 if (!currentMode || currentMode.value !== 'cardiora' || document.getElementById('qbExamStyle').value !== style) return;
-var count = Number((manifest.availableByExamStyle || {})[cardioraBankStyleKey(style)]) || 0;
-availability.textContent = count.toLocaleString() + ' in this pack • filters may reduce matches';
+var key = cardioraBankStyleKey(style);
+var count = Number((manifest.availableByExamStyle || {})[key]) || 0;
+var imageCount = Number((manifest.imageAvailableByExamStyle || {})[key]) || 0;
+var remaining = getCardioraBankRemainingCount(style, count);
+availability.textContent = remaining.toLocaleString() + ' remaining / ' + count.toLocaleString() + ' questions • ' + imageCount.toLocaleString() + ' licensed images';
 }).catch(function () {
 var currentMode = document.querySelector('input[name="qbBankMode"]:checked');
 if (currentMode && currentMode.value === 'cardiora' && document.getElementById('qbExamStyle').value === style) availability.textContent = 'Pack availability unavailable; connect once to check.';
@@ -4284,7 +4324,7 @@ if (currentMode && currentMode.value === 'cardiora' && document.getElementById('
 note.textContent = 'Cardiora Question Bank: Accuracy and references are under review. For educational purposes only.';
 updateQbankSessionControls();
 }
-function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, count, exactTopic) {
+function loadCardioraBankQuestions(examStyle, specialty, selectedTopics, topicQuery, count, exactTopic, imageMode) {
 return readCardioraManifest().then(function (manifest) {
 var style = cardioraBankStyleKey(examStyle);
 var file = (manifest.packFiles || {})[style] || ('./question-bank/packs/' + CARDIORA_BANK_FILES[style]);
@@ -4309,16 +4349,50 @@ var identityValid = raw.every(function (q) { var id = String(q.id || '').trim();
 if (!identityValid) throw new Error('The Cardiora Bank pack has missing or duplicate question IDs/stems and was rejected.');
 var questions = normalizeOnlineQuestions(raw, undefined, clinicianApproved ? 'Cardiora Bank • clinically reviewed' : 'Cardiora Bank • accuracy under review');
 if (questions.length !== raw.length) throw new Error('The Cardiora Bank pack failed question/explanation validation and was rejected.');
+var previouslyUsedIds = new Set(getCardioraBankUsedQuestionIds(cardioraBankStyleKey(pack.examStyle || examStyle)));
+questions = questions.filter(function (q) { return !previouslyUsedIds.has(String(q.id || '').trim()); });
+imageMode = ['text_only', 'with_images', 'both'].indexOf(imageMode) >= 0 ? imageMode : 'text_only';
 var terms = (selectedTopics || []).concat(topicQuery ? [topicQuery] : []).map(function (x) { return String(x).toLowerCase().trim(); }).filter(Boolean);
 questions = questions.filter(function (q) {
 var specialtyMatch = !specialty || specialty === 'All' || q.specialty === specialty;
 var topicMatch = exactTopic ? terms.length === 1 && String(q.topic || '').trim().toLowerCase() === terms[0] : qbankQuestionMatchesTopics(q, terms);
 return specialtyMatch && topicMatch;
 });
+var imageQuestions = questions.filter(function (q) { return Boolean(q.medicalImage && q.medicalImage.url); });
+var textQuestions = questions.filter(function (q) { return !(q.medicalImage && q.medicalImage.url); });
+if (imageMode === 'with_images') questions = imageQuestions;
+else if (imageMode === 'text_only') questions = textQuestions;
+else if (imageMode === 'both') {
+var requiredImages = Math.ceil(count / 2);
+if (imageQuestions.length < requiredImages) throw new Error('Cardiora Bank image requirement not met: this pack has ' + imageQuestions.length + ' verified image questions, but ' + requiredImages + ' are required for a ' + count + '-question mixed block.');
+var requiredText = count - requiredImages;
+if (textQuestions.length < requiredText) throw new Error('Cardiora Bank mixed mode needs ' + requiredText + ' text-only questions after reserving ' + requiredImages + ' licensed image questions.');
+for (var ti = textQuestions.length - 1; ti > 0; ti--) { var tj = Math.floor(Math.random() * (ti + 1)); var tt = textQuestions[ti]; textQuestions[ti] = textQuestions[tj]; textQuestions[tj] = tt; }
+questions = imageQuestions.slice(0, requiredImages).concat(textQuestions.slice(0, requiredText));
+}
 for (var i = questions.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = questions[i]; questions[i] = questions[j]; questions[j] = t; }
-if (!questions.length) throw new Error('No Cardiora Bank questions match those filters. Try another specialty, topic, or exam style.');
+if (!questions.length) throw new Error(imageMode === 'with_images' ? 'No Cardiora Bank questions with verified reusable images match these filters.' : 'No Cardiora Bank questions match those filters. Try another specialty, topic, or exam style.');
 return questions.slice(0, count);
 });
+}
+function getCardioraBankUsedQuestionIds(examStyle) {
+var style = cardioraBankStyleKey(examStyle);
+var used = new Set();
+var history = Array.isArray(state.blockHistory) ? state.blockHistory : [];
+history.forEach(function (block) {
+if (!block || String(block.bankMode || '').toLowerCase() !== 'cardiora bank') return;
+if (cardioraBankStyleKey(block.examStyle) !== style) return;
+var ids = Array.isArray(block.questionIds) && block.questionIds.length ? block.questionIds : (Array.isArray(block.questions) ? block.questions.map(function (q) { return q && q.id; }) : []);
+ids.forEach(function (id) { id = String(id || '').trim(); if (id) used.add(id); });
+});
+return Array.from(used);
+}
+function getCardioraBankRemainingCount(examStyle, totalAvailable) {
+return Math.max(0, Number(totalAvailable || 0) - getCardioraBankUsedQuestionIds(examStyle).length);
+}
+function refreshCardioraBankAvailabilityIfSelected() {
+var modeEl = document.querySelector('input[name="qbBankMode"]:checked');
+if (modeEl && modeEl.value === 'cardiora' && typeof refreshQbankModeUI === 'function') refreshQbankModeUI();
 }
 function executeQbankGeneration(topicVal, reqCount, diff, specVal, selectedTopics, examStyle, bankMode, exactTopic, requestedImageMode) {
 if (state.activeBlock && !state.activeBlock.completed && !state.activeBlock.ended) { showToast('Resume or End & Save your current block before starting another.'); return; }
@@ -4326,7 +4400,6 @@ var n = Math.max(1, Math.min(40, parseInt(reqCount, 10) || 5));
 bankMode = bankMode || 'online';
 var selectedImageMode = requestedImageMode || ((document.querySelector('input[name="qbImageMode"]:checked') || {}).value) || 'text_only';
 if (['text_only', 'with_images', 'both'].indexOf(selectedImageMode) === -1) selectedImageMode = 'text_only';
-if (bankMode === 'cardiora') selectedImageMode = 'text_only';
 if (bankMode === 'cardiora') diff = null;
 if (!isPro() && bankMode !== 'cardiora') {
 var rem = Math.max(0, 5 - state.qDailyUsed);
@@ -4366,7 +4439,7 @@ state.qIdx = 0; state.pickedOpt = null; state.submitted = {};
 renderQuestion();
 if (bankMode === 'cardiora') {
 showToast('Loading Cardiora Bank question pack...');
-loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, n, exactTopic).then(function (offlineQuestions) {
+loadCardioraBankQuestions(examStyle, specVal, selectedTopics, topicVal, n, exactTopic, selectedImageMode).then(function (offlineQuestions) {
 if (offlineQuestions.length < n && !window.confirm('Only ' + offlineQuestions.length + ' Cardiora Bank question' + (offlineQuestions.length === 1 ? '' : 's') + ' match those filters; you requested ' + n + '. Start with the available questions?')) {
 state.qbankGenerating = false; state.activeBlock = null; state.questions = []; renderQuestion();
 showToast('No session started. Change the filters or question count to try again.');
@@ -7192,7 +7265,7 @@ aiUsed: state.aiUsed || 0,
 qDailyUsed: state.qDailyUsed || 0,
 aiQuestionWindowCount: state.aiQuestionWindowCount || 0,
 aiQuestionWindowStartedAt: state.aiQuestionWindowStartedAt || null,
-blockHistory: Array.isArray(state.blockHistory) ? state.blockHistory.slice(-100) : [],
+blockHistory: Array.isArray(state.blockHistory) ? state.blockHistory : [],
 activeBlock: state.activeBlock || null,
 studentProfile: state.studentProfile || null,
 diff: state.diff || 'Medium',
@@ -7239,12 +7312,13 @@ state.quotaDate = todayKey;
 if (typeof saved.aiQuestionWindowCount === 'number') state.aiQuestionWindowCount = saved.aiQuestionWindowCount;
 if (typeof saved.aiQuestionWindowStartedAt === 'string') state.aiQuestionWindowStartedAt = saved.aiQuestionWindowStartedAt;
 refreshAiQuestionWindow();
-state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory.slice(-100) : [];
+state.blockHistory = Array.isArray(saved.blockHistory) ? saved.blockHistory : [];
 window.__cardioraBlockHistory = state.blockHistory.slice();
 stopQbankTimer();
 state.activeBlock = saved.activeBlock && typeof saved.activeBlock === 'object' ? saved.activeBlock : null;
 if (saved.studentProfile && typeof saved.studentProfile === 'object') { state.studentProfile = Object.assign({}, state.studentProfile, saved.studentProfile); saveLocalStudyProfile(state.studentProfile); }
 renderBlockHistory();
+refreshCardioraBankAvailabilityIfSelected();
 if (state.studentProfile && state.studentProfile.targetExam && document.getElementById('qbExamStyle')) document.getElementById('qbExamStyle').value = state.studentProfile.targetExam;
 if (typeof saved.diff === 'string') state.diff = saved.diff;
 if (Array.isArray(saved.questions) && saved.questions.length > 0) {
@@ -7309,6 +7383,7 @@ if (!Array.isArray(blocks)) return;
 state.blockHistory = blocks;
 window.__cardioraBlockHistory = blocks;
 if (typeof renderBlockHistory === 'function') renderBlockHistory();
+if (typeof refreshCardioraBankAvailabilityIfSelected === 'function') refreshCardioraBankAvailabilityIfSelected();
 };
 window.__cardioraBlockHistory = Array.isArray(state.blockHistory) ? state.blockHistory : [];
 window.resetCardioraLocalUserState = function () {
@@ -7332,6 +7407,7 @@ state.activeBlock = null;
 state.studentProfile = { year: '', curriculum: '', targetExam: '', completed: false, dismissed: false };
 stats = {};
 renderBlockHistory();
+refreshCardioraBankAvailabilityIfSelected();
 state.submitted = {};
 state.pickedOpt = null;
 state.qIdx = 0;

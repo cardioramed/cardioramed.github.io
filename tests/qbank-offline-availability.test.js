@@ -12,7 +12,7 @@ function extract(start, end) {
   return source.slice(first, last);
 }
 
-async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false, dailyUsed = 0, bankMode = 'cardiora', topic = '', exactTopic = false } = {}) {
+async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All', confirm = true, veryHardFixture = false, dailyUsed = 0, bankMode = 'cardiora', topic = '', exactTopic = false, usedQuestionIds = [] } = {}) {
   const manifest = {
     ...require(path.join(root, 'question-bank/manifest.json')),
     availableByExamStyle: { 'College/MBBS': 5 },
@@ -21,7 +21,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   const messages = [];
   const aiRequests = [];
   const elements = { qbStem: {}, qbCount: {}, qbTimeLimit: { value: '20' } };
-  const state = { qDailyUsed: dailyUsed };
+  const state = { qDailyUsed: dailyUsed, blockHistory: usedQuestionIds.length ? [{ id: 'previous-block', bankMode: 'Cardiora Bank', examStyle: 'College/MBBS', questionIds: usedQuestionIds }] : [] };
   const context = {
     state,
     document: {
@@ -61,6 +61,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   };
   vm.runInNewContext(`
     ${extract('function normalizeOnlineQuestions(', '\nfunction balanceQbankAnswerPositions(')}
+    ${extract('function hasCardioraBankImageLicense(', '\nasync function extractOpenILicenseFromDetail(')}
     ${extract('var CARDIORA_BANK_FILES =', '\nfunction inferQbankSpecialty(')}
     ${extract('function qbankQuestionMatchesTopics(', '\nfunction refreshQbankModeUI(')}
     ${extract('function loadCardioraBankQuestions(', '\n// PDF Engine Presets')}
@@ -73,7 +74,7 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
 (async () => {
   let result = await runSession();
   assert.equal(result.prompts.length, 0);
-  assert.equal(result.state.questions.length, 5);
+  assert.equal(result.state.questions.length, 5, result.messages.join(' | '));
   assert.equal(result.state.activeBlock.total, 5);
   assert.equal(result.state.activeBlock.diff, null);
   assert.equal(result.state.qDailyUsed, 0, 'offline practice does not consume online AI question quota');
@@ -96,6 +97,12 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   result = await runSession({ count: 2 });
   assert.equal(result.prompts.length, 0);
   assert.equal(result.state.questions.length, 2);
+
+  const alreadyUsed = require(path.join(root, 'question-bank/packs/college-mbbs.json')).questions[0].id;
+  result = await runSession({ count: 4, usedQuestionIds: [alreadyUsed] });
+  assert.equal(result.state.questions.length, 4, 'a new block fills from questions not reserved by saved history');
+  assert.ok(result.state.questions.every((question) => question.id !== alreadyUsed), 'questions saved in Cardiora Bank history are not offered again');
+  assert.equal(result.state.qDailyUsed, 0, 'Cardiora Bank reservations do not consume the online AI quota');
 
   result = await runSession({ count: 5, difficulty: 'Very Hard', veryHardFixture: true });
   assert.equal(result.state.questions.length, 5);
@@ -124,15 +131,17 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   const controls = { classList: { toggle: (name, value) => { controls.hidden = value; } } };
   const allDifficulties = { classList: { toggle: (name, value) => { allDifficulties.hidden = value; } } };
   const buttons = [{ disabled: false }, { disabled: false }];
+  const imageModeInputs = [{ disabled: false }, { disabled: false }];
   let resolveManifest;
   const uiContext = {
     document: {
       querySelector: () => mode,
       getElementById: (id) => ({ qbExamStyle: style, qbBankAvailability: availability, qbBankModeNote: {}, qbDifficultyControls: controls, qbAllDifficulties: allDifficulties })[id],
-      querySelectorAll: () => buttons,
+      querySelectorAll: (selector) => selector === '.diff-btn' ? buttons : imageModeInputs,
     },
     readCardioraManifest: () => new Promise((resolve) => { resolveManifest = resolve; }),
     cardioraBankStyleKey: (value) => value,
+    getCardioraBankRemainingCount: (style, total) => total,
     updateQbankSessionControls() {},
   };
   vm.runInNewContext(extract('function refreshQbankModeUI(', '\nfunction loadCardioraBankQuestions('), uiContext);
@@ -142,7 +151,8 @@ async function runSession({ count = 5, difficulty = 'Medium', specialty = 'All',
   assert.ok(buttons.every((button) => button.disabled));
   resolveManifest({ availableByExamStyle: { 'College/MBBS': 5 } });
   await new Promise((resolve) => setImmediate(resolve));
-  assert.match(availability.textContent, /^5 in this pack/);
+  assert.match(availability.textContent, /^5 remaining \/ 5 questions/);
+  assert.ok(imageModeInputs.every((input) => !input.disabled), 'Cardiora Bank image modes remain enabled');
   uiContext.refreshQbankModeUI();
   mode.value = 'online';
   uiContext.refreshQbankModeUI();
