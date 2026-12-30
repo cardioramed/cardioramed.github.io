@@ -35,6 +35,21 @@ class AnatomyData {
       this._buildRelationships(relationsData);
       this._registerDiseases(window.atlasDiseaseCatalog);
 
+      // Optional organ-level encyclopedia: failures must not block the anatomy atlas.
+      this.organEncyclopedia = { schemaVersion: 1, profiles: {} };
+      try {
+        const encyclopediaResponse = await fetch('./data/organ-encyclopedia.json?v=2');
+        if (!encyclopediaResponse.ok) throw new Error('HTTP ' + encyclopediaResponse.status);
+        const encyclopedia = await encyclopediaResponse.json();
+        if (encyclopedia && encyclopedia.schemaVersion === 1 && encyclopedia.profiles) {
+          this.organEncyclopedia = encyclopedia;
+        } else {
+          throw new Error('Unsupported organ encyclopedia schema');
+        }
+      } catch (error) {
+        console.warn('Optional organ encyclopedia unavailable; continuing with core anatomy.', error);
+      }
+
       this.initialized = true;
       console.log('AnatomyData initialized successfully');
     } catch (error) {
@@ -75,6 +90,21 @@ class AnatomyData {
         structure.linkedDiseases.push(relation.diseaseId);
       }
     });
+  }
+
+  /**
+   * Resolve an organ-level learning profile from a selected mesh or database structure.
+   * Matching is deliberately name/alias based so source mesh IDs remain untouched.
+   */
+  getOrganProfile(structure) {
+    if (!structure || !this.organEncyclopedia || !this.organEncyclopedia.profiles) return null;
+    const normalise = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const candidates = [structure.name, ...(structure.aliases || [])].map(normalise).filter(Boolean);
+    for (const profile of Object.values(this.organEncyclopedia.profiles)) {
+      const names = [profile.name, ...(profile.aliases || [])].map(normalise);
+      if (candidates.some(candidate => names.includes(candidate))) return profile;
+    }
+    return null;
   }
 
   /**

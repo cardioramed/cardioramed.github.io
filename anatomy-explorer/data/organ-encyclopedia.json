@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "title": "HumanX Organ Encyclopedia",
+  "disclaimer": "Educational reference for medical learning. It is not a diagnostic or treatment tool. Content is curated, may be incomplete, and must be checked against current specialist guidance.",
+  "profiles": {
+    "left_ventricle": {
+      "id": "left_ventricle",
+      "name": "Left Ventricle",
+      "aliases": [
+        "LV",
+        "left ventricular chamber",
+        "left ventricular myocardium",
+        "cavity of left ventricle",
+        "left ventricular cavity"
+      ],
+      "linkedStructureIds": [
+        "structure_left_ventricle"
+      ],
+      "overview": "The left ventricle receives oxygenated blood from the left atrium through the mitral valve and ejects it through the aortic valve into the systemic circulation. Its thick myocardium generates the pressure required for systemic perfusion.",
+      "anatomy": [
+        "Forms the apex and much of the left border and diaphragmatic surface of the heart.",
+        "The interventricular septum separates it from the right ventricle; the mitral valve guards inflow and the aortic valve guards outflow.",
+        "The papillary muscles and chordae tendineae support mitral valve competence during systole."
+      ],
+      "histology": [
+        "Cardiomyocytes are striated, branched cells joined by intercalated discs containing desmosomes and gap junctions.",
+        "Myocytes are arranged in a complex helical/laminar architecture that contributes to torsion and efficient ejection.",
+        "The endocardium lines the cavity; the myocardium contains cardiomyocytes, capillaries, fibroblasts and extracellular matrix; the epicardium forms the outer surface."
+      ],
+      "physiology": [
+        "Diastole: active relaxation and ventricular filling, influenced by relaxation kinetics, chamber compliance, left atrial pressure and pericardial constraint.",
+        "Systole: coordinated calcium-dependent myocyte contraction raises intraventricular pressure, closes the mitral valve, opens the aortic valve and ejects stroke volume.",
+        "Stroke volume is influenced by preload, afterload and contractility. Cardiac output is heart rate multiplied by stroke volume.",
+        "LVEF is stroke volume divided by end-diastolic volume; it is a load-dependent measure and does not alone describe all aspects of ventricular function."
+      ],
+      "pathophysiology": [
+        "Pressure overload (for example, chronic hypertension or aortic stenosis) can produce concentric remodeling/hypertrophy, increased stiffness and impaired relaxation.",
+        "Volume overload (for example, significant regurgitant valve disease) can promote chamber dilation and eccentric remodeling.",
+        "Ischemia or inflammation can injure cardiomyocytes; cell loss and replacement fibrosis reduce contractile reserve and may create an arrhythmogenic substrate.",
+        "Neurohormonal activation may initially preserve perfusion but, when sustained, promotes vasoconstriction, sodium retention, hypertrophy, fibrosis and adverse remodeling."
+      ],
+      "bloodSupply": "The myocardium is supplied by the left and right coronary arterial systems. The LAD commonly supplies the anterior wall and anterior septum; the circumflex supplies lateral/posterolateral regions, with territories varying by coronary dominance and individual anatomy. Venous blood drains mainly through the coronary sinus and its tributaries.",
+      "innervation": "Sympathetic cardiac fibers increase rate, conduction and contractility; parasympathetic vagal influence is stronger at the sinoatrial and atrioventricular nodes than in ventricular myocardium.",
+      "clinicalAssessment": [
+        "History and examination: exertional dyspnoea, orthopnoea, paroxysmal nocturnal dyspnoea, chest discomfort, syncope, palpitations, perfusion and congestion signs.",
+        "ECG assesses rhythm, conduction, ischemic patterns and electrical evidence of hypertrophy; it does not directly measure ejection fraction.",
+        "Transthoracic echocardiography is the usual first-line structural and functional assessment, including chamber dimensions, wall thickness, regional motion, valves and LVEF.",
+        "Cardiac MRI can quantify volumes and function and characterise scar, oedema, infiltration and tissue patterns; CT and coronary imaging answer selected anatomical questions."
+      ],
+      "conditions": [
+        {
+          "id": "lv_hypertrophy",
+          "name": "Left Ventricular Hypertrophy (LVH)",
+          "category": "Remodelling / pressure or volume load",
+          "summary": "Increased LV myocardial mass, with or without increased chamber size. It is a phenotype with multiple causes, not a single disease.",
+          "causes": [
+            "Chronic systemic hypertension",
+            "Aortic stenosis and other sustained pressure loads",
+            "Volume overload states",
+            "Inherited cardiomyopathies; distinguish secondary LVH from hypertrophic cardiomyopathy"
+          ],
+          "pathogenesis": [
+            "Sustained wall stress activates cardiomyocyte growth signalling and neurohormonal pathways.",
+            "Myocytes enlarge; extracellular matrix remodelling and interstitial fibrosis may develop.",
+            "Concentric geometry is common with pressure overload; eccentric remodelling is more typical of chronic volume loading, although patterns overlap.",
+            "Stiffness and impaired relaxation may raise LV filling pressure; myocardial oxygen demand rises and microvascular supply-demand mismatch may occur.",
+            "Advanced disease is associated with atrial enlargement, heart failure, ischemia and arrhythmia risk."
+          ],
+          "presentation": [
+            "Often asymptomatic initially.",
+            "Possible exertional dyspnoea, reduced exercise tolerance, angina or palpitations when advanced or when the underlying cause causes symptoms."
+          ],
+          "investigations": [
+            "Echocardiography assesses wall thickness, LV mass, geometry, function and valve disease.",
+            "ECG may show voltage or repolarisation abnormalities but cannot reliably confirm or exclude anatomical LVH.",
+            "Cardiac MRI is useful when echocardiographic findings are uncertain or an infiltrative/inherited phenotype is suspected."
+          ],
+          "managementPrinciples": [
+            "Identify and treat the cause, especially sustained hypertension or aortic valve disease.",
+            "Risk-factor management and guideline-directed therapy are individualised to the underlying condition and overall cardiovascular risk."
+          ],
+          "complications": [
+            "Diastolic dysfunction and heart failure",
+            "Myocardial ischemia and fibrosis",
+            "Atrial and ventricular arrhythmias"
+          ],
+          "references": [
+            "https://www.ncbi.nlm.nih.gov/books/NBK557534/",
+            "https://www.ncbi.nlm.nih.gov/books/NBK539800/"
+          ]
+        },
+        {
+          "id": "hypertrophic_cardiomyopathy",
+          "name": "Hypertrophic Cardiomyopathy (HCM)",
+          "category": "Inherited myocardial disease",
+          "summary": "Usually an inherited myocardial disorder, commonly involving sarcomeric protein variants, with otherwise unexplained LV hypertrophy. The phenotype and clinical course are heterogeneous.",
+          "causes": [
+            "Pathogenic variants in sarcomere-associated genes in many familial cases",
+            "A proportion of clinically diagnosed cases have no identified pathogenic variant"
+          ],
+          "pathogenesis": [
+            "Abnormal sarcomere function alters force generation, energetic use and intracellular signalling.",
+            "Myocyte hypertrophy, myofibre disarray and interstitial fibrosis develop in variable patterns.",
+            "A stiff ventricle causes impaired diastolic filling and elevated filling pressures.",
+            "In some patients, septal hypertrophy and systolic anterior motion of the mitral valve create dynamic LV outflow tract obstruction and secondary mitral regurgitation.",
+            "Microvascular dysfunction and increased oxygen demand can contribute to myocardial ischemia; fibrosis can support ventricular arrhythmias."
+          ],
+          "presentation": [
+            "May be asymptomatic or present with exertional dyspnoea, chest pain, palpitations, presyncope or syncope.",
+            "Family history of HCM or premature sudden cardiac death is clinically important."
+          ],
+          "investigations": [
+            "Echocardiography evaluates hypertrophy distribution, diastolic function, mitral motion and resting/provoked LVOT gradients.",
+            "Cardiac MRI helps define morphology and late gadolinium enhancement/fibrosis.",
+            "ECG, ambulatory rhythm monitoring, family assessment and genetic counselling/testing are selected according to clinical context."
+          ],
+          "managementPrinciples": [
+            "Management is phenotype- and risk-based, ideally through an experienced cardiomyopathy team.",
+            "Treatment may address symptoms, obstruction, atrial fibrillation and sudden-death risk; family screening is important.",
+            "Avoid assuming all LVH represents HCM: hypertension, aortic stenosis, athlete's heart and infiltrative disorders are differential diagnoses."
+          ],
+          "complications": [
+            "Atrial fibrillation and embolic risk",
+            "Heart failure, including preserved or reduced EF phenotypes",
+            "Ventricular arrhythmia and sudden cardiac death in a subset"
+          ],
+          "references": [
+            "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250"
+          ]
+        },
+        {
+          "id": "dilated_cardiomyopathy",
+          "name": "Dilated Cardiomyopathy (DCM)",
+          "category": "Primary or secondary myocardial disease",
+          "summary": "LV or biventricular dilation with systolic dysfunction that is not explained solely by abnormal loading conditions or coronary artery disease.",
+          "causes": [
+            "Genetic variants",
+            "Myocarditis and other inflammatory injury",
+            "Alcohol, cardiotoxic medicines and toxins",
+            "Peripartum, metabolic, nutritional or systemic causes",
+            "Tachycardia-mediated dysfunction"
+          ],
+          "pathogenesis": [
+            "A primary myocardial insult or genetic defect impairs myocyte function or survival.",
+            "Myocyte injury and loss, cytoskeletal dysfunction and neurohormonal activation reduce contractile performance.",
+            "The ventricle dilates to maintain stroke volume through the Frank-Starling mechanism, but wall stress and myocardial oxygen demand increase.",
+            "Sustained sympathetic and RAAS activation promotes sodium retention, vasoconstriction, fibrosis and adverse remodelling.",
+            "Functional mitral or tricuspid regurgitation may develop as annuli dilate; mural thrombus may occur with severe dysfunction and stasis."
+          ],
+          "presentation": [
+            "Progressive exertional dyspnoea, fatigue, orthopnoea, oedema or reduced exercise capacity.",
+            "Palpitations, syncope or thromboembolic events may be presenting features."
+          ],
+          "investigations": [
+            "Echocardiography assesses chamber dimensions, LVEF, valves and right ventricular function.",
+            "ECG, natriuretic peptides, troponin and targeted laboratory tests investigate severity and causes.",
+            "Cardiac MRI assesses tissue characterisation and scar; coronary assessment helps evaluate ischemic causes.",
+            "Family history and genetic evaluation are considered when indicated."
+          ],
+          "managementPrinciples": [
+            "Treat reversible causes and use guideline-directed heart-failure therapy when indicated.",
+            "Device therapy, anticoagulation or advanced heart-failure therapies are reserved for selected patients based on established criteria."
+          ],
+          "complications": [
+            "Progressive heart failure and cardiogenic shock",
+            "Atrial and ventricular arrhythmias",
+            "LV thrombus and systemic embolism",
+            "Functional valve regurgitation"
+          ],
+          "references": [
+            "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+            "https://www.ncbi.nlm.nih.gov/books/NBK541098/"
+          ]
+        },
+        {
+          "id": "ischemic_myocardial_injury",
+          "name": "Myocardial Ischemia and Acute Myocardial Infarction",
+          "category": "Coronary / ischemic disease",
+          "summary": "Myocardial ischemia occurs when oxygen supply is insufficient for myocardial demand. Prolonged severe ischemia causes irreversible cardiomyocyte injury and infarction; the LV territory involved depends on coronary anatomy and occlusion site.",
+          "causes": [
+            "Atherosclerotic plaque disruption with coronary thrombosis",
+            "Fixed obstructive coronary disease with supply-demand mismatch",
+            "Coronary spasm, embolism or spontaneous coronary artery dissection in selected cases"
+          ],
+          "pathogenesis": [
+            "Reduced coronary perfusion limits oxygen delivery to myocardium.",
+            "Oxidative phosphorylation falls and ATP depletion impairs ion pumps and calcium handling.",
+            "Anaerobic metabolism, acidosis and intracellular calcium overload impair relaxation and contraction.",
+            "Persistent severe ischemia causes membrane injury and cardiomyocyte necrosis, followed by inflammation and removal of dead tissue.",
+            "Granulation tissue and collagen scar replace necrotic myocardium; infarct expansion and adverse LV remodelling may follow.",
+            "Infarct size, location, reperfusion time and microvascular injury influence residual function and complications."
+          ],
+          "presentation": [
+            "Acute coronary syndrome may cause chest pressure, dyspnoea, diaphoresis, nausea or atypical symptoms; some patients have silent ischemia.",
+            "Acute severe symptoms require emergency assessment; this atlas is not a triage tool."
+          ],
+          "investigations": [
+            "Immediate and serial ECGs and cardiac troponin are central to assessment.",
+            "Echocardiography evaluates regional wall motion and mechanical complications.",
+            "Coronary angiography defines coronary anatomy and supports revascularisation decisions; cardiac MRI can characterise infarct scar and viability."
+          ],
+          "managementPrinciples": [
+            "Suspected acute MI is a medical emergency requiring immediate local emergency-care pathways.",
+            "Reperfusion, antithrombotic therapy and secondary prevention are selected by clinicians according to diagnosis, timing, contraindications and current guidelines."
+          ],
+          "complications": [
+            "Acute LV systolic dysfunction and pulmonary oedema",
+            "Cardiogenic shock",
+            "Ventricular arrhythmias",
+            "Papillary muscle dysfunction/rupture, ventricular septal rupture or free-wall rupture",
+            "LV aneurysm and mural thrombus"
+          ],
+          "references": [
+            "https://www.ncbi.nlm.nih.gov/books/NBK541098/",
+            "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/Acute-Coronary-Syndromes-ACS-Guidelines"
+          ]
+        },
+        {
+          "id": "heart_failure_lv",
+          "name": "Left-Sided Heart Failure (HFrEF and HFpEF)",
+          "category": "Clinical syndrome",
+          "summary": "A clinical syndrome caused by structural or functional cardiac abnormality, producing elevated filling pressures and/or inadequate cardiac output. HFrEF and HFpEF differ in phenotype and mechanisms; EF alone does not define the whole syndrome.",
+          "causes": [
+            "Coronary artery disease and prior myocardial infarction",
+            "Hypertension and LV hypertrophy",
+            "Cardiomyopathies and myocarditis",
+            "Aortic or mitral valve disease",
+            "Tachyarrhythmias and other systemic or metabolic conditions"
+          ],
+          "pathogenesis": [
+            "An initiating myocardial or loading abnormality impairs contraction, relaxation, compliance or filling.",
+            "Reduced forward output and/or increased filling pressures activate sympathetic, renin-angiotensin-aldosterone and vasopressin pathways.",
+            "Early compensation supports blood pressure and perfusion but sustained activation increases afterload, sodium/water retention and myocardial workload.",
+            "Inflammation, oxidative stress, altered calcium handling and fibrosis contribute to cellular dysfunction and remodelling.",
+            "Raised LV end-diastolic pressure is transmitted to the left atrium and pulmonary veins, causing pulmonary congestion; chronic pulmonary hypertension may secondarily strain the right ventricle."
+          ],
+          "presentation": [
+            "Exertional dyspnoea, orthopnoea, paroxysmal nocturnal dyspnoea, fatigue and reduced exercise tolerance.",
+            "Pulmonary crackles, raised jugular venous pressure or peripheral oedema may occur depending on congestion and right-sided involvement."
+          ],
+          "investigations": [
+            "Echocardiography is essential to phenotype structure and function, including EF and diastolic indices.",
+            "BNP/NT-proBNP support diagnosis in context; ECG, chest radiography and laboratory tests evaluate contributors and consequences.",
+            "Further ischemic, valvular, rhythm or myocardial investigations are guided by the suspected cause."
+          ],
+          "managementPrinciples": [
+            "Identify and treat the cause and precipitating factors.",
+            "Use phenotype-specific guideline-directed therapy and congestion management under clinical supervision.",
+            "Education, monitoring, rehabilitation and device/advanced therapies may be appropriate for selected patients."
+          ],
+          "complications": [
+            "Recurrent decompensation and pulmonary oedema",
+            "Renal dysfunction and electrolyte disturbance",
+            "Atrial or ventricular arrhythmias",
+            "Pulmonary hypertension and secondary right-heart dysfunction"
+          ],
+          "references": [
+            "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+            "https://www.ncbi.nlm.nih.gov/books/NBK541098/"
+          ]
+        },
+        {
+          "id": "myocarditis",
+          "name": "Myocarditis",
+          "category": "Inflammatory myocardial disease",
+          "summary": "Inflammation of the myocardium with variable causes and clinical presentations, ranging from chest pain to ventricular dysfunction, arrhythmia or shock.",
+          "causes": [
+            "Viral and other infectious causes",
+            "Immune-mediated or systemic inflammatory disease",
+            "Drug hypersensitivity and toxic exposures"
+          ],
+          "pathogenesis": [
+            "An infectious, immune or toxic trigger injures cardiomyocytes and activates innate and adaptive immune responses.",
+            "Inflammatory cells, cytokines and oedema disrupt myocyte function and electrical stability.",
+            "Some cases resolve; persistent inflammation or immune-mediated injury can cause myocyte necrosis and replacement fibrosis.",
+            "Extensive injury may produce acute LV dysfunction; chronic remodelling can evolve into a dilated cardiomyopathy phenotype."
+          ],
+          "presentation": [
+            "Chest pain, dyspnoea, fatigue, palpitations or syncope; presentation may mimic acute coronary syndrome.",
+            "Severe cases can present with acute heart failure, malignant arrhythmia or cardiogenic shock."
+          ],
+          "investigations": [
+            "ECG, troponin and echocardiography assess injury and function but are not individually diagnostic.",
+            "Cardiac MRI is a key non-invasive tissue-characterisation tool in appropriate patients.",
+            "Endomyocardial biopsy is reserved for selected situations where histology may change management."
+          ],
+          "managementPrinciples": [
+            "Urgent specialist assessment is required when myocarditis is suspected with significant symptoms or ventricular dysfunction.",
+            "Management depends on cause, severity, haemodynamic status and arrhythmia risk; avoid blanket treatment assumptions."
+          ],
+          "complications": [
+            "Acute heart failure and cardiogenic shock",
+            "Ventricular arrhythmias and conduction disease",
+            "Persistent LV dysfunction or dilated cardiomyopathy"
+          ],
+          "references": [
+            "https://www.ncbi.nlm.nih.gov/books/NBK541098/"
+          ]
+        },
+        {
+          "id": "lv_thrombus",
+          "name": "Left Ventricular Thrombus",
+          "category": "Intracavitary thrombotic complication",
+          "summary": "A thrombus adherent to the LV endocardial surface, most often in the setting of substantial regional wall-motion abnormality or severe LV systolic dysfunction.",
+          "causes": [
+            "Large anterior myocardial infarction with apical akinesis or dyskinesis",
+            "Severe dilated cardiomyopathy or other causes of marked LV dysfunction",
+            "Selected inflammatory or hypercoagulable states"
+          ],
+          "pathogenesis": [
+            "Regional stasis develops where the ventricular wall is akinetic or dyskinetic.",
+            "Endocardial injury and systemic prothrombotic factors may contribute to thrombus formation.",
+            "Thrombus can organise or embolise into the systemic arterial circulation, causing stroke or peripheral embolism."
+          ],
+          "presentation": [
+            "May be clinically silent and detected on imaging.",
+            "Systemic embolic events can be the first manifestation."
+          ],
+          "investigations": [
+            "Echocardiography with contrast when needed assesses apical thrombus.",
+            "Cardiac MRI can improve detection and characterisation when echocardiography is inconclusive."
+          ],
+          "managementPrinciples": [
+            "Anticoagulation decisions and duration require clinician assessment of thrombus, embolic risk, bleeding risk and follow-up imaging.",
+            "Treat the underlying cause and reassess ventricular function."
+          ],
+          "complications": [
+            "Ischaemic stroke and systemic embolism"
+          ],
+          "references": [
+            "https://www.ncbi.nlm.nih.gov/books/NBK541098/"
+          ]
+        },
+        {
+          "id": "takotsubo",
+          "name": "Takotsubo Syndrome (Stress Cardiomyopathy)",
+          "category": "Transient LV dysfunction syndrome",
+          "summary": "An acute syndrome of transient regional LV systolic dysfunction, often following physical or emotional stress, with wall-motion patterns extending beyond a single epicardial coronary territory.",
+          "causes": [
+            "Often follows intense emotional or physical stress; some cases have no obvious trigger.",
+            "Catecholamine-mediated myocardial stunning is a leading proposed mechanism."
+          ],
+          "pathogenesis": [
+            "A trigger is associated with a surge in sympathetic activity and catecholamine exposure.",
+            "Microvascular dysfunction, altered calcium handling and direct catecholamine-related myocardial toxicity are proposed contributors.",
+            "Transient myocardial stunning produces characteristic regional LV dysfunction, often with apical ballooning but with recognised variants.",
+            "Ventricular function commonly recovers, although acute complications can occur and alternative diagnoses must be excluded."
+          ],
+          "presentation": [
+            "Acute chest pain, dyspnoea or syncope; presentation can resemble acute myocardial infarction."
+          ],
+          "investigations": [
+            "ECG and troponin may be abnormal and cannot alone distinguish it from acute coronary syndrome.",
+            "Coronary imaging and echocardiography assess coronary anatomy and wall-motion pattern; cardiac MRI helps differentiate myocarditis and infarction."
+          ],
+          "managementPrinciples": [
+            "Initial evaluation follows urgent acute-coronary-syndrome assessment until dangerous alternatives are excluded.",
+            "Supportive and complication-directed management is individualised; follow-up imaging documents recovery."
+          ],
+          "complications": [
+            "Acute heart failure and pulmonary oedema",
+            "LV outflow tract obstruction in some patients",
+            "Ventricular arrhythmias and thrombus in selected cases"
+          ],
+          "references": [
+            "https://www.ncbi.nlm.nih.gov/books/NBK541098/"
+          ]
+        }
+      ],
+      "learningObjectives": [
+        "Explain how LV preload, afterload and contractility determine stroke volume.",
+        "Distinguish pressure-overload hypertrophy from sarcomeric HCM and dilated cardiomyopathy.",
+        "Trace the sequence from coronary occlusion to myocardial necrosis, scar and remodelling.",
+        "Explain how LV filling pressure causes pulmonary congestion.",
+        "Choose what echocardiography, ECG, cardiac MRI and coronary imaging each contribute."
+      ],
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK541098/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK557534/",
+        "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001250"
+      ],
+      "scopeNote": "The selected mesh may represent the ventricular cavity rather than the full myocardial wall. This encyclopedia describes the left ventricle as an organ-level unit and its associated myocardium; it does not imply that the selected mesh depicts every tissue layer or disease change."
+    }
+  }
+}

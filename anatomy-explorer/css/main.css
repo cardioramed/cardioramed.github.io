@@ -697,3 +697,52 @@ button, input {
   font-size: .78rem;
   line-height: 1.6;
 }
+
+/* HumanX organ encyclopedia */
+.organ-encyclopedia { border-color: var(--accent-color); }
+.organ-encyclopedia-intro { font-weight: 550; }
+.organ-encyclopedia-note {
+  padding: .55rem .65rem;
+  border-radius: .45rem;
+  background: var(--bg-secondary);
+  font-size: .72rem !important;
+}
+.organ-encyclopedia-list,
+.organ-condition-subsection ol,
+.organ-condition-subsection ul {
+  display: grid;
+  gap: .42rem;
+  padding-left: 1.15rem;
+  color: var(--text-secondary);
+  font-size: .8rem;
+  line-height: 1.6;
+}
+.organ-condition-index { padding: .2rem 0 0; border: 0; background: transparent; }
+.organ-condition-card {
+  margin-top: .55rem;
+  border: 1px solid var(--border-color);
+  border-radius: .6rem;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+.organ-condition-card > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.organ-condition-card > summary::marker { color: var(--accent-color); }
+.organ-condition-name { color: var(--text-primary); font-size: .8rem; font-weight: 750; }
+.organ-condition-category { color: var(--text-secondary); font-size: .66rem; text-align: right; }
+.organ-condition-content { display: grid; gap: .5rem; padding: 0 .65rem .7rem; }
+.organ-condition-content .panel-section { padding: .65rem; }
+.organ-condition-subsection { padding: .55rem .65rem; border-top: 1px solid var(--border-color); }
+.organ-condition-subsection h5 { margin: 0 0 .4rem; color: var(--text-primary); font-size: .76rem; }
+.organ-condition-subsection li { margin: .12rem 0; }
+@media (max-width: 600px) {
+  .organ-condition-card > summary { align-items: flex-start; }
+  .organ-condition-category { max-width: 42%; }
+}
