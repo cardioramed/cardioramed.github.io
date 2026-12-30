@@ -11904,6 +11904,86 @@
         "creator": "EM Vilela, MD",
         "credit": "EM Vilela, MD; image source credited on Wikimedia Commons"
       }
+    },
+    {
+      "id": "cardiora-mbbs-adv-0001",
+      "specialty": "Nephrology",
+      "topic": "Acid–base disorders and mixed respiratory alkalosis",
+      "stem": "A 34-year-old woman with type 1 diabetes presents with vomiting and deep rapid breathing. She is alert but tachycardic. Arterial blood gas: pH 7.48, PaCO₂ 20 mmHg, HCO₃⁻ 14 mmol/L. Serum sodium is 138 mmol/L, chloride 100 mmol/L, and albumin 4.0 g/dL. Serum beta-hydroxybutyrate is markedly elevated. Which acid–base interpretation is most accurate?",
+      "options": [
+        [
+          "A",
+          "High-anion-gap metabolic acidosis with an additional respiratory alkalosis",
+          "The anion gap is 24 mmol/L (138 − 100 − 14), indicating high-anion-gap metabolic acidosis. Winter’s expected PaCO₂ is approximately 29 ± 2 mmHg; the measured 20 is substantially lower, proving an additional respiratory alkalosis."
+        ],
+        [
+          "B",
+          "Isolated respiratory alkalosis with renal compensation",
+          "The bicarbonate reduction is too large to be explained by acute respiratory alkalosis alone, and the elevated anion gap identifies a concurrent metabolic acid load."
+        ],
+        [
+          "C",
+          "High-anion-gap metabolic acidosis with appropriate respiratory compensation",
+          "Compensation should yield a PaCO₂ near 29 mmHg, not 20 mmHg; the patient is hyperventilating more than expected."
+        ],
+        [
+          "D",
+          "Normal-anion-gap metabolic acidosis with respiratory alkalosis",
+          "The calculated anion gap is elevated, not normal; the chloride concentration does not account for the bicarbonate deficit."
+        ],
+        [
+          "E",
+          "Primary metabolic alkalosis with compensatory hypoventilation",
+          "The pH is alkalemic, but the bicarbonate is low rather than elevated; the alkalemia is driven by the very low PaCO₂."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "Do not infer the primary disorder from pH alone. Calculate the anion gap, then compare measured PaCO₂ with Winter’s formula to detect a second respiratory process.",
+      "ref": "Harrison's Principles of Internal Medicine; standard acid–base analysis using Winter's formula.",
+      "difficulty": "Hard",
+      "difficultyTier": "Very Hard",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
+    },
+    {
+      "id": "cardiora-mbbs-adv-0002",
+      "specialty": "Endocrinology",
+      "topic": "Adrenal insufficiency and thyroid hormone replacement",
+      "stem": "A 41-year-old woman with autoimmune thyroiditis is reviewed for persistent fatigue and postural dizziness. She has lost 6 kg and reports salt craving. Blood pressure falls from 104/68 mmHg supine to 82/54 mmHg standing. Sodium is 127 mmol/L, potassium 5.8 mmol/L, glucose 3.2 mmol/L, TSH 8.1 mIU/L, and free T4 is mildly reduced. Before increasing levothyroxine, which action is most appropriate?",
+      "options": [
+        [
+          "A",
+          "Assess urgently for primary adrenal insufficiency and give glucocorticoids promptly if clinically unstable",
+          "Autoimmune thyroid disease plus hypotension, hyponatraemia, hyperkalaemia and hypoglycaemia strongly suggests autoimmune primary adrenal insufficiency. Thyroid hormone can increase cortisol clearance and precipitate adrenal crisis if cortisol deficiency is untreated."
+        ],
+        [
+          "B",
+          "Increase levothyroxine and repeat thyroid tests in six weeks",
+          "This treats the mild thyroid abnormality while overlooking a potentially life-threatening adrenal crisis; thyroid replacement should not be escalated before addressing suspected cortisol deficiency."
+        ],
+        [
+          "C",
+          "Start fludrocortisone alone and defer glucocorticoid assessment",
+          "Mineralocorticoid replacement alone is inadequate for cortisol deficiency and does not treat the risk of adrenal crisis."
+        ],
+        [
+          "D",
+          "Restrict dietary potassium and repeat electrolytes as an outpatient",
+          "Hyperkalaemia is only one clue; the combined haemodynamic, glucose and sodium abnormalities demand urgent evaluation and treatment rather than isolated dietary advice."
+        ],
+        [
+          "E",
+          "Diagnose SIADH and prescribe fluid restriction",
+          "SIADH does not explain hyperkalaemia, hypoglycaemia and orthostatic hypotension; adrenal insufficiency must be excluded before diagnosing SIADH."
+        ]
+      ],
+      "correct": "A",
+      "pearl": "In suspected adrenal crisis, do not delay life-saving hydrocortisone for confirmatory testing in an unstable patient; draw cortisol/ACTH first only if this causes no treatment delay.",
+      "ref": "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Primary Adrenal Insufficiency.",
+      "difficulty": "Hard",
+      "difficultyTier": "Expert",
+      "contentOrigin": "Original CardioraMed-authored educational draft; no proprietary question-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review"
     }
   ],
   "questionCount": 303
