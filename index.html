@@ -4310,7 +4310,8 @@ if (!currentMode || currentMode.value !== 'cardiora' || document.getElementById(
 var key = cardioraBankStyleKey(style);
 var count = Number((manifest.availableByExamStyle || {})[key]) || 0;
 var imageCount = Number((manifest.imageAvailableByExamStyle || {})[key]) || 0;
-var remaining = getCardioraBankRemainingCount(style, count);\navailability.textContent = remaining.toLocaleString() + ' remaining / ' + count.toLocaleString() + ' questions • ' + imageCount.toLocaleString() + ' licensed images';
+var remaining = getCardioraBankRemainingCount(style, count);
+availability.textContent = remaining.toLocaleString() + ' remaining / ' + count.toLocaleString() + ' questions • ' + imageCount.toLocaleString() + ' licensed images';
 }).catch(function () {
 var currentMode = document.querySelector('input[name="qbBankMode"]:checked');
 if (currentMode && currentMode.value === 'cardiora' && document.getElementById('qbExamStyle').value === style) availability.textContent = 'Pack availability unavailable; connect once to check.';
