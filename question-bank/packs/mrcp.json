@@ -8813,7 +8813,58 @@
       "contentOrigin": "User-supplied educational draft",
       "reviewStatus": "Cardiora Bank • accuracy under review",
       "verified_status": "original_draft_needs_SME_review"
+    },
+    {
+      "id": "cardiora-mrcp-img-0001",
+      "specialty": "Surgery",
+      "topic": "Cutaneous squamous cell carcinoma: histopathology",
+      "stem": "A 71-year-old man has a slowly enlarging ulcerated lesion on a sun-exposed area of the scalp. A biopsy is stained with haematoxylin and eosin. The photomicrograph shows invasive nests of atypical squamous cells within the dermis, with abundant eosinophilic cytoplasm and central keratinisation. What is the most likely diagnosis?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Basal cell carcinoma",
+          "why": "Basal cell carcinoma typically shows basaloid nests with peripheral palisading and stromal retraction, rather than invasive keratinising squamous nests."
+        },
+        {
+          "letter": "B",
+          "text": "Keratoacanthoma",
+          "why": "Keratoacanthoma is a crateriform squamoid lesion with a characteristic cup-shaped architecture; the image and invasive dermal nests favour invasive squamous cell carcinoma."
+        },
+        {
+          "letter": "C",
+          "text": "Actinic keratosis",
+          "why": "Actinic keratosis is an intraepidermal dysplastic lesion and does not show the described invasive dermal nests."
+        },
+        {
+          "letter": "D",
+          "text": "Invasive cutaneous squamous cell carcinoma",
+          "why": "Invasive nests of atypical squamous cells with eosinophilic cytoplasm and keratinisation are characteristic of invasive cutaneous squamous cell carcinoma."
+        },
+        {
+          "letter": "E",
+          "text": "Merkel cell carcinoma",
+          "why": "Merkel cell carcinoma is a high-grade neuroendocrine tumour composed of small blue cells, not keratinising squamous nests."
+        }
+      ],
+      "correct": "D",
+      "pearl": "Invasive dermal nests of atypical keratinising squamous cells support cutaneous squamous cell carcinoma; distinguish invasion from intraepidermal actinic keratosis.",
+      "ref": "Robbins & Cotran Pathologic Basis of Disease; WHO Classification of Skin Tumours.",
+      "difficulty": "Very Hard",
+      "contentOrigin": "Original CardioraMed image-interpretation draft; no proprietary exam-bank source used",
+      "reviewStatus": "Cardiora Bank • accuracy under review",
+      "questionType": "image_interpretation",
+      "imageBased": true,
+      "medicalImage": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Histopathology_of_invasive_squamous_cell_carcinoma.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_squamous_cell_carcinoma.jpg",
+        "sourceName": "Wikimedia Commons",
+        "title": "Histopathology of invasive squamous cell carcinoma",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Mikael Häggström, M.D.",
+        "credit": "Mikael Häggström, M.D. (CC0 1.0)"
+      }
     }
   ],
-  "questionCount": 224
+  "questionCount": 225
 }
