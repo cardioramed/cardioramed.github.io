@@ -1259,7 +1259,7 @@ Generate Study Pack (+30 XP)
 <button type="button" data-quiz-count="50" class="quiz-count-btn px-2 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">50</button>
 </div>
 <div class="flex gap-2"><input type="number" id="pdfQuizCustomCount" min="1" max="200" placeholder="Custom" class="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs"><button type="button" id="pdfQuizCustomBtn" class="px-3 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">Set</button></div>
-<input type="hidden" id="pdfQuizCount" value="10">
+<input type="hidden" id="pdfQuizCount" value="5">
 <p class="text-xs text-blue-600 dark:text-blue-300 font-semibold" id="pdfQuizCountDisplay">Selected: 10 questions</p>
 </div>
 <div class="space-y-2"><label class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Difficulty Level</label>
@@ -6602,6 +6602,8 @@ return '<button type="button" data-ws-page="' + result.number + '" class="w-full
 }).join('') : '<p class="text-slate-500 dark:text-slate-400">No matches in the indexed pages.</p>';
 });
 function pdfWsHandleCitationClick(event) {
+var againButton = event.target.closest('[data-pdf-quiz-again]');
+if (againButton) { pdfOpenQuizConfig(); return; }
 var button = event.target.closest('[data-ws-page]');
 if (button) pdfWsGoto(Number(button.getAttribute('data-ws-page')));
 }
@@ -6771,7 +6773,7 @@ status.textContent = 'Flashcard generation failed: ' + ((error && error.message)
 }).finally(function () { button.disabled = false; });
 }
 // Phase 7: Customizable PDF-to-Quiz Generator
-var pdfQuizConfig = { count: 10, difficulty: 'mixed', type: 'mixed', scope: 'all', imageMode: 'both', explanations: true, shuffleQ: false, shuffleOpt: false, examMode: false };
+var pdfQuizConfig = { count: 5, difficulty: 'mixed', type: 'mixed', scope: 'all', imageMode: 'both', explanations: true, shuffleQ: false, shuffleOpt: false, examMode: false };
 function pdfOpenQuizConfig() {
 if (!pdfWs.pdf) { showToast('Please upload and open a PDF first'); return; }
 document.getElementById('pdfQuizConfigModal').classList.remove('hidden');
@@ -6842,7 +6844,7 @@ return '<label class="flex items-center gap-2 p-2 rounded-lg hover:bg-white/50 d
 (q.pages && q.pages.length ? '<p><strong>Source:</strong> Page' + (q.pages.length === 1 ? ' ' : 's ') + q.pages.map(function (p) { return '<button class="font-bold text-purple-600 dark:text-purple-400" data-ws-page="' + p + '">' + p + '</button>'; }).join(', ') + '</p>' : '') +
 '</div></details></div>';
 });
-quizHtml += '</div>';
+quizHtml += '</div><div class="flex justify-center pt-2"><button type="button" data-pdf-quiz-again class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-extrabold shadow-sm">Generate Another Quiz</button></div>';
 document.getElementById('pdfWsAnswer').innerHTML = quizHtml;
 status.textContent = '';
 } catch (e) {
