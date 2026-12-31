@@ -1260,7 +1260,7 @@ Generate Study Pack (+30 XP)
 </div>
 <div class="flex gap-2"><input type="number" id="pdfQuizCustomCount" min="1" max="200" placeholder="Custom" class="flex-1 px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#060D1F] border border-blue-200 dark:border-cyan-400/25 text-xs"><button type="button" id="pdfQuizCustomBtn" class="px-3 py-2 rounded-lg bg-blue-500/10 text-xs font-bold cursor-pointer">Set</button></div>
 <input type="hidden" id="pdfQuizCount" value="5">
-<p class="text-xs text-blue-600 dark:text-blue-300 font-semibold" id="pdfQuizCountDisplay">Selected: 10 questions</p>
+<p class="text-xs text-blue-600 dark:text-blue-300 font-semibold" id="pdfQuizCountDisplay">Selected: 5 questions</p>
 </div>
 <div class="space-y-2"><label class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase">Difficulty Level</label>
 <div class="space-y-1.5">
@@ -6418,6 +6418,7 @@ function pdfProgressFingerprint(name, size, numPages) {
 return [name, size, numPages].join('|').slice(0, 300);
 }
 var pdfWs = { name: '', pdf: null, index: null, pageIndex: 0, zoom: 1, renderToken: 0, askToken: 0, task: null, fingerprint: null, maxPage: 0 };
+var pdfQuizPreviousStems = [];
 function pdfWorkspaceClear() {
 if (pdfWs.task) { try { pdfWs.task.cancel(); } catch (e) {} pdfWs.task = null; }
 if (pdfWs.pdf) { try { pdfWs.pdf.destroy(); } catch (e) {} }
@@ -6425,6 +6426,7 @@ pdfWs.pdf = null;
 pdfWs.index = null;
 pdfWs.fingerprint = null;
 pdfWs.maxPage = 0;
+pdfQuizPreviousStems = [];
 pdfWs.askToken++;
 document.getElementById('pdfWorkspace').classList.add('hidden');
 document.getElementById('pdfWsSearchResults').innerHTML = '';
@@ -6814,7 +6816,8 @@ var quizPrompt = 'Generate exactly ' + config.count + ' quiz questions from the 
 'Image Mode: ' + imageModeStr + '\n' +
 'For each question, provide: stem (the question), options (array of choices), correct (correct option letter), explanation (brief explanation of answer).\n' +
 'Return JSON only: {"quiz":[{"stem":"question text","imageBased":true,"imageQuery":"precise medical image search terms","options":["A) option A","B) option B","C) option C","D) option D","E) option E"],"correct":"C","explanation":"explanation","difficulty":"Medium","type":"MCQ","pages":[page_numbers]}]}.\n' +
-'Never invent facts or page numbers. If fewer than ' + config.count + ' questions can be generated, generate fewer. Distribute questions across the document, not concentrated in one section.\n\n' +
+'Never invent facts or page numbers. If fewer than ' + config.count + ' questions can be generated, generate fewer. Distribute questions across the document, not concentrated in one section. ' +
+(pdfQuizPreviousStems.length ? 'This is a follow-up quiz from the same PDF. Do NOT repeat or closely paraphrase any previous question. Previous questions to avoid: ' + pdfQuizPreviousStems.slice(-40).map(function (stem, i) { return (i + 1) + '. ' + stem; }).join(' | ') + '. ' : '') + '\n\n' +
 'DOCUMENT EXCERPT:\n' + contextText;
 var token = ++pdfWs.askToken;
 button.disabled = true;
@@ -6830,6 +6833,7 @@ if (config.imageMode !== 'text_only') questions = await attachMedicalImages(ques
 if (questions.length === 0) { status.textContent = 'Could not generate quiz questions.'; return; }
 if (config.imageMode === 'images_only' && (questions.length < config.count || questions.some(function (q) { return !q.medicalImage || !q.medicalImage.url; }))) { status.textContent = 'Image requirement not met. Every requested question must have a verified image. No incomplete quiz was loaded; please retry or reduce the question count.'; return; }
 if (config.imageMode === 'both' && (questions.length < config.count || questions.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(config.count / 2))) { status.textContent = 'Could not find the requested number of questions with at least half carrying verified, reusable images. No incomplete quiz was loaded; please retry.'; return; }
+pdfQuizPreviousStems = pdfQuizPreviousStems.concat(questions.map(function (q) { return String(q.stem || '').trim(); }).filter(Boolean)).slice(-40);
 var quizHtml = '<div class="space-y-4 py-3"><p class="text-sm font-bold text-[#8B5CF6] dark:text-[#A78BFA]">' + questions.length + ' Quiz Question' + (questions.length !== 1 ? 's' : '') + ' Generated</p>';
 questions.forEach(function (q, idx) {
 quizHtml += '<div class="rounded-xl bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-[#2D1B4E] dark:to-[#1B2D4E] border border-purple-200/60 dark:border-purple-400/30 p-4 space-y-3">' +
