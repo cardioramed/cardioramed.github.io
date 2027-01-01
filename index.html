@@ -7933,6 +7933,8 @@ import {
 getAuth,
 GoogleAuthProvider,
 signInWithPopup,
+signInWithRedirect,
+getRedirectResult,
 signInWithEmailAndPassword,
 sendPasswordResetEmail,
 createUserWithEmailAndPassword,
@@ -7975,6 +7977,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
 const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
 window.firebaseDb = db;
 const PDF_HISTORY_MAX_BYTES = 25 * 1024 * 1024;
 function pdfHistoryCollection(user) {
@@ -8301,8 +8304,20 @@ return "This email is already registered. Switch to Sign In or click 'Continue w
 if (code === "auth/weak-password") {
 return "Password must be at least 6 characters.";
 }
-if (code === "auth/popup-blocked") {
-return "Popup was blocked by your browser. Please allow popups or sign in with Email.";
+if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment" || code === "auth/web-storage-unsupported") {
+return "Google sign-in needs a browser redirect. Please try Continue with Google again, or use Email & Password.";
+}
+if (code === "auth/unauthorized-domain") {
+return "This website domain is not authorized for Firebase sign-in. Add www.cardioramed.com and cardioramed.com in Firebase Authentication > Settings > Authorized domains.";
+}
+if (code === "auth/operation-not-allowed") {
+return "This sign-in method is disabled in Firebase. Enable Google or Email/Password under Authentication > Sign-in method.";
+}
+if (code === "auth/network-request-failed") {
+return "Network error while signing in. Check your internet connection and try again.";
+}
+if (code === "auth/too-many-requests") {
+return "Too many sign-in attempts. Wait a little and try again.";
 }
 return err && err.message ? err.message : "Authentication failed.";
 }
@@ -8335,11 +8350,34 @@ if (googleSignInBtn.disabled) return;
 googleSignInBtn.disabled = true;
 authMessage.style.color = "#00D2FF";
 authMessage.textContent = "Opening Google Sign-In...";
+const preferRedirect = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 try {
+if (preferRedirect) {
+authMessage.textContent = "Redirecting to Google securely...";
+await signInWithRedirect(auth, googleProvider);
+return;
+}
 await signInWithPopup(auth, googleProvider);
 } catch (err) {
+const canFallbackToRedirect = err && (
+err.code === "auth/popup-blocked" ||
+err.code === "auth/operation-not-supported-in-this-environment" ||
+err.code === "auth/web-storage-unsupported"
+);
+if (canFallbackToRedirect) {
+try {
+authMessage.style.color = "#00D2FF";
+authMessage.textContent = "Popup unavailable. Redirecting to Google...";
+await signInWithRedirect(auth, googleProvider);
+return;
+} catch (redirectError) {
+authMessage.style.color = "#FF4D6D";
+authMessage.textContent = formatFirebaseError(redirectError);
+}
+} else {
 authMessage.style.color = err && (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") ? "#F59E0B" : "#FF4D6D";
 authMessage.textContent = formatFirebaseError(err);
+}
 } finally {
 googleSignInBtn.disabled = false;
 }
@@ -8673,6 +8711,14 @@ window.syncCardioraPaidState(false, "free", null);
 }
 }
 }
+// Complete Google redirect sign-in when the browser returns to CardioraMed.
+getRedirectResult(auth).catch((err) => {
+console.error("Google redirect sign-in failed:", err);
+if (authMessage) {
+authMessage.style.color = "#FF4D6D";
+authMessage.textContent = formatFirebaseError(err);
+}
+});
 onAuthStateChanged(auth, handleCardioraAuthState);
 </script>
 <script>
