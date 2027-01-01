@@ -6797,6 +6797,7 @@ var index = pdfWs.index;
 if (!index) { showToast('No document loaded'); return; }
 var config = pdfQuizConfig;
 config.count = 5;
+var retryButton = document.querySelector('#pdfWsAnswer [data-pdf-quiz-again]');
 var status = document.getElementById('pdfWsStatus');
 var button = document.getElementById('pdfQuizGenerateBtn');
 var scope = config.scope;
@@ -6844,10 +6845,16 @@ var result = JSON.parse(rawReply);
 var questions = Array.isArray(result.quiz) ? result.quiz : (Array.isArray(result.questions) ? result.questions : []);
 questions = questions.filter(function (q) { return q && typeof q === 'object' && String(q.stem || q.question || '').trim() && Array.isArray(q.options) && q.options.length >= 2 && q.correct && q.explanation; }).slice(0, 5);
 if (questions.length !== 5) { status.textContent = 'The AI returned only ' + questions.length + ' complete questions. Please try Generate Quiz again; a partial quiz was not displayed.'; return; }
-if (config.imageMode !== 'text_only') questions = await attachMedicalImages(questions, config.imageMode === 'images_only' ? 'with_images' : 'both', config.imageMode === 'both' ? Math.ceil(config.count / 2) : config.count);
+if (config.imageMode !== 'text_only') {
+try {
+questions = await attachMedicalImages(questions, config.imageMode === 'images_only' ? 'with_images' : 'both', config.imageMode === 'both' ? Math.ceil(config.count / 2) : config.count);
+} catch (imageError) {
+console.warn('PDF quiz image enrichment failed; keeping all generated questions:', imageError);
+}
+}
 if (questions.length === 0) { status.textContent = 'Could not generate quiz questions.'; return; }
 if (config.imageMode === 'images_only' && (questions.length < config.count || questions.some(function (q) { return !q.medicalImage || !q.medicalImage.url; }))) { status.textContent = 'Image requirement not met. Every requested question must have a verified image. No incomplete quiz was loaded; please retry or reduce the question count.'; return; }
-if (config.imageMode === 'both' && (questions.length < config.count || questions.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(config.count / 2))) { status.textContent = 'Could not find the requested number of questions with at least half carrying verified, reusable images. No incomplete quiz was loaded; please retry.'; return; }
+// In Both mode, images are optional enrichment: never discard a complete five-question text quiz because image search returned fewer results.
 pdfQuizPreviousStems = pdfQuizPreviousStems.concat(questions.map(function (q) { return String(q.stem || '').trim(); }).filter(Boolean)).slice(-40);
 pdfQuizBatchCount++;
 var quizHtml = '<div class="space-y-4 py-3" data-pdf-quiz-batch="' + pdfQuizBatchCount + '"><p class="text-sm font-bold text-[#8B5CF6] dark:text-[#A78BFA]">Quiz Batch ' + pdfQuizBatchCount + ' — ' + questions.length + ' Questions</p>';
@@ -6876,7 +6883,13 @@ status.textContent = 'Could not parse quiz questions. Try again.';
 }).catch(function (error) {
 if (token !== pdfWs.askToken) return;
 status.textContent = 'Quiz generation failed: ' + ((error && error.message) || 'please try again.');
-}).finally(function () { button.disabled = false; });
+}).finally(function () {
+button.disabled = false;
+if (retryButton && document.getElementById('pdfWsAnswer').contains(retryButton)) {
+retryButton.disabled = false;
+retryButton.textContent = 'End Quiz · Generate 5 More Questions';
+}
+});
 }
 function pdfHistorySetStatus(message, isError) {
 var status = document.getElementById('pdfHistoryStatus');
