@@ -6419,6 +6419,7 @@ return [name, size, numPages].join('|').slice(0, 300);
 }
 var pdfWs = { name: '', pdf: null, index: null, pageIndex: 0, zoom: 1, renderToken: 0, askToken: 0, task: null, fingerprint: null, maxPage: 0 };
 var pdfQuizPreviousStems = [];
+var pdfQuizBatchCount = 0;
 function pdfWorkspaceClear() {
 if (pdfWs.task) { try { pdfWs.task.cancel(); } catch (e) {} pdfWs.task = null; }
 if (pdfWs.pdf) { try { pdfWs.pdf.destroy(); } catch (e) {} }
@@ -6427,6 +6428,7 @@ pdfWs.index = null;
 pdfWs.fingerprint = null;
 pdfWs.maxPage = 0;
 pdfQuizPreviousStems = [];
+pdfQuizBatchCount = 0;
 pdfWs.askToken++;
 document.getElementById('pdfWorkspace').classList.add('hidden');
 document.getElementById('pdfWsSearchResults').innerHTML = '';
@@ -6605,7 +6607,14 @@ return '<button type="button" data-ws-page="' + result.number + '" class="w-full
 });
 function pdfWsHandleCitationClick(event) {
 var againButton = event.target.closest('[data-pdf-quiz-again]');
-if (againButton) { pdfOpenQuizConfig(); return; }
+if (againButton) {
+if (againButton.disabled || !pdfWs.index) return;
+pdfQuizConfig.count = 5;
+againButton.disabled = true;
+againButton.textContent = 'Generating 5 More Questions…';
+pdfGenerateQuiz();
+return;
+}
 var button = event.target.closest('[data-ws-page]');
 if (button) pdfWsGoto(Number(button.getAttribute('data-ws-page')));
 }
@@ -6834,7 +6843,8 @@ if (questions.length === 0) { status.textContent = 'Could not generate quiz ques
 if (config.imageMode === 'images_only' && (questions.length < config.count || questions.some(function (q) { return !q.medicalImage || !q.medicalImage.url; }))) { status.textContent = 'Image requirement not met. Every requested question must have a verified image. No incomplete quiz was loaded; please retry or reduce the question count.'; return; }
 if (config.imageMode === 'both' && (questions.length < config.count || questions.filter(function (q) { return q.medicalImage && q.medicalImage.url; }).length < Math.ceil(config.count / 2))) { status.textContent = 'Could not find the requested number of questions with at least half carrying verified, reusable images. No incomplete quiz was loaded; please retry.'; return; }
 pdfQuizPreviousStems = pdfQuizPreviousStems.concat(questions.map(function (q) { return String(q.stem || '').trim(); }).filter(Boolean)).slice(-40);
-var quizHtml = '<div class="space-y-4 py-3"><p class="text-sm font-bold text-[#8B5CF6] dark:text-[#A78BFA]">' + questions.length + ' Quiz Question' + (questions.length !== 1 ? 's' : '') + ' Generated</p>';
+pdfQuizBatchCount++;
+var quizHtml = '<div class="space-y-4 py-3" data-pdf-quiz-batch="' + pdfQuizBatchCount + '"><p class="text-sm font-bold text-[#8B5CF6] dark:text-[#A78BFA]">Quiz Batch ' + pdfQuizBatchCount + ' — ' + questions.length + ' Questions</p>';
 questions.forEach(function (q, idx) {
 quizHtml += '<div class="rounded-xl bg-gradient-to-r from-purple-50 to-cyan-50 dark:from-[#2D1B4E] dark:to-[#1B2D4E] border border-purple-200/60 dark:border-purple-400/30 p-4 space-y-3">' +
 '<div class="flex items-start justify-between gap-2"><p class="text-sm font-bold">' + (idx + 1) + '. ' + escapeHtml(q.stem || 'Question') + '</p>' +
@@ -6848,8 +6858,11 @@ return '<label class="flex items-center gap-2 p-2 rounded-lg hover:bg-white/50 d
 (q.pages && q.pages.length ? '<p><strong>Source:</strong> Page' + (q.pages.length === 1 ? ' ' : 's ') + q.pages.map(function (p) { return '<button class="font-bold text-purple-600 dark:text-purple-400" data-ws-page="' + p + '">' + p + '</button>'; }).join(', ') + '</p>' : '') +
 '</div></details></div>';
 });
-quizHtml += '</div><div class="flex justify-center pt-2"><button type="button" data-pdf-quiz-again class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-extrabold shadow-sm">Generate Another Quiz</button></div>';
-document.getElementById('pdfWsAnswer').innerHTML = quizHtml;
+quizHtml += '</div>';
+var answerBox = document.getElementById('pdfWsAnswer');
+var oldNextButton = answerBox.querySelector('[data-pdf-quiz-again]');
+if (oldNextButton && oldNextButton.parentElement) oldNextButton.parentElement.remove();
+answerBox.insertAdjacentHTML('beforeend', quizHtml + '<div class="flex flex-wrap justify-center gap-2 pt-2"><button type="button" data-pdf-quiz-again class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-extrabold shadow-sm">End Quiz · Generate 5 More Questions</button></div>');
 status.textContent = '';
 } catch (e) {
 status.textContent = 'Could not parse quiz questions. Try again.';
